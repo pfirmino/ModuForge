@@ -1,0 +1,188 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "ollama/qwen3-coder:latest",
+  "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://localhost:11434/v1"
+      },
+      "models": {
+        "qwen3-vl:8b-instruct-q4_K_M": {
+          "name": "Qwen3 VL 8B Instruct",
+          "modalities": {
+            "input": ["text", "image"],
+            "output": ["text"]
+          }
+        },
+        "qwen3-coder:latest": {
+          "name": "Qwen3 Coder"
+        },
+        "qwen3:latest": {
+          "name": "Qwen3"
+        }
+      }
+    }
+  },
+  "instructions": [
+    "~/.config/opencode/docs/**/*.md"
+  ]
+  "permissions": [
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "find *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "head *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cat *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "ls *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "pwd *",
+      "effect": "allow"
+    },
+    {
+      "action": "webfetch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "websearch",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo check",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo check *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo build",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo test",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo run",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo fmt",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo fmt *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo clippy",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo clippy *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity *",
+      "effect": "allow"
+    }
+  ]
+}

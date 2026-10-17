@@ -1,0 +1,12 @@
+{
+  "project_root": ".",
+  "brief_file": "BRIEF.md",
+  "opencode_command": ["opencode", "run"],
+  "max_iterations": 5,
+  "timeout_seconds": 1800,
+  "continue_prompt_file": "tools/prompts/continue.md",
+  "unity_test_command": [],
+  "unity_build_command": [],
+  "build_artifact": "",
+  "run_static_checks": true
+}
