@@ -1,70 +1,97 @@
 #!/usr/bin/env python3
-"""Small bounded OpenCode iteration harness for a Unity project.
+"""Bounded OpenCode iteration harness for an integrated, playable Unity prototype.
 
-This orchestrates OpenCode runs and optional explicit test/build commands.
-It deliberately does not guess unity-cli command syntax. Configure commands
-in tools/harness_config.json after checking your installed CLI's --help.
+All Unity CLI command syntax is explicitly configured in tools/harness_config.json;
+this script does not guess commands. A model-written "done" status is not enough:
+required verification commands and a fresh task-status artifact must pass.
 """
 from __future__ import annotations
-import argparse, datetime as dt, json, os, pathlib, shlex, subprocess, sys, time
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import shlex
+import subprocess
+import sys
+import time
+import re
+import hashlib
+
+DIAGNOSTIC_PATTERNS = re.compile(
+    r"\berror\b|exception|failed|failure|"
+    r"not found|could not|cannot|missing|"
+    r"timed out|timeout|compilation failed|"
+    r"build failed|test run failed",
+    re.IGNORECASE,
+)
+
+DEFAULT_REQUIRED_CHECKS = [
+    "git_diff_check",
+    "unity_tests",
+    "scene_validation",
+    "playmode_tests",
+    "unity_build",
+    "build_artifact_exists",
+]
+
 
 def now():
     return dt.datetime.now().astimezone().isoformat(timespec="seconds")
 
+
 def load_config(path: pathlib.Path):
     cfg = json.loads(path.read_text())
-
-    # OpenCode configuration root: ~/.config/opencode
     home_config = pathlib.Path.home() / ".config" / "opencode"
     cfg["home_config_resolved"] = str(home_config.resolve())
 
-    # Unity project root
     root = pathlib.Path(cfg.get("project_root", ".")).expanduser()
     if not root.is_absolute():
         root = (path.parent.parent / root).resolve()
-
     cfg["project_root_resolved"] = str(root)
-
     return cfg
+
+
+def normalize_command(command):
+    if not command:
+        return []
+    return shlex.split(command) if isinstance(command, str) else list(command)
+
 
 
 def run_command(command, cwd, timeout, log_path, env=None):
     if not command:
         return {
-            "status": "not_configured",
-            "exit_code": None,
-            "command": [],
-            "tail": "",
+            "status": "not_configured", "exit_code": None,
+            "command": [], "tail": "", "log": str(log_path),
         }
 
-    if isinstance(command, str):
-        command = shlex.split(command)
-
+    command = normalize_command(command)
     start = time.monotonic()
-    output_lines = []
-    code = 1
-    status = "failed"
-
     log_path.parent.mkdir(parents=True, exist_ok=True)
-
     header = (
-        f"TIME: {now()}\n"
-        f"COMMAND: {shlex.join(command)}\n"
+        f"TIME: {now()}\nCOMMAND: {shlex.join(command)}\n"
         f"CWD: {cwd}\n\n"
     )
 
     print(f"\n[HARNESS] Running: {shlex.join(command)}", flush=True)
     print(f"[HARNESS] Log: {log_path}", flush=True)
 
+    status, code = "failed", 1
+    output_parts = []
+
     try:
+        # Stream output line-by-line while retaining it for the harness.
         with log_path.open("w", encoding="utf-8") as log:
             log.write(header)
             log.flush()
 
-            p = subprocess.Popen(
+            process = subprocess.Popen(
                 command,
                 cwd=cwd,
                 text=True,
+                encoding="utf-8",
+                errors="replace",
                 stdout=subprocess.PIPE,
                 stderr=subprocess.STDOUT,
                 env=env,
@@ -72,55 +99,75 @@ def run_command(command, cwd, timeout, log_path, env=None):
             )
 
             try:
-                for line in p.stdout:
-                    print(line, end="", flush=True)
-                    log.write(line)
-                    log.flush()
-                    output_lines.append(line)
+                # Read output as it becomes available, with a hard timeout.
+                while True:
+                    if time.monotonic() - start >= timeout:
+                        process.kill()
+                        remaining, _ = process.communicate()
+                        if remaining:
+                            output_parts.append(remaining)
+                            print(remaining, end="", flush=True)
+                            log.write(remaining)
 
-                code = p.wait(timeout=timeout)
-                status = "passed" if code == 0 else "failed"
+                        output_parts.append(
+                            f"\n[HARNESS] TIMEOUT after {timeout}s\n"
+                        )
+                        print(
+                            f"\n[HARNESS] TIMEOUT after {timeout}s",
+                            flush=True,
+                        )
+                        log.write(
+                            f"\n[HARNESS] TIMEOUT after {timeout}s\n"
+                        )
+                        code, status = 124, "timeout"
+                        break
 
-            except subprocess.TimeoutExpired:
-                p.kill()
-                p.wait()
-                code = 124
-                status = "timeout"
-                message = f"\n[HARNESS] TIMEOUT after {timeout}s\n"
-                print(message, end="", flush=True)
-                log.write(message)
-                output_lines.append(message)
+                    # readline() can block if the child hasn't emitted a
+                    # newline yet. See the note below for a robust timeout.
+                    line = process.stdout.readline()
 
-    except FileNotFoundError as e:
-        message = f"[HARNESS] Command not found: {e}\n"
+                    if line:
+                        output_parts.append(line)
+                        print(line, end="", flush=True)
+                        log.write(line)
+                        log.flush()
+                    elif process.poll() is not None:
+                        break
+
+                if status != "timeout":
+                    code = process.wait()
+                    status = "passed" if code == 0 else "failed"
+
+            finally:
+                if process.stdout:
+                    process.stdout.close()
+                if process.poll() is None:
+                    process.kill()
+                    process.wait()
+
+            elapsed = round(time.monotonic() - start, 2)
+            log.write(
+                f"\nEXIT: {code}\nSTATUS: {status}\n"
+                f"DURATION: {elapsed}s\n"
+            )
+
+    except FileNotFoundError as exc:
+        message = f"[HARNESS] Command not found: {exc}\n"
         print(message, end="", flush=True)
-        output_lines.append(message)
+        output_parts.append(message)
         code, status = 127, "command_not_found"
 
-    except OSError as e:
-        message = f"[HARNESS] Execution/logging error: {e}\n"
+    except OSError as exc:
+        message = f"[HARNESS] Execution error: {exc}\n"
         print(message, end="", flush=True)
-        output_lines.append(message)
+        output_parts.append(message)
         code, status = 1, "failed"
 
+    output = "".join(output_parts)
     elapsed = round(time.monotonic() - start, 2)
-    output = "".join(output_lines)
-
-    result = (
-        f"\nEXIT: {code}\n"
-        f"STATUS: {status}\n"
-        f"DURATION: {elapsed}s\n"
-    )
-
-    try:
-        with log_path.open("a", encoding="utf-8") as log:
-            log.write(result)
-    except OSError as e:
-        print(f"[HARNESS] Could not finalize log: {e}", flush=True)
 
     print(
-        f"[HARNESS] Finished: {status} "
-        f"(exit={code}, {elapsed}s)\n",
+        f"[HARNESS] Finished: {status} (exit={code}, {elapsed}s)\n",
         flush=True,
     )
 
@@ -130,9 +177,167 @@ def run_command(command, cwd, timeout, log_path, env=None):
         "command": command,
         "duration_seconds": elapsed,
         "log": str(log_path),
-        "tail": output[-1800:],
+        "tail": output[-3000:],
     }
 
+
+def resolve_path(value, root):
+    path = pathlib.Path(value).expanduser()
+    return path if path.is_absolute() else (root / path).resolve()
+
+
+def task_status_is_fresh_done(status_path, previous_mtime_ns):
+    """Accept only a fresh JSON status file with an exact top-level done status."""
+    try:
+        stat = status_path.stat()
+        if stat.st_mtime_ns <= previous_mtime_ns:
+            return False, "task-status.json was not updated during this iteration"
+        payload = json.loads(status_path.read_text(errors="replace"))
+        if not isinstance(payload, dict) or payload.get("status") != "done":
+            return False, "task-status.json top-level status is not exactly 'done'"
+        return True, "fresh task-status.json reports done"
+    except FileNotFoundError:
+        return False, "artifacts/task-status.json is missing"
+    except (OSError, json.JSONDecodeError) as exc:
+        return False, f"could not validate task-status.json: {exc}"
+
+
+def configured_checks(cfg, root, run_dir, iteration, timeout):
+    checks = {}
+    if cfg.get("run_static_checks", True):
+        checks["git_diff_check"] = run_command(
+            ["git", "diff", "--check"], root, 120,
+            run_dir / f"diff-check-{iteration:02d}.log",
+        )
+
+    # `unity_test_command` remains the backward-compatible EditMode/general test key.
+    editmode_cmd = cfg.get("unity_editmode_test_command") or cfg.get("unity_test_command")
+    if editmode_cmd:
+        checks["unity_tests"] = run_command(
+            editmode_cmd, root, timeout,
+            run_dir / f"unity-tests-{iteration:02d}.log",
+        )
+    else:
+        checks["unity_tests"] = {
+            "status": "not_configured", "exit_code": None,
+            "command": [], "tail": "No unity_test_command or unity_editmode_test_command configured.",
+        }
+
+    optional_commands = [
+        ("scene_validation", "scene_validation_command"),
+        ("playmode_tests", "unity_playmode_test_command"),
+        ("unity_build", "unity_build_command"),
+    ]
+    for check_name, config_key in optional_commands:
+        command = cfg.get(config_key)
+        if command:
+            checks[check_name] = run_command(
+                command, root, timeout,
+                run_dir / f"{check_name.replace('_', '-')}-{iteration:02d}.log",
+            )
+        else:
+            checks[check_name] = {
+                "status": "not_configured", "exit_code": None,
+                "command": [], "tail": f"Set {config_key} after verifying the installed Unity CLI syntax.",
+            }
+
+    artifact = cfg.get("build_artifact")
+    if artifact:
+        artifact_path = resolve_path(artifact, root)
+        exists = artifact_path.exists()
+        build_passed = checks["unity_build"].get("status") == "passed"
+        checks["build_artifact_exists"] = {
+            "status": "passed" if exists and build_passed else "failed",
+            "exit_code": 0 if exists and build_passed else 1,
+            "path": str(artifact_path),
+            "exists": exists,
+            "tail": "Build artifact exists and build command passed." if exists and build_passed
+                    else f"Expected build artifact missing or build did not pass: {artifact_path}",
+        }
+    else:
+        checks["build_artifact_exists"] = {
+            "status": "not_configured", "exit_code": None,
+            "command": [], "tail": "Set build_artifact to the expected output path.",
+        }
+    return checks
+
+def bounded_int(config, key, default, minimum, maximum):
+    """Read an integer setting and enforce hard limits."""
+    value = config.get(key, default)
+
+    # Reject booleans: bool is a subclass of int in Python.
+    if type(value) is not int:
+        raise ValueError(f"{key} must be an integer, got {value!r}")
+
+    if value < minimum:
+        raise ValueError(f"{key} must be at least {minimum}, got {value}")
+
+    return min(value, maximum)
+
+
+def diagnostic_signature(result):
+    """Extract stable diagnostic evidence without replacing the full log."""
+    if not isinstance(result, dict):
+        return ""
+
+    source = str(result.get("tail", ""))
+
+    # Prefer meaningful errors over incidental output.
+    patterns = re.compile(
+        r"\b(error|exception|failed|failure|fatal|"
+        r"CS\d{4}|BUILD FAILED|test run failed)\b",
+        re.IGNORECASE,
+    )
+    lines = [line.strip() for line in source.splitlines() if patterns.search(line)]
+
+    # Fall back to the command's output if no diagnostic lines were found.
+    if not lines:
+        lines = [line.strip() for line in source.splitlines() if line.strip()]
+
+    normalized = []
+    for line in lines[-30:]:
+        # Normalize timestamps and common source line/column numbers.
+        line = re.sub(
+            r"\b\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}:\d{2}"
+            r"(?:[.,]\d+)?(?:Z|[+-]\d{2}:?\d{2})?\b",
+            "<TIMESTAMP>",
+            line,
+        )
+        line = re.sub(r"\((\d+),(\d+)\)", "(LINE,COLUMN)", line)
+        line = re.sub(r":\d+:\d+(?=[:)\]])", ":LINE:COLUMN", line)
+        normalized.append(line)
+
+    return "\n".join(normalized)
+
+
+def make_failure_fingerprint(bad, checks, opencode_result, task_status_gate):
+    """Return a stable fingerprint and the diagnostic evidence behind it."""
+    failures = []
+
+    for name in bad:
+        if name == "opencode":
+            result = opencode_result
+        elif name == "fresh_task_status_done":
+            result = task_status_gate
+        else:
+            result = checks.get(name, {})
+
+        failures.append({
+            "gate": name,
+            "status": result.get("status", result.get("passed", "unknown")),
+            "exit_code": result.get("exit_code"),
+            "diagnostics": diagnostic_signature(result),
+        })
+
+    canonical = json.dumps(
+        failures,
+        sort_keys=True,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    fingerprint = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+
+    return fingerprint, failures
 
 def main():
     ap = argparse.ArgumentParser()
@@ -146,9 +351,13 @@ def main():
     )
     args = ap.parse_args()
 
-    # Resolve the Unity project configuration.
+    # Hard limits are enforced in code, regardless of config values.
+    HARD_MAX_ITERATIONS = 10
+    HARD_MAX_TIMEOUT_SECONDS = 3600
+    HARD_MAX_IDENTICAL_FAILURE_ATTEMPTS = 5
+
     config_path = pathlib.Path(args.config).expanduser().resolve()
-    if not config_path.exists():
+    if not config_path.is_file():
         print(
             f"Missing config: {config_path}\n"
             "Copy tools/harness_config.example.json to "
@@ -157,247 +366,348 @@ def main():
         )
         return 2
 
-    cfg = load_config(config_path)
-    root = pathlib.Path(cfg["project_root_resolved"])
-    home_config = pathlib.Path(
-        cfg.get(
-            "home_config_resolved",
-            pathlib.Path.home() / ".config" / "opencode",
+    try:
+        cfg = load_config(config_path)
+
+        if not isinstance(cfg, dict):
+            raise ValueError("The configuration root must be a JSON object")
+
+        configured_iterations = bounded_int(
+            cfg, "max_iterations", 5, 1, HARD_MAX_ITERATIONS
         )
-    )
+        timeout = bounded_int(
+            cfg, "timeout_seconds", 1800, 1, HARD_MAX_TIMEOUT_SECONDS
+        )
+        max_identical_attempts = bounded_int(
+            cfg,
+            "max_identical_failure_attempts",
+            3,
+            1,
+            HARD_MAX_IDENTICAL_FAILURE_ATTEMPTS,
+        )
+
+    except (OSError, json.JSONDecodeError, ValueError) as exc:
+        print(f"Invalid or unreadable harness config: {exc}", file=sys.stderr)
+        return 2
+
+    # CLI overrides are subject to the same hard bounds.
+    if args.iterations is not None:
+        if args.iterations < 1:
+            print("--iterations must be at least 1", file=sys.stderr)
+            return 2
+        max_iter = min(args.iterations, HARD_MAX_ITERATIONS)
+    else:
+        max_iter = configured_iterations
+
+    root = pathlib.Path(cfg["project_root_resolved"])
+    home_config = pathlib.Path(cfg["home_config_resolved"])
 
     if not root.is_dir():
         print(f"Project root does not exist: {root}", file=sys.stderr)
         return 2
 
     if not home_config.is_dir():
-        print(
-            f"OpenCode config directory does not exist: {home_config}",
-            file=sys.stderr,
-        )
+        print(f"OpenCode config directory does not exist: {home_config}", file=sys.stderr)
         return 2
 
-    # Resolve the brief relative to the Unity project.
-    brief = pathlib.Path(args.brief or cfg.get("brief_file", "BRIEF.md")).expanduser()
-    if not brief.is_absolute():
-        brief = root / brief
-    brief = brief.resolve()
-
+    brief = resolve_path(args.brief or cfg.get("brief_file", "BRIEF.md"), root)
     if not brief.is_file():
-        print(
-            f"Missing brief: {brief}. Create BRIEF.md from your task brief first.",
-            file=sys.stderr,
-        )
+        print(f"Missing brief: {brief}. Create BRIEF.md first.", file=sys.stderr)
         return 2
 
-    # Resolve the OpenCode CLI command.
-    opencode = cfg.get("opencode_command") or ["opencode", "run"]
-    if isinstance(opencode, str):
-        opencode = shlex.split(opencode)
+    opencode = normalize_command(cfg.get("opencode_command") or ["opencode", "run"])
     if not opencode:
         print("opencode_command is empty", file=sys.stderr)
         return 2
 
-    max_iter = max(
-        1,
-        min(args.iterations or int(cfg.get("max_iterations", 5)), 10),
+    prompt_dir = home_config / "tools" / "prompts"
+    initial_path = prompt_dir / "initial.md"
+    continuation_path = resolve_path(
+        cfg.get("continue_prompt_file", "tools/prompts/continue.md"),
+        home_config,
     )
 
+    if not initial_path.is_file() or not continuation_path.is_file():
+        print(
+            f"Missing prompt template(s): {initial_path} / {continuation_path}",
+            file=sys.stderr,
+        )
+        return 2
+
+    require_playable = cfg.get("require_playable_prototype", True)
+    required_checks = cfg.get(
+        "required_checks",
+        DEFAULT_REQUIRED_CHECKS
+        if require_playable
+        else ["git_diff_check", "unity_tests"],
+    )
+
+    if (
+        not isinstance(required_checks, list)
+        or not required_checks
+        or any(not isinstance(name, str) for name in required_checks)
+    ):
+        print("required_checks must be a non-empty list of strings", file=sys.stderr)
+        return 2
+
+    if len(required_checks) != len(set(required_checks)):
+        print("required_checks contains duplicate entries", file=sys.stderr)
+        return 2
+
+    known_checks = {
+        "git_diff_check",
+        "unity_tests",
+        "scene_validation",
+        "playmode_tests",
+        "unity_build",
+        "build_artifact_exists",
+    }
+    unknown = sorted(set(required_checks) - known_checks)
+    if unknown:
+        print(f"Unknown required_checks entries: {unknown}", file=sys.stderr)
+        return 2
+
+    def missing_required_configuration():
+        missing = []
+
+        if "scene_validation" in required_checks and not cfg.get(
+            "scene_validation_command"
+        ):
+            missing.append("scene_validation_command")
+
+        if "playmode_tests" in required_checks and not cfg.get(
+            "unity_playmode_test_command"
+        ):
+            missing.append("unity_playmode_test_command")
+
+        if "unity_tests" in required_checks and not (
+            cfg.get("unity_editmode_test_command")
+            or cfg.get("unity_test_command")
+        ):
+            missing.append("unity_test_command")
+
+        if "unity_build" in required_checks and not cfg.get("unity_build_command"):
+            missing.append("unity_build_command")
+
+        if "build_artifact_exists" in required_checks and not cfg.get("build_artifact"):
+            missing.append("build_artifact")
+
+        return missing
+
+    missing = missing_required_configuration()
+
     if args.dry_run:
-        prompt_dir = home_config / "tools" / "prompts"
-        initial_path = prompt_dir / "initial.md"
-        continuation_path = pathlib.Path(
-            cfg.get(
-                "continue_prompt_file",
-                "tools/prompts/continue.md",
-            )
-        ).expanduser()
-
-        if not continuation_path.is_absolute():
-            continuation_path = home_config / continuation_path
-        continuation_path = continuation_path.resolve()
-
         print(json.dumps({
             "project_root": str(root),
-            "home_config": str(home_config),
             "brief": str(brief),
             "opencode_command": opencode,
             "max_iterations": max_iter,
-            "initial_prompt": str(initial_path),
+            "timeout_seconds": timeout,
+            "max_identical_failure_attempts": max_identical_attempts,
+            "hard_limits": {
+                "max_iterations": HARD_MAX_ITERATIONS,
+                "timeout_seconds": HARD_MAX_TIMEOUT_SECONDS,
+                "max_identical_failure_attempts": HARD_MAX_IDENTICAL_FAILURE_ATTEMPTS,
+            },
+            "require_playable_prototype": require_playable,
+            "required_checks": required_checks,
+            "missing_required_configuration": missing,
             "initial_prompt_exists": initial_path.is_file(),
-            "continuation_prompt": str(continuation_path),
             "continuation_prompt_exists": continuation_path.is_file(),
-            "unity_test_configured": bool(cfg.get("unity_test_command")),
-            "unity_build_configured": bool(cfg.get("unity_build_command")),
         }, indent=2))
+        return 2 if missing else 0
 
-        if not initial_path.is_file() or not continuation_path.is_file():
-            print("Missing required prompt template(s).", file=sys.stderr)
-            return 2
+    # Do not start model iterations unless all mandatory gates can run.
+    if missing:
+        print(
+            "Cannot enforce playable-prototype completion. Configure these "
+            "verified settings in tools/harness_config.json:",
+            file=sys.stderr,
+        )
+        for item in missing:
+            print(f"  - {item}", file=sys.stderr)
+        print(
+            "Discover exact supported commands with the installed Unity CLI; "
+            "do not guess command syntax.",
+            file=sys.stderr,
+        )
+        return 2
 
-        return 0
-
-    # All generated run artifacts belong to the Unity project.
     run_dir = root / "artifacts" / "runs"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    timeout = int(cfg.get("timeout_seconds", 1800))
-
-    # Shared OpenCode prompt templates belong to ~/.config/opencode.
-    prompt_dir = home_config / "tools" / "prompts"
-    initial_path = prompt_dir / "initial.md"
-
-    continuation = pathlib.Path(
-        cfg.get(
-            "continue_prompt_file",
-            "tools/prompts/continue.md",
-        )
-    ).expanduser()
-
-    if not continuation.is_absolute():
-        continuation = home_config / continuation
-    continuation = continuation.resolve()
-
-    if not initial_path.is_file():
-        print(f"Missing initial prompt: {initial_path}", file=sys.stderr)
-        return 2
-
-    if not continuation.is_file():
-        print(f"Missing continuation prompt: {continuation}", file=sys.stderr)
-        return 2
-
     initial = initial_path.read_text()
-    continuation_text = continuation.read_text()
+    continuation_text = continuation_path.read_text()
 
     state = {
         "started_at": now(),
         "brief": str(brief),
+        "required_checks": required_checks,
+        "limits": {
+            "max_iterations": max_iter,
+            "timeout_seconds": timeout,
+            "max_identical_failure_attempts": max_identical_attempts,
+        },
         "iterations": [],
         "status": "running",
     }
+
     state_path = root / "artifacts" / "harness-status.json"
+    task_status_path = root / "artifacts" / "task-status.json"
+    state_path.parent.mkdir(parents=True, exist_ok=True)
+
     prompt = initial + f"\nBrief path: {brief}\n"
+
+    previous_fingerprint = None
+    consecutive_unchanged_attempts = 0
 
     for i in range(1, max_iter + 1):
         stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
         log = run_dir / f"opencode-{i:02d}-{stamp}.log"
 
+        try:
+            previous_status_mtime = task_status_path.stat().st_mtime_ns
+        except FileNotFoundError:
+            previous_status_mtime = 0
+
         result = run_command(opencode + [prompt], root, timeout, log)
+
         record = {
             "iteration": i,
             "started_at": now(),
             "opencode": result,
+            "checks": {},
         }
         state["iterations"].append(record)
 
-        if result["status"] != "passed":
-            state["status"] = "blocked"
-            record["reason"] = (
-                "OpenCode command failed; inspect its log and "
-                "verify the CLI invocation syntax."
-            )
-            break
-
-        checks = {}
-
-        if cfg.get("run_static_checks", True):
-            checks["git_diff_check"] = run_command(
-                ["git", "diff", "--check"],
-                root,
-                120,
-                run_dir / f"diff-check-{i:02d}.log",
-            )
-
-        if cfg.get("unity_test_command"):
-            checks["unity_tests"] = run_command(
-                cfg["unity_test_command"],
-                root,
-                timeout,
-                run_dir / f"unity-tests-{i:02d}.log",
-            )
-
-        if cfg.get("unity_build_command"):
-            checks["unity_build"] = run_command(
-                cfg["unity_build_command"],
-                root,
-                timeout,
-                run_dir / f"unity-build-{i:02d}.log",
-            )
-
-            artifact = cfg.get("build_artifact")
-            if checks["unity_build"]["status"] == "passed" and artifact:
-                artifact_path = pathlib.Path(artifact).expanduser()
-                if not artifact_path.is_absolute():
-                    artifact_path = root / artifact_path
-
-                checks["build_artifact_exists"] = artifact_path.exists()
-
-                if not checks["build_artifact_exists"]:
-                    checks["unity_build"]["status"] = "failed"
-                    checks["unity_build"]["tail"] += (
-                        f"\nExpected artifact missing: {artifact_path}"
-                    )
-
+        # Run independent checks even if OpenCode exits nonzero.
+        checks = configured_checks(cfg, root, run_dir, i, timeout)
         record["checks"] = checks
 
+        status_fresh_done, status_reason = task_status_is_fresh_done(
+            task_status_path,
+            previous_status_mtime,
+        )
+        task_status_gate = {
+            "passed": status_fresh_done,
+            "reason": status_reason,
+        }
+        record["task_status_gate"] = task_status_gate
+
         bad = [
-            k for k, v in checks.items()
-            if isinstance(v, dict)
-            and v.get("status") not in ("passed", "not_configured")
+            name
+            for name in required_checks
+            if checks.get(name, {}).get("status") != "passed"
         ]
 
-        if bad:
-            prompt = (
-                continuation_text
-                + "\nThe harness checks failed: "
-                + json.dumps(
-                    {k: checks[k] for k in bad},
-                    ensure_ascii=False,
-                )
-                + "\nFix the cause and rerun checks.\n"
-            )
-            state["status"] = "continuing"
+        if result.get("status") != "passed":
+            bad.insert(0, "opencode")
+
+        if not status_fresh_done:
+            bad.append("fresh_task_status_done")
+
+        record["failed_gates"] = bad
+
+        # All required independent checks and the fresh task-status gate must pass.
+        if not bad:
+            state["status"] = "done"
+            record["failure_fingerprint"] = None
+            record["consecutive_unchanged_attempts"] = 0
+            state_path.write_text(json.dumps(state, indent=2))
+            break
+
+        fingerprint, failure_evidence = make_failure_fingerprint(
+            bad,
+            checks,
+            result,
+            task_status_gate,
+        )
+
+        if fingerprint == previous_fingerprint:
+            consecutive_unchanged_attempts += 1
         else:
-            task_status = root / "artifacts" / "task-status.json"
-            status_text = (
-                task_status.read_text(errors="replace").lower()
-                if task_status.exists()
-                else ""
-            )
-            plan = root / "artifacts" / "implementation-plan.md"
+            consecutive_unchanged_attempts = 1
 
-            if (
-                '"status": "done"' in status_text
-                and plan.exists()
-                and not bad
-            ):
-                state["status"] = "done"
-                break
+        previous_fingerprint = fingerprint
 
-            prompt = (
-                continuation_text
-                + "\nNo configured check failed. Inspect remaining "
-                "acceptance criteria and either verify completion or "
-                "make the next focused improvement. "
-                "Update artifacts/task-status.json.\n"
-            )
-            state["status"] = "continuing"
+        record["failure_fingerprint"] = fingerprint
+        record["consecutive_unchanged_attempts"] = consecutive_unchanged_attempts
+        record["failure_evidence"] = failure_evidence
 
+        # Persist evidence before deciding the next action.
+        state["status"] = "continuing" if i < max_iter else "blocked"
         state_path.write_text(json.dumps(state, indent=2))
 
-    else:
-        state["status"] = "max_iterations_reached"
+        if i >= max_iter:
+            break
+
+        evidence = {
+            "iteration": i,
+            "failed_gates": bad,
+            "failure_fingerprint": fingerprint,
+            "consecutive_unchanged_attempts": consecutive_unchanged_attempts,
+            "max_identical_failure_attempts": max_identical_attempts,
+            "failure_evidence": failure_evidence,
+            "opencode": result,
+            "checks": {
+                key: checks.get(key)
+                for key in bad
+                if key in checks
+            },
+            "task_status_gate": task_status_gate,
+        }
+
+        if consecutive_unchanged_attempts >= max_identical_attempts:
+            # Do not stop. Require a different diagnosis and repair strategy.
+            prompt = (
+                continuation_text
+                + "\n\nDIAGNOSTIC ESCALATION: The same validation failure has persisted "
+                  "across consecutive attempts. Do not repeat the previous repair "
+                  "without new evidence.\n"
+                  "Read the complete logs for the failed gates, inspect the actual "
+                  "source files and project configuration, and identify the earliest "
+                  "root-cause error. Compare the current diff and previous repair "
+                  "attempts. Consider whether the problem is in production code, "
+                  "tests, assembly definitions, scene/prefab wiring, Unity tooling, "
+                  "or harness configuration. Make a materially different, evidence-based "
+                  "repair, then rerun the failed gates and relevant regressions. "
+                  "Do not weaken acceptance criteria or claim unrun checks passed.\n"
+                + json.dumps(evidence, ensure_ascii=False)
+                + "\nRequired checks: "
+                + json.dumps(required_checks)
+                + "\n"
+            )
+        else:
+            prompt = (
+                continuation_text
+                + "\n\nThe prototype has NOT passed the harness acceptance gates. "
+                  "Continue implementation and repair; do not stop at diagnosis. "
+                  "Inspect the full logs, fix root causes (including scene assembly "
+                  "and wiring, not only scripts), update the task-status artifact "
+                  "with truthful evidence, and try again. Do not claim unrun checks "
+                  "passed.\n"
+                + json.dumps(evidence, ensure_ascii=False)
+                + "\nRequired checks: "
+                + json.dumps(required_checks)
+                + "\n"
+            )
 
     state["finished_at"] = now()
+
+    if state["status"] != "done":
+        state["status"] = "blocked"
+
     state_path.write_text(json.dumps(state, indent=2))
 
     print(json.dumps({
         "status": state["status"],
         "iterations": len(state["iterations"]),
+        "required_checks": required_checks,
         "status_file": str(state_path),
     }, indent=2))
 
     return 0 if state["status"] == "done" else 1
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

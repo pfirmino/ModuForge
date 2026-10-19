@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3-coder:latest",
@@ -27,12 +28,17 @@
   },
   "instructions": [
     "~/.config/opencode/docs/**/*.md"
-  ]
+  ],
   "permissions": [
     {
       "action": "external_directory",
       "resource": "*",
       "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
     },
     {
       "action": "read",
@@ -45,9 +51,84 @@
       "effect": "deny"
     },
     {
-      "action": "read",
+      "action": "edit",
       "resource": "*",
       "effect": "allow"
+    },
+    {
+      "action": "edit",
+      "resource": "Library/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Temp/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Obj/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Logs/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "UserSettings/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Packages/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "ProjectSettings/**",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Assets/*.meta",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "Assets/**/*.meta",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.csproj",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.sln",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "*.slnx",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.csproj",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.sln",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "**/*.slnx",
+      "effect": "deny"
     },
     {
       "action": "shell",
@@ -76,11 +157,6 @@
     },
     {
       "action": "shell",
-      "resource": "find *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
       "resource": "head *",
       "effect": "allow"
     },
@@ -96,12 +172,57 @@
     },
     {
       "action": "shell",
+      "resource": "find * -name \"*.cs\" -exec grep *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
       "resource": "ls *",
       "effect": "allow"
     },
     {
       "action": "shell",
       "resource": "pwd *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo check *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo run *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo fmt *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "cargo clippy *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "webfetch",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "websearch",
       "effect": "allow"
     },
     {
@@ -113,76 +234,7 @@
       "action": "websearch",
       "resource": "*",
       "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo check",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo check *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo build",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo build *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo test",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo test *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo run",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo run *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo fmt",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo fmt *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo clippy",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo clippy *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity *",
-      "effect": "allow"
     }
   ]
 }
+
