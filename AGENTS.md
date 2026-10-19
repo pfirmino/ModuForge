@@ -37,7 +37,7 @@ Shared documentation is available under `~/.config/opencode/docs/`.
 5. **Test**: run the most relevant available checks using the documented Unity CLI workflow and applicable testing skills. Prefer Unity EditMode tests for deterministic logic, then PlayMode tests where relevant. Use static checks only as supplementary evidence, not as a substitute for runtime tests. Preserve logs, exact commands, and exit codes.
 6. **Build**: build only when a target and a supported build method are configured. Follow the relevant Unity CLI skill and verify that the required platform module is installed; never assume it is. If a build is unavailable, explain why and still run available tests.
 7. **Review**:  inspect diffs for regressions, accidental unrelated edits, TODOs, missing references, and compiler/test/build failures. Follow relevant Unity skills for Editor validation and final checks. Confirm the actual results before declaring success.
-8. **Loop**: when a check fails, load the relevant Unity skill instructions for diagnosis, inspect the actual output, make a focused fix, rerun the failed check, then rerun relevant regression checks. Maximum 5 repair iterations per task by default. If still failing, stop and report the blocker rather than looping forever.
+8. **Loop**: when a check fails or times out, load the relevant Unity skill instructions for diagnosis, inspect the actual output/log and process metadata, make a focused fix, then continue into the next harness iteration. The harness default is 8 iterations (hard-bounded by its configuration); stop only when all gates pass, the maximum iteration count is reached, or the user interrupts. A nonzero command, build failure, OpenCode timeout, or repeated identical error is not by itself a reason to break the loop.
 9. **Report**: summarize changed files, documentation links, relevant Unity skills actually loaded, exact commands run, results, build artifact path if produced, remaining risks, and anything requiring human/editor interaction. Never claim a skill was used or a check succeeded unless there is evidence that it happened.
 
 ### Skill-use rules
@@ -69,7 +69,7 @@ Shared documentation is available under `~/.config/opencode/docs/`.
 - Keep generated artifacts under `artifacts/` or the configured build output directory.
 - If requirements are ambiguous, choose a reversible minimal interpretation and document the assumption; ask only if the ambiguity blocks progress.
 - Never fabricate Unity CLI capabilities. Discover commands first.
-- If Unity is already open, prefer the tested Unity CLI integration over launching a second Editor instance.
+- If Unity is already open, detect whether the live Pipeline connection is reachable and prefer live Unity CLI commands for scene inspection/modification, compilation checks, tests, and building. Never close, kill, or terminate the Editor to make a command work. Never start a competing batch-mode Unity process against the same project while its Editor is open but unreachable; diagnose the live connection and feed the blocker into the next repair iteration.
 - Never remove or update BRIEF.md or ./tools/harness_config.json if it wasn't requested.
 - Never, And this is important: NEVER REMOVE UNITY OFFICIAL PACKAGES OR ANY FOLDERS OR FILES LISTED BELLOW from the project unless explicitly requested!:
    * `*.meta` FILES;
@@ -164,6 +164,17 @@ The deliverable is a playable, integrated Unity prototype. A collection of compi
 - If a mandatory gate is not configured or cannot run, report the task as blocked/not verified. Do not invent Unity CLI syntax: query the installed CLI and configure exact supported commands.
 - When a check fails, inspect its log, make a focused repair, and rerun it. Keep retries bounded. The final report must distinguish automated evidence from manual playtesting and list any remaining gaps.
 
+## Live Editor, runtime visibility, and timeout policy (Mandatory)
+
+- Detect the target project's Editor state at the beginning of each verification phase. Distinguish `connected`, `open_unreachable`, and `closed`; process presence alone does not prove that the live Pipeline is connected.
+- If connected, use the configured Unity CLI live Pipeline commands for scene hierarchy, scene/GameObject changes, tests, and player builds. Keep the Editor open so the user can observe the agent's changes and builds in runtime. Do not fall back to batch mode just because a live command failed.
+- For live builds, invoke the supported Editor-side build mechanism (configured live build command / `BuildPipeline.BuildPlayer`) and verify both the command result and a fresh artifact. A zero exit code without an explicit successful build result and fresh artifact is not success.
+- If the Editor is open but unreachable, do not terminate it and do not launch a second batch Editor against the same project. Log the connection probe, detected Editor PID/command, and recent compiler/Console evidence, then continue the repair loop.
+- If the Editor is closed, use the configured batch-mode test/build commands. Do not open or close the Editor as an implicit recovery step.
+- On command timeout, log the exact command, PID, log path, elapsed timeout, and whether the child is still running. Do not kill the timed-out process as timeout recovery. Mark the check `timeout`, preserve the log, pass its evidence to OpenCode, and start the next repair iteration. Never terminate Unity Editor, Unity Hub, or Unity Licensing Client. Because a timed-out child may remain active, inspect its PID and avoid assuming it has exited.
+- The harness may stop only when all required gates pass, the configured maximum iteration count is reached, or the user interrupts it. Do not stop early due to a failed build, failed test, nonzero OpenCode exit, timeout, or repeated identical diagnostics; repeated failures should trigger a materially different diagnosis/repair strategy.
+- Do not invent live command syntax. Check the installed Unity CLI and Pipeline command catalog. If a configured live test/build operation is unsupported, record it as failed/unavailable, feed the exact error into the next iteration, and correct the configuration using verified syntax.
+
 ## Autonomous Repair Protocol (Mandatory)
 
 The agent owns the complete implementation, diagnosis, repair, and verification loop. Do not stop to ask the user to fix ordinary project errors that can be diagnosed and repaired within the repository.
@@ -203,7 +214,7 @@ For each repair attempt, record:
 - whether the failure is resolved, changed, or unchanged;
 - the next concrete repair action if it remains unresolved.
 
-If the same error persists, compare the new and previous logs. Change the diagnosis or repair strategy instead of repeating the same attempt. Escalate only when the issue requires unavailable credentials, explicit user authorization, an unavailable external dependency, a destructive decision, or a genuine infrastructure limitation.
+If the same error persists, compare the new and previous logs. Change the diagnosis or repair strategy instead of repeating the same attempt. This escalation changes the repair prompt; it must not stop the harness before its configured maximum. Escalate only when the issue requires unavailable credentials, explicit user authorization, an unavailable external dependency, a destructive decision, or a genuine infrastructure limitation.
 
 ### Completion
 

@@ -60,6 +60,12 @@ def normalize_command(command):
 
 
 def run_command(command, cwd, timeout, log_path, env=None):
+    """Run a command with streaming logs. On timeout, leave it alive and report its PID.
+
+    This deliberately never kills a timed-out child. Unity Editor processes are
+    never launched or terminated here; the command's PID and full invocation are
+    recorded so the next repair iteration can diagnose the timeout.
+    """
     if not command:
         return {
             "status": "not_configured", "exit_code": None,
@@ -71,113 +77,88 @@ def run_command(command, cwd, timeout, log_path, env=None):
     log_path.parent.mkdir(parents=True, exist_ok=True)
     header = (
         f"TIME: {now()}\nCOMMAND: {shlex.join(command)}\n"
-        f"CWD: {cwd}\n\n"
+        f"CWD: {cwd}\nTIMEOUT_SECONDS: {timeout}\n\n"
     )
-
     print(f"\n[HARNESS] Running: {shlex.join(command)}", flush=True)
     print(f"[HARNESS] Log: {log_path}", flush=True)
-
     status, code = "failed", 1
-    output_parts = []
+    process = None
+    output_tail = ""
 
     try:
-        # Stream output line-by-line while retaining it for the harness.
-        with log_path.open("w", encoding="utf-8") as log:
+        # Redirect directly to the log: no blocked readline() and no pipe that
+        # can fill if a timed-out process is deliberately left running.
+        with log_path.open("w", encoding="utf-8", errors="replace") as log:
             log.write(header)
             log.flush()
-
             process = subprocess.Popen(
                 command,
-                cwd=cwd,
+                cwd=str(cwd),
                 text=True,
                 encoding="utf-8",
                 errors="replace",
-                stdout=subprocess.PIPE,
+                stdout=log,
                 stderr=subprocess.STDOUT,
                 env=env,
-                bufsize=1,
+                start_new_session=True,
             )
-
-            try:
-                # Read output as it becomes available, with a hard timeout.
-                while True:
-                    if time.monotonic() - start >= timeout:
-                        process.kill()
-                        remaining, _ = process.communicate()
-                        if remaining:
-                            output_parts.append(remaining)
-                            print(remaining, end="", flush=True)
-                            log.write(remaining)
-
-                        output_parts.append(
-                            f"\n[HARNESS] TIMEOUT after {timeout}s\n"
-                        )
-                        print(
-                            f"\n[HARNESS] TIMEOUT after {timeout}s",
-                            flush=True,
-                        )
-                        log.write(
-                            f"\n[HARNESS] TIMEOUT after {timeout}s\n"
-                        )
-                        code, status = 124, "timeout"
-                        break
-
-                    # readline() can block if the child hasn't emitted a
-                    # newline yet. See the note below for a robust timeout.
-                    line = process.stdout.readline()
-
-                    if line:
-                        output_parts.append(line)
-                        print(line, end="", flush=True)
-                        log.write(line)
-                        log.flush()
-                    elif process.poll() is not None:
-                        break
-
-                if status != "timeout":
-                    code = process.wait()
-                    status = "passed" if code == 0 else "failed"
-
-            finally:
-                if process.stdout:
-                    process.stdout.close()
-                if process.poll() is None:
-                    process.kill()
-                    process.wait()
-
-            elapsed = round(time.monotonic() - start, 2)
-            log.write(
-                f"\nEXIT: {code}\nSTATUS: {status}\n"
-                f"DURATION: {elapsed}s\n"
-            )
+            print(f"[HARNESS] PID: {process.pid}", flush=True)
+            log.write(f"PROCESS_PID: {process.pid}\n")
+            log.flush()
+            while process.poll() is None:
+                if time.monotonic() - start >= timeout:
+                    status, code = "timeout", 124
+                    message = (
+                        f"\n[HARNESS] TIMEOUT after {timeout}s. Process was NOT terminated.\n"
+                        f"TIMED_OUT_PID: {process.pid}\n"
+                        f"TIMED_OUT_COMMAND: {shlex.join(command)}\n"
+                        "The process may still be running; the next harness iteration will proceed.\n"
+                    )
+                    print(message, end="", flush=True)
+                    log.write(message)
+                    log.flush()
+                    break
+                time.sleep(0.25)
+            else:
+                code = process.returncode
+                status = "passed" if code == 0 else "failed"
+            if status != "timeout":
+                # Read the tail from the log after the process has finished.
+                log.flush()
 
     except FileNotFoundError as exc:
         message = f"[HARNESS] Command not found: {exc}\n"
         print(message, end="", flush=True)
-        output_parts.append(message)
-        code, status = 127, "command_not_found"
-
+        status, code, output_tail = "command_not_found", 127, message
     except OSError as exc:
         message = f"[HARNESS] Execution error: {exc}\n"
         print(message, end="", flush=True)
-        output_parts.append(message)
-        code, status = 1, "failed"
+        status, code, output_tail = "failed", 1, message
 
-    output = "".join(output_parts)
     elapsed = round(time.monotonic() - start, 2)
+    try:
+        # Read the final log tail; if the child is still alive it will continue
+        # appending through its inherited descriptor after this read.
+        with log_path.open("r", encoding="utf-8", errors="replace") as log:
+            content = log.read()
+        output_tail = content[-12000:]
+        with log_path.open("a", encoding="utf-8", errors="replace") as log:
+            log.write(f"\nEXIT: {code}\nSTATUS: {status}\nDURATION: {elapsed}s\n")
+            if status == "timeout" and process is not None:
+                log.write(f"PROCESS_LEFT_RUNNING: true\nPROCESS_PID: {process.pid}\n")
+    except OSError as exc:
+        output_tail += f"\n[HARNESS] Could not finalize/read log: {exc}\n"
 
-    print(
-        f"[HARNESS] Finished: {status} (exit={code}, {elapsed}s)\n",
-        flush=True,
-    )
-
+    print(f"[HARNESS] Finished: {status} (exit={code}, {elapsed}s)\n", flush=True)
     return {
         "status": status,
         "exit_code": code,
         "command": command,
+        "pid": process.pid if process is not None else None,
+        "process_left_running": status == "timeout" and process is not None and process.poll() is None,
         "duration_seconds": elapsed,
         "log": str(log_path),
-        "tail": output[-3000:],
+        "tail": output_tail[-12000:],
     }
 
 
@@ -202,63 +183,225 @@ def task_status_is_fresh_done(status_path, previous_mtime_ns):
         return False, f"could not validate task-status.json: {exc}"
 
 
+
+def process_has_project_editor(root):
+    """Read-only fallback: detect an Editor command line mentioning this project."""
+    try:
+        result = subprocess.run(
+            ["ps", "-eo", "pid=,args="], cwd=str(root), text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=5, check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return {"open": False, "pid": None, "command": None, "detection": "ps_unavailable"}
+    root_text = str(root.resolve())
+    for line in result.stdout.splitlines():
+        if root_text not in line:
+            continue
+        low = line.lower()
+        if "unity hub" in low or "unityhub" in low or "unitylicensingclient" in low or "unitycode" in low:
+            continue
+        if ("/editor/unity" in low or "unity -projectpath" in low or "unity -projectpath=" in low
+                or "unity -projectPath".lower() in low):
+            parts = line.strip().split(maxsplit=1)
+            return {"open": True, "pid": parts[0] if parts else None,
+                    "command": parts[1] if len(parts) > 1 else line,
+                    "detection": "process_command_line"}
+    return {"open": False, "pid": None, "command": None, "detection": "process_command_line"}
+
+
+def detect_unity_editor(root, cfg, run_dir, iteration, timeout):
+    """Detect live Pipeline availability separately from Editor process presence."""
+    probe = cfg.get("unity_live_probe_command") or ["unity", "pipeline", "list"]
+    probe_result = run_command(
+        probe, root, min(int(cfg.get("unity_probe_timeout_seconds", 15)), timeout),
+        run_dir / f"unity-live-probe-{iteration:02d}.log",
+    )
+    process_info = process_has_project_editor(root)
+    if probe_result.get("status") == "passed":
+        state = "connected"
+    elif process_info.get("open"):
+        state = "open_unreachable"
+    else:
+        state = "closed"
+    return {
+        "state": state,
+        "probe": probe_result,
+        "process": process_info,
+        "message": {
+            "connected": "Unity Editor live Pipeline connection is available.",
+            "open_unreachable": "Unity Editor is open for this project, but the live Pipeline probe failed. Batch-mode Unity operations are suppressed to avoid competing with the open Editor.",
+            "closed": "No matching Unity Editor process was detected; batch-mode commands may be used.",
+        }[state],
+    }
+
+
+def live_build_expression(root, cfg):
+    """Build from the live Editor using BuildPipeline.BuildPlayer via `unity command eval`."""
+    artifact = str(resolve_path(cfg.get("build_artifact", "Build/ShadowClimber.x86_64"), root))
+    target = str(cfg.get("build_target", "StandaloneLinux64"))
+    artifact_literal = json.dumps(artifact)
+    return (
+        "UnityEditor.BuildPipeline.BuildPlayer(new UnityEditor.BuildPlayerOptions { "
+        "scenes = System.Array.ConvertAll(System.Array.FindAll(UnityEditor.EditorBuildSettings.scenes, s => s.enabled), s => s.path), "
+        f"locationPathName = {artifact_literal}, target = UnityEditor.BuildTarget.{target}, "
+        "options = UnityEditor.BuildOptions.None }).summary.result.ToString()"
+    )
+
+
+def command_with_placeholders(command, root, cfg):
+    if not command:
+        return []
+    parts = normalize_command(command)
+    replacements = {
+        "{project_root}": str(root),
+        "{build_artifact}": str(resolve_path(cfg.get("build_artifact", "Build/ShadowClimber.x86_64"), root)),
+        "{build_target}": str(cfg.get("build_target", "StandaloneLinux64")),
+        "{test_timeout}": str(cfg.get("test_timeout_seconds", 120)),
+        "{playmode_timeout}": str(cfg.get("playmode_timeout_seconds", 180)),
+        "{build_timeout}": str(cfg.get("build_timeout_seconds", 600)),
+        "{live_build_expression}": live_build_expression(root, cfg),
+    }
+    rendered = []
+    for part in parts:
+        value = str(part)
+        for key, replacement in replacements.items():
+            value = value.replace(key, replacement)
+        rendered.append(value)
+    return rendered
+
+
+def run_configured(command, root, cfg, timeout, log_path):
+    return run_command(command_with_placeholders(command, root, cfg), root, timeout, log_path)
+
+
+def fresh_artifact_check(cfg, root, build_result, build_started):
+    artifact_path = resolve_path(cfg.get("build_artifact", ""), root)
+    exists = bool(str(cfg.get("build_artifact", ""))) and artifact_path.exists()
+    try:
+        fresh = exists and artifact_path.stat().st_mtime >= build_started - 2
+    except OSError:
+        fresh = False
+    build_passed = build_result.get("status") == "passed"
+    return {
+        "status": "passed" if exists and fresh and build_passed else "failed",
+        "exit_code": 0 if exists and fresh and build_passed else 1,
+        "path": str(artifact_path), "exists": exists, "fresh_for_this_build": fresh,
+        "tail": "Fresh build artifact exists and build command passed." if exists and fresh and build_passed
+                else f"Expected fresh artifact from successful build: {artifact_path}; exists={exists}, fresh={fresh}, build_status={build_result.get('status')}",
+    }
+
 def configured_checks(cfg, root, run_dir, iteration, timeout):
+    """Run checks against live Editor when available, batch mode only when closed."""
     checks = {}
+    editor = detect_unity_editor(root, cfg, run_dir, iteration, timeout)
+    checks["unity_editor_state"] = {
+        "status": editor["state"], "message": editor["message"],
+        "process": editor["process"], "live_probe": editor["probe"],
+    }
+
     if cfg.get("run_static_checks", True):
         checks["git_diff_check"] = run_command(
-            ["git", "diff", "--check"], root, 120,
-            run_dir / f"diff-check-{iteration:02d}.log",
+            ["git", "diff", "--check", "--", ".", ":!artifacts/**", ":!Logs/**"],
+            root, 120, run_dir / f"diff-check-{iteration:02d}.log",
         )
 
-    # `unity_test_command` remains the backward-compatible EditMode/general test key.
+    editor_open = editor["state"] in ("connected", "open_unreachable")
+    if editor["state"] == "open_unreachable":
+        blocked = {
+            "status": "blocked_editor_unreachable", "exit_code": None, "command": [],
+            "tail": editor["message"] + " Keep the Editor open; inspect its Console and repair connection/compile issues. Do not launch batch mode against this project.",
+        }
+        for name in ("unity_tests", "scene_validation", "playmode_tests", "unity_build"):
+            checks[name] = dict(blocked)
+        checks["build_artifact_exists"] = {
+            "status": "not_run", "exit_code": None, "command": [],
+            "tail": "Artifact verification waits for a successful build.",
+        }
+        return checks
+
+    if editor["state"] == "connected":
+        # Live commands are deliberately distinct from batch-mode commands.
+        editmode_cmd = cfg.get("unity_live_editmode_test_command") or [
+            "unity", "command", "run_tests", "--mode", "editor", "--timeout",
+            "{test_timeout}", "--format", "json",
+        ]
+        checks["unity_tests"] = run_configured(
+            editmode_cmd, root, cfg, int(cfg.get("test_timeout_seconds", 120)),
+            run_dir / f"unity-live-editmode-{iteration:02d}.log",
+        )
+        scene_cmd = cfg.get("unity_live_scene_validation_command") or [
+            "unity", "command", "get_scene_hierarchy", "--format", "json",
+        ]
+        checks["scene_validation"] = run_configured(
+            scene_cmd, root, cfg, int(cfg.get("scene_validation_timeout_seconds", 120)),
+            run_dir / f"scene-validation-live-{iteration:02d}.log",
+        )
+        play_cmd = cfg.get("unity_live_playmode_test_command")
+        if play_cmd:
+            checks["playmode_tests"] = run_configured(
+                play_cmd, root, cfg, int(cfg.get("playmode_timeout_seconds", 180)),
+                run_dir / f"playmode-tests-live-{iteration:02d}.log",
+            )
+        else:
+            checks["playmode_tests"] = {
+                "status": "not_configured", "exit_code": None, "command": [],
+                "tail": "Configure a verified live PlayMode test command for this Unity CLI/Pipeline version.",
+            }
+        build_cmd = cfg.get("unity_live_build_command") or [
+            "unity", "command", "eval", "{live_build_expression}", "--format", "json",
+        ]
+        build_started = time.time()
+        checks["unity_build"] = run_configured(
+            build_cmd, root, cfg, int(cfg.get("build_timeout_seconds", 600)),
+            run_dir / f"unity-build-live-{iteration:02d}.log",
+        )
+        if checks["unity_build"].get("status") == "passed":
+            # A CLI exit code alone is not enough: the eval result must say Succeeded.
+            output = checks["unity_build"].get("tail", "")
+            if not re.search(r"\bSucceeded\b", output, re.IGNORECASE) or re.search(r"\b(Failed|Cancelled)\b", output, re.IGNORECASE):
+                checks["unity_build"]["status"] = "failed"
+                checks["unity_build"]["exit_code"] = 1
+                checks["unity_build"]["tail"] += "\nBuildPipeline eval did not explicitly report Succeeded."
+        checks["build_artifact_exists"] = fresh_artifact_check(
+            cfg, root, checks["unity_build"], build_started
+        )
+        return checks
+
+    # Editor is closed: use the explicitly configured batch-mode commands.
     editmode_cmd = cfg.get("unity_editmode_test_command") or cfg.get("unity_test_command")
     if editmode_cmd:
-        checks["unity_tests"] = run_command(
-            editmode_cmd, root, timeout,
-            run_dir / f"unity-tests-{iteration:02d}.log",
+        checks["unity_tests"] = run_configured(
+            editmode_cmd, root, cfg, timeout, run_dir / f"unity-tests-{iteration:02d}.log"
         )
     else:
         checks["unity_tests"] = {
-            "status": "not_configured", "exit_code": None,
-            "command": [], "tail": "No unity_test_command or unity_editmode_test_command configured.",
+            "status": "not_configured", "exit_code": None, "command": [],
+            "tail": "No batch EditMode/general test command configured.",
+        }
+    for name, key, check_timeout in (
+        ("scene_validation", "scene_validation_command", timeout),
+        ("playmode_tests", "unity_playmode_test_command", int(cfg.get("playmode_timeout_seconds", 180))),
+    ):
+        command = cfg.get(key)
+        checks[name] = run_configured(
+            command, root, cfg, check_timeout, run_dir / f"{name.replace('_', '-')}-{iteration:02d}.log"
+        ) if command else {
+            "status": "not_configured", "exit_code": None, "command": [],
+            "tail": f"Set {key} after verifying the installed Unity CLI syntax.",
         }
 
-    optional_commands = [
-        ("scene_validation", "scene_validation_command"),
-        ("playmode_tests", "unity_playmode_test_command"),
-        ("unity_build", "unity_build_command"),
-    ]
-    for check_name, config_key in optional_commands:
-        command = cfg.get(config_key)
-        if command:
-            checks[check_name] = run_command(
-                command, root, timeout,
-                run_dir / f"{check_name.replace('_', '-')}-{iteration:02d}.log",
-            )
-        else:
-            checks[check_name] = {
-                "status": "not_configured", "exit_code": None,
-                "command": [], "tail": f"Set {config_key} after verifying the installed Unity CLI syntax.",
-            }
-
-    artifact = cfg.get("build_artifact")
-    if artifact:
-        artifact_path = resolve_path(artifact, root)
-        exists = artifact_path.exists()
-        build_passed = checks["unity_build"].get("status") == "passed"
-        checks["build_artifact_exists"] = {
-            "status": "passed" if exists and build_passed else "failed",
-            "exit_code": 0 if exists and build_passed else 1,
-            "path": str(artifact_path),
-            "exists": exists,
-            "tail": "Build artifact exists and build command passed." if exists and build_passed
-                    else f"Expected build artifact missing or build did not pass: {artifact_path}",
-        }
-    else:
-        checks["build_artifact_exists"] = {
-            "status": "not_configured", "exit_code": None,
-            "command": [], "tail": "Set build_artifact to the expected output path.",
-        }
+    build_cmd = cfg.get("unity_build_command")
+    build_started = time.time()
+    checks["unity_build"] = run_configured(
+        build_cmd, root, cfg, int(cfg.get("build_timeout_seconds", timeout)),
+        run_dir / f"unity-build-{iteration:02d}.log",
+    ) if build_cmd else {
+        "status": "not_configured", "exit_code": None, "command": [],
+        "tail": "No batch build command configured.",
+    }
+    checks["build_artifact_exists"] = fresh_artifact_check(
+        cfg, root, checks["unity_build"], build_started
+    )
     return checks
 
 def bounded_int(config, key, default, minimum, maximum):
@@ -664,7 +807,7 @@ def main():
                 + "\n\nDIAGNOSTIC ESCALATION: The same validation failure has persisted "
                   "across consecutive attempts. Do not repeat the previous repair "
                   "without new evidence.\n"
-                  "Read the complete logs for the failed gates, inspect the actual "
+                  "Read the complete logs for the failed gates, inspect any TIMED_OUT_PID / TIMED_OUT_COMMAND entries, inspect the actual "
                   "source files and project configuration, and identify the earliest "
                   "root-cause error. Compare the current diff and previous repair "
                   "attempts. Consider whether the problem is in production code, "
@@ -681,7 +824,7 @@ def main():
             prompt = (
                 continuation_text
                 + "\n\nThe prototype has NOT passed the harness acceptance gates. "
-                  "Continue implementation and repair; do not stop at diagnosis. "
+                  "Continue implementation and repair; do not stop at diagnosis. A timed-out process was deliberately left running; inspect its PID/command and log, do not terminate Unity Editor/Hub/licensing processes. Start the next repair iteration regardless of a previous timeout. "
                   "Inspect the full logs, fix root causes (including scene assembly "
                   "and wiring, not only scripts), update the task-status artifact "
                   "with truthful evidence, and try again. Do not claim unrun checks "
