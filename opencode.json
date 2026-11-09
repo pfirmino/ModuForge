@@ -27,9 +27,15 @@
     }
   },
   "instructions": [
-    "~/.config/opencode/docs/**/*.md"
+    "/home/pfirmino/.config/opencode/docs/**/*.md",
+    "/home/pfirmino/.config/opencode/rules/**/*.md"
   ],
   "permissions": [
+    {
+      "action": "execute",
+      "resource": "*",
+      "effect": "allow"
+    },
     {
       "action": "external_directory",
       "resource": "*",
@@ -213,6 +219,26 @@
     {
       "action": "shell",
       "resource": "cargo clippy *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity command *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "unity pipeline *",
       "effect": "allow"
     },
     {

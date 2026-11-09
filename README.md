@@ -1,60 +1,312 @@
-# Unity Autonomous Development Harness (starter)
+# Unity OpenCode Agents
 
-This is a bounded, inspectable starter—not a guarantee of fully autonomous Unity operation. It uses OpenCode for planning/coding and delegates Unity actions to your already-working `unity-cli` integration. Exact test/build commands are intentionally left unconfigured because `unity-cli` command names differ by installation.
+**Unity AI Agent Workflow v0.4**
 
-## Files and placement
+A lightweight AI-assisted development workflow for Unity projects, built specifically for **OpenCode**.
 
-Copy these into the **Unity project root** (the folder containing `Assets/`, `Packages/`, and `ProjectSettings/`):
-- `AGENTS.md`
-- `.opencode/skills/*/SKILL.md`
-- `tools/`
-- create `BRIEF.md`
+This repository provides a structured agent harness designed to help AI coding agents develop, modify, test, and validate Unity projects more reliably.
 
-If you use a separate OpenCode global configuration, keep these files in the project root anyway so the agent instructions travel with the repo. OpenCode discovers project skills under `.opencode/skills/<skill-name>/SKILL.md`.
+Originally based on [unity-claude-agents](https://github.com/YHQ0601/unity-claude-agents), the workflow has been adapted exclusively for OpenCode. The original Claude Code skills and hooks have been migrated to `.opencode/`, compatibility issues have been addressed, and integrations for other agent platforms have been removed.
 
-## Setup
+The goal is to provide a reusable development environment that helps AI agents move beyond writing C# scripts and toward implementing complete, functional Unity features.
 
-1. Back up/commit your current work; inspect `git status`.
-2. Copy the files into the Unity project root. Do not place them under `Assets/`.
-3. Create `BRIEF.md` with gameplay requirements, controls, visual constraints, target platform, and acceptance criteria.
-4. Copy `tools/harness_config.example.json` to `tools/harness_config.json`.
-5. Edit `project_root` (usually `"."`), `brief_file`, and `opencode_command` to match your installed OpenCode CLI.
-6. From the project root, run:
-   ```bash
-   python3 tools/smoke_test.py
-   python3 tools/unity_harness.py --dry-run
-   ```
-7. Verify the OpenCode CLI invocation manually before a real run:
-   ```bash
-   opencode --help
-   opencode run --help
-   ```
-   The sample uses `["opencode", "run", "--format", "json"]`; if your version uses a different invocation, update `opencode_command`. The harness appends `-- <prompt>`; test that exact syntax on a disposable branch first.
-8. Discover the installed Unity CLI's real test/build commands:
-   ```bash
-   unity-cli --help
-   ```
-   Use its help output to configure `unity_test_command` and `unity_build_command` as JSON arrays. Leave them empty until verified. If using Unity's batchmode directly, check Editor path, license, installed build module, and project version first.
-9. Run on a **disposable branch or copy** first:
-   ```bash
-   python3 tools/unity_harness.py --iterations 2
-   ```
-   Inspect `artifacts/runs/` and `artifacts/harness-status.json`. Increase to 5 only after the small test works.
+## Features
 
-## Configuration example
+- **OpenCode-native workflow:** Agents, skills, rules, and hooks organized under `.opencode/`.
+- **Specialized agents:** Dedicated responsibilities for planning, Unity development, architecture, asset creation, and quality assurance.
+- **Unity Editor integration:** Designed to work alongside Unity CLI for scene inspection, GameObject manipulation, component configuration, and project validation.
+- **Reusable skills:** Standardized procedures for feature implementation, task intake, testing, and project handoff.
+- **Development guardrails:** Rules for safe C# development, asset handling, performance, and Unity project integrity.
+- **Task-driven development:** Structured task cards with acceptance criteria, ownership boundaries, and validation requirements.
+- **Project context management:** Lightweight documentation and session continuity to reduce repeated discovery.
+- **Iterative validation:** Encourages agents to inspect, implement, test, and correct changes before reporting completion.
 
-Commands must be arrays, e.g. `["python3", "some_check.py"]`. Do not put shell pipes or `&&` inside an array unless you explicitly call a shell (not recommended).
+## Repository Structure
 
-- `unity_test_command`: exact, tested test invocation. Empty means skipped.
-- `unity_build_command`: exact, tested build invocation. Empty means skipped.
-- `build_artifact`: expected output path; if set, the harness checks it exists after a successful build.
-- `max_iterations`: bounded to at most 10 by the script.
-- `timeout_seconds`: per command timeout.
+The workflow is organized around OpenCode's configuration conventions globally relative to the opencode config root tree (`~/.config/opencode`).
 
-## Important limitations
+```text
+.
+├── AGENTS.md
+├── opencode.json
+│
+├── .opencode/
+│   ├── agents/
+│   ├── skills/
+│   ├── rules/
+│   └── hooks/
+│
+└── docs/
+    ├── ai/
+    ├── tasks/
+    └── templates/
+```
+The session state is stored relative to the project root tree:
 
-- This loop is intentionally conservative: it does not assume an undocumented Unity CLI syntax and does not parse arbitrary model text as a trusted success signal.
-- The current sample `opencode_command` may need adjustment to your installed OpenCode version. Do not assume `opencode run -- <prompt>` is accepted without checking.
-- OpenCode can use its connected Unity tools during the agent run, but the Python wrapper cannot independently prove what happened inside the Editor unless configured checks/logs provide evidence.
-- For stronger completion gating, add project-specific tests and require test/build commands to pass. The starter only sees configured commands and `artifacts/task-status.json`.
-- Always run first on a copy/branch. Model-driven code changes can break scenes, prefabs, or project settings.
+```text
+└── .artifacts/
+    └── SESSION_STATE.md
+```
+
+### Core Components
+
+| Component | Purpose |
+|---|---|
+| `AGENTS.md` | Shared development instructions and agent working agreement |
+| `opencode.json` | OpenCode configuration, permissions, and additional instructions |
+| `.opencode/agents/` | Specialized agent definitions and responsibilities |
+| `.opencode/skills/` | Reusable development workflows and Unity-specific procedures |
+| `.opencode/rules/` | Coding conventions, safety constraints, and project guidelines |
+| `.opencode/hooks/` | Migrated and adapted workflow automation scripts |
+| `docs/ai/` | Project context, architecture notes, and design references |
+| `docs/tasks/` | Task queue and implementation tracking |
+| `docs/templates/` | Templates for tasks, architectural decisions, and documentation |
+| `.artifacts/` | Local session continuity data retained from the original scaffold stored in the project root tree|
+
+> **Note:** Hook scripts under `.opencode/hooks/` are adapted workflow utilities. Their presence does not automatically register them as native OpenCode event hooks; execution depends on the configured integration.
+
+## Requirements
+
+- Unity Editor and a compatible Unity project
+- [OpenCode](https://opencode.ai/)
+- [Unity CLI](https://github.com/Unity-Technologies/unity-cli) for Editor automation
+- An OpenCode-compatible AI model or provider
+
+The workflow is intended to support both locally hosted and cloud-based models.
+
+A local development stack can use:
+
+- **Ollama** for local model inference
+- **Qwen3-Coder** for code generation and tool-driven development
+- **OpenCode** for agent orchestration
+- **Unity CLI** for interacting with the Unity Editor
+
+Model performance, tool-calling reliability, and context requirements depend on the selected model and hardware.
+
+## Getting Started
+
+### 1. Configure OpenCode
+
+Ensure OpenCode is installed and configured with your preferred model provider.
+
+```bash
+opencode
+```
+
+### 2. Configure Unity CLI
+
+Install and configure Unity CLI following its official documentation.
+
+Verify that Unity CLI can communicate with your running Unity Editor:
+
+```bash
+unity status
+```
+
+### 3. Install the Workflow
+
+Clone this repository:
+
+```bash
+git clone <repository-url>
+```
+
+For project-specific usage, place the workflow files in your Unity project's root directory.
+
+For a reusable setup across multiple projects, install the relevant agents, skills, and instructions in your global OpenCode configuration:
+
+```text
+~/.config/opencode/
+├── AGENTS.md
+├── opencode.json
+├── agents/
+├── skills/
+└── ...
+```
+
+Review and merge configuration files rather than replacing existing model providers, permissions, or plugins.
+
+### 4. Start OpenCode
+
+Launch OpenCode from your Unity project directory:
+
+```bash
+cd /path/to/UnityProject
+opencode
+```
+
+The agent should read the applicable instructions, discover available skills, and inspect the project before making modifications.
+
+## Development Workflow
+
+The workflow follows a structured development cycle:
+
+**Understand → Inspect → Plan → Implement → Validate → Repair → Complete**
+
+### 1. Understand
+
+The agent interprets the requested feature and identifies:
+
+- Expected behavior and gameplay requirements
+- Existing systems that can be reused
+- Required assets, components, and scene changes
+- Acceptance criteria and constraints
+
+### 2. Inspect
+
+Before implementing changes, the agent examines the relevant Unity project state.
+
+This may include C# scripts, scenes, prefabs, GameObjects, components, serialized references, and existing project architecture.
+
+When Unity CLI is available, the agent should prefer inspecting the running Unity Editor rather than making assumptions based solely on source files.
+
+### 3. Plan
+
+The agent creates a focused implementation plan identifying:
+
+- Required code changes
+- GameObjects and components to create or modify
+- Prefabs and assets to reuse
+- Scene references that must be assigned
+- Tests and validation procedures
+
+### 4. Implement
+
+The agent implements changes incrementally using the appropriate tools.
+
+For Unity scene operations, prefer Unity CLI and Editor APIs over directly editing serialized `.unity`, `.prefab`, or `.asset` files.
+
+Creating a C# script alone does not constitute a completed feature. Required scene objects, component attachments, and serialized references must also be configured.
+
+### 5. Validate
+
+The agent verifies the implementation against its acceptance criteria.
+
+Validation should include, where applicable:
+
+- C# compilation
+- Unity Editor and runtime errors
+- GameObject and component existence
+- Serialized reference integrity
+- Scene and prefab configuration
+- Edit Mode and Play Mode tests
+- Actual gameplay behavior
+
+### 6. Repair
+
+If validation fails, the agent investigates the failure, revises its implementation, and repeats the relevant tests.
+
+Failures must not be treated as successful completion merely because a tool command returned a successful exit code.
+
+### 7. Complete
+
+A task may be marked complete only when its acceptance criteria have been satisfied and the required validation evidence is available.
+
+Any unverified or blocked requirement must be reported explicitly.
+
+## Specialized Agents
+
+The workflow uses specialized agents to separate responsibilities and reduce unnecessary context consumption.
+
+Typical responsibilities include:
+
+| Role | Responsibility |
+|---|---|
+| Planner | Requirement analysis, task decomposition, and implementation planning |
+| Unity Developer | C# implementation, Unity CLI operations, and scene assembly |
+| Architecture Reviewer | System design, dependencies, and maintainability |
+| Asset Assistant | Placeholder assets and asset-related workflows |
+| QA / Validator | Compilation checks, scene validation, testing, and failure analysis |
+| Project Memory | Documentation, context summaries, and development continuity |
+
+Actual agent names and availability depend on the definitions included in `.opencode/agents/`.
+
+## Skills and Rules
+
+Skills define reusable procedures for recurring development activities, including feature implementation, Unity CLI operations, validation, and handoff.
+
+Rules establish consistent development practices and help prevent unsafe modifications.
+
+Key principles:
+
+- Inspect before modifying.
+- Reuse existing project systems where practical.
+- Prefer small, verifiable changes.
+- Discover Unity CLI commands rather than guessing syntax.
+- Avoid unnecessary modifications to `.meta` files and `ProjectSettings`.
+- Prefer Editor-driven scene changes over direct YAML manipulation.
+- Never assume a gameplay feature works without verification.
+- Keep documentation aligned with the actual implementation.
+
+## Task Management
+
+Development tasks are tracked using Markdown task cards under:
+
+```text
+docs/tasks/
+```
+
+Task cards should include:
+
+- Task description and source requirements
+- Current status
+- Suggested agent or owner
+- Files and systems within scope
+- Do-not-touch boundaries
+- Acceptance criteria
+- Validation plan
+- Completion criteria
+
+### Task Status
+
+| Status | Meaning |
+|---|---|
+| `Todo` | Ready for implementation |
+| `In Progress` | Explicitly claimed and actively being developed |
+| `Blocked` | Requires additional information or resolution |
+| `Done` | Acceptance criteria and validation requirements satisfied |
+
+Agents should not automatically claim or start unrelated tasks without explicit instructions.
+
+## Project Knowledge and Context
+
+The Unity project itself is the source of truth.
+
+Documentation should describe systems that actually exist or designs explicitly approved for implementation.
+
+Unknown information should remain marked as `TBD` rather than being presented as fact.
+
+Session continuity files can help preserve progress across agent sessions, but they must not override actual project state or task acceptance criteria.
+
+## Compatibility
+
+This fork targets **OpenCode exclusively**.
+
+The original Claude Code and Codex adapter layers have been removed to simplify maintenance and avoid duplicated or conflicting agent instructions.
+
+The workflow retains adapted concepts from the original project, including specialized agents, reusable skills, development rules, and task-based coordination.
+
+It is not a Unity gameplay framework and does not prescribe a specific game architecture, genre, or gameplay system.
+
+## Known Limitations
+
+- Local models may vary significantly in instruction following, tool selection, and long-context reliability.
+- Access to Unity CLI does not guarantee that an agent will use it correctly.
+- Some gameplay behaviors require manual or additional automated verification.
+- Migrated hook scripts may require explicit OpenCode integration to execute automatically.
+- Fully autonomous game development is not guaranteed; the workflow is intended to improve reliability and provide clearer failure reporting.
+
+## Acknowledgments
+
+Based on [unity-claude-agents](https://github.com/YHQ0601/unity-claude-agents), originally developed as a lightweight multi-agent workflow scaffold for Unity projects.
+
+This fork focuses on OpenCode integration, consolidated workflow instructions, and Unity development automation.
+
+## References
+
+- [OpenCode Documentation](https://opencode.ai/docs/)
+- [OpenCode Agents](https://opencode.ai/docs/agents/)
+- [OpenCode Skills](https://opencode.ai/docs/skills/)
+- [OpenCode Rules](https://opencode.ai/docs/rules/)
+- [Unity CLI](https://github.com/Unity-Technologies/unity-cli)
+- [Unity Agent Plugin](https://github.com/Unity-Technologies/unity-agent-plugin/)
