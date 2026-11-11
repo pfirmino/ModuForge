@@ -1,0 +1,12 @@
+asset_id: ninja_player
+role: character_visual
+source: Assets/Art/Staging/Ninja.fbx
+target_prefab: Assets/Prefabs/Player/NinjaPlayer.prefab
+visual_root: VisualRoot
+scale: 1.0
+forward_axis: Z
+up_axis: Y
+rig_type: humanoid
+required_animations: [idle, run, jump, wall_run]
+replacement_policy: preserve_gameplay_root
+status: pending
