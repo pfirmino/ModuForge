@@ -6,7 +6,7 @@
  * Migrates the Claude SessionStart and UserPromptSubmit logic into
  * OpenCode's native prompt/context hooks. Does not execute shell hooks.
  */
-import { Plugin } from "@opencode/plugin"
+import { Plugin } from "/home/pfirmino/.config/opencode/node_modules/@opencode/plugin/dist/promise/index.js"
 import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { execFileSync } from "node:child_process"
@@ -16,6 +16,7 @@ const MAX_HINTS = 6
 const MAX_SESSIONS = 128
 const MAX_SESSION_STATE_CHARS = 6000
 const SESSION_STATE_RELATIVE = ".artifacts/SESSION_STATE.md"
+const THIRD_PARTY_PACKAGES_RELATIVE = ".artifacts/THIRD_PARTY_PACKAGES.md"
 
 type Route = { text: string; hints: string[] }
 
@@ -82,11 +83,25 @@ function projectSessionState(root: string): string | undefined {
   }
 }
 
+function thirdPartyPackages(root: string): string | undefined {
+  // Always resolve against the Unity project root, never the global
+  // OpenCode configuration directory or the process working directory.
+  const packagesPath = join(root, ".artifacts", "THIRD_PARTY_PACKAGES.md")
+  try {
+    if (!existsSync(packagesPath)) return undefined
+    const content = readFileSync(packagesPath, "utf8").trim()
+    return content ? content.slice(0, MAX_SESSION_STATE_CHARS) : undefined
+  } catch {
+    return undefined
+  }
+}
+
 function bootstrap(root: string): string {
   const branch = gitValue(root, ["branch", "--show-current"])
   const head = gitValue(root, ["rev-parse", "--short", "HEAD"])
   const tasks = openTasks(root)
   const state = projectSessionState(root)
+  const packages = thirdPartyPackages(root)
   const lines = [
     "## Unity Project Bootstrap",
     "- This is a Unity game project.",
@@ -97,9 +112,15 @@ function bootstrap(root: string): string {
     "- Use BRIEF.md for project overview if it exists.",
     "- Use docs/ai/ARCHITECTURE_INDEX.md for the system map if it exists.",
     `- Session continuity is project-local: ${SESSION_STATE_RELATIVE} (resolved from this Unity project's root).`,
+    `- Folders marked as third-party packars in local project: ${THIRD_PARTY_PACKAGES_RELATIVE} (resolved from this Unity project's root).`,
     "- Never use ~/.config/opencode/.artifacts/ or a global SESSION_STATE.md.",
     "- Do not create or update session state unless the user requests a handoff or the project workflow explicitly calls for it.",
     "- Do not read missing files or invent their contents.",
+    "## Tool Execution Rules",
+    "- Treat the injected Unity project bootstrap as authoritative session-start context.",
+    "- Do not execute shell commands or read files merely to rediscover information already present in the bootstrap.",
+    "- Explicit user restrictions on tool usage override autonomous verification workflows.",
+    "- If the user prohibits tool execution, answer exclusively from available context.",
     "",
     "## Git State",
     branch ? `- Branch: ${branch}` : "- Branch: unavailable",
@@ -111,6 +132,9 @@ function bootstrap(root: string): string {
   }
   if (state) {
     lines.push("", "## Project-local Session State", `- Source: ${SESSION_STATE_RELATIVE}`, "- Treat this as historical context; verify it against current code and Editor state.", "", state)
+  }
+  if (packages) {
+    lines.push("", "## Project-local 3rd Party Packages", `- Source: ${THIRD_PARTY_PACKAGES_RELATIVE}`, "- Treat this as a 3rd party package; don't modify the folders listed as 3rd party packages unless explicitly asked.", "", packages)
   }
   return lines.join("\n")
 }
@@ -156,6 +180,9 @@ function routePrompt(prompt: string, root: string): string[] {
   if (matches(prompt, /handoff|summary|summarize|continue later|session state|memory|document decision|adr|what changed|next step|stale|交接|总结|下次继续|会话状态|记忆|记录决策|决策记录|改了什么|下一步|过期信息/i)) {
     add(`Continuity task: consider handoff and project-memory-curator. Keep session notes in the current Unity project at ${SESSION_STATE_RELATIVE}, never in the global OpenCode config. Record only verified project facts and outstanding issues.`)
   }
+  if (matches(prompt, /thirdy-party package|3rd party package|code library|reference class|third-party component|/i)) {
+    add(`3rd Party Packages: consider package folders that cannot be modified unless explicitly asked. Never modify ${THIRD_PARTY_PACKAGES_RELATIVE} unless asked, never in the global OpenCode config.`)
+  }
   return hints.slice(0, MAX_HINTS)
 }
 
@@ -169,6 +196,7 @@ export default Plugin.define({
     // The plugin instance is scoped to its loaded project/location.
     // Avoid injecting Unity instructions in unrelated projects.
     const root = getDirectory(ctx)
+    
     if (!isUnityProject(root)) return
 
     // Keep the most recently admitted prompt per session. The prompt hook

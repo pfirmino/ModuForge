@@ -130,9 +130,15 @@ Temporary assets should be easy to replace by artists.
 ## Development Rules
 
 - Prefer minimal diffs.
+- Do not overengineer, if something can be solved with a simple array, for loops, if else statements, or simpler aproaches prefer that instead of
+designing too complex archtectures.
+- Do not create multiple versions for the same features. Before deciding creating a feature from scratch, scan the repository to find a similar
+feature that can be reused.
+- Do not modify third party packages unless explicitly asked. Folders listed in `.artifacts/THIRD_PARTY_PACKAGES.md` are considered third party packages, and whenever you need to modify any file withing those folder trees, approval is needed.
 - Do not refactor unrelated systems.
+- Do not wrap scripts and classes with namespaces.
 - Do not introduce complex abstractions for one-off features.
-- Do not add packages without approval.
+- Do not add packages without approval, neither change 
 - Avoid fragile runtime scene or UI wiring such as `GameObject.Find(...)`,
   `transform.Find(...)`, `GetComponent("...")`, or
   `Find(...).GetComponent<...>()`.
@@ -170,8 +176,14 @@ You can execute whatever C# script directly through unity cli commands. Another 
 ```bash
 unity command script eval 'var obj = UnityEngine.GameObject.Find("MyGameObject"); if (obj != null) UnityEngine.Object.DestroyImmediate(obj);'
 ```
+Whenever you find an Editor script can be used to perform a scene manipulation such as undo (i.e. `UnityEditor.Undo.PerformUndo()`) you can execute it through unity cli by executing the Editor Script in the following way:
+```bash
+unity command script eval 'UnityEditor.Undo.PerformUndo();'
+```
+Try that before returning the command is not exposed or that it doesn't exist through unity cli API. Most manipulations can be achieved by combining unity cli `unity command script eval {Editor_Script}` where Editor_Script is any UnityEditor operation available to be executed.
 The /unity-cli skill have more details on how to check the commands catalog. If necessary you can export a commands catalog as a json.
 If unity cli still fails after trying all possible solutions for some reason, ***DO NOT*** create any un-necessary script - unity cli requests are tool only execution operations, if it is not available the task cannot be proceeded - report the error immediately and the exact reason why it failed.
+
 
 ## Compatibility Boundaries
 

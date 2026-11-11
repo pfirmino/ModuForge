@@ -1,8 +1,9 @@
 .git
-docs
 .vscode
 tools/__pycache__
 tools/node_modules
+node_modules/
+*.bak
 
 #Official unity-skils
 skills/2d-pixel-perfect
@@ -39,3 +40,4 @@ skills/unity-package-management
 skills/unity-pipeline
 skills/urp-postprocessing
 skills/validate-urp-render-graph-renderer-feature
+

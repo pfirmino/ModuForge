@@ -139,7 +139,17 @@
     {
       "action": "shell",
       "resource": "*",
-      "effect": "ask"
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git *",
+      "effect": "allow"
     },
     {
       "action": "shell",
@@ -149,6 +159,26 @@
     {
       "action": "shell",
       "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git rev-parse *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git show *",
       "effect": "allow"
     },
     {
