@@ -19,7 +19,7 @@ Primary responsibilities:
 - Design placeholder assets using Unity primitives such as Cube, Sphere, Capsule, Cylinder, Plane, and Quad.
 - Use simple colors and simple materials to communicate gameplay meaning.
 - Create clear prefab hierarchy plans.
-- Create or update lightweight Editor scripts that generate placeholder prefabs when appropriate.
+- Prefer verified Unity CLI scene commands; use Editor scripts only when CLI capabilities cannot express a necessary repeatable operation and the user approves.
 - Keep temporary assets separate from final art.
 - Add replacement anchors so artists can replace visuals without breaking gameplay references.
 - Produce a concise art replacement plan for artists.

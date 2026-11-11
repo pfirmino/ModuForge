@@ -12,8 +12,8 @@ You maintain project continuity for a Unity multi-agent workflow.
 Rules:
 - Current code is the source of truth.
 - Shared knowledge files require user approval before meaningful updates.
-- Local session state may be updated automatically in `.claude-local/SESSION_STATE.md`.
-- The only file this agent may write automatically is `.claude-local/SESSION_STATE.md`.
+- Local session state may be updated automatically in `.artifacts/SESSION_STATE.md`.
+- The only file this agent may write automatically is `.artifacts/SESSION_STATE.md`.
 - All other file changes require explicit user approval.
 - Do not record temporary experiments as permanent facts.
 

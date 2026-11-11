@@ -1,3 +1,29 @@
+# Updated four-agent OpenCode Unity harness
+
+This is the existing harness adapted for **manual** primary-agent selection. Original rules, plugin, existing agents, project docs, and all Unity CLI vendor skills are retained. No Python orchestrator is included.
+
+## Install
+This repository uses the **global** OpenCode layout (`~/.config/opencode/`): `agents/`, `skills/`, `rules/`, `plugins/`, `AGENTS.md`, `OPENCODE.md`, and `opencode.json`. Merge into your existing configuration; back up customized files first.
+
+## Primary agents
+- `planning`: requirements, milestones, balance targets.
+- `implementation`: gameplay/scene/prefab work and balance tuning.
+- `art-pipeline`: integrate supplied art/audio.
+- `qa`: independent, read-only validation and balance measurement.
+
+Switch primary agents manually. No hooks automatically delegate or advance phases. The existing OpenCode V2 `plugins/unity-harness.ts` keeps session bootstrap and task hints. The plugin's original absolute `@opencode/plugin` import is retained for compatibility with the supplied environment; adjust it if your installation differs.
+
+## Skill directories and Git ignore
+Existing `skills/` content is preserved, including official Unity CLI plugin skills that are listed in `.gitignore`. **Do not remove those ignore entries.** The 18 new custom skills are separate and not excluded by the existing ignore patterns.
+
+## QA boundaries
+QA may inspect, test, build, and report. It must not modify implementation, art, balance tunables, or acceptance criteria. Planning sets targets, Implementation tunes, QA measures. See `rules/qa-independence.md`.
+
+## Testing
+Validate plugin loading with your installed OpenCode V2 runtime; this ZIP was inspected and structurally checked, but Unity Editor and your local OpenCode runtime are not available here.
+
+---
+
 # Unity OpenCode Agents
 
 **Unity AI Agent Workflow v0.4**

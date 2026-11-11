@@ -1,7 +1,6 @@
 # Unity AI Agent Working Agreement
 
-This repository is a Unity game project workflow scaffold for opencode,
-Codex, and opencode.
+This repository is a Unity game development workflow scaffold for OpenCode and Codex.
 
 The current repository code is the source of truth. Project knowledge files are
 navigation aids, not proof that a gameplay system exists.
@@ -26,7 +25,7 @@ and say which automation is unavailable.
 
 ## Main Role
 
-The main agent is the orchestrator for this project.
+The active primary agent owns its phase of the project. The user manually selects the phase; no automatic orchestrator or phase delegation is enabled.
 
 Responsibilities:
 1. Understand the user's goal before editing.
@@ -50,28 +49,19 @@ Unknown project facts should stay as `TBD`. Do not create system documentation
 for systems that do not exist in code unless the user explicitly approves a
 design draft.
 
-## Agent Routing
+## Primary Agent Routing (manual)
 
-Use these role names consistently across tools:
+Select one of the four primary agents under `agents/`:
+- `planning`: GDD interpretation, project inspection, milestone acceptance criteria, balance targets. Read-only to Unity.
+- `implementation`: gameplay, scripts, scene/prefab assembly, UI/input, placeholders, **balance tuning changes**.
+- `art-pipeline`: integrate supplied art, animation, materials and audio; preserve gameplay root and `VisualRoot`.
+- `qa`: independent read-only verification, build/test evidence, balance **measurement**, diagnosis and defect ownership. Never fix code, scenes, art or tunables.
 
-- `architecture-reviewer`: use before implementation when work may affect
-  architecture, gameplay system boundaries, data models, save data, economy,
-  performance, extensibility, or long-term maintainability. This role must not
-  edit files.
-- `unity-code-worker`: use for focused Unity C# implementation, MonoBehaviour
-  changes, ScriptableObject changes, gameplay logic, input handling, UI logic,
-  compile fixes, and small refactors.
-- `placeholder-asset-worker`: use when temporary assets, primitive blockouts,
-  placeholder prefabs, VFX placeholders, UI blockouts, icon placeholders, or
-  artist replacement plans are needed.
-- `unity-qa-checker`: use after code, prefab, scene, package, or
-  behavior-affecting changes, and when the user asks for verification or risk
-  review. This role must not implement features.
-- `project-memory-curator`: use after meaningful tasks, architecture decisions,
-  major file moves, or stale memory risks. Shared knowledge updates require user
-  approval; local session state may be updated more frequently.
+The user decides when to switch agents. QA findings return to the responsible agent; QA reruns after fixes. Do not automatically advance phases.
 
-Do not ask the user to manually tag agents unless routing is ambiguous.
+Existing focused subagents (`architecture-reviewer`, `unity-code-worker`, `placeholder-asset-worker`, `unity-qa-checker`, `project-memory-curator`) remain available for explicitly requested focused assistance, not as mandatory automatic delegation. Follow `rules/agent-boundaries.md` and `rules/qa-independence.md`.
+
+Load relevant `skills/<name>/SKILL.md` on demand. Keep existing Unity CLI plugin skills intact even when their folders are ignored by Git. Do not load all 57 skills.
 
 ## Task Cards
 
@@ -187,8 +177,14 @@ If unity cli still fails after trying all possible solutions for some reason, **
 
 ## Compatibility Boundaries
 
-- Opencode hooks remain under `.opencode/plugins/` and for unity lifecycle agentic workflows use `unity-harness.ts`.
+- OpenCode global hooks remain under `plugins/` (installed as `~/.config/opencode/plugins/`) and use `unity-harness.ts`.
 - The hooks use OpenCode's native plugin events for session bootstrap, prompt routing, and contextual instruction injection.
 - Opencode support in this scaffold uses `AGENTS.md` from either global location or local project folder, and
   skill discovery.
 - Tool-specific security, sandboxing, approvals, and model settings still apply.
+
+## Validation and approvals
+
+Implementation performs targeted self-checks but cannot certify QA. QA independently records PASS/FAIL/BLOCKED/NEEDS_REVIEW with evidence. Missing tests, Unity Editor access, or visual confirmation must not be reported as PASS. QA never changes implementation, art, tuning, or acceptance criteria.
+
+The existing sandbox, OpenCode permissions, and human approval remain the enforcement boundary; plugin routing hints are not a security sandbox. Do not use `git reset --hard`, `git clean`, force push, or bulk asset deletion without explicit approval.

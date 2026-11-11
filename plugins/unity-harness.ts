@@ -112,10 +112,16 @@ function bootstrap(root: string): string {
     "- Use BRIEF.md for project overview if it exists.",
     "- Use docs/ai/ARCHITECTURE_INDEX.md for the system map if it exists.",
     `- Session continuity is project-local: ${SESSION_STATE_RELATIVE} (resolved from this Unity project's root).`,
-    `- Folders marked as third-party packars in local project: ${THIRD_PARTY_PACKAGES_RELATIVE} (resolved from this Unity project's root).`,
+    `- Folders marked as third-party packages in local project: ${THIRD_PARTY_PACKAGES_RELATIVE} (resolved from this Unity project's root).`,
     "- Never use ~/.config/opencode/.artifacts/ or a global SESSION_STATE.md.",
     "- Do not create or update session state unless the user requests a handoff or the project workflow explicitly calls for it.",
     "- Do not read missing files or invent their contents.",
+    "## Four-agent manual workflow",
+    "- Select one primary agent manually: planning, implementation, art-pipeline, qa.",
+    "- Planning defines milestones and balance targets; Implementation builds and tunes; Art integrates supplied assets; QA independently measures and verifies.",
+    "- QA must not edit Unity project content, art, gameplay tuning or acceptance criteria. QA reports defects to the owning agent.",
+    "- Load only relevant skills from the global skills directory, including installed Unity CLI skills.",
+    "- No automatic phase changes, Python orchestration, or agent delegation.",
     "## Tool Execution Rules",
     "- Treat the injected Unity project bootstrap as authoritative session-start context.",
     "- Do not execute shell commands or read files merely to rediscover information already present in the bootstrap.",
@@ -146,7 +152,7 @@ function routePrompt(prompt: string, root: string): string[] {
   const add = (hint: string) => { if (!hints.includes(hint)) hints.push(hint) }
 
   if (matches(prompt, /unity|c#|csharp|script|code|component|prefab|scene|scriptableobject|mono|monobehaviour|input|ui logic|gameplay|combat|inventory|quest|level|spawn|controller|manager|compile|error|exception|nullreference|skill|ability|item|character|脚本|代码|组件|预制体|场景|输入|界面逻辑|玩法|战斗|背包|任务|关卡|生成|控制器|管理器|编译|报错|异常|空引用|系统|技能|道具|角色/i)) {
-    add("Unity implementation: load the implement-unity-feature skill and consider unity-code-worker when available. Inspect existing code and Editor scene before modifying anything.")
+    add("Unity implementation: load the implement-unity-feature skill and use the `implementation` primary agent when selected. Inspect existing code and Editor scene before modifying anything.")
     add("For scene changes, discover actual exposed unity-cli tool names; do not convert terminal command names into guessed tool names. Create/attach/configure objects through the Editor, save, then inspect the resulting state.")
     add("A feature is not complete merely because scripts were written. Verify compilation, component attachments, serialized references and relevant Edit/Play Mode behavior; report unverified checks explicitly.")
   }
@@ -166,15 +172,23 @@ function routePrompt(prompt: string, root: string): string[] {
   }
 
   if (matches(prompt, /architecture|refactor|system boundary|data model|save data|economy|performance|extensible|scalable|long-term|abstraction|maintainability|架构|重构|系统边界|数据模型|存档|经济|性能|扩展性|长期维护|抽象|可维护|系统设计/i)) {
-    add("Architecture implications: consider architecture-reviewer before changing system boundaries or long-lived data contracts.")
+    add("Architecture implications: in `planning` consider architecture-reviewer before changing system boundaries or long-lived data contracts.")
   }
 
   if (matches(prompt, /temporary asset|placeholder|blockout|greybox|whitebox|mock visual|prototype visual|primitive blockout|basic color|temporary model|artist handoff|artist replacement|replacement anchor|placeholder prefab|placeholder material|placeholder icon|placeholder vfx|placeholder ui|临时资源|占位|白盒|灰盒|临时模型|基础颜色|美术交接|美术替换|替换锚点|占位预制体|占位材质|占位图标|占位特效|占位界面/i)) {
-    add("Placeholder work: consider build-placeholder-assets and placeholder-asset-worker; use replaceable primitives, stable anchors and an artist handoff plan.")
+    add("Placeholder work: in `implementation` consider placeholder-assets and placeholder-asset-worker; use replaceable primitives, stable anchors and an artist handoff plan.")
   }
 
   if (matches(prompt, /check|test|validate|verify|verification|review|qa|risk|safe|problem|bug|regression|serialization|missing reference|prefab reference|scene reference|playmode|editmode|检查|测试|验证|评审|风险|安全|有没有问题|回归|序列化|引用丢失|预制体引用|场景引用/i)) {
-    add("Verification task: consider unity-validate-change and unity-qa-checker. Check real Editor results, logs, references and relevant tests.")
+    add("Verification task: in `qa` use scene-validator and unity-test-runner; unity-qa-checker is an optional focused reviewer. Check real Editor results, logs, references and relevant tests.")
+  }
+
+  if (matches(prompt, /import|fbx|texture|model|rig|animation|animator|material|shader|audio|sound|asset replacement|art integration|art pipeline/i)) {
+    add("Art task: when `art-pipeline` is selected, load asset-integration, animation-integration, materials-rendering or audio-integration as needed. Integrate only supplied art and preserve gameplay roots.")
+  }
+
+  if (matches(prompt, /balance|difficulty|damage tuning|cooldown|jump height|movement speed|enemy health|playtest metrics/i)) {
+    add("Gameplay balance: Planning defines targets; Implementation owns tuning edits; QA only measures and reports. Do not let QA modify tunables or acceptance thresholds.")
   }
 
   if (matches(prompt, /handoff|summary|summarize|continue later|session state|memory|document decision|adr|what changed|next step|stale|交接|总结|下次继续|会话状态|记忆|记录决策|决策记录|改了什么|下一步|过期信息/i)) {
@@ -230,7 +244,7 @@ export default Plugin.define({
       const hints = routes.get(event.sessionID)?.hints ?? []
       const content = [
         base,
-        ...(hints.length ? ["", "## Auto Routing Hints", ...hints.map((hint) => `- ${hint}`)] : []),
+        ...(hints.length ? ["", "## Task Hints (do not override selected agent or permissions)", ...hints.map((hint) => `- ${hint}`)] : []),
       ].join("\n")
 
       // Merge into an existing system block to avoid creating multiple system

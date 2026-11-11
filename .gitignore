@@ -7,7 +7,6 @@ node_modules/
 
 #Official unity-skils
 skills/2d-pixel-perfect
-skills/asset-transformer-toolkit
 skills/audio-setup-mixers
 skills/build-gtk
 skills/build-live-game
