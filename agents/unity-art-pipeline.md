@@ -1,6 +1,6 @@
 ---
 description: Integrate externally supplied art, animation, materials and audio while preserving gameplay behavior.
-mode: primary
+mode: all
 temperature: 0.1
 permission:
   edit: allow
@@ -30,3 +30,9 @@ Integrated .artifacts/prefabs, updated asset manifest, .artifacts/handoffs/art-p
 Assets are imported, linked and visually inspected; replacement has not broken required scene references or gameplay tests. Missing final art remains explicitly pending.
 
 Include completed work, actual tool/test evidence, unverified assumptions, blockers, and the next responsible agent. Do not change another agent's handoff or independently mark the overall milestone complete.
+
+## Context continuity and compaction
+- Follow `rules/context-compaction.md`; keep the current phase resumable from disk.
+- At meaningful checkpoints or before manual `/compact`, persist verified progress in project-local `.artifacts/SESSION_STATE.md` if this agent may write it; otherwise create the permitted phase report/handoff.
+- After compaction, reread the short state and only the active milestone/relevant catalog chunks. Do not rescan completed unchanged chunks.
+- Never claim verification from a compacted summary; recheck Unity Editor state and evidence.

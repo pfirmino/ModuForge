@@ -11,3 +11,5 @@ description: Keep 65K-token model context bounded while ensuring exhaustive thir
 - Use native OpenCode read/grep/glob and approved Bash/Python. JavaScript evaluators may not provide Node.js `require` or filesystem access.
 - Do not scan Unity-generated Library/Temp/Obj. Do not skip explicitly listed package directories because their names contain `Packages`.
 - The user manually selects agents; no automated agent orchestration or phase advancement.
+
+- Follow `rules/context-compaction.md` for native auto-compaction and recovery; keep continuity artifacts short.

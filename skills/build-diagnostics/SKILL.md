@@ -19,3 +19,6 @@ Wait for compilation/import completion before reading diagnostics.
 ## Completion contract
 
 Report changes, evidence, failed checks, remaining blockers and next action. Never self-certify a milestone; defer final status to the deterministic harness.
+
+## Independent QA ownership
+When used by QA, diagnose and report only; do **not** apply proposed fixes. Capture run-specific logs and distinguish existing warnings from actual compilation/build errors. A missing Editor connection, stale log, or no BuildReport is BLOCKED, not PASS. Refer to `rules/milestone-build-validation.md`.

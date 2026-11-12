@@ -1,0 +1,42 @@
+{
+  "schemaVersion": "1.0",
+  "milestoneId": "M1",
+  "projectRevision": "git-sha-and-worktree-fingerprint",
+  "validatedRevision": "git-sha-and-worktree-fingerprint",
+  "validatedAt": "ISO-8601",
+  "overallStatus": "BLOCKED",
+  "gates": {
+    "compilation": {
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    "sceneIntegrity": {
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    "editModeTests": {
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    "playModeTests": {
+      "status": "BLOCKED",
+      "evidence": []
+    },
+    "playerBuild": {
+      "status": "BLOCKED",
+      "evidence": [],
+      "command": "",
+      "target": "",
+      "outputPath": "",
+      "exitCode": null,
+      "buildVerdict": "unknown",
+      "artifactPath": ""
+    },
+    "requirements": {
+      "status": "BLOCKED",
+      "evidence": [],
+      "criteria": []
+    }
+  },
+  "defects": []
+}

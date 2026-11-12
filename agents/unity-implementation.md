@@ -1,6 +1,6 @@
 ---
 description: Implement approved Unity milestones using the exact verified reusable scripts, prefabs and art assets selected by Planning.
-mode: primary
+mode: all
 temperature: 0.1
 permission:
   edit: allow
@@ -27,3 +27,12 @@ Read `.artifacts/implementation-plan.json`, `.artifacts/milestone_state.json`, `
 
 ## Completion
 A script-only change is not a finished gameplay milestone. Do not self-certify independent QA. Missing references, compile failures, skipped reuse entries or untested requirements must be reported explicitly.
+
+## Context continuity and compaction
+- Follow `rules/context-compaction.md`; keep the current phase resumable from disk.
+- At meaningful checkpoints or before manual `/compact`, persist verified progress in project-local `.artifacts/SESSION_STATE.md` if this agent may write it; otherwise create the permitted phase report/handoff.
+- After compaction, reread the short state and only the active milestone/relevant catalog chunks. Do not rescan completed unchanged chunks.
+- Never claim verification from a compacted summary; recheck Unity Editor state and evidence.
+
+## Mandatory build/QA handoff
+Implementation must run targeted compile/checks and may perform a diagnostic Player build when permitted, but must not mark a milestone COMPLETE. Handoff to independent `unity-qa` for the mandatory full Player-build, scene/reference, test and acceptance-criteria gates in `rules/milestone-build-validation.md`. Include changed files, active milestone ID, platform, expected build output and known errors in `.artifacts/handoffs/implementation.md`. Repair QA-reported defects, then request QA rerun. Do not edit QA verdicts or acceptance criteria.

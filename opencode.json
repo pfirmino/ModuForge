@@ -22,7 +22,11 @@
           }
         },
         "qwen3-coder:latest": {
-          "name": "Qwen3 Coder"
+          "name": "Qwen3 Coder",
+          "limit": {
+            "context": 65536,
+            "output": 8192
+          }
         },
         "qwen3:latest": {
           "name": "Qwen3"
@@ -84,5 +88,16 @@
     "external_directory": "deny",
     "webfetch": "allow",
     "websearch": "allow"
+  },
+  "compaction": {
+    "auto": true,
+    "prune": true,
+    "reserved": 16000
+  },
+  "agent": {
+    "unity-orchestrator": {
+      "description": "Opt-in Unity milestone delegation and QA repair loop",
+      "mode": "primary"
+    }
   }
 }

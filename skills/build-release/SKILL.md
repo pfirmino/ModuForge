@@ -19,3 +19,6 @@ Read configured target platform, scenes, build profile and acceptance criteria.
 ## Completion contract
 
 Report changes, evidence, failed checks, remaining blockers and next action. Never self-certify a milestone; defer final status to the deterministic harness.
+
+## Mandatory milestone validation (not publication)
+For milestone verification, execute a real target-platform Unity Player build using the **installed** Unity CLI syntax verified by `unity build --help` (or an authorized equivalent Editor build). Capture command, target, output path, exit code, authoritative Unity BuildReport verdict, errors and produced artifact. A `unity recompile` success is not a Player build. Missing/empty artifact, nonzero exit, failed/unknown verdict, or build/compile errors mean FAIL/BLOCKED. Save raw evidence in `.artifacts/qa/milestone-<id>/`. Run an appropriate smoke test separately; never conflate build success with gameplay correctness. QA alone reports gate verdict; the user/authorized workflow approves milestone completion.

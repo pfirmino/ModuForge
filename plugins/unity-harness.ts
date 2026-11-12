@@ -11,10 +11,10 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { execFileSync } from "node:child_process"
 
-const MAX_TASKS = 20
-const MAX_HINTS = 6
+const MAX_TASKS = 8
+const MAX_HINTS = 3
 const MAX_SESSIONS = 128
-const MAX_SESSION_STATE_CHARS = 6000
+const MAX_SESSION_STATE_CHARS = 1400
 const SESSION_STATE_RELATIVE = ".artifacts/SESSION_STATE.md"
 const THIRD_PARTY_PACKAGES_RELATIVE = ".artifacts/THIRD_PARTY_PACKAGES.md"
 
@@ -90,7 +90,7 @@ function thirdPartyPackages(root: string): string | undefined {
   try {
     if (!existsSync(packagesPath)) return undefined
     const content = readFileSync(packagesPath, "utf8").trim()
-    return content ? content.slice(0, MAX_SESSION_STATE_CHARS) : undefined
+    return content ? content.slice(0, 500) : undefined
   } catch {
     return undefined
   }
@@ -122,6 +122,8 @@ function bootstrap(root: string): string {
     "- QA must not edit Unity project content, art, gameplay tuning or acceptance criteria. QA reports defects to the owning agent.",
     "- Load only relevant skills from the global skills directory, including installed Unity CLI skills.",
     "- No automatic phase changes, Python orchestration, or agent delegation.",
+    "- OpenCode native auto-compaction is enabled; checkpoint verified work to project-local .artifacts/SESSION_STATE.md at phase boundaries or before manual /compact.",
+    "- After compaction, read short state and active milestone; never reload all catalog chunks or mistake summary for test evidence.",
     "## Tool Execution Rules",
     "- Treat the injected Unity project bootstrap as authoritative session-start context.",
     "- Bootstrap content is a preview, not evidence of a complete package scan. For planning, read the entire project-local .artifacts/THIRD_PARTY_PACKAGES.md from disk and verify actual files.",

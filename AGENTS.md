@@ -192,3 +192,14 @@ If unity cli still fails after trying all possible solutions for some reason, **
 Implementation performs targeted self-checks but cannot certify QA. QA independently records PASS/FAIL/BLOCKED/NEEDS_REVIEW with evidence. Missing tests, Unity Editor access, or visual confirmation must not be reported as PASS. QA never changes implementation, art, tuning, or acceptance criteria.
 
 The existing sandbox, OpenCode permissions, and human approval remain the enforcement boundary; plugin routing hints are not a security sandbox. Do not use `git reset --hard`, `git clean`, force push, or bulk asset deletion without explicit approval.
+
+## Compaction and continuity (mandatory)
+
+Follow `rules/context-compaction.md`. Native OpenCode auto-compaction and tool-output pruning are configured for the 65K Qwen model. At milestone boundaries, preserve concise verified state in the Unity project's `.artifacts/SESSION_STATE.md` (subject to agent write boundaries). After compaction, restore only active milestone and necessary catalog chunks; never replay entire inventory or certify checks from a summary. Manual `/compact` is available.
+
+## Mandatory Player-build validation before milestone completion
+Read `rules/milestone-build-validation.md`. Implementation completes code and scene assembly and performs targeted checks, but **cannot mark a milestone COMPLETE**. Independent `unity-qa` must compile, validate scene/prefab references, run required EditMode and PlayMode tests, execute a full target-platform Unity Player build, check BuildReport verdict, exit code, build output and run-specific errors, and verify every acceptance criterion. QA writes evidence under `.artifacts/qa/` and does not modify Unity content or planning state. The user or explicitly authorized state updater approves milestone completion only after QA PASS and report consistency validation. If Unity CLI/Editor is unavailable, the build fails, or required evidence is missing, milestone stays BLOCKED/NEEDS_FIX. Do not introduce automatic agent switching or Python orchestration; the validator script only checks QA report consistency.
+
+
+## Opt-in autonomous milestone cycle
+Select `@unity-orchestrator` to delegate Planning → Implementation/Art → independent QA → repairs until READY_FOR_APPROVAL or BLOCKED. See `rules/workflow-automation.md`. Do not mark COMPLETE automatically. Validate reports with the Node.js gate (`scripts/validate_milestone_gate.mjs`), not Python.

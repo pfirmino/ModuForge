@@ -50,3 +50,6 @@ All GDD requirement IDs must map to at least one milestone. Every selected reuse
 
 ## Final deterministic plan validation
 After writing the implementation plan, run `python3 ~/.config/opencode/scripts/third_party_catalog.py plan-validate --project-root .`. It checks chunk review coverage, selected-file assignment, source hashes, and GDD requirement IDs. If it fails, correct the plan; do not report PASS.
+
+## Build and QA acceptance gate for each milestone
+Every planned milestone MUST include a target build platform, build artifact expectation, compilation check, scene/prefab integrity checks, required EditMode and PlayMode tests, and explicit acceptance criteria. Add `qaValidationRequired: true` and `requiredGates: ["compilation","sceneIntegrity","editModeTests","playModeTests","playerBuild","requirements"]` to each milestone in `.artifacts/implementation-plan.json` and `.artifacts/milestone_state.json` where compatible with existing schema. Milestone status is not COMPLETE until independent QA produces a current-revision PASS report and the user/authorized workflow approves it. Preserve the chunked third-party reuse pipeline and selected `reuseAssets[]` entries.

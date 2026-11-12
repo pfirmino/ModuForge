@@ -554,3 +554,49 @@ This fork focuses on OpenCode integration, consolidated workflow instructions, a
 ## Mandatory third-party reuse catalog
 
 Planning now has a fail-closed package inventory gate before milestone generation. See [`docs/THIRD_PARTY_CATALOG_WORKFLOW.md`](docs/THIRD_PARTY_CATALOG_WORKFLOW.md) for setup, prompt, catalog coverage checks and permission notes. Existing Unity CLI plugin skills and `.gitignore` exclusions are preserved. No Python orchestrator was added.
+
+
+## Native compaction and 65K context management
+
+`opencode.json` enables native OpenCode `compaction.auto: true`, `compaction.prune: true`, and `compaction.reserved: 16000`. The local `qwen3-coder:latest` model is declared with `limit.context: 65536` and `limit.output: 8192` to align usage accounting with the configured Ollama context. **Ensure Ollama actually serves this model with at least 65536 context tokens**; declaring the limit in OpenCode does not change Ollama's runtime `num_ctx`.
+
+These are native OpenCode options, not a custom 75%-usage timer. OpenCode may compact based on its own token accounting; manual `/compact` remains available if the model/provider does not report token usage accurately. The older proposed `compaction.keep.tokens` and `compaction.buffer` settings are intentionally not used.
+
+Use `.artifacts/SESSION_STATE.md` for concise verified continuity. Template: `docs/templates/SESSION_STATE_TEMPLATE.md`. Checkpoint at milestone transitions and before manual `/compact`, then reread only the active milestone and relevant 10-file catalog chunks. QA keeps independent reports and must not change Unity project implementation.
+
+### Suggested quick check
+
+1. Back up your existing `~/.config/opencode/` and merge this ZIP; do not replace local secrets or customized settings blindly.
+2. Restart OpenCode, inspect model context display and ensure there are no config validation errors.
+3. Run a small planning/implementation task; use `/compact` and verify the agent resumes from `.artifacts/SESSION_STATE.md`.
+4. Confirm the model's Ollama `num_ctx` matches the intended 65K window; inspect logs if compaction doesn't trigger.
+5. Check that catalog work continues from the manifest/review ledger instead of reloading every chunk.
+
+No Python agent orchestrator or new auto-delegation hook was added.
+
+## Mandatory build validation before milestone completion
+
+Each milestone follows **Implementation → independent QA (compile, scene integrity, EditMode/PlayMode, full Player build, requirements) → user approval**. Implementation must not set milestone COMPLETE. QA is read-only to Unity content, runs a real target-platform Player build, checks the authoritative BuildReport and output artifact, and records `.artifacts/qa/milestone-<id>-validation.json` plus raw evidence. If any required check fails or cannot run, the milestone stays BLOCKED/NEEDS_FIX.
+
+Read `rules/milestone-build-validation.md` for detailed requirements and CLI usage. Use `docs/templates/MILESTONE_VALIDATION_SCHEMA.example.json` as the QA report starting point. Verify the installed CLI syntax with `unity build --help` rather than assuming flags are universally supported.
+
+```bash
+python3 ~/.config/opencode/scripts/validate_milestone_gate.py --project-root /path/to/UnityProject --milestone-id M1
+```
+
+The validator fails closed on missing statuses/evidence and does not execute Unity, establish evidence authenticity, or automatically approve milestones. A current-revision QA PASS and human/authorized approval remain required. Existing 10-file catalog chunks, selected `reuseAssets[]`, manual agents, and compaction settings are unchanged.
+
+
+## Opt-in no-Python agent cycle (new)
+
+Select **`@unity-orchestrator`** in OpenCode and ask: *"Implement milestone M1; delegate to the four workers, run QA and Player build after each repair, retry until the Node gate passes or the retry cap is hit; stop at READY_FOR_APPROVAL."*
+
+This uses OpenCode Task delegation (workers are now `mode: all`) and a small TypeScript context plugin. It **does not** auto-start or run a background loop. Model-driven delegation is best-effort; if OpenCode lacks the Task tool, stop as BLOCKED. For fully deterministic unattended orchestration, a separate TypeScript state-machine runner would still be required.
+
+After QA generates `.artifacts/qa/milestone-M1-validation.json`, run:
+
+```bash
+node ~/.config/opencode/scripts/validate_milestone_gate.mjs --project-root /home/pfirmino/Documents/Unity/TubbyNinja --milestone-id M1
+```
+
+The existing Python catalog and gate scripts are preserved for compatibility, but **the orchestrator does not require Python**. Copy `agents/`, `plugins/`, `rules/`, `scripts/` and other desired files into `~/.config/opencode/` after reviewing differences; do not overwrite local customizations blindly.
