@@ -118,13 +118,14 @@ function bootstrap(root: string): string {
     "- Do not read missing files or invent their contents.",
     "## Four-agent manual workflow",
     "- Select one primary agent manually: planning, implementation, art-pipeline, qa.",
-    "- Planning defines milestones and balance targets; Implementation builds and tunes; Art integrates supplied assets; QA independently measures and verifies.",
+    "- Planning MUST finish third-party package inventory and validate .artifacts/third-party-catalog/manifest.json and all 10-file chunks; review every chunk and validate reuse-review.json before milestone planning; Implementation builds and tunes; Art integrates supplied assets; QA independently verifies.",
     "- QA must not edit Unity project content, art, gameplay tuning or acceptance criteria. QA reports defects to the owning agent.",
     "- Load only relevant skills from the global skills directory, including installed Unity CLI skills.",
     "- No automatic phase changes, Python orchestration, or agent delegation.",
     "## Tool Execution Rules",
     "- Treat the injected Unity project bootstrap as authoritative session-start context.",
-    "- Do not execute shell commands or read files merely to rediscover information already present in the bootstrap.",
+    "- Bootstrap content is a preview, not evidence of a complete package scan. For planning, read the entire project-local .artifacts/THIRD_PARTY_PACKAGES.md from disk and verify actual files.",
+    "- Do not skip mandatory inventory or file validation because bootstrap context was injected.",
     "- Explicit user restrictions on tool usage override autonomous verification workflows.",
     "- If the user prohibits tool execution, answer exclusively from available context.",
     "",
@@ -140,7 +141,7 @@ function bootstrap(root: string): string {
     lines.push("", "## Project-local Session State", `- Source: ${SESSION_STATE_RELATIVE}`, "- Treat this as historical context; verify it against current code and Editor state.", "", state)
   }
   if (packages) {
-    lines.push("", "## Project-local 3rd Party Packages", `- Source: ${THIRD_PARTY_PACKAGES_RELATIVE}`, "- Treat this as a 3rd party package; don't modify the folders listed as 3rd party packages unless explicitly asked.", "", packages)
+    lines.push("", "## Project-local 3rd Party Packages", `- Source: ${THIRD_PARTY_PACKAGES_RELATIVE}`, "- This is a possibly truncated preview. Planning must reread the complete source file from the project root; never infer complete coverage from this snippet. Do not modify listed third-party sources without approval.", "", packages)
   }
   return lines.join("\n")
 }

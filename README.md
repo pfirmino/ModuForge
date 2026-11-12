@@ -1,28 +1,241 @@
-# Updated four-agent OpenCode Unity harness
+## Third-party catalog v2 — 10 files per JSON chunk
 
-This is the existing harness adapted for **manual** primary-agent selection. Original rules, plugin, existing agents, project docs, and all Unity CLI vendor skills are retained. No Python orchestrator is included.
+The planning agent now generates `.artifacts/third-party-catalog/manifest.json` and `packages/package-NNN/chunk-NNNN.json` (max 10 files each), analyzes C# files in batches, and reviews **every chunk** against the GDD. The `milestone-planner` records file-level selections in `reuse-review.json` and writes exact reuse paths, dependencies and integration instructions into `.artifacts/implementation-plan.json`. The `unity-implementation` agent reads this plan before creating new code.
 
-## Install
-This repository uses the **global** OpenCode layout (`~/.config/opencode/`): `agents/`, `skills/`, `rules/`, `plugins/`, `AGENTS.md`, `OPENCODE.md`, and `opencode.json`. Merge into your existing configuration; back up customized files first.
+From the Unity project root:
 
-## Primary agents
-- `planning`: requirements, milestones, balance targets.
-- `implementation`: gameplay/scene/prefab work and balance tuning.
-- `art-pipeline`: integrate supplied art/audio.
-- `qa`: independent, read-only validation and balance measurement.
+```bash
+python3 ~/.config/opencode/scripts/third_party_catalog.py inventory --project-root .
+python3 ~/.config/opencode/scripts/third_party_catalog.py validate --project-root .
+# After the inspector analyzes every C# file:
+python3 ~/.config/opencode/scripts/third_party_catalog.py analysis-validate --project-root .
+python3 ~/.config/opencode/scripts/third_party_catalog.py review-init --project-root .
+# Planning agent reviews and persists all file decisions
+python3 ~/.config/opencode/scripts/third_party_catalog.py review-validate --project-root .
+# After Planning writes implementation-plan.json
+python3 ~/.config/opencode/scripts/third_party_catalog.py plan-validate --project-root .
+```
 
-Switch primary agents manually. No hooks automatically delegate or advance phases. The existing OpenCode V2 `plugins/unity-harness.ts` keeps session bootstrap and task hints. The plugin's original absolute `@opencode/plugin` import is retained for compatibility with the supplied environment; adjust it if your installation differs.
-
-## Skill directories and Git ignore
-Existing `skills/` content is preserved, including official Unity CLI plugin skills that are listed in `.gitignore`. **Do not remove those ignore entries.** The 18 new custom skills are separate and not excluded by the existing ignore patterns.
-
-## QA boundaries
-QA may inspect, test, build, and report. It must not modify implementation, art, balance tunables, or acceptance criteria. Planning sets targets, Implementation tunes, QA measures. See `rules/qa-independence.md`.
-
-## Testing
-Validate plugin loading with your installed OpenCode V2 runtime; this ZIP was inspected and structurally checked, but Unity Editor and your local OpenCode runtime are not available here.
+Read `docs/THIRD_PARTY_CATALOG_WORKFLOW.md` for complete instructions. The utility is a deterministic filesystem inventory and validation helper, **not** an agent orchestrator. Existing ignored Unity CLI skills and manual four-agent workflow remain intact.
 
 ---
+
+# OpenCode Unity Harness — Setup and Usage
+
+A manual four-agent workflow for Unity game development using OpenCode, Unity CLI, and your configured model (for example, Ollama/Qwen3-Coder). This repository includes agent instructions, on-demand skills, rules, and a lightweight OpenCode plugin. **No Python orchestrator or automatic phase progression is required.**
+
+## 1. Installation
+
+Back up your current OpenCode configuration before merging the repository:
+
+```bash
+cp -a ~/.config/opencode ~/.config/opencode.backup
+```
+
+Extract the harness archive into your global OpenCode configuration directory (adjust the ZIP location):
+
+```bash
+unzip -o ~/Downloads/opencode_harness_four_agent_updated.zip -d ~/.config/opencode/
+```
+
+**Warning:** `unzip -o` overwrites matching files, including `opencode.json`, `AGENTS.md`, and plugin files. If you have newer local customizations, merge those files manually instead of blindly overwriting them.
+
+Expected layout:
+
+```text
+~/.config/opencode/
+├── AGENTS.md
+├── OPENCODE.md
+├── opencode.json
+├── agents/
+│   ├── planning.md
+│   ├── implementation.md
+│   ├── art-pipeline.md
+│   ├── qa.md
+│   └── ... existing focused agents
+├── skills/
+│   ├── gameplay-programming/
+│   ├── unity-scene-manipulation/
+│   ├── asset-integration/
+│   ├── scene-validator/
+│   └── ... existing skills
+├── rules/
+└── plugins/
+    └── unity-harness.ts
+```
+
+**Unity CLI skills:** Keep existing folders and `.gitignore` exclusions intact. Ignored official Unity CLI plugin skills are not duplicates to delete; custom development skills coexist with them.
+
+## 2. Start OpenCode and verify Unity CLI
+
+Open a terminal at the root of your Unity project:
+
+```bash
+cd /path/to/your/unity-project
+opencode
+```
+
+Keep the Unity Editor open. In another terminal, verify the Unity CLI connection:
+
+```bash
+unity pipeline editors
+```
+
+Confirm the correct project is listed and the Editor phase is `ready`. If the project is not ready, resolve the Unity CLI connection before asking an agent to change the scene.
+
+## 3. Choose a primary agent
+
+Use OpenCode's agent selector (typically **Tab** in the terminal UI) to switch manually between these four primary agents:
+
+| Agent | Owns | Does not own |
+| --- | --- | --- |
+| `planning` | GDD interpretation, project inspection, milestones, acceptance criteria, balance targets | Unity implementation changes |
+| `implementation` | Gameplay code, Unity scene/prefab assembly, inputs, placeholders, balance **tuning** | Independent final QA certification |
+| `art-pipeline` | Import and integration of user-provided models, rigs, animation, materials, audio | Gameplay logic and balancing |
+| `qa` | Independent checks, test/build evidence, balance **measurement**, defect reports | Editing code, scenes, prefabs, art, tuning, or acceptance criteria |
+
+Existing focused subagents remain available for explicitly requested focused work. They are **not** mandatory automatic stages.
+
+## 4. Recommended development cycle
+
+```text
+Planning → Implementation → QA → [fixes by Implementation] → QA
+                            ↓ after gameplay is working
+                     Art Pipeline → QA
+```
+
+1. **Planning:** Inspect the project and brief; agree on the first small milestone and its measurable acceptance criteria.
+2. **Implementation:** Implement the milestone in a real Unity scene, including GameObjects, components, prefab wiring, and placeholders—not just C# files. Compile and self-check.
+3. **QA:** Independently inspect and test the milestone. Mark requirements `PASS`, `FAIL`, `BLOCKED`, or `NEEDS_REVIEW`, citing evidence.
+4. **Fixes:** Return defects to Implementation, Art Pipeline, or Planning as appropriate. QA does not fix them. Run QA again after fixes.
+5. **Art Pipeline (when assets exist):** Replace placeholder visuals with final art while preserving gameplay roots and stable `VisualRoot` anchors. Run QA again.
+
+Art Pipeline is optional until final art is available. You decide when to switch agents and when a milestone is approved.
+
+## 5. Copy-ready example prompts — ninja game
+
+### Planning — inspect and plan
+
+```text
+Inspect the current Unity project using Unity CLI and read the game brief.
+
+Identify existing gameplay mechanics, prefabs, scenes and scripts.
+
+Create a milestone plan for implementing the ninja movement system, including horizontal movement, jumping, vertical wall running and wall jumping.
+
+Define acceptance criteria for each milestone.
+
+Do not modify the Unity project yet.
+```
+
+Review the plan and approve a single milestone before moving to Implementation.
+
+### Implementation — deliver a playable milestone
+
+```text
+Implement the first approved milestone from the development plan.
+
+Inspect and reuse existing mechanics before writing new code.
+
+Use Unity CLI to modify the actual scene, create or configure required GameObjects, attach scripts, assign references and create placeholders where necessary.
+
+Compile the project and perform targeted functional checks.
+
+Do not stop after generating C# scripts. The milestone must be assembled into a playable Unity scene.
+
+Report what was implemented and what remains unverified.
+```
+
+### QA — independently verify it
+
+```text
+Independently validate the most recently implemented milestone against its acceptance criteria.
+
+Inspect the Unity scene, prefabs, attached components and serialized references.
+
+Run available compilation checks, EditMode and PlayMode tests.
+
+Report each requirement as PASS, FAIL, BLOCKED or NEEDS_REVIEW, including supporting evidence.
+
+Do not modify scripts, scenes, prefabs or gameplay parameters. Report defects and identify which agent should fix them.
+```
+
+### Implementation — respond to QA failures
+
+```text
+Review the latest QA report. Fix only the defects assigned to Implementation.
+
+Use Unity CLI to inspect and repair scene assembly and serialized references as needed.
+
+Recompile and run targeted checks. Do not change acceptance criteria to make a failure pass.
+
+Report changed files, Unity objects, checks run, and any remaining blockers.
+```
+
+### Art Pipeline — replace a placeholder ninja
+
+Once your model has been placed under `Assets/Art/Staging/`:
+
+```text
+Inspect the new ninja character asset under Assets/Art/Staging/.
+
+Integrate it into the existing player prefab, replacing the placeholder visual representation.
+
+Preserve the gameplay root, movement scripts, colliders and serialized references.
+
+Configure the model importer, rig, materials and available animations.
+
+Verify prefab compatibility and report any missing assets or integration issues.
+
+Do not modify gameplay mechanics.
+```
+
+After integration, return to QA for regression testing.
+
+## 6. Skills: how they are used
+
+Skills are short, focused instructions in `skills/<skill-name>/SKILL.md`. Agents should load only the skills needed for the current task, rather than reading every skill at session start.
+
+For example, a wall-jump implementation may need `gameplay-programming`, `unity-scene-manipulation`, `prefab-assembly`, and `ui-input-systems`. Art integration may need `asset-integration`, `animation-integration`, and `materials-rendering`.
+
+To test skill discovery explicitly, ask:
+
+```text
+Before starting, list the skills relevant to this task, load them, and briefly explain why each is needed. Prefer existing Unity CLI capabilities over inventing commands.
+```
+
+Some official Unity CLI skills and custom harness skills cover related topics. If their instructions appear to conflict, verify the actual installed Unity CLI commands and prioritize project safety and the specific task.
+
+## 7. Plugin and guardrails
+
+The existing `plugins/unity-harness.ts` supplies lightweight context and task hints. It **does not** switch agents, run automatic builds, delegate work, or approve milestones.
+
+Agent instructions, rules, OpenCode permissions, manual approvals, and your Bubblewrap sandbox are separate safety layers. Plugin hints alone are **not** an enforced security boundary. The QA read-only rule must be followed even when a tool could technically write files.
+
+Do not use destructive Git operations (`git reset --hard`, `git clean`, force push), delete large asset sets, or make risky scene changes without explicit approval and a recoverable checkpoint.
+
+## 8. First-run validation checklist
+
+- [ ] OpenCode starts without plugin errors.
+- [ ] All four primary agents appear in the selector.
+- [ ] `unity pipeline editors` shows the correct project as `ready`.
+- [ ] Planning inspects the project without changing Unity files.
+- [ ] Implementation loads relevant skills and creates a simple GameObject in a test scene.
+- [ ] Implementation attaches a component and verifies serialized references.
+- [ ] QA reports evidence without editing Unity project content.
+- [ ] Art Pipeline replaces a placeholder visual without breaking its prefab (when a suitable asset is available).
+
+Start with one simple object or mechanic before requesting a full level. The package was structurally checked, but the OpenCode plugin and Unity Editor integration must be verified on your machine.
+
+## 9. Reporting and handoffs
+
+Use `docs/templates/PHASE_HANDOFF_TEMPLATE.md` when changing agents and `docs/templates/QA_REPORT_TEMPLATE.md` for QA results. Reports should include the milestone, scene, actual commands/checks performed, evidence, changed files (when applicable), blockers, and the next responsible agent.
+
+**A milestone is not complete merely because C# compiles.** Validate scene assembly, missing scripts and references, tests, builds when required, and each acceptance criterion. Unexecuted checks must not be labeled `PASS`.
+
+---
+
+## Original repository documentation
 
 # Unity OpenCode Agents
 
@@ -336,3 +549,8 @@ This fork focuses on OpenCode integration, consolidated workflow instructions, a
 - [OpenCode Rules](https://opencode.ai/docs/rules/)
 - [Unity CLI](https://github.com/Unity-Technologies/unity-cli)
 - [Unity Agent Plugin](https://github.com/Unity-Technologies/unity-agent-plugin/)
+
+
+## Mandatory third-party reuse catalog
+
+Planning now has a fail-closed package inventory gate before milestone generation. See [`docs/THIRD_PARTY_CATALOG_WORKFLOW.md`](docs/THIRD_PARTY_CATALOG_WORKFLOW.md) for setup, prompt, catalog coverage checks and permission notes. Existing Unity CLI plugin skills and `.gitignore` exclusions are preserved. No Python orchestrator was added.

@@ -5,6 +5,13 @@ description: Translate game briefs into verifiable requirements. Use when workin
 
 # gdd-interpreter
 
+## Skills to load on demand
+`brief-to-gdd`
+
+## Requirements
+- If the `BRIEF.md` file doesn't exist report immediately.
+- If the `.artifacts/GDD.md` file doesn't exist,  load and run the `brief-to-gdd`. Only proceed to Procedure when the skill is completed and the `GDD.md` file exists.
+
 ## Procedure
 
 Read the project brief and existing project state before writing requirements.
@@ -14,7 +21,7 @@ Read the project brief and existing project state before writing requirements.
 - Define observable acceptance criteria, verification method and dependencies per requirement.
 - Keep traceability from requirement -> milestone -> Unity object/script -> test -> evidence.
 - Never declare visual or subjective requirements verified solely by successful compilation.
-Output `harness/requirements.json` using `references/requirements.schema.example.json` as a guide.
+Output `.artifacts/requirements.json` using `references/requirements.schema.example.json` as a guide.
 
 ## Completion contract
 

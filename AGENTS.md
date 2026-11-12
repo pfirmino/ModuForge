@@ -83,6 +83,10 @@ Load relevant `skills/<name>/SKILL.md` on demand. Keep existing Unity CLI plugin
 `.artifacts/SESSION_STATE.md` is continuity memory, not the source of truth
 for task status.
 
+## Mandatory chunked third-party reuse pipeline
+
+Before milestone planning, `unity-planning` MUST run `unity-project-inspector` and create `.artifacts/third-party-catalog/manifest.json` and **10-file JSON chunks** using `scripts/third_party_catalog.py`. The old monolithic `.artifacts/third-party-packages.json` is obsolete. Inventory coverage is verified with `validate`. The `milestone-planner` must run `review-init`, inspect **every** manifest chunk against GDD requirements, persist one decision per file in `reuse-review.json`, and run `review-validate` before writing milestones. The selected paths, dependencies and integration notes MUST be included in `.artifacts/implementation-plan.json` under each milestone's `reuseAssets[]`. `unity-implementation` must read and verify those paths before writing new gameplay code or assembling scenes. No skipping or fabricated completion due to context budget; load only one chunk at a time. No Python orchestrator is enabled: the catalog script is only a deterministic inventory/validation utility.
+
 ## Context Budget
 
 - Prefer structured project context before broad scanning:

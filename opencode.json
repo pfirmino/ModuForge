@@ -1,4 +1,3 @@
-
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3-coder:latest",
@@ -13,8 +12,13 @@
         "qwen3-vl:8b-instruct-q4_K_M": {
           "name": "Qwen3 VL 8B Instruct",
           "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
           }
         },
         "qwen3-coder:latest": {
@@ -30,267 +34,55 @@
     "/home/pfirmino/.config/opencode/docs/**/*.md",
     "/home/pfirmino/.config/opencode/rules/**/*.md"
   ],
-  "permissions": [
-    {
-      "action": "execute",
-      "resource": "*",
-      "effect": "allow"
+  "permission": {
+    "read": {
+      "*": "allow",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "**/*.env": "deny",
+      "**/*.env.*": "deny"
     },
-    {
-      "action": "external_directory",
-      "resource": "*",
-      "effect": "deny"
+    "edit": {
+      "*": "allow",
+      "Library/**": "deny",
+      "Temp/**": "deny",
+      "Obj/**": "deny",
+      "Logs/**": "deny",
+      "UserSettings/**": "deny",
+      "Packages/**": "deny",
+      "ProjectSettings/**": "deny",
+      "Assets/*.meta": "deny",
+      "Assets/**/*.meta": "deny",
+      "*.csproj": "deny",
+      "**/*.csproj": "deny",
+      "*.sln": "deny",
+      "**/*.sln": "deny",
+      "*.slnx": "deny",
+      "**/*.slnx": "deny"
     },
-    {
-      "action": "read",
-      "resource": "*",
-      "effect": "allow"
+    "bash": {
+      "*": "ask",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "git clean*": "deny",
+      "git status*": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "git rev-parse*": "allow",
+      "git show*": "allow",
+      "git branch*": "allow",
+      "find *": "allow",
+      "rg *": "allow",
+      "grep *": "allow",
+      "ls *": "allow",
+      "pwd": "allow",
+      "cat *": "allow",
+      "head *": "allow",
+      "unity pipeline *": "allow",
+      "unity command *": "ask"
     },
-    {
-      "action": "read",
-      "resource": "*.env",
-      "effect": "deny"
-    },
-    {
-      "action": "read",
-      "resource": "*.env.*",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "edit",
-      "resource": "Library/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Temp/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Obj/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Logs/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "UserSettings/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Packages/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "ProjectSettings/**",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Assets/*.meta",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "Assets/**/*.meta",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "*.csproj",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "*.sln",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "*.slnx",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "**/*.csproj",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "**/*.sln",
-      "effect": "deny"
-    },
-    {
-      "action": "edit",
-      "resource": "**/*.slnx",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git status *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git diff *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git rev-parse *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git log *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git branch *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git show *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git log *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "git push *",
-      "effect": "deny"
-    },
-    {
-      "action": "shell",
-      "resource": "head *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cat *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "grep *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "find * -name \"*.cs\" -exec grep *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "ls *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "pwd *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo check *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo build *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo test *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo run *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo fmt *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "cargo clippy *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity command *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "unity pipeline *",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "webfetch",
-      "effect": "allow"
-    },
-    {
-      "action": "shell",
-      "resource": "websearch",
-      "effect": "allow"
-    },
-    {
-      "action": "webfetch",
-      "resource": "*",
-      "effect": "allow"
-    },
-    {
-      "action": "websearch",
-      "resource": "*",
-      "effect": "allow"
-    }
-  ]
+    "external_directory": "deny",
+    "webfetch": "allow",
+    "websearch": "allow"
+  }
 }
-

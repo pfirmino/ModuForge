@@ -1,19 +1,13 @@
 ---
-description: Keep Claude Code context focused by summarizing noisy exploration, using subagents for broad searches, and preserving continuity without pasting long logs.
+description: Keep 65K-token model context bounded while ensuring exhaustive third-party catalog and reuse review coverage.
 ---
 
-# Context Budget Rules
-
-## Main Principle
-The main conversation should keep conclusions, not raw exploration.
-
-## Rules
-- Prefer structured context before broad scanning: local session state, architecture index, system cards, then targeted files.
-- Prefer reading index files, templates, and relevant examples first.
-- Do not scan entire folders unless necessary.
-- Do not read more than a small set of large files before summarizing.
-- For review or QA, identify changed files and affected systems before reading implementation details.
-- Use subagents for broad code search or noisy investigation.
-- Do not paste long logs into the final answer.
-- Summarize long outputs before returning to the main conversation.
-- If the session becomes long, create or update `.artifacts/SESSION_STATE.md`.
+# Context Budget (65K)
+- Deterministically enumerate all package files to disk; **10 file records maximum per JSON chunk**. Do not paste full inventories into model context.
+- Read `manifest.json` for coverage; inspect one chunk at a time. Read full C# contents only for the current chunk, and only relevant non-C# assets. Persist analysis and reuse decisions before loading the next chunk.
+- Every manifest chunk must be reviewed against GDD requirements, including non-code chunks. No sampling or early termination because a candidate was found.
+- Use `.artifacts/third-party-catalog/reuse-review.json` as persistent progress. Resume from pending/stale chunks; never repeat all chunks solely to restore context.
+- Keep requirement IDs and short descriptions in working context; summarize, don't paste full logs or Unity source trees.
+- Use native OpenCode read/grep/glob and approved Bash/Python. JavaScript evaluators may not provide Node.js `require` or filesystem access.
+- Do not scan Unity-generated Library/Temp/Obj. Do not skip explicitly listed package directories because their names contain `Packages`.
+- The user manually selects agents; no automated agent orchestration or phase advancement.

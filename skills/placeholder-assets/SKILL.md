@@ -14,7 +14,7 @@ Use Unity primitives, simple materials, generated geometry and labels to build p
 - Prefer reusable placeholder prefabs and consistent temporary material palettes.
 - Do not synthesize or replace final user art unless explicitly requested.
 - Verify camera readability and collision behavior at actual gameplay scale.
-- Produce `harness/asset_manifest.json` entries for pending replacements.
+- Produce `.artifacts/asset_manifest.json` entries for pending replacements.
 
 ## Completion contract
 

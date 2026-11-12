@@ -24,7 +24,7 @@ User-supplied staged assets, asset manifest, milestone visual targets, gameplay 
 Never invent final assets. Use VisualRoot replacement contracts; preserve .meta/GUIDs. If an asset needs collider or movement changes, report to Implementation instead of silently modifying gameplay. QA remains independent.
 
 ## Deliverables
-Integrated assets/prefabs, updated asset manifest, harness/handoffs/art-pipeline.md, compatibility warnings.
+Integrated .artifacts/prefabs, updated asset manifest, .artifacts/handoffs/art-pipeline.md, compatibility warnings.
 
 ## Completion and handoff
 Assets are imported, linked and visually inspected; replacement has not broken required scene references or gameplay tests. Missing final art remains explicitly pending.
