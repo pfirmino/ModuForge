@@ -87,8 +87,8 @@
       "unity command *": "ask"
     },
     "external_directory": {
-      "~/.config/opencode/**": "allow",
-      "*": "deny"
+      "*": "deny",
+      "~/.config/opencode/**": "allow"
     },
     "webfetch": "allow",
     "websearch": "allow"
