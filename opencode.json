@@ -62,7 +62,8 @@
       "*.sln": "deny",
       "**/*.sln": "deny",
       "*.slnx": "deny",
-      "**/*.slnx": "deny"
+      "**/*.slnx": "deny",
+      "~/.config/opencode/**": "allow"
     },
     "bash": {
       "*": "ask",
@@ -85,7 +86,10 @@
       "unity pipeline *": "allow",
       "unity command *": "ask"
     },
-    "external_directory": "deny",
+    "external_directory": {
+      "~/.config/opencode/**": "allow",
+      "*": "deny"
+    },
     "webfetch": "allow",
     "websearch": "allow"
   },
