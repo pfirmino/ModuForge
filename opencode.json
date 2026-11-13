@@ -1,3 +1,4 @@
+
 {
   "$schema": "https://opencode.ai/config.json",
   "model": "ollama/qwen3-coder:latest",
@@ -12,13 +13,8 @@
         "qwen3-vl:8b-instruct-q4_K_M": {
           "name": "Qwen3 VL 8B Instruct",
           "modalities": {
-            "input": [
-              "text",
-              "image"
-            ],
-            "output": [
-              "text"
-            ]
+            "input": ["text", "image"],
+            "output": ["text"]
           }
         },
         "qwen3-coder:latest": {
@@ -39,59 +35,17 @@
     "/home/pfirmino/.config/opencode/rules/**/*.md"
   ],
   "permission": {
-    "read": {
-      "*": "allow",
-      "*.env": "deny",
-      "*.env.*": "deny",
-      "**/*.env": "deny",
-      "**/*.env.*": "deny"
-    },
-    "edit": {
-      "*": "allow",
-      "Library/**": "deny",
-      "Temp/**": "deny",
-      "Obj/**": "deny",
-      "Logs/**": "deny",
-      "UserSettings/**": "deny",
-      "Packages/**": "deny",
-      "ProjectSettings/**": "deny",
-      "Assets/*.meta": "deny",
-      "Assets/**/*.meta": "deny",
-      "*.csproj": "deny",
-      "**/*.csproj": "deny",
-      "*.sln": "deny",
-      "**/*.sln": "deny",
-      "*.slnx": "deny",
-      "**/*.slnx": "deny",
-      "~/.config/opencode/**": "allow"
-    },
+    "*": "allow",
     "bash": {
-      "*": "ask",
-      "git push*": "deny",
-      "git reset --hard*": "deny",
-      "git clean*": "deny",
-      "git status*": "allow",
-      "git diff*": "allow",
-      "git log*": "allow",
-      "git rev-parse*": "allow",
-      "git show*": "allow",
-      "git branch*": "allow",
-      "find *": "allow",
-      "rg *": "allow",
-      "grep *": "allow",
-      "ls *": "allow",
-      "pwd": "allow",
-      "cat *": "allow",
-      "head *": "allow",
-      "unity pipeline *": "allow",
-      "unity command *": "ask"
+      "*": "allow",
+      "sudo": "deny",
+      "sudo *": "deny"
     },
     "external_directory": {
       "*": "deny",
-      "~/.config/opencode/**": "allow"
-    },
-    "webfetch": "allow",
-    "websearch": "allow"
+      "/home/pfirmino/.config/opencode": "allow",
+      "/home/pfirmino/.config/opencode/**": "allow"
+    }
   },
   "compaction": {
     "auto": true,
@@ -105,3 +59,4 @@
     }
   }
 }
+

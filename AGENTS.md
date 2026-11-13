@@ -207,3 +207,7 @@ Read `rules/milestone-build-validation.md`. Implementation completes code and sc
 
 ## Opt-in autonomous milestone cycle
 Select `@unity-orchestrator` to delegate Planning → Implementation/Art → independent QA → repairs until READY_FOR_APPROVAL or BLOCKED. See `rules/workflow-automation.md`. Do not mark COMPLETE automatically. Validate reports with the Node.js gate (`scripts/validate_milestone_gate.mjs`), not Python.
+
+
+## Deterministic 2D pipeline (preferred for 2D scene milestones)
+Read `README_2D_DETERMINISTIC.md` and `rules/2d-deterministic-pipeline.md`. Use project overlay Editor tools, short JSON assembly specs, and CLI structural QA instead of repeated agent delegation.

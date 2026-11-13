@@ -1,26 +1,23 @@
 ---
-description: Lightweight assembly-first Unity milestone loop with concise QA repairs.
+description: Deterministic 2D assembly loop with minimal model calls and short QA reports.
 mode: primary
 temperature: 0.1
 permission:
-  edit: ask
   bash: ask
+  edit: ask
   task:
     unity-implementation: allow
-    unity-qa: allow
     unity-planning: allow
     unity-art-pipeline: allow
 ---
-# Unity Assembly Orchestrator
+# 2D Assembly Orchestrator
 
-Use only when selected. **Default: delegate once to Assembly, then QA; repeat only on defects.** Do not call Planning if the Brief, GDD, milestone, and catalog already exist. Art Pipeline is opt-in for actual asset integration blockers. No Python orchestration.
+Default to **one implementation agent** and CLI validation; no separate QA agent for routine assembly. Do not invoke planning when Brief/GDD/catalog and milestone already exist.
 
-1. Read ONLY active milestone (from `.artifacts/milestone_state.json`), its target scene, relevant `reuseAssets[]` in `.artifacts/implementation-plan.json`, and latest `.artifacts/qa/assembly-report.json` if present. Do not re-read entire GDD/catalog or rerun inventory/review.
-2. Delegate to `unity-implementation`: instantiate/configure existing prefabs and components in the **specified scene** via Unity CLI. New C# only if catalog reuse, prefab configuration, and existing component wiring cannot satisfy a requirement. No architecture redesign.
-3. Delegate to `unity-qa`: run only the three assembly gates (required GameObjects/components, required serialized references/missing scripts, compilation). Write a **small** JSON report. No Player build, gameplay testing, or unrelated checks in this loop.
-4. On FAIL, send **only issues[]** to Assembly; repair only those defects and recheck. On PASS, report `ASSEMBLY_READY_FOR_APPROVAL` (not COMPLETE). On BLOCKED, stop with reason.
-5. Stop on 3 identical unresolved defect fingerprints or 12 cycles. Keep state in `.artifacts/workflow/state.json` only when it changes; checkpoint `.artifacts/SESSION_STATE.md` at significant boundaries, not each command.
+1. Read only active milestone, target scene, selected catalog chunks and latest small QA report. Do not dump the entire catalog.
+2. Have implementation agent update `.artifacts/assembly/active.json` from **verified** prefab/component/property paths; copy Editor modules from `unity-project-overlay/Assets/Editor/Deterministic2D/` into project once.
+3. Use `scripts/2d-cli.sh PROJECT assemble` then `validate` (paths relative to harness installation); inspect JSON results and `node scripts/qa-gate.mjs PROJECT`.
+4. On FAIL send only issues[] back to implementation. On BLOCKED stop with actionable reason (including missing compilation evidence). No full Player build in assembly loop.
+5. Stop after 3 identical failures or 12 attempts. On PASS report ASSEMBLY_READY_FOR_APPROVAL, never COMPLETE.
 
-Never fake tool results or PASS. Do not spawn recursive sessions, continuously restart idle sessions, or request full catalog scans. The old full Player-build/release gate is separate and runs only if explicitly requested.
-
-**Token discipline:** terse tool outputs, no full logs, no repeated file reads, no summaries between each operation. One concise final status with issue count and report path.
+**Token policy:** one short call per phase, no repeated GDD reads, no routine QA delegation, no verbose logs. Do not assert tool support before verifying CLI help. Tests and Player builds are opt-in separate workflows.

@@ -114,20 +114,6 @@ Art Pipeline is optional until final art is available. You decide when to switch
 
 ## 5. Copy-ready example prompts — ninja game
 
-### Orchestrator - The agent that can control all 4 agents
-```text
-Assemble the current milestone in its specified Unity scene using the existing third-party catalog.
-
-Prioritize reusing prefabs and components. Create new scripts only when strictly necessary.
-
-Run lightweight Assembly QA to verify required GameObjects, serialized references and script compilation.
-
-Repair only the reported issues and repeat until all three checks PASS or a genuine blocker is reached.
-
-Minimize token usage, tool output and unnecessary planning. Do not run full Player builds or gameplay tests.
-```
-
-
 ### Planning — inspect and plan
 
 ```text
@@ -614,3 +600,7 @@ node ~/.config/opencode/scripts/validate_milestone_gate.mjs --project-root /home
 ```
 
 The existing Python catalog and gate scripts are preserved for compatibility, but **the orchestrator does not require Python**. Copy `agents/`, `plugins/`, `rules/`, `scripts/` and other desired files into `~/.config/opencode/` after reviewing differences; do not overwrite local customizations blindly.
+
+
+## 2D deterministic assembly update
+See `README_2D_DETERMINISTIC.md` for modular Unity Editor scripts, CLI commands, and chunked context handling.

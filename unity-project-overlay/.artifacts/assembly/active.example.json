@@ -1,0 +1,20 @@
+{
+  "scene": "Assets/Scenes/Level1.unity",
+  "objects": [
+    {
+      "id": "player",
+      "path": "Player",
+      "prefab": "Assets/Prefabs/Player.prefab",
+      "components": [
+        "UnityEngine.Rigidbody2D"
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "required": true
+    }
+  ],
+  "references": []
+}
