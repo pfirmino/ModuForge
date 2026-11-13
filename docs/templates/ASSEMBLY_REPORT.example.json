@@ -1,0 +1,24 @@
+{
+  "milestone": "M1",
+  "scene": "Assets/Scenes/Level1.unity",
+  "status": "FAIL",
+  "checks": {
+    "gameobjects": "PASS",
+    "references": "FAIL",
+    "compilation": "PASS"
+  },
+  "issues": [
+    {
+      "check": "references",
+      "object": "Player",
+      "component": "PlayerController",
+      "field": "groundCheck",
+      "problem": "Required reference is null",
+      "repair": "Assign GroundCheck Transform"
+    }
+  ],
+  "evidence": {
+    "editor": "connected and idle",
+    "compilerErrors": 0
+  }
+}

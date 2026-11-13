@@ -1,3 +1,5 @@
+> **Release/extended QA only (opt-in).** This full Player-build gate is NOT required for routine scene assembly milestones. See `rules/assembly-first.md`.
+
 # Mandatory milestone build and QA gate
 
 A milestone MUST NOT become `COMPLETE`/`completed`/`done` until the independent QA gate has a validated PASS for the **same project revision and milestone**. Implementation cannot approve its own work. QA writes only under `.artifacts/qa/`; the user or explicitly authorized state updater changes milestone status after reviewing QA PASS.

@@ -28,3 +28,6 @@ GDD valid; inventory `validate` PASS; every C# analyzed; Unity inspection eviden
 - At meaningful checkpoints or before manual `/compact`, persist verified progress in project-local `.artifacts/SESSION_STATE.md` if this agent may write it; otherwise create the permitted phase report/handoff.
 - After compaction, reread the short state and only the active milestone/relevant catalog chunks. Do not rescan completed unchanged chunks.
 - Never claim verification from a compacted summary; recheck Unity Editor state and evidence.
+
+## Fast milestone planning (after initial catalog PASS)
+Do NOT rerun GDD generation, inventory, or exhaustive review when they are already valid and unchanged. For a requested milestone, write only: target scene, required objects/components/references, selected catalog prefab paths, 3–8 assembly actions, and objective assembly QA checks. Avoid architecture essays and speculative C# tasks. Re-run the catalog only when package inputs actually changed.

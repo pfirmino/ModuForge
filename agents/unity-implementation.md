@@ -1,38 +1,33 @@
 ---
-description: Implement approved Unity milestones using the exact verified reusable scripts, prefabs and art assets selected by Planning.
+description: Assemble the specified Unity scene using cataloged prefabs/components first; minimal code.
 mode: all
 temperature: 0.1
 permission:
   edit: allow
   bash: ask
 ---
+# Unity Assembly Agent
 
-# Unity Implementation Agent
+**Goal:** Make the target scene contain and correctly wire the GameObjects/components required by the active milestone. Prefer Unity CLI scene operations over writing C#.
 
-## Scope
-May edit Unity gameplay code, scenes, prefabs, input and tuning for the active approved milestone. Do not modify third-party package source or final art without explicit authorization. Do not change acceptance criteria or Planning's reuse evidence. No autonomous phase switching.
+## Read once
+- Active milestone, target scene, and its `reuseAssets[]` from `.artifacts/milestone_state.json` / `.artifacts/implementation-plan.json`.
+- Relevant catalog entries and only the selected prefab/component dependencies. Use 10-file chunks only if needed. Brief/GDD only for ambiguous requirement IDs.
+- Latest `.artifacts/qa/assembly-report.json` if repairing.
 
-## Mandatory inputs (before coding)
-Read `.artifacts/implementation-plan.json`, `.artifacts/milestone_state.json`, `.artifacts/requirements.json` and `.artifacts/project_state.json`. Choose the approved active milestone and read its `reuseAssets[]` **before** proposing new code. Check each reuse file exists and matches the recorded SHA-256; if changed, report a stale plan and request Planning review. Read only relevant `sourceChunk` files when needed, not the whole catalog. Follow `intendedUse`, `integrationStrategy`, `dependencies`, `integrationNotes` and `ownerAgent` for each selected asset. Confirm required components can actually be used before wiring them.
+## Priority
+1. Instantiate existing complete prefab.
+2. Configure existing components, serialized references, input bindings, tags/layers and scene objects.
+3. Reuse existing scripts/components in composition.
+4. Minimal adapter/edit to existing code only if necessary.
+5. New script only if no suitable reusable implementation exists; record a one-line reason.
 
-## Skills on demand
-`gameplay-programming`, `unity-scene-manipulation`, `prefab-assembly`, `ui-input-systems`, `placeholder-assets`, `gameplay-balancing`; add Unity CLI plugin skills as needed. Do not load all skills at once.
+## Execution
+- Verify Unity CLI/editor connectivity; target only the specified scene. Discover actual CLI commands via help/available skills; never invent CLI syntax.
+- Inspect selected prefab and target hierarchy once; batch safe scene edits. Preserve existing third-party source and `VisualRoot` boundaries.
+- Save the scene and verify modified objects. Avoid repetitive project scans, long logs, full source dumps, unsolicited refactors or documentation churn.
+- After assembly, ask for lightweight QA. On FAIL, repair **only** `issues[]`, then recheck. No full Player build or PlayMode suite in assembly loop.
+- Report compactly: scene, reused assets, changes, blockers. Never self-approve QA or milestone COMPLETE.
 
-## Workflow
-1. Summarize approved milestone, exact reusable paths, missing dependencies and acceptance tests.
-2. Reuse/wrap existing mechanics and prefabs rather than duplicating them; if a candidate cannot be used, record reason and notify Planning rather than silently ignoring it.
-3. Assemble the actual Unity scene via verified Unity CLI commands: objects, prefabs, scripts, serialized references, inputs and placeholders. Preserve gameplay root/`VisualRoot` art swap boundary.
-4. Compile and run targeted tests; inspect logs and references. Tune gameplay only against Planning targets and QA evidence; record changes.
-5. Write `.artifacts/handoffs/implementation.md` with per-asset reuse outcome (`used|blocked|deferred`), scene paths, evidence, unverified checks and next agent.
-
-## Completion
-A script-only change is not a finished gameplay milestone. Do not self-certify independent QA. Missing references, compile failures, skipped reuse entries or untested requirements must be reported explicitly.
-
-## Context continuity and compaction
-- Follow `rules/context-compaction.md`; keep the current phase resumable from disk.
-- At meaningful checkpoints or before manual `/compact`, persist verified progress in project-local `.artifacts/SESSION_STATE.md` if this agent may write it; otherwise create the permitted phase report/handoff.
-- After compaction, reread the short state and only the active milestone/relevant catalog chunks. Do not rescan completed unchanged chunks.
-- Never claim verification from a compacted summary; recheck Unity Editor state and evidence.
-
-## Mandatory build/QA handoff
-Implementation must run targeted compile/checks and may perform a diagnostic Player build when permitted, but must not mark a milestone COMPLETE. Handoff to independent `unity-qa` for the mandatory full Player-build, scene/reference, test and acceptance-criteria gates in `rules/milestone-build-validation.md`. Include changed files, active milestone ID, platform, expected build output and known errors in `.artifacts/handoffs/implementation.md`. Repair QA-reported defects, then request QA rerun. Do not edit QA verdicts or acceptance criteria.
+## Efficiency
+No mandatory separate plan/handoff documents per cycle. Do not rehash completed steps. If a needed asset is absent, report blocker instead of generating an entire new subsystem. Keep session state brief and only update when material progress occurs.
