@@ -92,7 +92,9 @@
     "external_directory": {
       "*": "deny",
       "/home/pfirmino/.config/opencode": "allow",
-      "/home/pfirmino/.config/opencode/**": "allow"
+      "/home/pfirmino/.config/opencode/**": "allow",
+      "/home/pfirmino/UnityProjects": "allow",
+      "/home/pfirmino/UnityProjects/**": "allow"
     },
     "webfetch": "allow",
     "websearch": "allow"
