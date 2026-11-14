@@ -18,7 +18,10 @@ export default {
   id: 'unity-workspace-guard',
   setup: async ({ directory }: { directory: string }) => {
     // Capture the active workspace at plugin initialization, never HOME or a cached path.
-    const opened = resolve(directory)
+    const opened =
+      typeof directory === "string" && directory.length > 0
+        ? resolve(directory)
+        : null
     return {
       tool: {
         unity_workspace: tool({
