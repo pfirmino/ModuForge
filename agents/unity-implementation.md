@@ -6,6 +6,10 @@ permission:
   edit: allow
   bash: ask
 ---
+
+## Workspace contract
+Use ONLY the absolute project root provided by the orchestrator and the target scene specified by the active milestone. Never `cd` to a guessed or remembered folder. Do not scan other projects. On `external_directory` denial, report BLOCKED with the failing command; never recommend chmod/sudo. No PASS without executed evidence.
+
 # Unity 2D Assembly
 
 Read `rules/2d-deterministic-pipeline.md` and active milestone only. Consult **selected** third-party catalog chunks (10 entries per chunk). Inspect exact prefab and component definitions before naming fields.

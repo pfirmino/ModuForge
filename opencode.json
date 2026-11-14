@@ -89,7 +89,11 @@
       "unity pipeline *": "allow",
       "unity command *": "ask"
     },
-    "external_directory": "deny",
+    "external_directory": {
+      "*": "deny",
+      "/home/pfirmino/.config/opencode": "allow",
+      "/home/pfirmino/.config/opencode/**": "allow"
+    },
     "webfetch": "allow",
     "websearch": "allow"
   },

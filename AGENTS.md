@@ -1,3 +1,5 @@
+> **MANDATORY WORKSPACE RULE:** Before any Unity task or agent delegation call `unity_workspace`. Use only the returned current OpenCode workspace. Never `cd` to guessed paths or infer the project from old conversations. If BLOCKED, stop. `external_directory` denial is not a Unix chmod problem. See `rules/workspace-isolation.md`.
+
 # Default for cataloged Unity milestones (2026-11 assembly-first override)
 
 Use `rules/assembly-first.md`. Existing Brief→GDD and catalog stages remain unchanged. For milestone execution, prioritize assembling the specified scene with cataloged prefabs/components; no new scripts unless necessary. Run lightweight 3-gate Assembly QA, repair only issues, and repeat. **Full Player build, gameplay tests and old 6-gate validation are separate opt-in release checks, NOT mandatory assembly QA.** Keep tool output and context minimal. This section supersedes older conflicting milestone execution/mandatory build wording below; older content is retained for reference.

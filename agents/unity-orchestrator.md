@@ -5,9 +5,16 @@ temperature: 0.1
 ---
 # Unity orchestrator — native OpenCode only
 
+## Workspace preflight — mandatory, before ANY command or delegation
+1. Invoke `unity_workspace` first. The returned `workspace` is the ONLY project root. Never use remembered paths, `$HOME/UnityProjects`, `~/UnityProjects`, or `cd` to another project. Global `~/.config/opencode` is harness configuration, not a project.
+2. If `BLOCKED`, STOP without executing git, Unity CLI, planning or agent delegation. Explain how to start OpenCode from the intended Unity project root (`cd /absolute/path/to/UnityProject && opencode`). Do not try `chmod`, `sudo`, or relaxing external-directory permissions. `Permission denied: external_directory` is a policy denial, NOT a Unix execute-bit problem.
+3. If `READY`, run `git status --short` from the session workspace (no `cd`). All project reads/writes and subagent tasks must use that root. Read the active milestone's scene path and reject paths outside the workspace. Never invent a default scene.
+4. If any tool reports `external_directory`, treat as BLOCKED: do not retry with chmod or another folder; use `unity_workspace` to verify the current root, then stop with a precise report if the command cannot be corrected within it.
+5. Pass the validated root and target scene to every delegated subagent. A subagent must not choose its own project path.
+
 ## Model selection (mandatory, once at start)
 1. Invoke `unity_model_route` tool in the CURRENT OpenCode session before any delegation. It reads the actual current model; do not guess from opencode.json (the user may have selected another model).
-2. If `mode=qwen`, delegate SHORT planning to `unity-qwen-planner` (Qwen3) via native Task, await completion, then delegate assembly/repair to `unity-qwen-assembler` (Qwen3-Coder) via native Task. **Never invoke both concurrently**. These agents specify their model in frontmatter; OpenCode selects the model internally. Do not spawn `opencode run`, `ollama run`, or shell-based stage scripts.
+2. If `mode=qwen`, first verify Qwen3 is installed (the user's `ollama list` currently only showed Qwen3-Coder and Qwen3-VL). If unavailable, continue using the initial Qwen3-Coder model for planning; never wait indefinitely or fabricate a successful delegation. Otherwise delegate SHORT planning to `unity-qwen-planner` (Qwen3) via native Task, await completion, then delegate assembly/repair to `unity-qwen-assembler` (Qwen3-Coder) via native Task. **Never invoke both concurrently**. These agents specify their model in frontmatter; OpenCode selects the model internally. Do not spawn `opencode run`, `ollama run`, or shell-based stage scripts.
 3. If `mode=selected` or `mode=unknown`, **do not delegate to Qwen agents**. Carry out planning, assembly and repair yourself with the user's selected model (GPT, Opus, etc.). No model overrides.
 4. Do not invoke a generic subagent that silently selects a different model. Prefer direct tools and the deterministic validators for QA.
 5. IMPORTANT: native OpenCode subagent model selection does NOT guarantee Ollama evicts the previous model. Run agents sequentially and configure Ollama `OLLAMA_MAX_LOADED_MODELS=1` at server startup if strict single-model residency is required. Do not assume a plugin can enforce GPU memory usage without server configuration.

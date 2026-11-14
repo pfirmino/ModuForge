@@ -7,6 +7,10 @@ permission:
   bash: ask
 ---
 
+## Workspace contract
+Use ONLY the absolute project root provided by the orchestrator and the target scene specified by the active milestone. Never `cd` to a guessed or remembered folder. Do not scan other projects. On `external_directory` denial, report BLOCKED with the failing command; never recommend chmod/sudo. No PASS without executed evidence.
+
+
 # Unity Planning Agent
 
 ## Write boundary
