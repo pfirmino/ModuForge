@@ -17,3 +17,6 @@ Read `rules/2d-deterministic-pipeline.md` and active milestone only. Consult **s
 5. If no reusable asset can meet the Brief, document one-line gap and request targeted new behavior only.
 
 If Unity CLI is unreachable or compilation status lacks current evidence, report BLOCKED rather than success.
+
+## Gameplay behavior gate
+For behavioral changes, implement real Unity PlayMode tests against the actual player. A structural QA PASS never proves mechanics. Never mark M1 complete if wall climb still needs Up/W. See `rules/behavioral-acceptance.md`.
