@@ -11,7 +11,7 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | --- | --- |
 | OpenCode installation smoke test | Verified that OpenCode can load the pinned Unity skill, discover existing assets, and query the live TubbyNinja Editor. |
 | M0 Research and scope | The research question and experimental protocol are documented. Broader prior-art review and user interviews are pending. |
-| M1 Feasibility and budgets | Early testing is underway. Qwen3 and Qwen3-Coder passed a scoped read-only workflow. Model-led scene editing remains unverified. Reliable cold starts, Qwen3-VL, and budget enforcement still need validation. |
+| M1 Feasibility and budgets | Early testing is underway. Qwen3 and Qwen3-Coder passed a scoped read-only workflow. Qwen3 completed one model-led prefab placement through typed Unity Editor tools. Reliable cold starts, Qwen3-VL, and budget enforcement still need validation. |
 | M2–M8 | Module contracts, a repeatable assembly pipeline, gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
 
 The current implementation consists of the OpenCode configuration, a discovery agent, and local Unity CLI tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
@@ -29,7 +29,7 @@ Start with the [principles](documentation/PRINCIPLES.md), [architecture](documen
 | [Context](documentation/CONTEXT_POLICY.md) | Context and token controls |
 | [Execution](documentation/EXECUTION_POLICY.md) | Modes, budgets, stop rules |
 | [Validation](documentation/VALIDATION_SPEC.md) | Evidence and acceptance |
-| [Benchmarks](documentation/BENCHMARKS.md) | Experimental protocol and run record template |
+| [Benchmarks](documentation/BENCHMARKS.md) | Experimental protocol and initial tooling comparison |
 
 ## Proposed repository layout
 ```text
@@ -80,3 +80,9 @@ The [MIT License](LICENSE) covers ModuForge's own code and documentation.
 Unity, the separately installed Unity Agent Plugin, model weights, and other
 third-party dependencies retain their respective licenses. The Unity Agent
 Plugin uses the [Unity Companion License](https://github.com/Unity-Technologies/unity-agent-plugin/blob/fa46de8591a2e9be4be75de54fb1fe7ca0e8f802/LICENSE.md).
+
+For scene assembly, start OpenCode from the Unity project root and select
+`unity-assembly`. It uses the connected Unity Editor's typed MCP tools for
+scene inspection, prefab instantiation, transform updates, and scene saves.
+The agent has filesystem glob access for asset discovery. Its permissions
+exclude shell commands, file edits, package changes, and script execution.

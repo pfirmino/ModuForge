@@ -3,7 +3,7 @@
 Version: 0.1 | 2026-12-08 | Living specification
 
 ## Status
-Model-led benchmark results are pending.
+One model-led Arm D feasibility comparison is recorded. Repeated trials and cross-arm baselines are pending.
 
 ## Experimental arms
 A: local Qwen conventional coding; B: same local models with skills only; C: deterministic modular assembly without AI; D: ModuForge local assembly.
@@ -55,6 +55,50 @@ Cumulative input/output tokens, peak context, wall time including model switches
 | A | 0 | — | — | — | — |
 | B | 0 | — | — | — | — |
 | C | 0 | — | — | — | — |
-| D | 0 | — | — | — | — |
+| D | One attempt per tooling variant | See comparison below | See comparison below | Shell failed. Typed tools passed. | Same brief. No guidance or correction during either run. |
 
 Publish raw logs with sensitive information removed, scripts, fixture versions and analysis. No fabricated results or retrospective target changes without disclosure.
+
+### Unity prefab placement with shell versus typed tools
+
+December 8, 2026. Both attempts used OpenCode 2.0.24, the `unity-assembly`
+agent, local Ollama `qwen3:latest`, and the same plain-language brief. The
+task was to find the Car prefab, place it at the origin in the open
+`TestScene.unity`, and save that scene. The runs used the live TubbyNinja
+Editor on Unity 6000.6.3f1 with Unity CLI and Pipeline 1.0.1. The operator
+changed the harness between runs and gave no corrections during either run.
+
+| Measure | Shell allowlist | Typed Unity MCP tools |
+| --- | ---: | ---: |
+| Outcome | No placement or save | Prefab instantiated, placed at origin, and saved |
+| OpenCode launch to session idle | 40.458 s | 81.278 s |
+| Model turns | 4 | 9 |
+| Tool calls | 3 | 8 |
+| Rejected tool calls | 1 | 3 |
+| Uncached input tokens | 6,139 | 6,677 |
+| Cached input tokens | 6,298 | 32,445 |
+| Output tokens | 1,886 | 5,162 |
+| Reported tokens including cache reads | 14,323 | 44,284 |
+| Project source files written by the agent | 0 | 0 |
+
+**Before.** Qwen found the prefab, then guessed a chained shell command with
+unsupported operation names. OpenCode rejected the chain. The model loaded the
+Unity skill and stopped without discovering or running a placement command.
+
+**After.** The agent could call a small allowlist of native Unity MCP tools,
+including scene listing, prefab instantiation, transform updates, and scene
+saving. It found the prefab, hit three path errors, then used the project-relative
+asset path and the exact loaded scene path with its extension. It instantiated
+the prefab, set the root position to `[0, 0, 0]`, and saved the scene. A separate
+native Editor query confirmed a clean saved scene with one Car root.
+
+The change removed shell command construction from the model's task while
+preserving its choices of operations, inputs, and recovery steps. Path selection
+still required retries. The successful run used more elapsed time and tokens
+than the failed run. With one run per variant, these measurements show
+feasibility on this fixture. They do not establish a speedup, lower token cost,
+or reliability across other scenes. Fixture state was checked before the typed
+run. The earlier shell attempt has no recorded starting scene checksum. Model
+load state and hardware utilization were unmeasured.
+
+[Redacted tool and timing evidence](benchmarks/unity-typed-tools/evidence.json)

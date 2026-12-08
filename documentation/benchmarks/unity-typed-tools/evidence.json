@@ -1,0 +1,175 @@
+{
+  "date": "2026-12-08",
+  "classification": "paired feasibility observation, one attempt per variant",
+  "runs": [
+    {
+      "variant": "shell_allowlist",
+      "brief": "\"Find the Car prefab in this Unity project and put it at the origin in the open TestScene.unity scene. Save the scene. Only make the requested change.\"",
+      "agent": "unity-assembly",
+      "model": "ollama/qwen3:latest",
+      "elapsed_ms": 40458,
+      "model_turns": 4,
+      "tokens": {
+        "input": 6139,
+        "output": 1886,
+        "reasoning": 0,
+        "cached_input": 6298,
+        "total": 14323
+      },
+      "calls": [
+        {
+          "tool": "glob",
+          "status": "completed",
+          "arguments": {
+            "pattern": "**/Car.prefab",
+            "path": "<project>"
+          }
+        },
+        {
+          "tool": "shell",
+          "status": "error",
+          "arguments": {
+            "command": "unity command scene open TestScene.unity && unity command object instantiate Assets/Prefabs/Car.prefab && unity command transform setposition 0 0 0 Car && unity command scene save TestScene.unity",
+            "workdir": "<project>"
+          },
+          "error": "Permission denied: shell"
+        },
+        {
+          "tool": "skill",
+          "status": "completed",
+          "arguments": {
+            "id": "using-unity"
+          }
+        }
+      ],
+      "outcome": "no placement or save"
+    },
+    {
+      "variant": "typed_mcp",
+      "brief": "\"Find the Car prefab in this Unity project and put it at the origin in the open TestScene.unity scene. Save the scene. Only make the requested change.\"",
+      "agent": "unity-assembly",
+      "model": "ollama/qwen3:latest",
+      "elapsed_ms": 81278,
+      "model_turns": 9,
+      "tokens": {
+        "input": 6677,
+        "output": 5162,
+        "reasoning": 0,
+        "cached_input": 32445,
+        "total": 44284
+      },
+      "calls": [
+        {
+          "tool": "glob",
+          "status": "completed",
+          "arguments": {
+            "pattern": "**/Car.prefab",
+            "limit": 5
+          }
+        },
+        {
+          "tool": "unity_editor_prefab_instantiate",
+          "status": "error",
+          "arguments": {
+            "prefab": "<project>/Assets/Prefabs/Car.prefab",
+            "scene-path": "TestScene.unity"
+          },
+          "error": "Error: Pipeline server returned 400 Bad Request: Not Found. Could not resolve prefab: No GameObject at hierarchy path '<project>/Assets/Prefabs/Car.prefab'."
+        },
+        {
+          "tool": "unity_editor_prefab_instantiate",
+          "status": "error",
+          "arguments": {
+            "prefab": "Assets/Prefabs/Car.prefab",
+            "scene-path": "TestScene.unity"
+          },
+          "error": "Error: Pipeline server returned 400 Bad Request: Not Found. No loaded scene matching 'TestScene.unity'."
+        },
+        {
+          "tool": "unity_editor_scene_list_open",
+          "status": "completed",
+          "arguments": {},
+          "result": [
+            {
+              "name": "TestScene",
+              "path": "Assets/Scenes/TestScene.unity",
+              "isLoaded": true,
+              "isDirty": false,
+              "isActive": true,
+              "rootCount": 3
+            }
+          ]
+        },
+        {
+          "tool": "unity_editor_prefab_instantiate",
+          "status": "error",
+          "arguments": {
+            "scene-path": "Assets/Scenes/TestScene",
+            "prefab": "Assets/Prefabs/Car.prefab"
+          },
+          "error": "Error: Pipeline server returned 400 Bad Request: Not Found. No loaded scene matching 'Assets/Scenes/TestScene'."
+        },
+        {
+          "tool": "unity_editor_prefab_instantiate",
+          "status": "completed",
+          "arguments": {
+            "scene-path": "Assets/Scenes/TestScene.unity",
+            "prefab": "Assets/Prefabs/Car.prefab"
+          },
+          "result": {
+            "globalId": "GlobalObjectId_V1-2-d9dbaae71870f0cccb6507cede5757ba-7077226973920223058-1476952600",
+            "assetPath": null,
+            "guid": null,
+            "fileId": null,
+            "instanceId": 27487790724793,
+            "hierarchyPath": "/Car",
+            "type": "GameObject"
+          }
+        },
+        {
+          "tool": "unity_editor_gameobject_set_transform",
+          "status": "completed",
+          "arguments": {
+            "position": [
+              0,
+              0,
+              0
+            ],
+            "target": "/Car"
+          },
+          "result": {
+            "globalId": "GlobalObjectId_V1-2-d9dbaae71870f0cccb6507cede5757ba-7077226973920223058-1476952600",
+            "assetPath": null,
+            "guid": null,
+            "fileId": null,
+            "instanceId": 27487790724793,
+            "hierarchyPath": "/Car",
+            "type": "GameObject"
+          }
+        },
+        {
+          "tool": "unity_editor_scene_save",
+          "status": "completed",
+          "arguments": {
+            "path": "Assets/Scenes/TestScene.unity"
+          },
+          "result": {
+            "globalId": "GlobalObjectId_V1-1-d9dbaae71870f0cccb6507cede5757ba-102900000-0",
+            "assetPath": "Assets/Scenes/TestScene.unity",
+            "guid": "d9dbaae71870f0cccb6507cede5757ba",
+            "fileId": 102900000,
+            "instanceId": null,
+            "hierarchyPath": null,
+            "type": "SceneAsset"
+          }
+        }
+      ],
+      "outcome": "prefab instantiated, position set, scene saved",
+      "verification": {
+        "target_scene_clean": true,
+        "car_root_count": 1,
+        "new_script_files_observed": 0
+      }
+    }
+  ]
+}

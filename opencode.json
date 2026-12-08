@@ -35,5 +35,22 @@
   ],
   "enabled_providers": [
     "ollama"
-  ]
+  ],
+  "mcp": {
+    "servers": {
+      "unity_editor": {
+        "type": "local",
+        "command": [
+          "unity",
+          "mcp",
+          "--project-path",
+          ".",
+          "--tools",
+          "scene_list_open,scene_get_hierarchy,gameobject_find,prefab_instantiate,gameobject_set_transform,scene_save"
+        ],
+        "protocol": "legacy",
+        "codemode": false
+      }
+    }
+  }
 }

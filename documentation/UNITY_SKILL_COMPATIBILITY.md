@@ -72,3 +72,15 @@ available VRAM. OpenCode's loopback endpoint uses the OpenAI-compatible API.
 Ollama documents changing its context through a separate model definition with
 `PARAMETER num_ctx`. Once the runtime responds, rerun the same OpenCode trace
 check to verify tool calls. [Ollama context configuration](https://docs.ollama.com/api/openai-compatibility#setting-the-local-context-size)
+
+## Typed Unity Editor operations
+
+The `unity-assembly` agent receives the native tool schemas from the filtered
+Unity MCP server. The harness provides reusable operations. The model finds
+assets and selects the tools and their arguments. Direct shell execution and
+source-writing tools are outside this agent's permission set.
+
+In TubbyNinja, the typed tools let Qwen recover from invalid asset and scene
+paths and complete a prefab placement and save. The earlier shell-only agent
+stopped at a rejected command chain. The [paired feasibility comparison](BENCHMARKS.md#unity-prefab-placement-with-shell-versus-typed-tools)
+records both outcomes, timings, token counts, and limitations.
