@@ -13,8 +13,8 @@ Version: 0.1 | 2026-12-08 | Living specification
 | M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
 | M3 Minimal assembly proof | 8–10 | Movement/jump/camera/interaction assembled without new code; repeated runs and missing-module stop |
 | M4 Gameplay library | 11–14 | Tested reusable modules and recipes, integration fixtures |
-| M5 Greybox pipeline | 15–16 | Colored primitives, compound objects, scene assembly and visual checks |
-| M6 Multiagent integration | 17–18 | Qwen3, Coder and VL handoffs, sequential memory management, human gates |
+| M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX for the brief |
+| M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX, programming and visual review, with memory limits and human acceptance |
 | M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
 | M8 Public MVP | 23–24 | Installable release, examples, tests, docs, results and license review |
 
@@ -67,6 +67,58 @@ safe stop on a negative case counts as a pass. A successful tool response,
 a model claim, or an unsaved in-memory change does not establish completion.
 The gate applies to the defined fixtures. Broader reliability remains a
 separate benchmark question.
+
+## Planned M5 specialist: object prototyping
+
+When a brief calls for an object, search the project for a suitable existing
+asset first. If discovery finds a match, hand it directly to assembly. If no
+suitable asset exists and a placeholder is in scope, the orchestrator can
+delegate to an object prototyping specialist. If the brief needs finished art
+or new gameplay behavior, resolve that scope separately before proceeding.
+
+The specialist interprets the object's silhouette, scale, parts, and colors.
+It uses reusable Unity tools to compose named primitives, set their local
+transforms, assign materials, and save the hierarchy as a reusable prefab
+with a suitable root pivot. For example, a greybox monkey could use spheres
+for its head, ears, and hands, with scaled primitives for its torso, limbs,
+and tail. The brief drives the composition. The harness supplies the same
+primitive and prefab operations for any supported object.
+
+After validating the saved prefab, the specialist returns its asset path,
+scale and pivot, material assignments, and any unresolved constraints. The
+orchestrator then hands that evidence and the original scene placement
+criteria to the assembly specialist. Assembly instantiates the linked prefab,
+applies its scene transform, and saves the scene named in the brief.
+
+**Object prototyping exit gate:** A missing-asset brief produces a recognizable primitive
+prefab with the expected scale and colors. Reopening it preserves its
+hierarchy and material references. The assembly specialist places one linked
+instance in the intended scene and saves it. A matching-asset fixture shows
+that discovery bypasses prototyping. Failed validation stops the handoff.
+This is planned work after the core Editor operations and minimal assembly
+milestones.
+
+## Planned M5 specialists: scene audio and VFX
+
+The orchestrator extracts scene-specific audio and VFX requirements from the
+brief, including the target scene, event or playback trigger, and acceptance
+criteria. It delegates only the relevant work. Discovery checks for reusable
+clips, event hooks, mixer groups, and effect assets. Each specialist receives
+the confirmed dependencies and returns the saved scene or asset paths,
+configured references, and verification evidence.
+
+| Specialist | Scene prototyping scope | Exit criteria |
+| --- | --- | --- |
+| Sound designer | Select existing clips and set up playback for sound effects, ambience, or background music. Reuse existing event hooks and configure looping, spatial settings, and timing where requested. | The specified cue plays once or loops as requested when triggered in the intended scene. Missing clips or triggers are reported before unsupported wiring. |
+| Sound mixing specialist | Route audio sources to existing mixer groups or approved prototype groups. Set music, ambience, and effects balances and configure snapshots when requested. | Routing, mute behavior, and levels are verified in the saved scene and through a focused playback check. |
+| VFX designer | Reuse effects or create simple prototype effects with Unity particle systems and existing materials. Set placement, timing, and the requested scene trigger through reusable Editor tools. | The effect appears on the intended trigger, in the correct location, and stops or loops as specified. The result is visible in a focused Play Mode check. |
+
+When steps depend on one another, the orchestrator waits for assembly to
+confirm scene objects and event hooks, then hands off playback setup before
+mixing. The VFX specialist receives the same confirmed scene and its relevant
+triggers. Verify the saved references and playback in the final scene before
+accepting the milestone. This stage reuses existing audio assets and keeps
+effects at prototype scope.
 
 ## MVP deliverables
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.

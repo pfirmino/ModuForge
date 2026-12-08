@@ -63,6 +63,23 @@ Brief -> discovery evidence -> GDD -> milestone requirements -> assembly plan ->
 ## Greybox
 Generate boxes, spheres, capsules, cylinders, cones and ramps, including compound objects. Typed specs include dimensions in meters, transforms, hierarchy, colors, collider intent and semantic role. Reuse materials, keep mesh complexity low and verify playability. No image-to-3D or texture generation.
 
+The planned [object prototyping specialist](ROADMAP.md#planned-m5-specialist-object-prototyping)
+handles authorized placeholders after asset discovery establishes a gap. It
+composes primitives with typed Unity tools, applies material colors, and saves
+a validated prefab. Its handoff contains the prefab path and validation
+evidence. The assembly specialist owns placement and saving the target scene.
+
+
+## Scene audio and effects prototyping
+
+For the planned [scene audio and VFX specialists](ROADMAP.md#planned-m5-specialists-scene-audio-and-vfx),
+the orchestrator routes scene and event requirements after discovery and any
+required assembly. Sound design configures existing clips and playback hooks.
+Sound mixing follows confirmed audio source setup and owns routing and levels.
+VFX configures simple Unity effects and their scene triggers. Each specialist
+returns saved references and observable playback evidence so the orchestrator
+can verify the combined scene.
+
 ## Open decisions
 Unity package layout, exact model versions, controller integration API, build targets and performance fixture. See the feasibility evidence for the operations tested so far.
 
