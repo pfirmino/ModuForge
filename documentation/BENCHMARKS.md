@@ -119,3 +119,32 @@ The final fixture run hit its 320-second deadline during Coder startup. The
 requested script was absent, and the existing fixture source remained intact.
 This checks routing and sequencing. C# generation and Unity compilation were
 unverified in this run. [Redacted session evidence](benchmarks/specialist-routing/evidence.json)
+
+### Relative transform with a native read tool
+
+December 8, 2026. The earlier warm-Qwen3 attempt found the existing Car and
+its scene through MCP but timed out before a transform call. Object lookup
+returned handles without the current pose. The next harness revision exposed
+Unity's native `component_get_fields` operation and taught the assembly agent
+how to read a Transform. This retest used a negative Z offset, so it is a
+feasibility follow-up rather than a controlled comparison with the earlier
+negative X attempt.
+
+The Qwen3 orchestrator handed the plain-language brief to the Qwen3 assembly
+agent. The agent initially omitted the component argument, recovered after
+the tool error, read the starting position, applied the relative move and Y
+rotation, and saved the scene. Neither agent wrote source files. The operator
+provided no correction during the run.
+
+| Measure | Observed result |
+| --- | --- |
+| OpenCode launch to session idle | 77.960 seconds |
+| Assembly tool calls | 6, including one rejected read |
+| Position | (0, 0, 0) → (0, 0, −2) |
+| Rotation | Identity → 45° around Y |
+| Scale | (1, 1, 1), unchanged |
+| Independent check | Transform values and clean state confirmed in the saved scene |
+
+The tested Car was a scene root. The run verifies a relative offset with a
+known pose and yields no evidence about world placement of parented objects.
+[Tool and transform evidence](benchmarks/unity-transform-read/evidence.json)

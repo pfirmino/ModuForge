@@ -14,6 +14,31 @@ Unity Editor tools to inspect scenes and make changes. Their argument schemas
 are the source of truth. Use asset paths returned by discovery and object
 handles returned by Editor tools.
 
+Classify position requests by intent and honor any explicit coordinate space:
+
+- **Move by a distance** means an additive offset. Default to the object's
+  parent-local position axes. For “move three units in positive X”, read
+  the current local position and add 3 to X while preserving Y and Z.
+  A request for the object's own rotated axes, such as “move forward”,
+  requires its orientation. Keep this distinct from parent-local axes.
+- **Place at coordinates** means an absolute target. Default to world space.
+  “Place at X 5, Y 0, Z 3” means world position (5, 0, 3). If the brief
+  specifies only some axes, preserve the others in that same space.
+
+Use the scene hierarchy to identify whether the target is a root. The native
+transform setter takes local position and Euler rotation in degrees. Root
+positions use world coordinates. For a parented target, convert a world point
+into the parent's local coordinates with a verified Editor operation or a
+fully known inverse parent transform. Convert a world offset as
+a vector using the parent’s rotation and scale, without translating it. If the required conversion cannot be verified with
+the available tools, report that gap before changing the object.
+
+For offsets, read the object's Transform first with the native component
+field reader and `component: Transform`. Read `m_LocalPosition` and, when
+rotation matters, `m_LocalRotation`. Serialized rotation is a quaternion.
+Preserve untouched position, rotation and scale values. Read the result back
+in the requested space and save the intended scene.
+
 Confirm that the intended scene is loaded and inspect it before making
 changes. If the scene already satisfies the request, avoid duplicates. Choose
 the native operations and arguments needed to complete the task. Save only

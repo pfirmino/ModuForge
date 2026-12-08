@@ -22,7 +22,7 @@ Choose the specialist by the brief:
 | unity-assembly | Native Editor operations with existing assets | Omit |
 | unity-programmer | Explicitly requested C# creation or changes | `ollama/qwen3-coder:latest` |
 
-Give each child the project scope, requested outcome, and acceptance criteria.
+Give each child the project scope, requested outcome, and acceptance criteria. Preserve the user's distinction between movement offsets and absolute coordinates, including any explicit local or world space. Leave transform computation to the assembly specialist.
 For dependent work start one child, wait for its completed report, then pass
 the verified paths or interfaces to the next child. A launch receipt is
 not a completed report. Proceed with a dependent stage only when the

@@ -55,7 +55,7 @@ before a source file was written. End-to-end code generation and Unity
 compilation still need verification.
 
 ## Runtime boundaries
-Use sequential model execution initially; unload or verify memory headroom before switching. Model tags, quantization, tool calling, image input and routing are M1 experiments. Use compact task/result JSON rather than transferring chat histories. Controller owns budgets, permissions, state and stop decisions; OpenCode configuration alone is not assumed sufficient.
+Use sequential model execution. Run all harness models through one local Ollama server configured with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_KEEP_ALIVE=5m`. The five-minute idle window keeps the current model warm between requests. A request for a different model can evict the idle model earlier so residency never overlaps on that server. Keep the harness on the server default rather than overriding keep-alive per request. Verify the configured service settings and observed residents with `ollama ps` before comparing runs. Model tags, quantization, tool calling, image input and routing are M1 experiments. Use compact task/result JSON rather than transferring chat histories. Controller owns budgets, permissions, state and stop decisions; OpenCode configuration alone is not assumed sufficient.
 
 ## Data flow
 Brief -> discovery evidence -> GDD -> milestone requirements -> assembly plan -> compatibility report -> scene/config changes -> validation report -> human decision. Store paths and hashes rather than full source/logs in state. Use a clean Git checkpoint per milestone.
@@ -65,3 +65,17 @@ Generate boxes, spheres, capsules, cylinders, cones and ramps, including compoun
 
 ## Open decisions
 Unity package layout, exact model versions, controller integration API, build targets and performance fixture. See the feasibility evidence for the operations tested so far.
+
+## Transform intent
+
+The assembly agent treats movement by a distance as an additive offset in
+parent-local coordinates. It treats placement at coordinates as an absolute
+world target. An explicit space in the brief takes precedence. Movement along
+an object's rotated axes needs its orientation as well as its position.
+
+Unity's native setter accepts local transform values. A root position can be
+passed through directly for an absolute world placement. Parented world
+placement requires a verified conversion to the parent's local coordinates.
+The agent stops before writing if the necessary parent transform or conversion
+cannot be verified. The [relative transform retest](BENCHMARKS.md#relative-transform-with-a-native-read-tool)
+verified a scene root with the native component reader.

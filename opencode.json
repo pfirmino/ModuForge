@@ -46,7 +46,7 @@
           "--project-path",
           ".",
           "--tools",
-          "scene_list_open,scene_get_hierarchy,gameobject_find,prefab_instantiate,gameobject_set_transform,scene_save"
+          "scene_list_open,scene_get_hierarchy,gameobject_find,prefab_instantiate,gameobject_set_transform,scene_save,component_get_fields"
         ],
         "protocol": "legacy",
         "codemode": false

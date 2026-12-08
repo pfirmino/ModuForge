@@ -1,0 +1,116 @@
+{
+  "run_id": "2026-12-08-car-relative-z",
+  "model": "ollama/qwen3:latest",
+  "elapsed_ms": 77960,
+  "agents": [
+    "unity-orchestrator",
+    "unity-assembly"
+  ],
+  "tool_calls": [
+    {
+      "tool": "unity_editor_scene_list_open",
+      "arguments": {},
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_gameobject_find",
+      "arguments": {
+        "name": "Car",
+        "include-inactive": false
+      },
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_component_get_fields",
+      "arguments": {
+        "target": "/Car",
+        "detail": "value",
+        "field": "m_LocalPosition"
+      },
+      "status": "error",
+      "error": "Error: Pipeline server returned 400 Bad Request: Parameter Validation Failed. Target '/Car' is a GameObject. Pass --component <TypeName> to pick a component on it, or target a specific component directly (use its instanceId/globalId), to read or set serialized fields."
+    },
+    {
+      "tool": "unity_editor_component_get_fields",
+      "arguments": {
+        "component": "Transform",
+        "detail": "value",
+        "field": "m_LocalPosition",
+        "target": "/Car"
+      },
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_gameobject_set_transform",
+      "arguments": {
+        "target": "/Car",
+        "position": [
+          0,
+          0,
+          -2
+        ],
+        "rotation": [
+          0,
+          45,
+          0
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_scene_save",
+      "arguments": {
+        "path": "Assets/Scenes/TestScene.unity"
+      },
+      "status": "completed"
+    }
+  ],
+  "before": {
+    "m_LocalRotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "m_LocalPosition": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0
+    },
+    "m_LocalScale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "m_ConstrainProportionsScale": false
+  },
+  "after": {
+    "m_LocalRotation": {
+      "x": 0.0,
+      "y": 0.382683456,
+      "z": 0.0,
+      "w": 0.9238795
+    },
+    "m_LocalPosition": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -2.0
+    },
+    "m_LocalScale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "m_ConstrainProportionsScale": false
+  },
+  "saved_scene": {
+    "name": "TestScene",
+    "path": "Assets/Scenes/TestScene.unity",
+    "isLoaded": true,
+    "isDirty": false,
+    "isActive": true,
+    "rootCount": 4
+  },
+  "operator_corrections_during_run": 0,
+  "agent_source_writes": 0
+}
