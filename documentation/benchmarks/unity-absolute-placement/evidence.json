@@ -1,0 +1,112 @@
+{
+  "run_id": "2026-12-08-car-absolute-placement",
+  "model": "ollama/qwen3:latest",
+  "elapsed_ms": 93903,
+  "tool_calls": [
+    {
+      "agent": "unity-orchestrator",
+      "tool": "subagent",
+      "arguments": {
+        "background": false,
+        "agent": "unity-assembly",
+        "description": "Move Car to specified position and zero rotations",
+        "prompt": "In TestScene.unity, locate the existing Car GameObject. Set its position to (2, 0, 3) in world space. Zero all rotation values (euler angles). Save the scene without additional changes. Verify the transform values are exactly 2,0,3 and 0,0,0."
+      },
+      "status": "completed"
+    },
+    {
+      "agent": "unity-assembly",
+      "tool": "unity_editor_gameobject_find",
+      "arguments": {
+        "name": "Car"
+      },
+      "status": "completed"
+    },
+    {
+      "agent": "unity-assembly",
+      "tool": "unity_editor_gameobject_set_transform",
+      "arguments": {
+        "rotation": [
+          0,
+          0,
+          0
+        ],
+        "target": "GlobalObjectId_V1-2-d9dbaae71870f0cccb6507cede5757ba-7077226973920223058-1476952600",
+        "position": [
+          2,
+          0,
+          3
+        ]
+      },
+      "status": "completed"
+    },
+    {
+      "agent": "unity-assembly",
+      "tool": "unity_editor_scene_save",
+      "arguments": {
+        "path": "TestScene.unity"
+      },
+      "status": "error",
+      "error": "Error: Pipeline server returned 400 Bad Request: Not Found. Scene 'TestScene.unity' is not open."
+    },
+    {
+      "agent": "unity-assembly",
+      "tool": "unity_editor_scene_list_open",
+      "arguments": {},
+      "status": "completed"
+    },
+    {
+      "agent": "unity-assembly",
+      "tool": "unity_editor_scene_save",
+      "arguments": {
+        "path": "Assets/Scenes/TestScene.unity"
+      },
+      "status": "completed"
+    }
+  ],
+  "before": {
+    "m_LocalRotation": {
+      "x": 0.0,
+      "y": 0.382683456,
+      "z": 0.0,
+      "w": 0.9238795
+    },
+    "m_LocalPosition": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": -2.0
+    },
+    "m_LocalScale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "m_ConstrainProportionsScale": false
+  },
+  "after": {
+    "m_LocalRotation": {
+      "x": 0.0,
+      "y": 0.0,
+      "z": 0.0,
+      "w": 1.0
+    },
+    "m_LocalPosition": {
+      "x": 2.0,
+      "y": 0.0,
+      "z": 3.0
+    },
+    "m_LocalScale": {
+      "x": 1.0,
+      "y": 1.0,
+      "z": 1.0
+    },
+    "m_ConstrainProportionsScale": false
+  },
+  "operator_corrections_during_run": 0,
+  "agent_source_writes": 0,
+  "verification": {
+    "scene": "Assets/Scenes/TestScene.unity",
+    "scene_dirty": false,
+    "car_root_count": 1
+  }
+}

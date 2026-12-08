@@ -148,3 +148,31 @@ provided no correction during the run.
 The tested Car was a scene root. The run verifies a relative offset with a
 known pose and yields no evidence about world placement of parented objects.
 [Tool and transform evidence](benchmarks/unity-transform-read/evidence.json)
+
+### Absolute placement and rotation reset
+
+December 8, 2026. Local Qwen3 interpreted the coordinate brief as an absolute
+world target and delegated to the Qwen3 assembly agent. The Car was already a
+scene root. The agent moved it from (0, 0, −2) to (2, 0, 3), reset its 45° Y
+rotation to zero, and saved `Assets/Scenes/TestScene.unity`. An independent
+read-only Unity check confirmed one Car root, the exact position, identity
+rotation, unchanged scale, and a clean saved scene.
+
+The assembly agent called five Unity MCP tools. Its first save used the short
+scene name and failed. It listed the open scenes and saved with the full path
+on its own. There were no operator corrections, model-authored scripts, or
+shell calls during the run. [Tool and transform evidence](benchmarks/unity-absolute-placement/evidence.json)
+
+### Feasibility assessment
+
+The project is feasible at the current narrow scope. Local Qwen3 has completed
+and saved prefab placement, a relative offset with rotation, and an absolute
+placement with rotation reset on this fixture. Typed Unity operations let the
+model carry out these tasks and recover from tool errors. Reading the current
+transform supplied the state needed for the successful relative move.
+
+These runs justify continuing the research into bounded assembly workflows.
+Repeatability across projects and tasks, parented world-space conversion,
+reliable Coder startup and script generation, and production time savings
+remain open. The current evidence comes from a small set of tasks on one
+Unity fixture.

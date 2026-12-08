@@ -35,4 +35,4 @@ The headless tool trace returned the existing WallRun script and prefab and a
 `ready` response from TubbyNinja through Unity CLI and Pipeline 1.0.1 on Unity
 6000.6.3f1. The prefab's serialized script GUID matched the script metadata.
 Repeated direct discovery returned the same paths. Missing and invalid search
-inputs were exercised. This was a read-only smoke test. Model-led tests start from a fresh fixture and give the local model the task brief and general harness tools. Model-led scene assembly and controlled benchmark runs remain pending.
+inputs were exercised. This was a read-only smoke test. Model-led tests start from a fresh fixture and give the local model the task brief and general harness tools. Model-led [prefab placement and simple transforms](BENCHMARKS.md#feasibility-assessment) have passed on the TubbyNinja fixture. Broader assembly and controlled benchmark runs remain pending.
