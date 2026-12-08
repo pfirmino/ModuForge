@@ -102,3 +102,20 @@ run. The earlier shell attempt has no recorded starting scene checksum. Model
 load state and hardware utilization were unmeasured.
 
 [Redacted tool and timing evidence](benchmarks/unity-typed-tools/evidence.json)
+
+### Sequential specialist routing smoke test
+
+December 8, 2026. In a disposable Unity-shaped fixture, Qwen3 orchestrated a
+discovery pass that found `FixtureSettings.StartingLives`. OpenCode then
+started the programming child with `ollama/qwen3-coder:latest` after discovery
+went idle. The session records verify sequential dispatch and model selection.
+
+The first attempt inherited the parent's Qwen3 model for programming. The
+handoff now passes the Coder model explicitly. A later attempt supplied
+invented child session IDs and was stopped. The corrected instructions omit
+the ID when launching a fresh child.
+
+The final fixture run hit its 320-second deadline during Coder startup. The
+requested script was absent, and the existing fixture source remained intact.
+This checks routing and sequencing. C# generation and Unity compilation were
+unverified in this run. [Redacted session evidence](benchmarks/specialist-routing/evidence.json)

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-08",
+  "fixture": "Disposable Unity-shaped project with one existing C# component",
+  "deadline_seconds": 320,
+  "sessions": [
+    {
+      "agent": "unity-orchestrator",
+      "model": {
+        "id": "qwen3:latest",
+        "providerID": "ollama"
+      },
+      "start_ms": 0,
+      "idle_ms": null,
+      "idle_outcome": null
+    },
+    {
+      "agent": "unity-discovery",
+      "model": {
+        "id": "qwen3:latest",
+        "providerID": "ollama"
+      },
+      "start_ms": 32887,
+      "idle_ms": 50194,
+      "idle_outcome": "succeeded"
+    },
+    {
+      "agent": "unity-programmer",
+      "model": {
+        "id": "qwen3-coder:latest",
+        "providerID": "ollama"
+      },
+      "start_ms": 61119,
+      "idle_ms": 261267,
+      "idle_outcome": "succeeded"
+    }
+  ],
+  "discovered_interface": "FixtureSettings.StartingLives",
+  "programming_result": "Timed out while waiting for Qwen3-Coder startup. No requested source file was written.",
+  "unity_compilation": "not run"
+}

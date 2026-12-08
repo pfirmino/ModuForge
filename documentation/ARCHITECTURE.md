@@ -34,6 +34,26 @@ GDD and milestones are generated once, revised only for approved changes. Each r
 ## Roles
 Qwen3 orchestrates work and assigns tasks. A Qwen3-Coder briefing specialist turns the brief and discovery evidence into the GDD and milestones. A separate Qwen3-Coder programming specialist verifies reusable files and proposes typed configuration and assembly actions. A Qwen3 review specialist checks observed results against acceptance criteria. Qwen VL interprets reference images and screenshots for color, shape, readability and approximate visual consistency. Numeric dimensions and performance are verified by tools, not vision. No agent can self-certify success.
 
+## OpenCode routing in the current harness
+
+The optional `unity-orchestrator` uses Qwen3 and may delegate only to
+`unity-discovery`, `unity-assembly`, and `unity-programmer`. Those specialists
+can also run directly. Discovery and native Editor assembly use Qwen3.
+Explicit C# changes use Qwen3-Coder and are scoped to C# files under Assets.
+The orchestrator passes the user brief and acceptance criteria to one
+specialist at a time and uses each completed report to decide whether to
+start a dependent stage. Source compilation and import evidence are required
+before scene operations that depend on a new script. The broader briefing,
+visual, and review roles remain planned.
+
+A disposable fixture verified that OpenCode 2.0.24 completed a Qwen3 discovery
+child before starting the programming child on Qwen3-Coder. This OpenCode
+version used the parent model on an earlier handoff without an explicit model
+argument, so the orchestrator specifies the Coder model in the launch. The
+verified routing run reached its 320-second deadline during Coder startup,
+before a source file was written. End-to-end code generation and Unity
+compilation still need verification.
+
 ## Runtime boundaries
 Use sequential model execution initially; unload or verify memory headroom before switching. Model tags, quantization, tool calling, image input and routing are M1 experiments. Use compact task/result JSON rather than transferring chat histories. Controller owns budgets, permissions, state and stop decisions; OpenCode configuration alone is not assumed sufficient.
 
@@ -44,4 +64,4 @@ Brief -> discovery evidence -> GDD -> milestone requirements -> assembly plan ->
 Generate boxes, spheres, capsules, cylinders, cones and ramps, including compound objects. Typed specs include dimensions in meters, transforms, hierarchy, colors, collider intent and semantic role. Reuse materials, keep mesh complexity low and verify playability. No image-to-3D or texture generation.
 
 ## Open decisions
-Unity package layout, exact model versions, controller integration API, license, build targets and performance fixture. No implementation has been tested.
+Unity package layout, exact model versions, controller integration API, build targets and performance fixture. See the feasibility evidence for the operations tested so far.

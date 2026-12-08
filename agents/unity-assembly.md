@@ -1,6 +1,6 @@
 ---
 description: Assemble existing assets using Unity's typed Editor tools.
-mode: primary
+mode: all
 model: ollama/qwen3:latest
 steps: 16
 permissions:

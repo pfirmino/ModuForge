@@ -86,3 +86,23 @@ For scene assembly, start OpenCode from the Unity project root and select
 scene inspection, prefab instantiation, transform updates, and scene saves.
 The agent has filesystem glob access for asset discovery. Its permissions
 exclude shell commands, file edits, package changes, and script execution.
+
+## Specialist routing
+
+From the Unity project root, select `unity-orchestrator` to route a brief.
+For headless use, select the agent and model explicitly:
+
+```sh
+opencode run --standalone --agent unity-orchestrator --model ollama/qwen3:latest "<Unity brief>"
+```
+
+The orchestrator delegates discovery to `unity-discovery`, native Unity Editor
+operations to `unity-assembly`, and requested C# changes to `unity-programmer`.
+The programmer uses `ollama/qwen3-coder:latest` and can edit C# files under
+`Assets/`. The orchestrator waits for a specialist report before starting
+dependent work. The assignment and the specialist's report remain distinct
+from compilation or Play Mode evidence.
+
+For direct programming, select `unity-programmer` and
+`ollama/qwen3-coder:latest`. Existing asset placement stays with the tooling-only
+assembly agent.
