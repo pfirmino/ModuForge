@@ -80,6 +80,15 @@ VFX configures simple Unity effects and their scene triggers. Each specialist
 returns saved references and observable playback evidence so the orchestrator
 can verify the combined scene.
 
+## Scene animation prototyping
+
+The planned [animation specialist](ROADMAP.md#planned-m5-specialist-animation)
+reuses suitable Unity clips and rigs or creates basic keyframed clips through
+Editor tools. The orchestrator supplies the verified scene object and trigger
+from discovery or assembly. The specialist returns saved clip bindings and
+playback evidence. Optional motion and transition polish depends on reliable
+basic playback and separate visual review.
+
 ## Open decisions
 Unity package layout, exact model versions, controller integration API, build targets and performance fixture. See the feasibility evidence for the operations tested so far.
 

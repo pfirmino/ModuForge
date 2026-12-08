@@ -13,8 +13,8 @@ Version: 0.1 | 2026-12-08 | Living specification
 | M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
 | M3 Minimal assembly proof | 8–10 | Movement/jump/camera/interaction assembled without new code; repeated runs and missing-module stop |
 | M4 Gameplay library | 11–14 | Tested reusable modules and recipes, integration fixtures |
-| M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX for the brief |
-| M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX, programming and visual review, with memory limits and human acceptance |
+| M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX and animations for the brief |
+| M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX, animation, programming and visual review, with memory limits and human acceptance |
 | M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
 | M8 Public MVP | 23–24 | Installable release, examples, tests, docs, results and license review |
 
@@ -119,6 +119,29 @@ mixing. The VFX specialist receives the same confirmed scene and its relevant
 triggers. Verify the saved references and playback in the final scene before
 accepting the milestone. This stage reuses existing audio assets and keeps
 effects at prototype scope.
+
+## Planned M5 specialist: animation
+
+The orchestrator passes the animation specialist the target object, requested
+motion, trigger or loop, and acceptance criteria from the brief. Discovery
+checks for reusable clips, rigs, Animator Controllers, and playback hooks.
+The specialist reuses suitable assets or authors simple keyframed Unity clips
+with reusable Editor tools. Early fixtures cover motions such as an idle
+bounce, door opening, or prop movement. Character motion uses an existing
+compatible rig when the brief calls for one.
+
+The specialist returns the saved clip, its binding and controller references
+where applicable, and the observed playback result. If the animation depends
+on an assembled object or gameplay trigger, the orchestrator waits until
+that dependency is verified before handing off the work. A focused Play Mode
+check confirms the intended target, timing, trigger or loop, and saved
+references. State transitions are checked when the brief requires them.
+
+**Animation exit gate:** The local model can repeatedly create or adapt a
+simple clip, bind it to the intended object, and verify playback. Once that
+gate passes, evaluate optional polish such as easing, timing, poses, or
+transition blending in a separate fixture. Use playback inspection and human
+review for the polish assessment.
 
 ## MVP deliverables
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
