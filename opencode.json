@@ -11,6 +11,12 @@
             "temperature": 0,
             "seed": 42
           }
+        },
+        "qwen3-coder:latest": {
+          "body": {
+            "temperature": 0,
+            "seed": 42
+          }
         }
       }
     }

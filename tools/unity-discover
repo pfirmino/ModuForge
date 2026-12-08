@@ -11,11 +11,27 @@ PROJECT = Path("/home/pfirmino/UnityProjects/TubbyNinja")
 ROOTS = [PROJECT / "Packages", PROJECT / "Assets"]
 EXTENSIONS = "{cs,prefab,unity,asset,json,md,asmdef}"
 LIMIT = 20
+SKILL = Path(__file__).resolve().parents[1] / "skills" / "using-unity"
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("action", choices=["find", "status"])
+parser.add_argument("action", choices=["find", "guide", "status"])
 parser.add_argument("term", nargs="*")
 args = parser.parse_args()
+
+if args.action == "guide":
+    if len(args.term) != 1 or not re.fullmatch(r"[a-z0-9-]+", args.term[0]):
+        parser.error("guide expects one Unity guide name")
+    name = args.term[0]
+    guide = SKILL / "references" / name / f"{name}.md"
+    if not guide.is_file():
+        parser.error(f"guide not installed: {name}")
+    print(guide)
+    with guide.open(encoding="utf-8") as source:
+        lines = list(itertools.islice(source, 61))
+    print("".join(lines[:60]), end="")
+    if len(lines) > 60:
+        print("\nExcerpt ends at line 60.")
+    raise SystemExit(0)
 
 if args.action == "status":
     if args.term:

@@ -8,6 +8,7 @@ permissions:
   - { action: skill, resource: using-unity, effect: allow }
   - { action: read, resource: "*", effect: allow }
   - { action: external_directory, resource: "*", effect: ask }
+  - { action: external_directory, resource: "/home/pfirmino/.config/opencode/skills/using-unity/**", effect: allow }
   - { action: external_directory, resource: "/home/pfirmino/UnityProjects/TubbyNinja", effect: allow }
   - { action: external_directory, resource: "/home/pfirmino/UnityProjects/TubbyNinja/**", effect: allow }
   - { action: shell, resource: "rg *", effect: allow }
@@ -20,11 +21,12 @@ Work in read-only discovery. For Unity workflows load `using-unity` and read the
 For TubbyNinja, use these exact shell commands with no prefix, redirection or working-directory change:
 
 ```sh
+unity-discover guide unity-pipeline
 unity-discover find WallRun
 unity-discover status
 ```
 
-Replace WallRun with one to three capability filename terms for other searches. Run status only when asked to verify the Editor. For other projects, use the bounded direct search below.
+The guide command reads the installed upstream guide by name and returns its first 60 lines. Use the Read tool on the full path returned by the command for later sections and references. Resolve nested references relative to the guide that names them. Replace WallRun with one to three capability filename terms for other searches. Run status only when asked to verify the Editor. For other projects, use the bounded direct search below.
 
 Before planning an implementation, use the shell to find reusable evidence. Search `Packages` and `Assets`, including asset packages stored under Assets. Favor exact capability names and simple synonyms. Use explicit paths, file globs, sorted output, and small results. For example, replace PROJECT with the supplied absolute path and WallRun with the requested capability:
 

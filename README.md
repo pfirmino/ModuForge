@@ -1,12 +1,23 @@
 # ModuForge
 Local-first, assembly-first game prototyping framework for Unity.
 
-**Status:** OpenCode integration smoke-tested on TubbyNinja. No benchmark results yet. Name provisional.
+**Status:** Early research prototype. Initial Unity integration tests have passed, and broader testing is just beginning.
 
-Goal: enable small studios and solo developers to assemble playable, editable, performance-conscious prototypes on a 24 GB VRAM workstation using local Qwen models and reusable validated solutions. The research tests whether this workflow can complete real tasks, automate repeatable production steps, and shorten production time without paid inference. Human guidance, correction, and approval are expected. Not a finished-game generator or guarantee of funding.
+ModuForge is a public, open-source research project under the [MIT License](LICENSE). It explores whether solo developers and small studios can use local Qwen models and reusable Unity components to automate repeatable prototype work and shorten production time without paid inference. Human guidance and review are part of the workflow.
+
+## Where the project stands
+
+| Milestone | Current state |
+| --- | --- |
+| OpenCode installation smoke test | Verified that OpenCode can load the pinned Unity skill, discover existing assets, and query the live TubbyNinja Editor. |
+| M0 Research and scope | The research question and experimental protocol are documented. Broader prior-art review and user interviews are pending. |
+| M1 Feasibility and budgets | Early testing is underway. Qwen3 and Qwen3-Coder passed a scoped read-only workflow. Model-led scene editing remains unverified. Reliable cold starts, Qwen3-VL, and budget enforcement still need validation. |
+| M2–M8 | Module contracts, a repeatable assembly pipeline, gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
+
+The current implementation consists of the OpenCode configuration, a discovery agent, and local Unity CLI tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
 
 ## Start here
-Read [Principles](documentation/PRINCIPLES.md), [Architecture](documentation/ARCHITECTURE.md) and [Roadmap](documentation/ROADMAP.md). Load other documents only when relevant. Requirements are marked MUST; proposed defaults are subject to experiments. Update documents with evidence as milestones progress.
+Start with the [principles](documentation/PRINCIPLES.md), [architecture](documentation/ARCHITECTURE.md), and [roadmap](documentation/ROADMAP.md).
 
 | Document | Purpose |
 |---|---|
@@ -18,7 +29,7 @@ Read [Principles](documentation/PRINCIPLES.md), [Architecture](documentation/ARC
 | [Context](documentation/CONTEXT_POLICY.md) | Context and token controls |
 | [Execution](documentation/EXECUTION_POLICY.md) | Modes, budgets, stop rules |
 | [Validation](documentation/VALIDATION_SPEC.md) | Evidence and acceptance |
-| [Benchmarks](documentation/BENCHMARKS.md) | Experimental protocol, empty results |
+| [Benchmarks](documentation/BENCHMARKS.md) | Experimental protocol and run record template |
 
 ## Proposed repository layout
 ```text
@@ -26,17 +37,15 @@ ModuForge/
   README.md
   AGENTS.md
   documentation/         # living specifications
+    BENCHMARKS.md        # benchmark protocol and results
   agents/                # OpenCode research agents
   skills/                # locally installed Unity skill
-  tools/                 # future deterministic CLI scripts
+  tools/                 # deterministic CLI tools
   packages/              # future Unity modules, recipes and assets
   schemas/               # future structured contracts
   examples/              # future sample briefs and prototypes
-  benchmarks/            # future fixtures and measured results
   tests/                 # future framework tests
 ```
-The OpenCode research configuration and discovery agent are included. The Unity skills are installed locally from a pinned upstream revision. The Unity framework packages and benchmark fixtures are planned. Unity remains proprietary; the framework and local AI tooling are intended to be open, subject to dependency and model license review. Apache-2.0 is a candidate license, not yet adopted.
-
 ## OpenCode smoke test
 
 The official Unity Agent Plugin skill is installed locally at
@@ -53,3 +62,21 @@ selects the loopback Ollama provider and sets Qwen3 temperature to zero with
 a fixed seed. Record the model digest and observed tool calls for each run.
 Add `~/.config/opencode/tools` to `PATH` for the OpenCode process. For headless runs, use `OPENCODE_DISABLE_CLAUDE_CODE=1 opencode run --standalone --agent unity-discovery --model ollama/qwen3:latest --format json` with that request. Use the resulting tool
 events as evidence of skill loading, file discovery and Editor connectivity.
+
+## Unity skill compatibility
+
+Run `tools/unity-skill-check` to check the installed guide index, guide
+frontmatter, and Bash syntax for the bundled shell scripts. With Ollama and
+TubbyNinja open, add `--model qwen3:latest` or `--model qwen3-coder:latest`
+to run the read-only OpenCode fixture. The command prints an evidence directory
+and exits with a failure if required tool calls or results are missing.
+
+See the [compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md)
+for the checks, limits, and fixtures still needed.
+
+## License
+
+The [MIT License](LICENSE) covers ModuForge's own code and documentation.
+Unity, the separately installed Unity Agent Plugin, model weights, and other
+third-party dependencies retain their respective licenses. The Unity Agent
+Plugin uses the [Unity Companion License](https://github.com/Unity-Technologies/unity-agent-plugin/blob/fa46de8591a2e9be4be75de54fb1fe7ca0e8f802/LICENSE.md).

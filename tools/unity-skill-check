@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Audit the installed Unity skill bundle and optionally check an Ollama tool trace."""
+import argparse
+import json
+import os
+from pathlib import Path
+import re
+import sqlite3
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL = ROOT / "skills" / "using-unity"
+MODELS = ("qwen3:latest", "qwen3-coder:latest")
+GUIDE_LINK = re.compile(r"File: `(references/([a-z0-9-]+)/\2\.md)`")
+MARKDOWN_LINK = re.compile(r"\[[^\]\n]+\]\(([^)\s]+\.md)(?:#[^)]*)?\)")
+
+
+def static_check():
+    index = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+    if not index.startswith("---\nname: using-unity\n"):
+        raise ValueError("Invalid using-unity entry skill")
+    guides = GUIDE_LINK.findall(index)
+    candidates = {
+        p.relative_to(SKILL).as_posix()
+        for p in (SKILL / "references").glob("*/*.md")
+        if p.stem == p.parent.name
+    }
+    declared = {path for path, _ in guides}
+    if not guides or len(declared) != len(guides) or declared != candidates:
+        raise ValueError(f"Guide index mismatch: missing {declared - candidates}, unlisted {candidates - declared}")
+    link_count = 0
+    for path, name in guides:
+        guide = SKILL / path
+        content = guide.read_text(encoding="utf-8")
+        metadata = content.split("---", 2)
+        if len(metadata) < 3 or f"\nname: {name}\n" not in metadata[1]:
+            raise ValueError(f"Missing or mismatched frontmatter in {path}")
+        for target in MARKDOWN_LINK.findall(content):
+            if target.startswith(("https:", "http:", "/")):
+                continue
+            if not (guide.parent / target).is_file():
+                raise ValueError(f"Broken guide link in {path}: {target}")
+            link_count += 1
+    scripts = sorted((SKILL / "references").rglob("*.sh"))
+    for script in scripts:
+        subprocess.run(["bash", "-n", str(script)], check=True, timeout=10)
+    print(f"PASS: {len(guides)} indexed guides, {link_count} local guide links resolved, {len(scripts)} shell scripts parsed", flush=True)
+
+
+def validate_trace(trace):
+    results = []
+    response = False
+    for line in trace.read_text(encoding="utf-8").splitlines():
+        event = json.loads(line)
+        if event["type"] == "error":
+            raise ValueError(f"OpenCode request failed: {event.get('error')}")
+        if event["type"] == "text" and event["part"].get("text", "").strip():
+            response = True
+        if event["type"] == "tool_use":
+            part = event["part"]
+            results.append((part["tool"], part["state"]))
+    if not response:
+        raise ValueError("OpenCode did not return a final text response")
+    if any(state["status"] == "error" for _, state in results):
+        errors = [state.get("error", "tool error") for _, state in results if state["status"] == "error"]
+        raise ValueError(f"OpenCode tool errors: {errors}")
+    completed = {
+        (tool, state["input"].get("command", state["input"].get("id"))): state["output"]
+        for tool, state in results
+        if state["status"] == "completed"
+    }
+    if ("skill", "using-unity") not in completed:
+        raise ValueError("OpenCode did not load using-unity")
+    guide = completed.get(("shell", "unity-discover guide unity-pipeline"), "")
+    if "unity-pipeline.md" not in guide or "# Unity Pipeline" not in guide:
+        raise ValueError("OpenCode did not load the installed Unity Pipeline guide")
+    found = completed.get(("shell", "unity-discover find WallRun"), "")
+    if not all(any(line.endswith("/" + name) for line in found.splitlines()) for name in (
+        "WallRunModule.cs", "DefaultWallRunModule.prefab",
+    )):
+        raise ValueError("Missing expected discovery evidence")
+    status = completed.get(("shell", "unity-discover status"), "")
+    if not status:
+        raise ValueError("Missing Editor status tool result")
+    editor = json.loads(status[status.index("{"):])
+    if editor["status"] != "ready" or not editor["projectPath"].endswith("/TubbyNinja"):
+        raise ValueError(f"Unexpected Editor result: {editor}")
+
+
+
+def verify_model(evidence, model):
+    database = evidence / "data" / "opencode" / "opencode.db"
+    with sqlite3.connect(database.as_uri() + "?mode=ro", uri=True) as connection:
+        rows = connection.execute("SELECT data FROM session_message WHERE type = 'assistant'")
+        models = set()
+        for row, in rows:
+            details = json.loads(row).get("model", {})
+            models.add((details.get("providerID"), details.get("id")))
+    if models != {("ollama", model)}:
+        raise ValueError(f"Expected ollama/{model}, observed {models}")
+
+
+def live_check(model):
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-unity-check-"))
+    trace = evidence / "trace.jsonl"
+    print(f"Evidence directory: {evidence}", flush=True)
+    work = evidence / "work"
+    work.mkdir()
+    env = dict(
+        os.environ,
+        OPENCODE_DISABLE_CLAUDE_CODE="1",
+        OPENCODE_DISABLE_FILEWATCHER="1",
+        UNITY_NO_UPDATE_CHECK="1",
+        PWD=str(work),
+    )
+    env["PATH"] = str(ROOT / "tools") + os.pathsep + env["PATH"]
+    for key in ("DATA", "STATE", "CACHE"):
+        env[f"XDG_{key}_HOME"] = str(evidence / key.lower())
+    prompt = (
+        "Read-only TubbyNinja smoke test. Call skill with id using-unity. "
+        "Then run these exact shell commands in separate tool calls: "
+        "unity-discover guide unity-pipeline, unity-discover find WallRun, "
+        "unity-discover status. Use each command by itself. "
+        "Report actual paths and Editor status in three short lines."
+    )
+    with trace.open("w", encoding="utf-8") as output, (evidence / "stderr.log").open("w", encoding="utf-8") as errors:
+        subprocess.run([
+            "opencode", "run", "--standalone", "--agent", "unity-discovery",
+            "--model", f"ollama/{model}", "--format", "json", prompt,
+        ], cwd=work, env=env, stdout=output, stderr=errors, check=True, timeout=240)
+    validate_trace(trace)
+    verify_model(evidence, model)
+    print(f"PASS: {model} loaded the skill and guide, found fixture assets, and queried the Editor")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--model", choices=MODELS, help="also run the live TubbyNinja fixture")
+    args = parser.parse_args()
+    try:
+        static_check()
+        if args.model:
+            live_check(args.model)
+    except (OSError, ValueError, KeyError, sqlite3.Error, subprocess.SubprocessError) as error:
+        parser.exit(1, f"FAIL: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

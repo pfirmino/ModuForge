@@ -22,10 +22,10 @@ Version: 0.1 | 2026-12-08 | Living specification
 Interview prospective US indie users (target 15–20; five willing pilot users is a proposed signal). Run a small vertical slice on the reference workstation. Verify real tool calls, bounded context, stop behavior, and whether reuse improves outcomes. If local tooling cannot reliably assemble a tiny prototype, revise architecture before expanding library.
 
 ## MVP deliverables
-OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. Publish source after dependency/license review; optional donations only.
+OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. All milestones currently not started in this documentation baseline; prior harness reuse is unassessed.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The OpenCode installation smoke test passed. M0 has a draft research scope and experiment protocol, and M1 feasibility testing is underway. M2–M8 are planned.
 
 ## OpenCode installation evidence
 
@@ -35,5 +35,4 @@ The headless tool trace returned the existing WallRun script and prefab and a
 `ready` response from TubbyNinja through Unity CLI and Pipeline 1.0.1 on Unity
 6000.6.3f1. The prefab's serialized script GUID matched the script metadata.
 Repeated direct discovery returned the same paths. Missing and invalid search
-inputs were exercised. This was a read-only smoke test. Milestone acceptance
-is pending human review.
+inputs were exercised. This was a read-only smoke test. Model-led tests start from a fresh fixture and give the local model the task brief and general harness tools. Model-led scene assembly and controlled benchmark runs remain pending.

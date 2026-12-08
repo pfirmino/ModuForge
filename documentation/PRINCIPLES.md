@@ -12,7 +12,8 @@ Version: 0.1 | 2026-12-08 | Living specification
 7. Human-in-the-loop: obtain explicit approval for new module development, scope changes and milestone acceptance.
 8. Validation-first: targeted objective checks; no redundant full-suite execution or model-only success claims.
 9. Prototype-first: prioritize playable mechanics, readable colored primitives, correct scale and performance over final art.
-10. Open collaboration: free framework, reproducible evidence, optional donations and sponsorship; no paid feature requirement.
+10. Model-led evaluation: give the local agent the brief and access to general harness tools. The local agent owns discovery and execution choices. Keep operator-authored task solutions out of the agent session.
+11. Open collaboration: free framework, reproducible evidence, optional donations and sponsorship; no paid feature requirement.
 
 ## Non-goals for MVP
 Finished commercial games, unrestricted autonomous coding, generative meshes/textures, ComfyUI, model fine-tuning, multi-engine support and guaranteed investor readiness.
