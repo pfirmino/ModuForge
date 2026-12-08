@@ -17,6 +17,8 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 The current implementation consists of the OpenCode configuration, a discovery agent, and local Unity CLI tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
 
 ## Start here
+To set up the harness, follow the [installation guide](documentation/INSTALL.md).
+
 Start with the [principles](documentation/PRINCIPLES.md), [architecture](documentation/ARCHITECTURE.md), and [roadmap](documentation/ROADMAP.md).
 
 | Document | Purpose |
@@ -48,11 +50,8 @@ ModuForge/
 ```
 ## OpenCode smoke test
 
-The official Unity Agent Plugin skill is installed locally at
-`~/.config/opencode/skills/using-unity`. Its pinned source is [Unity Agent Plugin at fa46de85](https://github.com/Unity-Technologies/unity-agent-plugin/tree/fa46de8591a2e9be4be75de54fb1fe7ca0e8f802).
-To reproduce the installation, check out that revision and copy the entire
-`skills/using-unity` directory plus the upstream `LICENSE.md` into that local
-skill directory. Preserve the reference tree and its relative paths.
+Install the pinned Unity skill and configure the local Editor connection by
+following the [installation guide](documentation/INSTALL.md).
 
 Use the `unity-discovery` agent with `ollama/qwen3:latest` and supply the
 absolute Unity project path. For the TubbyNinja fixture, the agent uses
@@ -60,7 +59,7 @@ absolute Unity project path. For the TubbyNinja fixture, the agent uses
 then `tools/unity-discover status` to query the open Editor. The OpenCode config
 selects the loopback Ollama provider and sets Qwen3 temperature to zero with
 a fixed seed. Record the model digest and observed tool calls for each run.
-Add `~/.config/opencode/tools` to `PATH` for the OpenCode process. For headless runs, use `OPENCODE_DISABLE_CLAUDE_CODE=1 opencode run --standalone --agent unity-discovery --model ollama/qwen3:latest --format json` with that request. Use the resulting tool
+Add the ModuForge checkout’s `tools/` directory to `PATH` for the OpenCode process. For headless runs, use `OPENCODE_DISABLE_CLAUDE_CODE=1 opencode run --standalone --agent unity-discovery --model ollama/qwen3:latest --format json` with that request. Use the resulting tool
 events as evidence of skill loading, file discovery and Editor connectivity.
 
 ## Unity skill compatibility

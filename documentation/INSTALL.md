@@ -1,0 +1,144 @@
+# Install ModuForge
+
+This guide assumes a Linux workstation with OpenCode already installed.
+The tested baseline is OpenCode **2.0.24**, Unity Editor **6000.6.3f1**, and
+Unity CLI and Pipeline **1.0.1**. Use the Unity version required by your own
+project and check the available CLI commands when using a different version.
+
+## Requirements
+
+| Dependency | Purpose |
+| --- | --- |
+| [OpenCode V2](https://opencode.ai/docs/cli/) | Runs the ModuForge agents and connects to local Unity MCP. |
+| [Ollama](https://docs.ollama.com/linux) | Serves local models on loopback. |
+| [Qwen3](https://ollama.com/library/qwen3) | Required for discovery, orchestration, and Editor assembly. |
+| [Qwen3-Coder](https://ollama.com/library/qwen3-coder) | Required for the programming specialist. The current installation still needs end-to-end generation and reliable cold-start verification. |
+| Unity Editor with a working license, Unity CLI, and `com.unity.pipeline` | The CLI's `unity mcp` process exposes typed operations from the open Editor. |
+| Git, Bash, tar, Python 3, and ripgrep | Installation and local compatibility and discovery checks. |
+
+The research reference GPU is an RTX 3090 with 24 GB VRAM. Model size,
+context, and available memory affect startup time. Record the actual model
+digests and hardware for comparisons. [Qwen3-VL](https://ollama.com/library/qwen3-vl)
+is optional for future visual experiments. The current harness has no
+configured visual specialist.
+
+## 1. Start Ollama and pull the models
+
+For a terminal-managed Ollama server, run the following in a dedicated
+terminal. If Ollama already runs as a service, configure these environment
+variables on that service and restart it using the [Ollama service setup
+instructions](https://docs.ollama.com/faq#how-do-i-configure-ollama-server).
+Use one server instance for the harness.
+
+```sh
+OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=5m ollama serve
+```
+
+In another terminal:
+
+```sh
+ollama pull qwen3:latest
+ollama pull qwen3-coder:latest  # For the programming specialist
+ollama list
+```
+
+The harness uses `http://127.0.0.1:11434/v1`. The one-model server limit
+prevents simultaneous model residency within that server. An idle model can
+stay warm for five minutes and may be evicted earlier when another model is
+requested. Use `ollama ps` to observe residency.
+
+## 2. Install the OpenCode configuration
+
+The repository contains `opencode.json`, the agent definitions, and the
+ModuForge discovery and compatibility tools. The Unity skills are installed
+separately from a pinned Unity repository revision. They are excluded from
+ModuForge Git.
+
+Use a separate XDG configuration directory to preserve an existing OpenCode
+configuration. Run the remaining OpenCode commands in a terminal with this
+environment:
+
+```sh
+export XDG_CONFIG_HOME="$HOME/.config/moduforge"
+export MODUFORGE_DIR="$XDG_CONFIG_HOME/opencode"
+mkdir -p "$XDG_CONFIG_HOME"
+git clone https://github.com/pfirmino/ModuForge.git "$MODUFORGE_DIR"
+export PATH="$MODUFORGE_DIR/tools:$PATH"
+
+opencode --version
+opencode debug paths
+```
+
+The config path printed by OpenCode should be `$MODUFORGE_DIR`. If you
+already cloned ModuForge to that location, reuse the existing checkout.
+Use `--standalone` for the commands below so they start a private OpenCode
+server with the selected configuration.
+
+## 3. Install the pinned Unity skills
+
+```sh
+unity_skill_revision=fa46de8591a2e9be4be75de54fb1fe7ca0e8f802
+unity_skill_checkout=$(mktemp -d)
+
+git clone https://github.com/Unity-Technologies/unity-agent-plugin.git \
+  "$unity_skill_checkout"
+git -C "$unity_skill_checkout" archive "$unity_skill_revision" skills/using-unity \
+  | tar -x -C "$MODUFORGE_DIR"
+git -C "$unity_skill_checkout" show "$unity_skill_revision:LICENSE.md" \
+  > "$MODUFORGE_DIR/skills/using-unity/LICENSE.md"
+
+"$MODUFORGE_DIR/tools/unity-skill-check"
+```
+
+This loads the upstream `using-unity` entry and its references through
+OpenCode's local skill directory. Keep the upstream license with the skill
+files. The Unity skill is covered by the [Unity Companion License](https://github.com/Unity-Technologies/unity-agent-plugin/blob/fa46de8591a2e9be4be75de54fb1fe7ca0e8f802/LICENSE.md).
+
+## 4. Connect a Unity project
+
+Install the [Unity CLI](https://github.com/Unity-Technologies/unity-agent-plugin/tree/fa46de8591a2e9be4be75de54fb1fe7ca0e8f802/skills/using-unity/references/unity-cli)
+and confirm `unity` is on your PATH. From your Unity project root, check for
+`Assets/`, `Packages/`, and `ProjectSettings/`. If the project does not yet
+have `com.unity.pipeline` in `Packages/manifest.json`, install it from that
+root:
+
+```sh
+unity --version
+unity pipeline install --help
+unity pipeline install --project-path "$PWD"
+```
+
+Open that project in Unity and let the package load. If the Editor was
+already open during installation, refresh or reopen the project. Then check
+connectivity with a read-only command:
+
+```sh
+unity command editor status --project-path "$PWD" --format json
+```
+
+The result should identify your project path and show `"status":"ready"`.
+If the command cannot reach the Editor, check whether the package has
+finished loading or the Editor is in Safe Mode. `unity pipeline editors`
+lists open projects and their Pipeline status.
+
+## 5. Run a read-only smoke test
+
+Stay in the Unity project root. ModuForge's MCP server uses `.` to select
+the Editor for that project.
+
+```sh
+opencode run --standalone --agent unity-assembly --model ollama/qwen3:latest \
+  --format json 'List the open Unity scenes and report the active scene. Make no changes.'
+```
+
+Look for a completed `unity_editor_scene_list_open` tool event and check
+that its output matches the open project. The model's summary alone does
+not establish connectivity.
+
+- Use `unity-assembly` for existing prefab and scene operations.
+- Use `unity-orchestrator` to route a brief to a specialist.
+- Use `unity-programmer` and `ollama/qwen3-coder:latest` for an explicitly
+  requested C# change. Check Ollama startup logs if the model stalls.
+- The live `tools/unity-skill-check --model ...` fixture and some
+  `tools/unity-discover` commands target the original TubbyNinja project.
+  Use the general smoke test above for a different project.
