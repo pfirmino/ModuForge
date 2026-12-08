@@ -1,8 +1,0 @@
-{
-  "milestone": "M1",
-  "requireUpInputZero": true,
-  "requiredTests": [
-    "WallRunAcceptanceTests.ForwardOnlyWallRunClimbsWithoutUp",
-    "WallRunAcceptanceTests.ForwardWithoutWallDoesNotWallClimb"
-  ]
-}

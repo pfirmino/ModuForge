@@ -1,0 +1,21 @@
+# Project principles
+
+Version: 0.1 | 2026-12-08 | Living specification
+
+## Normative requirements
+1. Local-first: no paid inference or external AI calls in end-user workflows. Initial R&D may use paid models; record this separately.
+2. Assembly-first: reuse existing validated modules, recipes and assets. No new gameplay source or modification of module internals in Assembly Mode.
+3. Tool-driven discovery: use filesystem paths, search commands and focused inspection. No centralized catalog, catalog chunking, vector database or whole-library prompt injection.
+4. Deterministic-first: delegate search, wiring, checks and measurement to ordinary code whenever possible.
+5. Context-bounded: load only task-specific evidence; enforce both context-window and cumulative-token limits outside the model.
+6. Fail-fast: stop on missing capability, repeated failure, exhausted budget or lack of measurable progress.
+7. Human-in-the-loop: obtain explicit approval for new module development, scope changes and milestone acceptance.
+8. Validation-first: targeted objective checks; no redundant full-suite execution or model-only success claims.
+9. Prototype-first: prioritize playable mechanics, readable colored primitives, correct scale and performance over final art.
+10. Open collaboration: free framework, reproducible evidence, optional donations and sponsorship; no paid feature requirement.
+
+## Non-goals for MVP
+Finished commercial games, unrestricted autonomous coding, generative meshes/textures, ComfyUI, model fine-tuning, multi-engine support and guaranteed investor readiness.
+
+## Change control
+Record decision, rationale, date, affected specs and evidence. User decisions override proposed defaults; changes to hard constraints require explicit approval.

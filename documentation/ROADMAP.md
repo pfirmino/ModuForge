@@ -1,0 +1,27 @@
+# Development roadmap
+
+Version: 0.1 | 2026-12-08 | Living specification
+
+## Planning baseline
+24 weeks is a provisional estimate, not a commitment. Reassess after M1 and inspect the previous harness before estimating reuse. Scope: 2.5D Unity prototypes using 3D colored primitives; confirm with user before implementation.
+
+| Milestone | Weeks | Deliverable and exit gate |
+|---|---|---|
+| M0 Research and scope | 1–2 | Prior art, interview plan, supported brief and experiment protocol approved |
+| M1 Feasibility and budgets | 3–4 | Local three-model smoke tests, token/VRAM telemetry, bounded search and stop proof |
+| M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
+| M3 Minimal assembly proof | 8–10 | Movement/jump/camera/interaction assembled without new code; repeated runs and missing-module stop |
+| M4 Gameplay library | 11–14 | Tested reusable modules and recipes, integration fixtures |
+| M5 Greybox pipeline | 15–16 | Colored primitives, compound objects, scene assembly and visual checks |
+| M6 Multiagent integration | 17–18 | Qwen3, Coder and VL handoffs, sequential memory management, human gates |
+| M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
+| M8 Public MVP | 23–24 | Installable release, examples, tests, docs, results and license review |
+
+## First four weeks: go/no-go
+Interview prospective US indie users (target 15–20; five willing pilot users is a proposed signal). Run a small vertical slice on the reference workstation. Verify real tool calls, bounded context, stop behavior, and whether reuse improves outcomes. If local tooling cannot reliably assemble a tiny prototype, revise architecture before expanding library.
+
+## MVP deliverables
+OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. Publish source after dependency/license review; optional donations only.
+
+## Tracking template
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. All milestones currently not started in this documentation baseline; prior harness reuse is unassessed.

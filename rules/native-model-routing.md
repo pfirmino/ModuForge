@@ -1,3 +1,0 @@
-# Conditional native OpenCode model routing
-
-At start call `unity_model_route`. It reads the actual active session model, not default config. If Ollama Qwen, use native sequential Task delegation to `unity-qwen-planner` and `unity-qwen-assembler`. If GPT, Opus, any other non-Qwen model, or unknown: do not delegate to fixed-model Qwen agents; continue with selected primary model. No external `opencode run` or shell model switch. Keep task context short; do not load full catalog. A native subagent runs in a separate context; this is NOT an in-place model change to the primary session. For one resident Ollama model configure server `OLLAMA_MAX_LOADED_MODELS=1` and test on the target machine.

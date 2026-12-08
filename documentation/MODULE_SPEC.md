@@ -1,0 +1,33 @@
+# Module specification
+
+Version: 0.1 | 2026-12-08 | Living specification
+
+## Unit of reuse
+A module is a versioned, tested Unity component or coherent group of components with a narrow responsibility. A recipe is a prewritten procedure or executable assembly action; snippets are reusable reviewed fragments, not permission to generate arbitrary code.
+
+Proposed colocated layout (illustrative):
+```text
+packages/gameplay/movement/wall-run/
+  README.md
+  module.json
+  Runtime/WallRun.cs
+  Editor/WallRunAssembly.cs
+  Tests/EditMode/
+  Tests/PlayMode/
+  Recipes/attach-wall-run.json
+```
+No aggregated manifest is required. Local metadata is read only after discovery.
+
+## Required local documentation
+Stable ID, version, supported Unity versions, purpose, use cases and exclusions; public interfaces; dependencies and conflicts; configuration ranges/units; lifecycle and ownership; assembly recipe; test commands and evidence; license and provenance. Include common search synonyms in README. Keep documentation concise and link to source ranges when necessary.
+
+Example local descriptor (illustrative, not an existing module):
+```json
+{"id":"movement.wall_run","version":"0.1.0","status":"draft","provides":["vertical_wall_run"],"requires":[{"contract":"character_motor","version":">=1.0 <2.0"}],"conflicts":[],"recipe":"Recipes/attach-wall-run.json","parameters":{"speed_mps":{"type":"number","min":1,"max":10}},"evidence":null}
+```
+
+## Lifecycle
+Draft -> reviewed -> tested -> validated -> deprecated. Validated status requires version-specific evidence and a reproducible test fixture. A source, dependency or contract change invalidates affected evidence. Development Mode changes require user authorization; only validated releases enter normal assembly.
+
+## Initial candidates
+Input, character motor, jump, camera, health, damage, projectile, patrol enemy, collectibles, progression, UI, spawn, hazards, moving platforms, game state. Start with movement/jump/camera and one interaction; add others only after proof of concept. Wall-run is a useful regression case, not a mandatory first feature.
