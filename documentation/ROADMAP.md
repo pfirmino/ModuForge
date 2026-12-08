@@ -13,8 +13,8 @@ Version: 0.1 | 2026-12-08 | Living specification
 | M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
 | M3 Minimal assembly proof | 8–10 | Movement/jump/camera/interaction assembled without new code; repeated runs and missing-module stop |
 | M4 Gameplay library | 11–14 | Tested reusable modules and recipes, integration fixtures |
-| M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX and animations for the brief |
-| M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX, animation, programming and visual review, with memory limits and human acceptance |
+| M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX, materials, shaders and animations for the brief |
+| M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
 | M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
 | M8 Public MVP | 23–24 | Installable release, examples, tests, docs, results and license review |
 
@@ -111,7 +111,7 @@ configured references, and verification evidence.
 | --- | --- | --- |
 | Sound designer | Select existing clips and set up playback for sound effects, ambience, or background music. Reuse existing event hooks and configure looping, spatial settings, and timing where requested. | The specified cue plays once or loops as requested when triggered in the intended scene. Missing clips or triggers are reported before unsupported wiring. |
 | Sound mixing specialist | Route audio sources to existing mixer groups or approved prototype groups. Set music, ambience, and effects balances and configure snapshots when requested. | Routing, mute behavior, and levels are verified in the saved scene and through a focused playback check. |
-| VFX designer | Reuse effects or create simple prototype effects with Unity particle systems and existing materials. Set placement, timing, and the requested scene trigger through reusable Editor tools. | The effect appears on the intended trigger, in the correct location, and stops or loops as specified. The result is visible in a focused Play Mode check. |
+| VFX and material specialist | Reuse effects, materials, and shaders. Update material parameters and renderer assignments. When the brief calls for a new effect, prototype it with particles or a small compatible shader or Shader Graph. | The saved renderer uses the intended material, new or changed shaders compile in the target pipeline, and effects appear at the right place and time in a focused Play Mode check. |
 
 When steps depend on one another, the orchestrator waits for assembly to
 confirm scene objects and event hooks, then hands off playback setup before
@@ -119,6 +119,29 @@ mixing. The VFX specialist receives the same confirmed scene and its relevant
 triggers. Verify the saved references and playback in the final scene before
 accepting the milestone. This stage reuses existing audio assets and keeps
 effects at prototype scope.
+
+## Planned M5 specialization: materials and shaders
+
+Start with a combined VFX and material specialist. The orchestrator can send
+material-only tasks, such as updating a character's surface color, or a
+combined effect task, such as a pulsing emissive material on an interaction
+indicator. Discovery checks the project's render pipeline and finds reusable
+materials, shaders, graphs, renderers, and effects before authoring assets.
+
+The specialist can adjust material parameters, assign materials to the
+intended renderer, modify an in-scope shader or graph, or create a small
+prototype shader for a requested effect. Favor existing shader properties
+or Shader Graph where they support the brief. When a material is shared,
+inspect its usages and preserve unrelated renderers. If an effect needs scene
+wiring, return the shader and material paths, property or trigger requirements,
+and visual evidence to the orchestrator for the appropriate handoff.
+
+**Material and shader exit gate:** Verify one saved material update and one
+simple shader-driven effect. Confirm the intended renderer and material
+bindings, shader compilation in the fixture's render pipeline, and visible
+behavior in the scene or Play Mode. Confirm unrelated material users are
+preserved. Revisit a separate shader specialist if shader authoring becomes
+a distinct workflow during testing.
 
 ## Planned M5 specialist: animation
 

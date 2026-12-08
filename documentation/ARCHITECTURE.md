@@ -76,7 +76,11 @@ For the planned [scene audio and VFX specialists](ROADMAP.md#planned-m5-speciali
 the orchestrator routes scene and event requirements after discovery and any
 required assembly. Sound design configures existing clips and playback hooks.
 Sound mixing follows confirmed audio source setup and owns routing and levels.
-VFX configures simple Unity effects and their scene triggers. Each specialist
+The combined VFX and material specialist configures simple Unity effects,
+material bindings, and scene triggers. It can update or create compatible
+shaders and Shader Graphs for prototype effects when the brief calls for
+authoring. It verifies compilation and rendered behavior in the fixture's
+pipeline. See the [material and shader milestone](ROADMAP.md#planned-m5-specialization-materials-and-shaders). Each specialist
 returns saved references and observable playback evidence so the orchestrator
 can verify the combined scene.
 
