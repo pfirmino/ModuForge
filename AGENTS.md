@@ -1,5 +1,5 @@
 # Agent entry point
-Read docs/PRINCIPLES.md first. Load only the relevant specification for your task. Never ingest the entire documentation or package tree.
+Read documentation/PRINCIPLES.md first. Load only the relevant specification for your task. Never ingest the entire documentation or package tree.
 
 - Default to Assembly Mode. Search actual files using bounded terminal tools; no global catalog or index.
 - Read targeted module documentation, signatures and relevant source ranges. Do not invent APIs or compatibility.
@@ -8,4 +8,4 @@ Read docs/PRINCIPLES.md first. Load only the relevant specification for your tas
 - Respect externally enforced token, time, tool-call and retry limits. Do not repeat an unchanged failed action.
 - Report evidence paths, unmet requirements and actual status. Human approval closes each milestone.
 
-This is a bootstrap instruction file, not a functioning enforcement mechanism. See docs/EXECUTION_POLICY.md and docs/CONTEXT_POLICY.md for proposed enforcement.
+This is a bootstrap instruction file, not a functioning enforcement mechanism. See documentation/EXECUTION_POLICY.md and documentation/CONTEXT_POLICY.md for proposed enforcement.

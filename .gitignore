@@ -40,3 +40,5 @@ skills/unity-pipeline
 skills/urp-postprocessing
 skills/validate-urp-render-graph-renderer-feature
 
+# Unity Companion License content installed locally from a pinned revision
+/skills/using-unity/

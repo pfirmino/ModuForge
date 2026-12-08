@@ -3,7 +3,7 @@
 Version: 0.1 | 2026-12-08 | Living specification
 
 ## Normative requirements
-1. Local-first: no paid inference or external AI calls in end-user workflows. Initial R&D may use paid models; record this separately.
+1. Local-first: no paid inference or external AI calls in end-user workflows. Use local open models for the research workflow and benchmarks.
 2. Assembly-first: reuse existing validated modules, recipes and assets. No new gameplay source or modification of module internals in Assembly Mode.
 3. Tool-driven discovery: use filesystem paths, search commands and focused inspection. No centralized catalog, catalog chunking, vector database or whole-library prompt injection.
 4. Deterministic-first: delegate search, wiring, checks and measurement to ordinary code whenever possible.

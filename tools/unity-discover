@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Find Unity assembly candidates or check the fixture's live Editor."""
+import argparse
+import itertools
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+PROJECT = Path("/home/pfirmino/UnityProjects/TubbyNinja")
+ROOTS = [PROJECT / "Packages", PROJECT / "Assets"]
+EXTENSIONS = "{cs,prefab,unity,asset,json,md,asmdef}"
+LIMIT = 20
+
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("action", choices=["find", "status"])
+parser.add_argument("term", nargs="*")
+args = parser.parse_args()
+
+if args.action == "status":
+    if args.term:
+        parser.error("status takes no search terms")
+    raise SystemExit(subprocess.call([
+        "unity", "command", "editor status", "--project-path", str(PROJECT),
+        "--format", "json",
+    ]))
+
+if not 1 <= len(args.term) <= 3 or any(
+    not re.fullmatch(r"[A-Za-z0-9_-]{1,48}", term) for term in args.term
+):
+    parser.error("find expects one to three filename terms")
+
+command = ["rg", "--files", "--sort", "path"]
+for term in args.term:
+    command.extend(["--iglob", f"*{term}*.{EXTENSIONS}"])
+command.extend(map(str, ROOTS))
+with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as search:
+    matches = list(itertools.islice(search.stdout, LIMIT + 1))
+    if len(matches) > LIMIT:
+        search.terminate()
+    result = search.wait()
+
+if len(matches) <= LIMIT and result not in (0, 1):
+    raise SystemExit(result)
+for match in matches[:LIMIT]:
+    print(match.rstrip("\n"))
+if len(matches) > LIMIT:
+    print("Results truncated. Refine the filename terms.", file=sys.stderr)
+if not matches:
+    print("No matching filenames in Packages or Assets.")

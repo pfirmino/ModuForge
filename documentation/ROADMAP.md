@@ -7,6 +7,7 @@ Version: 0.1 | 2026-12-08 | Living specification
 
 | Milestone | Weeks | Deliverable and exit gate |
 |---|---|---|
+| OpenCode installation smoke test | Immediate | Pinned Unity skill loads in OpenCode, local Ollama executes bounded filesystem discovery, and a read-only Unity Pipeline request reaches TubbyNinja |
 | M0 Research and scope | 1–2 | Prior art, interview plan, supported brief and experiment protocol approved |
 | M1 Feasibility and budgets | 3–4 | Local three-model smoke tests, token/VRAM telemetry, bounded search and stop proof |
 | M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
@@ -25,3 +26,14 @@ OpenCode harness/configuration, deterministic controller and tools, Unity packag
 
 ## Tracking template
 For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. All milestones currently not started in this documentation baseline; prior harness reuse is unassessed.
+
+## OpenCode installation evidence
+
+On December 8, 2026, OpenCode 2.0.24 and local Ollama Qwen3 (model ID
+`500a1f067a9f`) loaded the Unity skill pinned at `fa46de8591a2e9be4be75de54fb1fe7ca0e8f802`.
+The headless tool trace returned the existing WallRun script and prefab and a
+`ready` response from TubbyNinja through Unity CLI and Pipeline 1.0.1 on Unity
+6000.6.3f1. The prefab's serialized script GUID matched the script metadata.
+Repeated direct discovery returned the same paths. Missing and invalid search
+inputs were exercised. This was a read-only smoke test. Milestone acceptance
+is pending human review.

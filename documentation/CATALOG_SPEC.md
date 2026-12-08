@@ -7,7 +7,7 @@ The filename is retained for continuity only. A centralized catalog, generated i
 
 ## Discovery procedure
 1. Extract required capabilities and synonyms from the current milestone only.
-2. Search approved package roots by path and filename; search content if names are insufficient.
+2. Before implementation planning, search approved package roots by path and filename. Include existing scripts, prefabs, scenes and recipes. Search content if names are insufficient.
 3. Return a small set of paths and matched lines, not full file bodies.
 4. Read selected README, local descriptor, relevant public interfaces and assembly recipe. Inspect source ranges where needed to understand usage.
 5. Follow explicit dependencies with bounded searches; run compatibility checks.
@@ -28,4 +28,4 @@ Paths are illustrative. Production wrapper must report truncation, exit status a
 20 candidate paths, 5 inspected candidates, 3 search refinements, 100 lines per read and 30 seconds per search. Limit output by tokens as well as lines. No persistent global index; optional per-task cache of already-read paths/hashes only. If truncated, report it; never infer absence from truncated output.
 
 ## Acceptance
-Find relevant modules in a noisy fixture, distinguish similar names, inspect correct signatures, detect missing capability and show lower context usage than full catalog ingestion. Measure discovery recall as well as token savings.
+Find relevant modules in a noisy fixture, distinguish similar names, inspect correct signatures, detect missing capability and stay within the configured context budget. Measure discovery recall as well as token savings.
