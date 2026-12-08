@@ -9,9 +9,9 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 
 | Milestone | Current state |
 | --- | --- |
-| OpenCode installation smoke test | Verified that OpenCode can load the pinned Unity skill, discover existing assets, and query the live TubbyNinja Editor. |
+| Initial Unity interaction proof | Accepted. OpenCode loaded the Unity skill and local Qwen3 completed independently verified prefab placement and simple transforms on TubbyNinja. |
 | M0 Research and scope | The research question and experimental protocol are documented. Broader prior-art review and user interviews are pending. |
-| M1 Feasibility and budgets | Early testing is underway. Qwen3 and Qwen3-Coder passed a scoped read-only workflow. Qwen3 completed prefab placement, a relative move and rotation, and an absolute placement with rotation reset through typed Unity Editor tools. Reliable cold starts, Qwen3-VL, and budget enforcement still need validation. |
+| M1 Feasibility and budgets | Early testing is underway. Qwen3 and Qwen3-Coder passed a scoped read-only workflow. Qwen3 completed prefab placement, a relative move and rotation, and an absolute placement with rotation reset through typed Unity Editor tools. Next are core Editor operation tests for existing script attachment and Inspector reference assignment, followed by deterministic local verification and cost measurements. Reliable cold starts, Qwen3-VL, and budget enforcement still need validation. |
 | M2–M8 | Module contracts, a repeatable assembly pipeline, gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
 
 The current implementation consists of the OpenCode configuration, a discovery agent, and local Unity CLI tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
