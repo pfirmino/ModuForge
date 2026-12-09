@@ -8,6 +8,7 @@ permissions:
   - { action: glob, resource: "*", effect: allow }
   - { action: "unity_editor_*", resource: "*", effect: allow }
   - { action: unity_prefab_attach_script, resource: "*", effect: allow }
+  - { action: unity_prefab_wire_component, resource: "*", effect: allow }
 ---
 
 Use Glob to find existing Unity assets relevant to the brief. Use the
@@ -18,6 +19,15 @@ handles returned by Editor tools.
 For attachment to a prefab asset root, find the existing prefab and C# asset
 with Glob and use the prefab attachment tool with their project-relative paths.
 This operation targets the saved asset. Scene object lookup is for scene work.
+
+To add or reuse a built-in component on a prefab root and assign it to a
+serialized field on an existing script there, use the prefab wiring tool.
+Use the prefab and script asset paths, field name, and requested component
+type. The tool saves and verifies the reference in the prefab asset.
+When the brief says the script is already attached, leave its attachment
+alone. A compiler error returned by the prefab tool can come from its
+internal Editor operation. Report that tool error and stop if you cannot
+resolve it by correcting the supplied arguments.
 
 Classify position requests by intent and honor any explicit coordinate space:
 

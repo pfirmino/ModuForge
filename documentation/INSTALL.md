@@ -140,10 +140,17 @@ For prefab script attachment, keep the ModuForge `tools/` directory on
 Unity project root and exposes its typed attachment operation to
 `unity-assembly`. It attaches an existing compiled MonoBehaviour to a
 regular prefab root, saves and verifies the asset, and leaves scenes alone.
+The same server can add or reuse a root Rigidbody and wire it to a
+serialized reference on an existing script. It verifies the saved
+reference and refuses to overwrite a different existing reference.
 
-
-- Use `unity-assembly` for existing prefab and scene operations.
-- Use `unity-orchestrator` to route a brief to a specialist.
+- Use `unity-assembly` for existing prefab and scene operations, including
+  component attachment and reference assignment.
+- Use `unity-orchestrator` to route a brief to a specialist. Its dispatcher
+  starts a separate headless OpenCode session and waits for its report.
+  The harness assigns Qwen3 to discovery and assembly and Qwen3-Coder
+  to programming. The dispatch request accepts a specialist and brief.
+  Each report includes the path to the specialist's local run trace.
 - Use `unity-programmer` and `ollama/qwen3-coder:latest` for an explicitly
   requested C# change. Check Ollama startup logs if the model stalls.
 - The live `tools/unity-skill-check --model ...` fixture and some

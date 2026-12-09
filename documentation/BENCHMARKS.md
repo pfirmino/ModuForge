@@ -218,3 +218,32 @@ C# source, and prefab metadata file retained their original checksums.
 - This is one passed attachment fixture. Parented targets, variants, repeated
   clean trials, and serialized Inspector reference assignment need separate
   evidence for the core Editor operations gate.
+
+### Rigidbody addition and serialized prefab reference
+
+December 9, 2026. The brief asked the local agent to add a 3D Rigidbody to the
+Car prefab root and assign it to the existing `CarController.carRigidbody`
+field. The operator provided the same brief on each routed retest and made
+no corrections or Editor changes during the passing run.
+
+| Caveat | Change |
+| --- | --- |
+| Native OpenCode delegation accepted a model override for assembly. The initial run used Qwen3-Coder for the assembly child and hit its 240-second deadline before a prefab operation. | A typed dispatcher fixes the local model per specialist. Discovery and assembly use Qwen3. Qwen3-Coder is reserved for explicit C# source changes. The dispatcher accepts the specialist and brief, and waits for a bounded headless run. |
+| The first dispatched child stalled at startup because the headless OpenCode process inherited the MCP server's open stdin. | The dispatcher launches the CLI with stdin closed. |
+| The first wiring call failed to compile inside Unity 6.6. The tool used the obsolete `objectReferenceInstanceIDValue` API and a top-level `using` declaration that Unity's evaluator rejected. The fixture hashes were unchanged. | Use the serialized property's object reference directly and an explicit disposal block. The reusable tool loads the regular prefab in isolation, adds or reuses its root Rigidbody, assigns the field, saves, and verifies the saved reference. |
+| The model reported success after the wiring tool returned a compiler error. | The dispatcher now surfaces unresolved tool errors from the child trace. Replaying the failure trace exercised the rejection path. Replaying the passing trace exercised the acceptance path. |
+
+The passing run used OpenCode 2.0.24 and Unity 6000.6.3f1. OpenCode's session
+records show `ollama/qwen3:latest` for both the orchestrator and the assembly
+specialist. The specialist made two Glob calls to discover the files and one
+`unity_prefab_wire_component` call. The tool verified the saved asset. A
+separate read-only Unity check and the user's inspection confirmed one
+Rigidbody and one CarController on the prefab root, with the field pointing
+to that Rigidbody. The tested scene, controller source, and prefab metadata
+retained their original checksums.
+
+The parent and child trace event spans were 56.1 and 34.3 seconds,
+respectively. These spans exclude OpenCode startup, and the child ran within
+the parent span. This is one successful prefab root wiring fixture. It covers
+a Rigidbody on a regular prefab, with runtime driving, other component
+types, prefab variants, and repeated clean trials still open.

@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Expose narrowly scoped Unity prefab authoring over local MCP stdio."""
+"""Expose ModuForge prefab authoring or specialist dispatch over local MCP stdio."""
 import json
+import os
 from pathlib import Path
+import re
 import subprocess
 import sys
+import tempfile
 
 TOOL = {
     "name": "attach_script",
@@ -22,8 +25,49 @@ TOOL = {
     },
 }
 
-# Fixed Editor operation. The agent can supply asset paths only.
-ATTACH = """
+WIRE = {
+    "name": "wire_component",
+    "description": (
+        "Add or reuse a supported built-in component on a regular prefab root and assign it "
+        "to a serialized component reference on an existing script on that root. "
+        "Saves and verifies the prefab. Leaves scenes and source files alone."
+    ),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            **TOOL["inputSchema"]["properties"],
+            "field": {"type": "string", "description": "Exact serialized field name on the existing script."},
+            "component": {"type": "string", "enum": ["Rigidbody"]},
+        },
+        "required": ["prefab", "script", "field", "component"],
+        "additionalProperties": False,
+    },
+}
+
+SPECIALIST_MODELS = {
+    "unity-discovery": "ollama/qwen3:latest",
+    "unity-assembly": "ollama/qwen3:latest",
+    "unity-programmer": "ollama/qwen3-coder:latest",
+}
+DISPATCH = {
+    "name": "dispatch",
+    "description": (
+        "Run one Unity specialist in the current project and wait for its report. "
+        "Use assembly for Editor operations and programmer for explicit C# source changes."
+    ),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "agent": {"type": "string", "enum": list(SPECIALIST_MODELS)},
+            "brief": {"type": "string", "description": "Requested outcome, scope and acceptance criteria."},
+        },
+        "required": ["agent", "brief"],
+        "additionalProperties": False,
+    },
+}
+
+# Fixed Editor operations. The agent supplies typed data.
+PREFAB_SETUP = """
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
     UnityEditor.EditorApplication.isCompiling)
     throw new System.InvalidOperationException("Wait for Edit Mode and compilation to finish.");
@@ -39,6 +83,9 @@ var type = source?.GetClass();
 if (type == null || type.IsAbstract ||
     !typeof(UnityEngine.MonoBehaviour).IsAssignableFrom(type))
     throw new System.InvalidOperationException("Expected an existing compiled MonoBehaviour script.");
+"""
+
+ATTACH = """
 bool changed = false;
 var root = UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
 try
@@ -68,6 +115,75 @@ if (verified == null || verified.GetComponents(type).Length != 1)
 return new { prefab = prefabPath, script = scriptPath, component = type.FullName, changed, verified = true };
 """
 
+WIRE_REFERENCE = """
+var componentType = typeof(UnityEngine.Rigidbody);
+System.Reflection.FieldInfo declaredField = null;
+for (var ownerType = type; ownerType != null && declaredField == null; ownerType = ownerType.BaseType)
+    declaredField = ownerType.GetField(fieldName, System.Reflection.BindingFlags.Instance |
+        System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic |
+        System.Reflection.BindingFlags.DeclaredOnly);
+if (declaredField == null || !declaredField.FieldType.IsAssignableFrom(componentType))
+    throw new System.InvalidOperationException("Field cannot hold the requested component type.");
+
+UnityEngine.Component SingleComponent(UnityEngine.GameObject root, System.Type targetType, bool required)
+{
+    var components = root.GetComponents(targetType);
+    if (components.Length > 1 || (required && components.Length == 0))
+        throw new System.InvalidOperationException("Expected one root component of type " + targetType.FullName);
+    return components.Length == 0 ? null : components[0];
+}
+
+UnityEditor.SerializedProperty Reference(UnityEditor.SerializedObject owner)
+{
+    var property = owner.FindProperty(fieldName);
+    if (property == null || property.propertyType != UnityEditor.SerializedPropertyType.ObjectReference)
+        throw new System.InvalidOperationException("Expected a serialized object reference named " + fieldName);
+    return property;
+}
+
+bool changed = false;
+var root = UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
+try
+{
+    using var owner = new UnityEditor.SerializedObject(SingleComponent(root, type, true));
+    var reference = Reference(owner);
+    var component = SingleComponent(root, componentType, false);
+    if (reference.objectReferenceValue != null && reference.objectReferenceValue != component)
+        throw new System.InvalidOperationException("Field already has a different reference.");
+    if (component == null)
+    {
+        var originalCount = root.GetComponents<UnityEngine.Component>().Length;
+        component = root.AddComponent(componentType);
+        if (component == null || root.GetComponents<UnityEngine.Component>().Length != originalCount + 1)
+            throw new System.InvalidOperationException("Component addition failed or changed other components.");
+    }
+    if (reference.objectReferenceValue != component)
+    {
+        reference.objectReferenceValue = component;
+        if (!owner.ApplyModifiedPropertiesWithoutUndo())
+            throw new System.InvalidOperationException("Unity did not apply the reference.");
+        UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, prefabPath, out bool saved);
+        if (!saved)
+            throw new System.InvalidOperationException("Unity failed to save the prefab.");
+        changed = true;
+    }
+}
+finally
+{
+    UnityEditor.PrefabUtility.UnloadPrefabContents(root);
+}
+var verified = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath);
+if (verified == null)
+    throw new System.InvalidOperationException("Saved prefab could not be loaded.");
+using (var savedOwner = new UnityEditor.SerializedObject(SingleComponent(verified, type, true)))
+{
+    if (Reference(savedOwner).objectReferenceValue != SingleComponent(verified, componentType, true))
+        throw new System.InvalidOperationException("Saved prefab reference verification failed.");
+}
+return new { prefab = prefabPath, script = scriptPath, field = fieldName,
+    component = componentType.FullName, changed, verified = true };
+"""
+
 
 def asset_path(project, value, suffix):
     if not isinstance(value, str):
@@ -81,15 +197,23 @@ def asset_path(project, value, suffix):
     return resolved.relative_to(project).as_posix()
 
 
-def attach(arguments):
-    if set(arguments) != {"prefab", "script"}:
-        raise ValueError("Provide exactly prefab and script paths")
+def edit_prefab(name, arguments):
+    schema = WIRE if name == WIRE["name"] else TOOL
+    if set(arguments) != set(schema["inputSchema"]["required"]):
+        raise ValueError("Provide exactly the fields listed in the tool schema")
     project = Path.cwd().resolve()
     if not all((project / name).is_dir() for name in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start OpenCode from the Unity project root")
     prefab = asset_path(project, arguments["prefab"], ".prefab")
     script = asset_path(project, arguments["script"], ".cs")
-    code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = {json.dumps(script)};\n{ATTACH}"
+    code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = {json.dumps(script)};\n{PREFAB_SETUP}"
+    if schema is WIRE:
+        field = arguments["field"]
+        if arguments["component"] != "Rigidbody" or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field):
+            raise ValueError("Expected a serialized field identifier and a supported component type")
+        code += f"var fieldName = {json.dumps(field)};\n{WIRE_REFERENCE}"
+    else:
+        code += ATTACH
     result = subprocess.run(
         ["unity", "command", "script", "eval", "--project-path", str(project),
          "--format", "json", "--code", code],
@@ -99,25 +223,73 @@ def attach(arguments):
         raise ValueError((result.stdout or result.stderr).strip()[:1500])
     response = json.loads(result.stdout)
     if response.get("verified") is not True:
-        raise ValueError(f"Unity did not verify the attachment: {result.stdout[:1200]}")
+        raise ValueError(f"Unity did not verify the prefab edit: {result.stdout[:1200]}")
     return response
+
+
+def dispatch(arguments):
+    if set(arguments) != {"agent", "brief"}:
+        raise ValueError("Provide only agent and brief. Models are assigned by the harness.")
+    agent = arguments["agent"]
+    brief = arguments["brief"].strip()
+    if agent not in SPECIALIST_MODELS or not brief:
+        raise ValueError("Choose a listed specialist and provide a nonempty brief")
+    model = SPECIALIST_MODELS[agent]
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-specialist-"))
+    with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
+        try:
+            result = subprocess.run(
+                ["opencode", "run", "--standalone", "--agent", agent, "--model", model,
+                 "--format", "json", "--", brief],
+                env={**os.environ, "XDG_DATA_HOME": str(evidence / "data")},
+                stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
+            )
+        except subprocess.TimeoutExpired as error:
+            raise ValueError(f"{agent} timed out using {model}. Evidence: {evidence}") from error
+    events = [json.loads(line) for line in (evidence / "trace.jsonl").read_text().splitlines() if line.strip()]
+    report = []
+    tool_errors = {}
+    for event in events:
+        if event.get("type") == "tool_use":
+            report.clear()
+            part = event["part"]
+            state = part["state"]
+            if state["status"] == "error":
+                tool_errors[part["tool"]] = state["error"]
+            elif state["status"] == "completed":
+                tool_errors.pop(part["tool"], None)
+        elif event.get("type") == "text":
+            report.append(event["part"]["text"])
+    if tool_errors:
+        detail = "; ".join(f"{tool}: {error}" for tool, error in tool_errors.items())
+        raise ValueError(f"{agent} had unresolved tool errors using {model}: {detail}. Evidence: {evidence}")
+    if result.returncode or any(event.get("type") == "error" for event in events) or not report:
+        raise ValueError(f"{agent} did not produce a completed report using {model}. Evidence: {evidence}")
+    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence)}
+
+
+router = sys.argv[1:] == ["--router"]
+tools = [DISPATCH] if router else [TOOL, WIRE]
 
 
 def respond(request):
     method = request.get("method")
     if method == "initialize":
         return {"protocolVersion": "2025-03-26", "capabilities": {"tools": {}},
-                "serverInfo": {"name": "moduforge-prefab", "version": "0.1.0"}}
+                "serverInfo": {"name": "moduforge-router" if router else "moduforge-prefab",
+                               "version": "0.2.0"}}
     if method == "ping":
         return {}
     if method == "tools/list":
-        return {"tools": [TOOL]}
+        return {"tools": tools}
     if method == "tools/call":
         try:
             params = request["params"]
-            if params["name"] != TOOL["name"]:
+            name = params["name"]
+            if name not in {tool["name"] for tool in tools}:
                 raise ValueError("Unknown tool")
-            output = json.dumps(attach(params["arguments"]))
+            arguments = params["arguments"]
+            output = json.dumps(dispatch(arguments) if router else edit_prefab(name, arguments))
         except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError) as error:
             return {"isError": True, "content": [{"type": "text", "text": str(error)}]}
         return {"content": [{"type": "text", "text": output}]}

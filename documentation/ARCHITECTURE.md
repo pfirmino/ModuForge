@@ -17,8 +17,10 @@ Version: 0.1 | 2026-12-08 | Living specification
 flowchart TD
  B[Brief] --> O[Qwen3: orchestration]
  O --> D[Bounded filesystem discovery]
- D --> G[Qwen3-Coder: briefing and milestones]
- G --> C[Qwen3-Coder: inspect and propose assembly]
+ D --> G[Qwen3: briefing and milestones]
+ G --> C[Qwen3: inspect and propose assembly]
+ G -->|Explicit C# request| P[Qwen3-Coder: create or change C#]
+ P -->|Unity import and compile verified| C
  C --> R[Deterministic compatibility check]
  R -->|Supported| A[Assembly tools]
  R -->|Missing or incompatible| H[Human decision]
@@ -32,7 +34,13 @@ flowchart TD
 GDD and milestones are generated once, revised only for approved changes. Each requirement has an ID and acceptance criteria. A milestone is preflighted before edits; approved partial execution is explicitly marked incomplete.
 
 ## Roles
-Qwen3 orchestrates work and assigns tasks. A Qwen3-Coder briefing specialist turns the brief and discovery evidence into the GDD and milestones. A separate Qwen3-Coder programming specialist verifies reusable files and proposes typed configuration and assembly actions. A Qwen3 review specialist checks observed results against acceptance criteria. Qwen VL interprets reference images and screenshots for color, shape, readability and approximate visual consistency. Numeric dimensions and performance are verified by tools, not vision. No agent can self-certify success.
+Qwen3 handles orchestration, discovery, and assembly. The planned briefing
+and review roles also use Qwen3. The briefing specialist turns the brief
+and discovery evidence into the GDD and milestones. The review specialist
+checks observed results against acceptance criteria. Qwen3-Coder is
+reserved for requested C# source creation and changes. Qwen VL interprets
+reference images and screenshots for color, shape, readability and approximate
+visual consistency. Tools verify numeric dimensions and performance.
 
 ## OpenCode routing in the current harness
 
@@ -46,13 +54,12 @@ start a dependent stage. Source compilation and import evidence are required
 before scene operations that depend on a new script. The broader briefing,
 visual, and review roles remain planned.
 
-A disposable fixture verified that OpenCode 2.0.24 completed a Qwen3 discovery
-child before starting the programming child on Qwen3-Coder. This OpenCode
-version used the parent model on an earlier handoff without an explicit model
-argument, so the orchestrator specifies the Coder model in the launch. The
-verified routing run reached its 320-second deadline during Coder startup,
-before a source file was written. End-to-end code generation and Unity
-compilation still need verification.
+The orchestrator's dispatcher owns the specialist-to-model mapping.
+Its input contains the specialist and brief. It passes the mapped model
+explicitly to a bounded headless OpenCode run and returns the report and
+trace path. This addresses two observed behaviors in OpenCode 2.0.24.
+Native delegation could inherit the parent model when the model argument
+was omitted, and it accepted a Coder override for an assembly task.
 
 ## Runtime boundaries
 Use sequential model execution. Run all harness models through one local Ollama server configured with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_KEEP_ALIVE=5m`. The five-minute idle window keeps the current model warm between requests. A request for a different model can evict the idle model earlier so residency never overlaps on that server. Keep the harness on the server default rather than overriding keep-alive per request. Verify the configured service settings and observed residents with `ollama ps` before comparing runs. Model tags, quantization, tool calling, image input and routing are M1 experiments. Use compact task/result JSON rather than transferring chat histories. Controller owns budgets, permissions, state and stop decisions; OpenCode configuration alone is not assumed sufficient.

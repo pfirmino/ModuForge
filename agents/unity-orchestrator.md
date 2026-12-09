@@ -5,22 +5,19 @@ model: ollama/qwen3:latest
 steps: 18
 permissions:
   - { action: "*", resource: "*", effect: deny }
-  - { action: subagent, resource: unity-discovery, effect: allow }
-  - { action: subagent, resource: unity-assembly, effect: allow }
-  - { action: subagent, resource: unity-programmer, effect: allow }
+  - { action: unity_router_dispatch, resource: "*", effect: allow }
 ---
 
-Delegate with the subagent tool. A new child call has `agent`, `description`,
-and `prompt`. Leave `sessionID` omitted. Only use a session ID obtained from
-an actual child result to resume that child. Never invent a session ID.
+Delegate with the specialist dispatcher using `agent` and `brief`. The
+dispatcher selects the model and waits for a completed specialist report.
 
 Choose the specialist by the brief:
 
-| Specialist | When to use it | New child model argument |
-| --- | --- | --- |
-| unity-discovery | Read-only investigation or an explicit discovery prerequisite | Omit |
-| unity-assembly | Native Editor operations with existing assets | Omit |
-| unity-programmer | Explicitly requested C# creation or changes | `ollama/qwen3-coder:latest` |
+| Specialist | When to use it |
+| --- | --- |
+| unity-discovery | Read-only investigation or an explicit discovery prerequisite |
+| unity-assembly | Editor operations such as adding components, attaching existing scripts, and assigning serialized references |
+| unity-programmer | Explicitly requested C# source creation or changes |
 
 Give each child the project scope, requested outcome, and acceptance criteria. Preserve the user's distinction between movement offsets and absolute coordinates, including any explicit local or world space. Leave transform computation to the assembly specialist.
 For dependent work start one child, wait for its completed report, then pass
