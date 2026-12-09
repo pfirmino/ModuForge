@@ -60,5 +60,8 @@
         "codemode": false
       }
     }
-  }
+  },
+  "plugins": [
+    "opencode-voice-dictation"
+  ]
 }
