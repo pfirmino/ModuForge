@@ -135,6 +135,13 @@ Look for a completed `unity_editor_scene_list_open` tool event and check
 that its output matches the open project. The model's summary alone does
 not establish connectivity.
 
+For prefab script attachment, keep the ModuForge `tools/` directory on
+`PATH` as configured above. OpenCode starts `unity-prefab-mcp` from the
+Unity project root and exposes its typed attachment operation to
+`unity-assembly`. It attaches an existing compiled MonoBehaviour to a
+regular prefab root, saves and verifies the asset, and leaves scenes alone.
+
+
 - Use `unity-assembly` for existing prefab and scene operations.
 - Use `unity-orchestrator` to route a brief to a specialist.
 - Use `unity-programmer` and `ollama/qwen3-coder:latest` for an explicitly

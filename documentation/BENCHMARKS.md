@@ -176,3 +176,45 @@ Repeatability across projects and tasks, parented world-space conversion,
 reliable Coder startup and script generation, and production time savings
 remain open. The current evidence comes from a small set of tasks on one
 Unity fixture.
+
+### Existing script attachment to a prefab asset
+
+December 9, 2026. The first local Qwen3 attempt found the live Car scene
+instance and inspected it for the component. The assembly allowlist exposed
+component reads and scene saves, so the agent stopped without an attachment
+or save operation.
+
+A read-only schema check confirmed the installed Unity MCP server exposes
+`script_attach` for a GameObject and an existing compiled script, and
+`prefab_apply_overrides` for applying all overrides of a scene instance.
+The installed `prefab_save_contents` tool exposes child renaming and active
+state changes. Its schema offers no component attachment argument, and
+direct asset persistence through `script_attach` alone was unverified.
+
+The retest added the generic `unity_prefab_attach_script` MCP operation.
+Qwen3 routed the brief to the Qwen3 assembly agent, which independently
+supplied both project-relative paths in one tool call. The tool saved the
+prefab in isolation. Independent Editor inspection reopened the resulting
+asset and confirmed exactly one `CarController` on the root. The scene,
+C# source, and prefab metadata file retained their original checksums.
+[Recorded attachment evidence](benchmarks/prefab-script-attachment/evidence.json)
+
+**Caveats and scope**
+
+- The adapter targets a regular prefab asset root and an existing compiled,
+  concrete MonoBehaviour under Assets. It rejects Play Mode, active
+  compilation, an open Prefab Stage for the target, duplicate components,
+  and attachments that would add required components as a side effect.
+  An already-present single component is a no-op. Only the successful
+  root attachment and rejection of an out-of-scope path were exercised here.
+- The agent calls a typed operation. The adapter internally uses a fixed
+  Unity Editor operation through Unity CLI. The model supplies asset paths
+  and has no access to arbitrary C# evaluation or source writes.
+- The Car script expects a Rigidbody on the controlled object. The prefab
+  root did not supply one during the programming check. TubbyNinja also
+  uses the new Input System only, while the script reads legacy input axes.
+  The generated script applies force in Update, so physics behavior needs
+  runtime evaluation. This run verifies attachment and persistence only.
+- This is one passed attachment fixture. Parented targets, variants, repeated
+  clean trials, and serialized Inspector reference assignment need separate
+  evidence for the core Editor operations gate.

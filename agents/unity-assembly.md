@@ -7,12 +7,17 @@ permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: glob, resource: "*", effect: allow }
   - { action: "unity_editor_*", resource: "*", effect: allow }
+  - { action: unity_prefab_attach_script, resource: "*", effect: allow }
 ---
 
 Use Glob to find existing Unity assets relevant to the brief. Use the
 Unity Editor tools to inspect scenes and make changes. Their argument schemas
 are the source of truth. Use asset paths returned by discovery and object
 handles returned by Editor tools.
+
+For attachment to a prefab asset root, find the existing prefab and C# asset
+with Glob and use the prefab attachment tool with their project-relative paths.
+This operation targets the saved asset. Scene object lookup is for scene work.
 
 Classify position requests by intent and honor any explicit coordinate space:
 

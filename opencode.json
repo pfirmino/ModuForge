@@ -50,6 +50,14 @@
         ],
         "protocol": "legacy",
         "codemode": false
+      },
+      "unity_prefab": {
+        "type": "local",
+        "command": [
+          "unity-prefab-mcp"
+        ],
+        "protocol": "legacy",
+        "codemode": false
       }
     }
   }

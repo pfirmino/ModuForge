@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "sessions": [
+    {
+      "agent": "unity-orchestrator",
+      "model": {
+        "id": "qwen3:latest",
+        "providerID": "ollama"
+      },
+      "outcome": "succeeded"
+    },
+    {
+      "agent": "unity-assembly",
+      "model": {
+        "id": "qwen3:latest",
+        "providerID": "ollama"
+      },
+      "outcome": "succeeded"
+    }
+  ],
+  "attachment": {
+    "agent": "unity-assembly",
+    "tool": "unity_prefab_attach_script",
+    "arguments": {
+      "prefab": "Assets/Prefabs/Car.prefab",
+      "script": "Assets/Scripts/CarTest/CarController.cs"
+    },
+    "result": {
+      "prefab": "Assets/Prefabs/Car.prefab",
+      "script": "Assets/Scripts/CarTest/CarController.cs",
+      "component": "CarController",
+      "changed": true,
+      "verified": true
+    }
+  },
+  "before": {
+    "prefabType": "Regular",
+    "scriptType": "CarController",
+    "count": 0
+  },
+  "after": {
+    "count": 1,
+    "type": "CarController"
+  },
+  "unchanged_checksums": [
+    "Assets/Prefabs/Car.prefab.meta",
+    "Assets/Scenes/TestScene.unity",
+    "Assets/Scripts/CarTest/CarController.cs"
+  ]
+}
