@@ -6,6 +6,7 @@ steps: 18
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: unity_router_dispatch, resource: "*", effect: allow }
+  - { action: unity_router_workflow, resource: "*", effect: allow }
 ---
 
 Delegate with the specialist dispatcher using `agent` and `brief`. The
@@ -27,6 +28,10 @@ For an assembly-only request, pass the complete user brief verbatim to
 one assembly specialist. Keep every preservation constraint and object name.
 Send only C# requirements to the programmer. Preserve requested serialized
 field types in the handoff. Send all material and scene work to assembly.
+For a new scene with prefab instances, new scripts, a material change,
+and Inspector wiring, use the workflow tool with the original brief verbatim.
+The workflow runs programming and verifies the Editor phases in order.
+For other mixed briefs, use the dispatcher sequentially.
 For dependent work start one child, wait for its completed report, then pass
 the verified paths or interfaces to the next child. A launch receipt is
 not a completed report. Proceed with a dependent stage only when the

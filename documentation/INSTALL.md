@@ -145,6 +145,11 @@ serialized reference on an existing script. It verifies the saved
 reference and refuses to overwrite a different existing reference.
 
 For scene instances, the same executable exposes a separate MCP server.
+It can create and save an additive scene from the empty or default Unity
+template and add a scene-scoped primitive with explicit position and scale.
+The default template includes a camera and directional light. The prefab
+server has a separate operation to ensure one Rigidbody on a regular prefab
+root before instantiation.
 Its typed operations place a named prefab instance at a world position,
 attach a compiled script and fill an empty GameObject reference, or
 clone a renderer's existing material and change its color.
@@ -156,6 +161,8 @@ an existing scene object before saving. Multiple renderers
 in one call must share the original material in that slot.
 For wiring, specify the field if the script has multiple serialized
 GameObject fields. When exactly one exists, the tool can select it.
+For a Rigidbody field, specify the Rigidbody reference type and the
+hierarchy path of its owner in that scene.
 
 - Use `unity-assembly` for existing prefab and scene operations, including
   component attachment and reference assignment.
@@ -186,6 +193,16 @@ gate. The guard returns the batch log path on failure. A direct
 After publication the dispatcher asks the connected Editor to recompile
 and reports the live result separately. The assembly step waits for live
 compilation evidence before attaching the script.
+The router connection blocks further assembly dispatches after a failed
+programming handoff until a programming call passes both checks.
+
+For a new scene with prefab instances, new scripts, a material change,
+and Inspector wiring, run `unity-workflow-run /path/to/brief.txt` from
+the Unity project. The launcher preserves the original brief for the
+workflow-only orchestrator. The dispatcher checks live compilation,
+sequences the scene, placement, materials, and wiring phases, and
+forwards published paths and verified tool receipts. It stops when
+a required Editor operation has no verified receipt.
 
 If the live Editor already displays an API Updater prompt from earlier
 edits, choose **No** to decline automatic rewrites, then address the

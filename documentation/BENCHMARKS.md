@@ -367,3 +367,134 @@ existing script and does not establish guarded programming, orchestrator
 repeatability, or Play Mode behavior.
 
 [Recorded test evidence](benchmarks/rival-car-scene-assembly/evidence.json)
+
+### Full two-car M1 retest and focused recovery
+
+The initial full brief exposed three capability gaps. Assembly had no
+scene-creation or standalone prefab Rigidbody tool, and scene wiring
+accepted only GameObject references. The orchestrator also attempted
+dependent assembly after programming failed. Both staged scripts used
+obsolete `Rigidbody.velocity`. The source guard caught the diagnostics
+and kept them out of the live Editor.
+
+The revised harness supplies typed scene creation, cube placement,
+standalone prefab Rigidbody addition, and same-scene Rigidbody or
+GameObject wiring. The dispatcher passes the project's Unity version
+and Rigidbody guidance to the programmer and blocks dependent assembly
+after a failed programming handoff. On the unchanged full brief, the
+programmer generated both requested scripts in staging and the live
+recompile finished with zero errors and warnings. The assembly attempt
+still failed to create the scene. The wrapper was changed to use Unity's
+native additive scene creation and verify the loaded, saved scene without
+requiring activation. All typed scene mutations carry their own scene path.
+
+Separate local assembly recovery briefs completed the saved scene,
+prefab Rigidbody, component attachment, Inspector references, cube floor,
+and rival material. Independent read-only inspection found one linked
+PlayerCar and one linked RivalCar, clear renderer bounds, camera framing,
+the correct reference on each script, and one new red material on both
+rival body renderers. The model scaled the earlier Plane floor to zero
+and left it alongside the new cube. Only the requested prefab and new
+test assets and their metadata differed from the original file inventory.
+No operator performed the scene edits or corrected a model during a run.
+
+A trial that disabled Qwen3 thinking returned an empty completion in
+OpenCode despite a successful small Ollama API probe. That setting was
+reverted. The combined result establishes tool feasibility through
+separate runs. A single uninterrupted pass and Play Mode behavior remain
+unverified.
+
+### Staged two-car workflow follow-up
+
+The earlier full brief needed separate recovery calls because the router
+rewrote or dropped requirements, the assembly model attempted later work
+before setup was verified, and a scene-list response with multiple JSON
+records made a successfully created scene look like a tool failure. A
+subsequent test reproduced phase drift directly. The scene-setup child
+created the scene, then attached the player script to the source prefab
+using a tool that should only have been available in a different scope.
+
+The workflow-only entry point now keeps the original brief. The router
+sequences programming, scene setup, prefab placement, materials, and
+wiring. Each assembly session exposes only its required typed mutation
+tools. Each phase requires verified tool receipts, and the wiring phase
+requires a receipt for each published script. The Unity scene wrapper
+reads single and multiple JSON records. The source guard still runs both
+compilation checks. The trace records rejected non-C# writes and no-op
+edits as advisories and clears a missing-file probe only after a successful
+read or write of that same path.
+
+The operator recovered the pre-run prefab from the OpenCode snapshot,
+matched its checksum against the baseline, and restored it before the
+next trial. Only generated test scripts and scenes were backed up and
+removed. The existing Editor was restarted after its reset compilation
+stalled. Native quit reported zero scenes saved and zero discarded.
+
+In the checksum-matched retry, both scripts were regenerated and passed
+the live Editor compilation gate. The restricted scene-setup session
+finished with reasoning only and made no tool call. The dispatcher retried
+that empty completion once automatically. The second session also returned
+without an action, so no later phases ran. A read-only Unity query found
+both new imported script types, one Rigidbody on the source prefab, and no
+new TestScene. The file audit found only the two generated scripts and their
+metadata. This run does not close the full Unity workflow gate.
+
+### M1 assembly recovery and independent scene verification
+
+The initial failure occurred when the local assembly specialist ended its
+turn with zero tool calls. A separate attempt generated both scripts and
+passed batch compilation, then lost the live Editor before the import gate.
+Those are separate failure modes.
+
+The workflow now has a bounded structured-output fallback that uses the same
+local Qwen model. The harness validates its tool arguments against Unity
+results before executing typed operations. It narrows an explicitly named
+prefab to an exact asset match, requires each named instance, checks placement
+against the floor and other instance, and limits material assignment to the
+specified renderers. The wiring step uses observed GameObject paths and
+requires one receipt per script. Earlier attempts supplied a component
+suffix or a scene asset path where the tool required a GameObject path.
+
+A wiring-only recovery returned two receipts. An independent live Editor
+read verified the saved scene, both linked Car instances, one prefab
+Rigidbody, a cube floor, light and camera, camera framing, no initial renderer
+overlap, and the correct reference on each component. Both RivalCar body
+renderers shared the newly generated material while both PlayerCar body
+renderers retained their original material. The file audit found no
+unrelated existing edits. The scene and scripts were reused across recovery
+runs. This result records saved scene assembly, with gameplay and clean
+single-run repeatability assessed separately.
+
+The clean fixture retry on 2026-12-12 completed in one six-minute run.
+Both scripts and the scene were absent at launch. An earlier launch on the
+same fixture emitted a success summary without calling the workflow and
+left the file inventory unchanged. The launcher now checks the OpenCode
+event stream and submits the original brief to the workflow router once
+when the orchestrator omits the call. It preserves the resulting receipts.
+
+Qwen3-Coder generated the two scripts and both Unity compile gates
+passed. The live recompile reported zero errors and warnings. The
+assembly specialist returned no action on the first scene phase. The
+automatic structured-output fallback with Qwen3 completed scene setup,
+placement, material assignment, and both Inspector references within the
+same run. No scripts or scene were reused. An independent Editor check
+and file audit passed all ten checks. The Car prefab already had one
+Rigidbody at baseline, so this run verified the existing component.
+Legacy input was callable in the Editor. Driving, chase behavior and
+collision avoidance in Play Mode remain untested.
+
+#### Clean-run evidence
+
+- [Exact brief passed to the orchestrator](benchmarks/m1-two-car-2026-12-12/brief.txt)
+- [Independent saved-scene inspection](benchmarks/m1-two-car-2026-12-12/verified.json)
+- [Ten acceptance checks and file audit](benchmarks/m1-two-car-2026-12-12/result.json)
+- [Live compilation result](benchmarks/m1-two-car-2026-12-12/unity-live-recompile.json)
+- [Legacy input API probe](benchmarks/m1-two-car-2026-12-12/legacy-input.json)
+
+The measured window was 18:26:25–18:32:25 São Paulo time (UTC−03:00)
+and includes automatic routing, script generation, compilation, and editor
+assembly. Fixture reset and independent verification took place outside
+that window. The operator backed up and removed only the generated scene
+and scripts before launch, then reopened the existing project and waited
+for three readiness checks. No operator edits occurred during the run.
+The M1 assembly result is available for human approval.

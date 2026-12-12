@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "checks": {
+    "new_scripts": true,
+    "named_new_scene": true,
+    "no_unrelated_existing_edits": true,
+    "prefab_rigidbody": true,
+    "one_linked_instance_each": true,
+    "floor_light_and_camera": true,
+    "clear_cars": true,
+    "both_references": true,
+    "saved": true,
+    "distinct_new_rival_body_material": true
+  },
+  "added": [
+    "Assets/Materials/ContrastingMaterial_1.mat",
+    "Assets/Materials/ContrastingMaterial_1.mat.meta",
+    "Assets/Scenes/TestScene.unity",
+    "Assets/Scenes/TestScene.unity.meta",
+    "Assets/Scripts/CatTest/CarChase.cs",
+    "Assets/Scripts/CatTest/CarChase.cs.meta",
+    "Assets/Scripts/CatTest/CarPlayerController.cs",
+    "Assets/Scripts/CatTest/CarPlayerController.cs.meta"
+  ],
+  "modified": [],
+  "removed": []
+}

@@ -11,6 +11,9 @@ permissions:
   - { action: unity_editor_prefab_instantiate, resource: "*", effect: deny }
   - { action: unity_prefab_attach_script, resource: "*", effect: allow }
   - { action: unity_prefab_wire_component, resource: "*", effect: allow }
+  - { action: unity_prefab_ensure_component, resource: "*", effect: allow }
+  - { action: unity_scene_create_scene, resource: "*", effect: allow }
+  - { action: unity_scene_create_primitive, resource: "*", effect: allow }
   - { action: unity_scene_attach_and_wire, resource: "*", effect: allow }
   - { action: unity_scene_instantiate_prefab, resource: "*", effect: allow }
   - { action: unity_scene_assign_color_material, resource: "*", effect: allow }
@@ -49,6 +52,14 @@ scene-only color change, use the color material tool on the requested body
 renderers underneath the specified owner. Use an existing asset folder and give the new material its own
 path. Both tools save the scene themselves. Leave transforms alone unless
 the brief requests a transform change.
+
+For a new scene, use the scene creation tool. The default template supplies
+a camera and directional light. Use an unused asset path. Create a cube
+floor with the scene primitive tool, supplying its position and scale.
+For a built-in component on the prefab asset,
+use the prefab ensure-component tool. For a scene script field that takes a
+Rigidbody, pass its scene object path as the reference and select Rigidbody
+as the reference type. Keep all scene work in the requested scene.
 Select only the renderer paths for the requested parts. If material slots
 are needed, read the Renderer component's serialized fields before choosing
 them. For native Editor asset arguments, convert absolute Glob paths to

@@ -1,0 +1,51 @@
+#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    if len(sys.argv) != 2:
+        print("Usage: unity-workflow-run BRIEF_FILE", file=sys.stderr)
+        return 2
+
+    brief = Path(sys.argv[1]).read_text()
+    env = {**os.environ, "MODUFORGE_WORKFLOW_BRIEF": brief}
+    with subprocess.Popen(
+        ["opencode", "run", "--standalone", "--agent", "unity-workflow-orchestrator",
+         "--model", "ollama/qwen3:latest", "--format", "json", "--", brief],
+        stdout=subprocess.PIPE, text=True, env=env,
+    ) as orchestrator:
+        workflow_status = None
+        for line in orchestrator.stdout:
+            print(line, end="", flush=True)
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get("type") == "tool_use" and event["part"]["tool"] == "unity_router_workflow":
+                state = event["part"]["state"]
+                workflow_status = int(state["status"] != "completed")
+        status = orchestrator.wait()
+    if status or workflow_status is not None:
+        return status or workflow_status
+
+    print("Orchestrator did not invoke the workflow. Dispatching the original brief.", file=sys.stderr)
+    request = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+               "params": {"name": "workflow", "arguments": {"brief": brief}}}
+    router = Path(__file__).with_name("unity-prefab-mcp")
+    result = subprocess.run([str(router), "--router"], env=env, text=True,
+                            capture_output=True, input=json.dumps(request) + "\n")
+    if result.stderr:
+        print(result.stderr, end="", file=sys.stderr)
+    if result.returncode:
+        return result.returncode
+    reply = json.loads(result.stdout)
+    print(json.dumps({"type": "workflow_fallback", "reply": reply}), flush=True)
+    return int(bool(reply.get("error") or reply["result"].get("isError")))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

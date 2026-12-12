@@ -11,7 +11,8 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
-from unity_scene_tools import SCENE_TOOLS, scene_code
+from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
+from unity_structured_assembly import run_structured_phase
 from unity_source_guard import installed_editor, publish_candidate, stage_project
 
 TOOL = {
@@ -72,6 +73,18 @@ DISPATCH = {
     },
 }
 
+ENSURE_COMPONENT = {
+    "name": "ensure_component",
+    "description": "Add or reuse exactly one supported built-in component on the regular prefab root and verify the saved asset.",
+    "inputSchema": {
+        "type": "object",
+        "properties": { "prefab": TOOL["inputSchema"]["properties"]["prefab"],
+                        "component": {"type": "string", "enum": ["Rigidbody"]}},
+        "required": ["prefab", "component"],
+        "additionalProperties": False,
+    },
+}
+
 # Fixed Editor operations. The agent supplies typed data.
 PREFAB_SETUP = """
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
@@ -84,6 +97,9 @@ var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(pr
 if (asset == null ||
     UnityEditor.PrefabUtility.GetPrefabAssetType(asset) != UnityEditor.PrefabAssetType.Regular)
     throw new System.InvalidOperationException("Expected an existing regular prefab asset.");
+"""
+
+SCRIPT_SETUP = """
 var source = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptPath);
 var type = source?.GetClass();
 if (type == null || type.IsAbstract ||
@@ -204,15 +220,23 @@ def asset_path(project, value, suffix):
 
 
 def edit_prefab(name, arguments):
-    schema = WIRE if name == WIRE["name"] else TOOL
+    schema = next(tool for tool in (TOOL, WIRE, ENSURE_COMPONENT) if tool["name"] == name)
     if set(arguments) != set(schema["inputSchema"]["required"]):
         raise ValueError("Provide exactly the fields listed in the tool schema")
     project = Path.cwd().resolve()
     if not all((project / name).is_dir() for name in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start OpenCode from the Unity project root")
-    prefab = asset_path(project, arguments["prefab"], ".prefab")
+    prefab_path = Path(arguments["prefab"])
+    if prefab_path.is_absolute():
+        prefab_path = prefab_path.resolve().relative_to(project)
+    prefab = asset_path(project, prefab_path.as_posix(), ".prefab")
+    if schema is ENSURE_COMPONENT:
+        if arguments["component"] != "Rigidbody":
+            raise ValueError("Choose the supported component type.")
+        code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = \"\";\n{PREFAB_SETUP}"
+        return evaluate(project, code + "var type = typeof(UnityEngine.Rigidbody);\n" + ATTACH)
     script = asset_path(project, arguments["script"], ".cs")
-    code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = {json.dumps(script)};\n{PREFAB_SETUP}"
+    code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = {json.dumps(script)};\n{PREFAB_SETUP}{SCRIPT_SETUP}"
     if schema is WIRE:
         field = arguments["field"]
         if arguments["component"] != "Rigidbody" or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field):
@@ -221,6 +245,32 @@ def edit_prefab(name, arguments):
     else:
         code += ATTACH
     return evaluate(project, code)
+
+
+def create_scene(project, arguments):
+    path, template = new_scene_arguments(project, arguments)
+
+    def command(*args):
+        response = subprocess.run(
+            ["unity", "command", *args, "--project-path", str(project), "--format", "json"],
+            capture_output=True, text=True, timeout=45,
+        )
+        if response.returncode:
+            raise ValueError((response.stdout or response.stderr).strip()[:1500])
+        return response.stdout
+
+    command("scene", "create", "--path", path, "--additive", "true", "--template", template)
+    output = command("scene", "list_open")
+    decoder = json.JSONDecoder()
+    open_scenes = []
+    while output.strip():
+        record, end = decoder.raw_decode(output.lstrip())
+        output = output.lstrip()[end:]
+        open_scenes.extend(record if isinstance(record, list) else [record])
+    if not any(scene.get("path") == path and scene.get("isLoaded") and not scene.get("isDirty")
+               for scene in open_scenes):
+        raise ValueError(f"Unity did not verify the new loaded scene: {path}")
+    return {"scene": path, "template": template, "verified": True}
 
 
 def evaluate(project, code):
@@ -237,7 +287,7 @@ def evaluate(project, code):
     return response
 
 
-def dispatch(arguments):
+def dispatch(arguments, phase_tools=(), cube_required=False):
     if set(arguments) != {"agent", "brief"}:
         raise ValueError("Provide only agent and brief. Models are assigned by the harness.")
     agent = arguments["agent"]
@@ -257,7 +307,12 @@ def dispatch(arguments):
             baseline = stage_project(project, staging)
             prefix = [sandbox, "--die-with-parent", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
                       "--ro-bind", str(project), str(project), "--chdir", str(staging), "--"]
-            report = run_specialist(agent, model, brief, evidence, staging, prefix)
+            version = (staging / "ProjectSettings" / "ProjectVersion.txt").read_text().splitlines()[0]
+            guidance = f"\n\nProject version: {version}. "
+            if version.startswith("m_EditorVersion: 6000."):
+                guidance += "For Unity 6 3D Rigidbody velocity use linearVelocity. Never use Rigidbody.velocity. "
+            guidance += "Preserve explicitly requested serialized reference types and validate generated files before reporting."
+            report = run_specialist(agent, model, brief + guidance, evidence, staging, prefix)
             try:
                 changed = publish_candidate(project, staging, baseline, editor, evidence / "unity-batch.log")
             except subprocess.TimeoutExpired as error:
@@ -287,16 +342,277 @@ def dispatch(arguments):
                     report["live_compilation_verified"] = False
                 report["live_compilation_evidence"] = str(log) if log.exists() else None
             return report
-    return run_specialist(agent, model, brief, evidence, Path.cwd())
+    return run_specialist(agent, model, brief, evidence, Path.cwd(), phase_tools=phase_tools, cube_required=cube_required)
 
 
-def run_specialist(agent, model, brief, evidence, directory, prefix=()):
+SCENE_RECEIPTS = {
+    "unity_scene_create_scene", "unity_scene_create_primitive", "unity_scene_instantiate_prefab",
+    "unity_scene_assign_color_material", "unity_scene_attach_and_wire", "unity_prefab_ensure_component",
+}
+WORKFLOW = {
+    "name": "workflow",
+    "description": ("Run a complete new-scene workflow with new C# scripts, a primitive environment, "
+                    "prefab instances, a material change and Inspector wiring. The harness sequences the phases."),
+    "inputSchema": {
+        "type": "object",
+        "properties": {"brief": {"type": "string", "description": "Original complete user brief, verbatim."}},
+        "required": ["brief"],
+        "additionalProperties": False,
+    },
+}
+
+WORKFLOW_PHASES = (
+    ("Create the new scene and its environment only. Use the default template for a camera and light "
+     "if requested. Add the requested floor primitive. Do not place prefabs yet.",
+     ("unity_scene_create_scene", "unity_scene_create_primitive")),
+    ("Prepare the prefab and place all requested instances only. Use the scene from the prior receipt. "
+     "Do not attach scripts or assign materials in this phase.",
+     ("unity_prefab_ensure_component", "unity_scene_instantiate_prefab")),
+    ("Create and assign the requested material only. Obtain the exact renderer paths from the scene hierarchy.",
+     ("unity_scene_assign_color_material",)),
+    ("Attach the new scripts and wire every requested Inspector reference only. Use the published script "
+     "paths and the scene from earlier phases. Omit the field when there is a single compatible field.",
+     ("unity_scene_attach_and_wire",)),
+)
+
+
+class EmptySpecialistResponse(ValueError):
+    """The specialist exited normally without any action or final report."""
+
+
+def structured_assembly(brief, phase_tools, handoff, published, cube_required):
+    project = Path.cwd().resolve()
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
+    catalog = {f"unity_scene_{tool['name']}": tool["inputSchema"] for tool in SCENE_TOOLS}
+    if cube_required:
+        key = "unity_scene_create_primitive"
+        schema = catalog[key]
+        catalog[key] = {**schema, "properties": {**schema["properties"], "shape": {"type": "string", "enum": ["Cube"]}}}
+    catalog["unity_prefab_ensure_component"] = ENSURE_COMPONENT["inputSchema"]
+    prior_scene = next((r["scene"] for r in handoff if r["tool"] == "unity_scene_create_scene"), None)
+    context = {"earlier_receipts": handoff, "compiled_scripts": published, "scene": prior_scene}
+    selections = context.setdefault("required_values", {})
+    if "unity_scene_attach_and_wire" in phase_tools:
+        selections["unity_scene_attach_and_wire"] = {"key": "script", "values": published}
+    allowed_prefab = None
+    if "unity_prefab_ensure_component" in phase_tools:
+        named = re.search(r"\bexisting\s+([A-Za-z0-9_-]+)\s+prefab\b", brief, re.I)
+        if not named:
+            raise ValueError("Name the existing source prefab explicitly in the placement brief.")
+        matching = [p for p in (project / "Assets").rglob("*.prefab")
+                    if p.stem.casefold() == named[1].casefold()]
+        if len(matching) != 1:
+            raise ValueError(f"Expected one existing prefab named {named[1]}; found {len(matching)}.")
+        allowed_prefab = asset_path(project, matching[0].relative_to(project).as_posix(), ".prefab")
+        context["prefabs"] = [allowed_prefab]
+        names = re.search(r"\bnamed\s+([A-Za-z0-9_-]+)\s+and\s+([A-Za-z0-9_-]+)\b", brief, re.I)
+        if names:
+            selections["unity_scene_instantiate_prefab"] = {"key": "name", "values": list(names.groups())}
+        schema = catalog["unity_scene_instantiate_prefab"]
+        catalog["unity_scene_instantiate_prefab"] = {
+            **schema, "properties": {**schema["properties"], "prefab": {"type": "string", "enum": [allowed_prefab]}}
+        }
+    body_paths = []
+    body_owner = None
+    hierarchy_paths = set()
+    if any(name in phase_tools for name in ("unity_scene_assign_color_material", "unity_scene_attach_and_wire")) and prior_scene:
+        hierarchy = subprocess.check_output(
+            ["unity", "command", "scene", "get_hierarchy", "--path", prior_scene,
+             "--project-path", str(project), "--format", "json"], text=True, timeout=30,
+        )
+        nodes = []
+        def visit(node):
+            nodes.append({"path": node["hierarchyPath"], "components": node["components"]})
+            for child in node.get("children", []):
+                visit(child)
+        for root in json.loads(hierarchy)["roots"]:
+            visit(root)
+        hierarchy_paths = {node["path"] for node in nodes}
+        if "unity_scene_attach_and_wire" in phase_tools:
+            root_paths = [node["path"] for node in nodes if node["path"].count("/") == 1]
+            context["scene_objects"] = [node for node in nodes if node["path"] in root_paths]
+            schema = catalog["unity_scene_attach_and_wire"]
+            catalog["unity_scene_attach_and_wire"] = {
+                **schema, "properties": {**schema["properties"],
+                    "owner": {"type": "string", "enum": root_paths},
+                    "reference": {"type": "string", "enum": root_paths}},
+            }
+    if "unity_scene_assign_color_material" in phase_tools and prior_scene:
+        owner = re.search(r"\b([A-Za-z0-9_-]+)\s+body renderers\b", brief, re.I)
+        if not owner:
+            raise ValueError("Name the scene instance whose body materials should change.")
+        body_owner = "/" + owner[1]
+        body_paths = [node["path"] for node in nodes
+                      if node["path"].startswith(body_owner + "/") and "body" in node["path"].rsplit("/", 1)[-1].lower()
+                      and any(component.endswith("Renderer") for component in node["components"])]
+        if not body_paths:
+            raise ValueError(f"No body renderers found under {body_owner}.")
+        context["scene_objects"] = [node for node in nodes if node["path"] in body_paths]
+        context["new_material_folder"] = "Assets/Materials"
+        schema = catalog["unity_scene_assign_color_material"]
+        catalog["unity_scene_assign_color_material"] = {
+            **schema, "properties": {**schema["properties"],
+                "owner": {"type": "string", "enum": [body_owner]},
+                "renderers": {"type": "array", "items": {"type": "string", "enum": body_paths},
+                              "minItems": len(body_paths), "maxItems": len(body_paths)}}
+        }
+
+    def execute(name, arguments, receipts):
+        if name == "unity_scene_create_scene":
+            if any(r["tool"] == name for r in receipts):
+                raise ValueError("The workflow permits one new scene.")
+            return create_scene(project, arguments)
+        if name in {"unity_prefab_ensure_component", "unity_scene_instantiate_prefab"}:
+            if arguments.get("prefab") != allowed_prefab:
+                raise ValueError("The operation must use the exact prefab discovered from the placement brief.")
+            if name == "unity_prefab_ensure_component":
+                return edit_prefab("ensure_component", arguments)
+            placed = [r["hierarchyPath"] for r in receipts if r["tool"] == name]
+            arguments = {key: value for key, value in arguments.items() if key != "clear_of"}
+            if placed:
+                arguments["clear_of"] = placed[-1]
+            support = next((r.get("hierarchyPath") for r in handoff if r["tool"] == "unity_scene_create_primitive"), None)
+            if support and re.search(r"\bon the floor\b", brief, re.I):
+                arguments["on_top_of"] = support
+        scene = prior_scene or next((r["scene"] for r in receipts if r["tool"] == "unity_scene_create_scene"), None)
+        if not scene or arguments.get("scene") != scene:
+            raise ValueError("The operation must target the verified workflow scene.")
+        if name == "unity_scene_create_primitive" and cube_required and arguments.get("shape") != "Cube":
+            raise ValueError("This phase requires a Cube primitive.")
+        if name == "unity_scene_attach_and_wire":
+            owner_path = arguments.get("owner", "").removeprefix(scene + "/")
+            reference = arguments.get("reference", "").removeprefix(scene + "/")
+            if arguments.get("reference_type") == "Rigidbody":
+                reference = reference.removesuffix("/Rigidbody")
+            owner_path, reference = "/" + owner_path.lstrip("/"), "/" + reference.lstrip("/")
+            if owner_path not in hierarchy_paths or reference not in hierarchy_paths:
+                raise ValueError("Wiring requires two observed scene hierarchy paths.")
+            arguments = {**arguments, "owner": owner_path, "reference": reference}
+        if name == "unity_scene_assign_color_material":
+            if arguments.get("owner") != body_owner or set(arguments.get("renderers", [])) != set(body_paths):
+                raise ValueError("The material must target every body renderer on the named instance only.")
+            folder = project / "Assets" / "Materials"
+            if not folder.is_dir():
+                raise ValueError("The project needs an existing Assets/Materials folder.")
+            stem = Path(arguments["material"]).stem
+            if not re.fullmatch(r"[A-Za-z0-9_ -]+", stem):
+                raise ValueError("The new material needs a plain asset name.")
+            material = folder / (stem + ".mat")
+            for index in range(1, 101):
+                if not material.exists():
+                    break
+                material = folder / f"{stem}_{index}.mat"
+            arguments = {**arguments, "material": material.relative_to(project).as_posix()}
+        return evaluate(project, scene_code(name.removeprefix("unity_scene_"), arguments, project, asset_path))
+
+    try:
+        return run_structured_phase(brief, phase_tools, catalog, context, execute, evidence)
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"Structured assembly stopped: {error}. Evidence: {evidence}") from error
+
+
+def run_workflow(arguments):
+    if arguments.keys() != {"brief"}:
+        raise ValueError("Provide the original brief.")
+    original = os.environ.get("MODUFORGE_WORKFLOW_BRIEF") or arguments["brief"]
+    if not original.strip():
+        raise ValueError("The workflow brief is empty.")
+
+    sections = {}
+    for match in re.finditer(r"(?ms)^## (Programming|Scene|Placement|Materials|Wiring)\s*\n(.*?)(?=^## |\Z)", original):
+        sections[match[1]] = match[2].strip()
+    reuse = os.environ.get("MODUFORGE_REUSE_SCRIPTS")
+    if reuse:
+        project = Path.cwd().resolve()
+        published = [asset_path(project, path, ".cs") for path in json.loads(reuse)]
+        if not published:
+            raise ValueError("Provide the compiled scripts for an assembly-only recovery.")
+        evidence = Path(tempfile.mkdtemp(prefix="moduforge-recovery-"))
+        script_list = ", ".join(json.dumps(path) for path in published)
+        code = (
+            "foreach (var path in new string[] {" + script_list + "}) {"
+            "var script = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(path);"
+            "var type = script == null ? null : script.GetClass();"
+            "if (type == null || type.IsAbstract || !typeof(UnityEngine.MonoBehaviour).IsAssignableFrom(type)) "
+            'throw new System.InvalidOperationException("Script has not compiled and imported: " + path);'
+            "} return new { verified = !UnityEditor.EditorApplication.isCompiling };"
+        )
+        verified = evaluate(project, code)
+        (evidence / "live-import.json").write_text(json.dumps(verified) + "\n")
+        programming = {"published_scripts": published, "evidence": str(evidence)}
+    else:
+        programming = dispatch({
+            "agent": "unity-programmer",
+            "brief": "Implement only the explicitly requested C# work in this original brief. "
+                     "The assembly specialist owns all Unity scene, prefab and material work. "
+                     "Do not try to read binary Unity assets or write anything except C# source. "
+                     "Preserve the requested controls and field types. Once the requested scripts are written "
+                     "and read back, report and stop.\n\n"
+                     + sections.get("Programming", original),
+        })
+        if not programming.get("batch_compilation_verified") or not programming.get("live_compilation_verified"):
+            raise ValueError(f"Programming did not pass the live compilation gate. Evidence: {programming['evidence']}")
+
+    published = programming["published_scripts"]
+    completed = []
+    handoff = []
+    resume_scene = os.environ.get("MODUFORGE_REUSE_SCENE")
+    first_phase = 1
+    if resume_scene:
+        if not reuse:
+            raise ValueError("Wiring-only recovery requires verified existing scripts.")
+        scene = asset_path(Path.cwd().resolve(), resume_scene, ".unity")
+        handoff.append({"tool": "unity_scene_create_scene", "scene": scene})
+        first_phase = len(WORKFLOW_PHASES)
+    use_structured = bool(reuse)
+    for index, (phase, required) in enumerate(WORKFLOW_PHASES[first_phase - 1:], start=first_phase):
+        section = ("Scene", "Placement", "Materials", "Wiring")[index - 1]
+        phase_brief = sections.get(section, original)
+        brief = (phase + "\n\nCompiled scripts: " + ", ".join(published)
+                 + "\nEarlier verified operations: " + json.dumps(handoff, ensure_ascii=True)
+                 + "\n\nRequirements for this phase:\n" + phase_brief)
+        phase_args = {
+            "phase_tools": required,
+            "cube_required": index == 1 and bool(re.search(r"\bcube\b", phase_brief, re.I)),
+        }
+        if use_structured:
+            result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"])
+        else:
+            try:
+                result = dispatch({"agent": "unity-assembly", "brief": brief}, **phase_args)
+            except EmptySpecialistResponse as error:
+                use_structured = True
+                result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"])
+                result["empty_attempt"] = str(error)
+        receipts = result["receipts"]
+        if not set(required) <= {receipt["tool"] for receipt in receipts}:
+            raise ValueError(f"Assembly phase {index} lacks a required typed success. Evidence: {result['evidence']}")
+        if index == len(WORKFLOW_PHASES):
+            wired = {receipt.get("script") for receipt in receipts
+                     if receipt["tool"] == "unity_scene_attach_and_wire"}
+            if not set(published) <= wired:
+                raise ValueError(f"Some published scripts lack verified scene wiring. Evidence: {result['evidence']}")
+        handoff.extend(receipts)
+        completed.append({"evidence": result["evidence"], "receipts": receipts,
+                          **({"empty_attempt": result["empty_attempt"]} if "empty_attempt" in result else {})})
+    return {"programming": {"scripts": published, "evidence": programming["evidence"], "reused": bool(reuse)},
+            "assembly": completed, "wiring_only": bool(resume_scene)}
+
+
+def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False):
+    env = {**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")}
+    env.pop("MODUFORGE_PHASE_TOOLS", None)
+    env.pop("MODUFORGE_REQUIRE_CUBE", None)
+    if phase_tools:
+        env["MODUFORGE_PHASE_TOOLS"] = ",".join(phase_tools)
+    if cube_required:
+        env["MODUFORGE_REQUIRE_CUBE"] = "1"
     with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
         try:
             result = subprocess.run(
                 [*prefix, "opencode", "run", "--standalone", "--agent", agent, "--model", model,
                  "--format", "json", "--", brief],
-                env={**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")},
+                env=env,
                 cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
             )
         except subprocess.TimeoutExpired as error:
@@ -304,34 +620,75 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=()):
     events = [json.loads(line) for line in (evidence / "trace.jsonl").read_text().splitlines() if line.strip()]
     report = []
     tool_errors = {}
+    missing_reads = {}
+    advisories = []
+    receipts = []
     for event in events:
         if event.get("type") == "tool_use":
             report.clear()
             part = event["part"]
             state = part["state"]
             if state["status"] == "error":
-                tool_errors[part["tool"]] = state["error"]
+                tool = part["tool"]
+                error = state["error"]
+                path = state["input"].get("path") or ""
+                if tool == "read" and error.startswith("File not found:"):
+                    missing_reads[path] = error
+                elif agent == "unity-programmer" and (
+                    (tool == "read" and error.startswith("Cannot read binary file:"))
+                    or (tool in {"write", "edit"} and path and Path(path).suffix != ".cs"
+                        and error == "Permission denied: edit")
+                    or (tool == "edit" and error == "No changes to apply: oldString and newString are identical.")
+                ):
+                    advisories.append({"tool": tool, "error": error})
+                else:
+                    tool_errors[tool] = error
             elif state["status"] == "completed":
                 tool_errors.pop(part["tool"], None)
+                if part["tool"] in {"read", "write"}:
+                    missing_reads.pop(state["input"].get("path"), None)
+                if part["tool"] in SCENE_RECEIPTS:
+                    try:
+                        output = json.loads(state.get("output", ""))
+                    except (json.JSONDecodeError, TypeError):
+                        continue
+                    if isinstance(output, dict) and output.get("verified") is True:
+                        receipt = {"tool": part["tool"], **{
+                            key: value for key, value in output.items() if key not in {"changed", "verified"}
+                        }}
+                        if receipt not in receipts:
+                            receipts.append(receipt)
         elif event.get("type") == "text":
             report.append(event["part"]["text"])
+    if advisories:
+        (evidence / "advisories.json").write_text(json.dumps(advisories, indent=2) + "\n")
+    if missing_reads:
+        tool_errors["read"] = "; ".join(missing_reads.values())
     if tool_errors:
         detail = "; ".join(f"{tool}: {error}" for tool, error in tool_errors.items())
         raise ValueError(f"{agent} had unresolved tool errors using {model}: {detail}. Evidence: {evidence}")
     if result.returncode:
         raise ValueError(f"{agent} exited with status {result.returncode} using {model}. "
                          f"See {evidence / 'stderr.log'}.")
+    if not report and not any(event.get("type") in {"tool_use", "error"} for event in events):
+        raise EmptySpecialistResponse(f"{agent} returned no action or report using {model}. Evidence: {evidence}")
     if any(event.get("type") == "error" for event in events) or not report:
         raise ValueError(f"{agent} did not produce a completed report using {model}. Evidence: {evidence}")
-    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence)}
+    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence), "receipts": receipts}
 
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE]
+tools = [DISPATCH, WORKFLOW] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT]
+phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
+if phase_tools and not router:
+    tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
+    tools = [tool for tool in tools if tool_prefix + tool["name"] in phase_tools]
+programming_blocked = False
 
 
 def respond(request):
+    global programming_blocked
     method = request.get("method")
     if method == "initialize":
         return {"protocolVersion": "2025-03-26", "capabilities": {"tools": {}},
@@ -348,11 +705,30 @@ def respond(request):
             if name not in {tool["name"] for tool in tools}:
                 raise ValueError("Unknown tool")
             arguments = params["arguments"]
-            if router:
+            if router and name == "workflow":
+                programming_blocked = True
+                result = run_workflow(arguments)
+                programming_blocked = False
+            elif router:
+                agent = arguments.get("agent")
+                if agent == "unity-assembly" and programming_blocked:
+                    raise ValueError("Assembly is blocked until programming passes the batch and live Editor gates.")
+                if agent == "unity-programmer":
+                    programming_blocked = True
                 result = dispatch(arguments)
+                if agent == "unity-programmer":
+                    programming_blocked = not (
+                        result.get("batch_compilation_verified") and result.get("live_compilation_verified")
+                    )
             elif scene_server:
                 project = Path.cwd().resolve()
-                result = evaluate(project, scene_code(name, arguments, project, asset_path))
+                if (name == "create_primitive" and os.environ.get("MODUFORGE_REQUIRE_CUBE") == "1"
+                        and arguments.get("shape") != "Cube"):
+                    raise ValueError("This phase requires a Cube primitive.")
+                if name == "create_scene":
+                    result = create_scene(project, arguments)
+                else:
+                    result = evaluate(project, scene_code(name, arguments, project, asset_path))
             else:
                 result = edit_prefab(name, arguments)
             output = json.dumps(result)

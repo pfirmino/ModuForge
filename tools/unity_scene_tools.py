@@ -17,7 +17,18 @@ def tool(name, description, properties):
     }}
 
 
+VECTOR = {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+
 SCENE_TOOLS = [
+    tool("create_primitive", "Create and save a named 3D primitive in the exact loaded scene, "
+         "with explicit world position and scale. Use Cube for a cube floor.",
+         {"scene": SCENE, "name": {"type": "string"}, "shape": {"type": "string", "enum":
+          ["Cube", "Sphere", "Capsule", "Cylinder", "Plane", "Quad"]},
+          "position": VECTOR, "scale": VECTOR}),
+    tool("create_scene", "Create and save a new scene at an unused Assets path, opening it "
+         "additively without switching the active scene. The default template includes a camera and directional light.",
+         {"scene": {"type": "string", "description": "Unused Assets/... .unity path in an existing folder."},
+          "template": {"type": "string", "enum": ["empty", "default"]}}),
     tool("instantiate_prefab", "Create and save a named root prefab instance at an explicit world position. "
          "When clear_of is provided, reject placement if renderer bounds overlap that scene object.",
          {"scene": SCENE, "prefab": {"type": "string", "description": "Existing .prefab file under Assets."},
@@ -25,7 +36,7 @@ SCENE_TOOLS = [
           "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
                        "description": "Explicit world X, Y, Z position."}}),
     tool("attach_and_wire", "Attach or reuse one compiled MonoBehaviour on a scene object, "
-         "assign another object in the same scene to its empty serialized GameObject field, "
+         "assign a GameObject or its Rigidbody in the same scene to an empty serialized field, "
          "and save and verify the scene. Leaves the prefab asset alone.",
          {"scene": SCENE,
           "owner": {**NODE, "description": "Path of the scene object that receives the script."},
@@ -41,6 +52,32 @@ SCENE_TOOLS = [
           "color": {"type": "string", "description": "Color as #RRGGBB."}}),
 ]
 
+CREATE_PRIMITIVE = """
+var matching = System.Array.FindAll(scene.GetRootGameObjects(), root => root.name == instanceName);
+if (matching.Length > 1)
+    throw new System.InvalidOperationException("Multiple roots have the requested name.");
+if (matching.Length == 1)
+{
+    var existing = matching[0];
+    var mesh = existing.GetComponent<UnityEngine.MeshFilter>();
+    if (replaceShape == "" || existing.transform.childCount != 0 ||
+        UnityEditor.PrefabUtility.IsPartOfPrefabInstance(existing) || mesh == null || mesh.sharedMesh == null ||
+        mesh.sharedMesh.name != replaceShape || existing.GetComponents<UnityEngine.Component>().Length != 4)
+        throw new System.InvalidOperationException("The existing root is not the requested standalone replacement primitive.");
+}
+var shape = System.Enum.Parse<UnityEngine.PrimitiveType>(primitiveShape);
+var instance = UnityEngine.GameObject.CreatePrimitive(shape);
+UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(instance, scene);
+instance.name = instanceName;
+instance.transform.position = new UnityEngine.Vector3((float)coordinates[0], (float)coordinates[1], (float)coordinates[2]);
+instance.transform.localScale = new UnityEngine.Vector3((float)size[0], (float)size[1], (float)size[2]);
+UnityEditor.Undo.RegisterCreatedObjectUndo(instance, "Create scene primitive");
+if (matching.Length == 1)
+    UnityEditor.Undo.DestroyObjectImmediate(matching[0]);
+SaveScene();
+return new { scene = scenePath, hierarchyPath = "/" + instanceName, position = coordinates, scale = size, verified = !scene.isDirty };
+"""
+
 INSTANTIATE = """
 var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath);
 if (prefab == null || UnityEditor.PrefabUtility.GetPrefabAssetType(prefab) == UnityEditor.PrefabAssetType.NotAPrefab)
@@ -51,6 +88,31 @@ if (roots.Length > 1 || (roots.Length == 1 &&
     throw new System.InvalidOperationException("The requested root name is ambiguous or belongs to another object.");
 var position = new UnityEngine.Vector3((float)coordinates[0], (float)coordinates[1], (float)coordinates[2]);
 var obstacle = clearOfPath == "" ? null : FindObject(clearOfPath);
+var support = supportPath == "" ? null : FindObject(supportPath);
+var supportCollider = support == null ? null : support.GetComponent<UnityEngine.BoxCollider>();
+if (support != null && supportCollider == null)
+    throw new System.InvalidOperationException("The support object needs a box collider.");
+void SeatOnSupport(UnityEngine.GameObject instance)
+{
+    if (supportCollider == null) return;
+    var bounds = supportCollider.bounds;
+    var renderers = instance.GetComponentsInChildren<UnityEngine.Renderer>();
+    if (renderers.Length == 0)
+        throw new System.InvalidOperationException("No renderer bounds found for the prefab instance.");
+    float minY = float.PositiveInfinity;
+    foreach (var renderer in renderers)
+    {
+        var part = renderer.bounds;
+        if (part.min.x < bounds.min.x || part.max.x > bounds.max.x ||
+            part.min.z < bounds.min.z || part.max.z > bounds.max.z)
+            throw new System.InvalidOperationException("The requested placement extends beyond the support. " +
+                "Floor X range " + bounds.min.x + " to " + bounds.max.x + ", Z range " + bounds.min.z + " to " + bounds.max.z + ". " +
+                "The requested renderer footprint is X " + part.min.x + " to " + part.max.x +
+                ", Z " + part.min.z + " to " + part.max.z + ". Choose a position farther from the edge.");
+        minY = UnityEngine.Mathf.Min(minY, part.min.y);
+    }
+    instance.transform.position += UnityEngine.Vector3.up * (bounds.max.y - minY);
+}
 void ValidatePlacement(UnityEngine.GameObject instance)
 {
     if (obstacle == null) return;
@@ -71,6 +133,8 @@ if (roots.Length == 0)
         UnityEditor.Undo.RegisterCreatedObjectUndo(instance, "Instantiate scene prefab");
         instance.name = instanceName;
         instance.transform.position = position;
+        SeatOnSupport(instance);
+        position = instance.transform.position;
         ValidatePlacement(instance);
         UnityEditor.Undo.CollapseUndoOperations(undoGroup);
         SaveScene();
@@ -83,12 +147,14 @@ if (roots.Length == 0)
 }
 else
 {
-    if (roots[0].transform.position != position)
+    if (roots[0].transform.position.x != position.x || roots[0].transform.position.z != position.z ||
+        (support == null && roots[0].transform.position.y != position.y))
         throw new System.InvalidOperationException("The named instance exists at a different position.");
+    position = roots[0].transform.position;
     ValidatePlacement(roots[0]);
 }
 return new { scene = scenePath, prefab = prefabPath, hierarchyPath = "/" + instanceName,
-    position = coordinates, changed = roots.Length == 0, verified = !scene.isDirty };
+    position = new float[] { position.x, position.y, position.z }, changed = roots.Length == 0, verified = !scene.isDirty };
 """
 
 SCENE_SETUP = """
@@ -130,7 +196,17 @@ void SaveScene()
 
 ATTACH_AND_WIRE = """
 var owner = FindObject(objectPath);
-var target = FindObject(targetPath);
+var referenceObject = FindObject(targetPath);
+UnityEngine.Object target = referenceObject;
+var referenceType = typeof(UnityEngine.GameObject);
+if (referenceKind == "Rigidbody")
+{
+    var bodies = referenceObject.GetComponents<UnityEngine.Rigidbody>();
+    if (bodies.Length != 1)
+        throw new System.InvalidOperationException("The reference object must have exactly one Rigidbody.");
+    target = bodies[0];
+    referenceType = typeof(UnityEngine.Rigidbody);
+}
 var script = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptPath);
 var type = script?.GetClass();
 if (type == null || type.IsAbstract || !typeof(UnityEngine.MonoBehaviour).IsAssignableFrom(type))
@@ -140,14 +216,14 @@ var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingF
 var candidates = new System.Collections.Generic.List<string>();
 for (var baseType = type; baseType != typeof(UnityEngine.MonoBehaviour); baseType = baseType.BaseType)
     foreach (var field in baseType.GetFields(flags))
-        if (field.FieldType == typeof(UnityEngine.GameObject) && !field.IsInitOnly &&
+        if (field.FieldType == referenceType && !field.IsInitOnly &&
             !field.IsDefined(typeof(System.NonSerializedAttribute), false) &&
             (field.IsPublic || field.IsDefined(typeof(UnityEngine.SerializeField), false)))
             candidates.Add(field.Name);
 if (fieldName == "" && candidates.Count == 1)
     fieldName = candidates[0];
 if (System.Linq.Enumerable.Count(candidates, candidate => candidate == fieldName) != 1)
-    throw new System.InvalidOperationException("Specify one serialized GameObject field. Candidates: " +
+    throw new System.InvalidOperationException("Specify one serialized " + referenceKind + " field. Candidates: " +
         string.Join(", ", candidates));
 var matches = owner.GetComponents(type);
 if (matches.Length > 1)
@@ -286,9 +362,45 @@ next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSc
     "type": "string",
     "description": "Exact serialized GameObject field name. Omit when the script has only one.",
 }
+next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["on_top_of"] = {
+    **NODE, "description": "Optional floor object. Keep explicit X/Z and seat the renderer bounds on its box collider.",
+}
 next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["clear_of"] = {
     **NODE, "description": "Existing scene object that the new instance must be clear of.",
 }
+
+
+next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSchema"]["properties"]["reference_type"] = {
+    "type": "string", "enum": ["GameObject", "Rigidbody"],
+    "description": "Type of reference to assign. Omit for GameObject.",
+}
+
+next(tool for tool in SCENE_TOOLS if tool["name"] == "create_primitive")["inputSchema"]["properties"]["replace_shape"] = {
+    "type": "string", "enum": ["Cube", "Sphere", "Capsule", "Cylinder", "Plane", "Quad"],
+    "description": "Optional existing shape to replace at this exact root name. Omit for creation only.",
+}
+
+
+def new_scene_arguments(project, arguments):
+    if arguments.keys() != {"scene", "template"}:
+        raise ValueError("Provide exactly scene and template.")
+    path = Path(arguments["scene"])
+    folder = (project / path.parent).resolve()
+    if (not path.parts or path.parts[0] != "Assets" or ".." in path.parts or path.suffix != ".unity"
+            or not folder.is_relative_to(project / "Assets") or not folder.is_dir()
+            or (project / path).exists() or (project / path).is_symlink()):
+        raise ValueError("Choose an unused .unity path in an existing folder under Assets.")
+    template = arguments["template"]
+    if template not in {"empty", "default"}:
+        raise ValueError("Choose empty or default scene template.")
+    return path.as_posix(), template
+
+
+def vector(value):
+    if (not isinstance(value, list) or len(value) != 3 or
+            any(type(axis) not in {int, float} or abs(axis) > 3.4e38 or not math.isfinite(axis) for axis in value)):
+        raise ValueError("Provide three finite Unity coordinates.")
+    return value
 
 
 def scene_code(name, arguments, project, asset_path):
@@ -298,21 +410,29 @@ def scene_code(name, arguments, project, asset_path):
     scene = asset_path(project, arguments["scene"], ".unity")
     inputs = {"scenePath": scene}
     operation = ATTACH_AND_WIRE
-    if name == "instantiate_prefab":
+    if name in {"instantiate_prefab", "create_primitive"}:
         instance_name = arguments["name"]
         if not isinstance(instance_name, str) or not instance_name.strip() or "/" in instance_name:
             raise ValueError("Use one nonempty GameObject name without hierarchy separators.")
-        position = arguments["position"]
-        if (not isinstance(position, list) or len(position) != 3
-                or any(type(axis) not in {int, float} or not math.isfinite(axis) or abs(axis) > 3.4e38 for axis in position)):
-            raise ValueError("Position must contain three finite Unity coordinates.")
-        prefab = Path(arguments["prefab"])
-        if prefab.is_absolute():
-            prefab = prefab.resolve().relative_to(project)
-        inputs.update(prefabPath=asset_path(project, prefab.as_posix(), ".prefab"), instanceName=instance_name)
-        inputs["clearOfPath"] = hierarchy_path(arguments["clear_of"]) if "clear_of" in arguments else ""
-        inputs["coordinates"] = position
-        operation = INSTANTIATE
+        inputs.update(instanceName=instance_name, coordinates=vector(arguments["position"]))
+        if name == "create_primitive":
+            shape = arguments["shape"]
+            size = vector(arguments["scale"])
+            if shape not in {"Cube", "Sphere", "Capsule", "Cylinder", "Plane", "Quad"} or min(size) <= 0:
+                raise ValueError("Choose a supported primitive shape and positive scale.")
+            replaced = arguments.get("replace_shape", "")
+            if replaced not in {"", "Cube", "Sphere", "Capsule", "Cylinder", "Plane", "Quad"}:
+                raise ValueError("Choose a supported existing primitive shape.")
+            inputs.update(primitiveShape=shape, size=size, replaceShape=replaced)
+            operation = CREATE_PRIMITIVE
+        else:
+            prefab = Path(arguments["prefab"])
+            if prefab.is_absolute():
+                prefab = prefab.resolve().relative_to(project)
+            inputs["prefabPath"] = asset_path(project, prefab.as_posix(), ".prefab")
+            inputs["clearOfPath"] = hierarchy_path(arguments["clear_of"]) if "clear_of" in arguments else ""
+            inputs["supportPath"] = hierarchy_path(arguments["on_top_of"]) if "on_top_of" in arguments else ""
+            operation = INSTANTIATE
     elif name == "attach_and_wire":
         field = arguments.get("field", "")
         if not isinstance(field, str) or (field and not re.fullmatch(r"[A-Za-z_]\w*", field, re.ASCII)):
@@ -323,7 +443,10 @@ def scene_code(name, arguments, project, asset_path):
             if not script.is_relative_to(project / "Assets"):
                 raise ValueError("Script path must be inside the current project's Assets directory.")
             script = script.relative_to(project)
-        inputs.update(objectPath=hierarchy_path(arguments["owner"]),
+        reference_type = arguments.get("reference_type", "GameObject")
+        if reference_type not in {"GameObject", "Rigidbody"}:
+            raise ValueError("Choose GameObject or Rigidbody reference type.")
+        inputs.update(referenceKind=reference_type, objectPath=hierarchy_path(arguments["owner"]),
                       targetPath=hierarchy_path(arguments["reference"]), fieldName=field,
                       scriptPath=asset_path(project, script.as_posix(), ".cs"))
     else:
@@ -352,7 +475,7 @@ def scene_code(name, arguments, project, asset_path):
     declarations = []
     for key, value in inputs.items():
         if isinstance(value, list):
-            element_type = "double" if key == "coordinates" else "string"
+            element_type = "double" if key in {"coordinates", "size"} else "string"
             literal = f"new {element_type}[] {{ {', '.join(map(json.dumps, value))} }}"
         else:
             literal = json.dumps(value)
