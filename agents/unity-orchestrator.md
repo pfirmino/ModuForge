@@ -20,12 +20,19 @@ Choose the specialist by the brief:
 | unity-programmer | Explicitly requested C# source creation or changes |
 
 Give each child the project scope, requested outcome, and acceptance criteria. Preserve the user's distinction between movement offsets and absolute coordinates, including any explicit local or world space. Leave transform computation to the assembly specialist.
+Keep the source prefab asset and requested scene instance name distinct in
+handoffs. Pass the full scene asset path when known. Group related scene
+attachment, reference assignment, and material changes in one assembly brief.
 For dependent work start one child, wait for its completed report, then pass
 the verified paths or interfaces to the next child. A launch receipt is
 not a completed report. Proceed with a dependent stage only when the
 prerequisite report confirms its required evidence. Before Editor assembly
 that depends on code, require Unity import or compilation evidence. If the
-current tools cannot verify it, report that blocker.
+current tools cannot verify it, report that blocker. The dispatcher returns
+batch compilation evidence and the paths it published for programming work.
+If batch validation rejects obsolete APIs, give the compiler diagnostics to
+the programmer for one targeted correction. Proceed with assembly only after
+validation passes and the live Editor has imported the script.
 
 Correct an invalid tool call using its error. If the same failure repeats
 without a new approach, stop and report it. Summarize observed outcomes,

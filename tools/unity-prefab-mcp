@@ -8,6 +8,11 @@ import subprocess
 import sys
 import tempfile
 
+sys.dont_write_bytecode = True
+
+from unity_scene_tools import SCENE_TOOLS, scene_code
+from unity_source_guard import installed_editor, publish_candidate, stage_project
+
 TOOL = {
     "name": "attach_script",
     "description": (
@@ -214,6 +219,10 @@ def edit_prefab(name, arguments):
         code += f"var fieldName = {json.dumps(field)};\n{WIRE_REFERENCE}"
     else:
         code += ATTACH
+    return evaluate(project, code)
+
+
+def evaluate(project, code):
     result = subprocess.run(
         ["unity", "command", "script", "eval", "--project-path", str(project),
          "--format", "json", "--code", code],
@@ -223,7 +232,7 @@ def edit_prefab(name, arguments):
         raise ValueError((result.stdout or result.stderr).strip()[:1500])
     response = json.loads(result.stdout)
     if response.get("verified") is not True:
-        raise ValueError(f"Unity did not verify the prefab edit: {result.stdout[:1200]}")
+        raise ValueError(f"Unity did not verify the Editor edit: {result.stdout[:1200]}")
     return response
 
 
@@ -236,13 +245,31 @@ def dispatch(arguments):
         raise ValueError("Choose a listed specialist and provide a nonempty brief")
     model = SPECIALIST_MODELS[agent]
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-specialist-"))
+    if agent == "unity-programmer":
+        project = Path.cwd().resolve()
+        editor = installed_editor(project)
+        with tempfile.TemporaryDirectory(prefix="moduforge-source-") as directory:
+            staging = Path(directory)
+            baseline = stage_project(project, staging)
+            report = run_specialist(agent, model, brief, evidence, staging)
+            try:
+                changed = publish_candidate(project, staging, baseline, editor, evidence / "unity-batch.log")
+            except subprocess.TimeoutExpired as error:
+                raise ValueError(f"Unity batch validation timed out. Evidence: {evidence}") from error
+            report["published_scripts"] = changed
+            report["batch_compilation_verified"] = bool(changed)
+            return report
+    return run_specialist(agent, model, brief, evidence, Path.cwd())
+
+
+def run_specialist(agent, model, brief, evidence, directory):
     with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
         try:
             result = subprocess.run(
                 ["opencode", "run", "--standalone", "--agent", agent, "--model", model,
                  "--format", "json", "--", brief],
                 env={**os.environ, "XDG_DATA_HOME": str(evidence / "data")},
-                stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
+                cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
             )
         except subprocess.TimeoutExpired as error:
             raise ValueError(f"{agent} timed out using {model}. Evidence: {evidence}") from error
@@ -269,14 +296,15 @@ def dispatch(arguments):
 
 
 router = sys.argv[1:] == ["--router"]
-tools = [DISPATCH] if router else [TOOL, WIRE]
+scene_server = sys.argv[1:] == ["--scene"]
+tools = [DISPATCH] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE]
 
 
 def respond(request):
     method = request.get("method")
     if method == "initialize":
         return {"protocolVersion": "2025-03-26", "capabilities": {"tools": {}},
-                "serverInfo": {"name": "moduforge-router" if router else "moduforge-prefab",
+                "serverInfo": {"name": "moduforge-router" if router else "moduforge-scene" if scene_server else "moduforge-prefab",
                                "version": "0.2.0"}}
     if method == "ping":
         return {}
@@ -289,7 +317,14 @@ def respond(request):
             if name not in {tool["name"] for tool in tools}:
                 raise ValueError("Unknown tool")
             arguments = params["arguments"]
-            output = json.dumps(dispatch(arguments) if router else edit_prefab(name, arguments))
+            if router:
+                result = dispatch(arguments)
+            elif scene_server:
+                project = Path.cwd().resolve()
+                result = evaluate(project, scene_code(name, arguments, project, asset_path))
+            else:
+                result = edit_prefab(name, arguments)
+            output = json.dumps(result)
         except (ValueError, KeyError, TypeError, AttributeError, OSError, subprocess.SubprocessError) as error:
             return {"isError": True, "content": [{"type": "text", "text": str(error)}]}
         return {"content": [{"type": "text", "text": output}]}

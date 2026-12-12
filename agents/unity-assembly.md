@@ -6,9 +6,12 @@ steps: 16
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: glob, resource: "*", effect: allow }
+  - { action: read, resource: "*", effect: allow }
   - { action: "unity_editor_*", resource: "*", effect: allow }
   - { action: unity_prefab_attach_script, resource: "*", effect: allow }
   - { action: unity_prefab_wire_component, resource: "*", effect: allow }
+  - { action: unity_scene_attach_and_wire, resource: "*", effect: allow }
+  - { action: unity_scene_assign_color_material, resource: "*", effect: allow }
 ---
 
 Use Glob to find existing Unity assets relevant to the brief. Use the
@@ -28,6 +31,18 @@ When the brief says the script is already attached, leave its attachment
 alone. A compiler error returned by the prefab tool can come from its
 internal Editor operation. Report that tool error and stop if you cannot
 resolve it by correcting the supplied arguments.
+
+For scene work, list open scenes first and carry the returned full asset
+path into every scene operation. Use the scene hierarchy for exact object
+paths. For script attachment with a GameObject reference, use the scene
+attachment and wiring tool. Its owner receives the script and its reference
+is the object assigned to the field. Omit the field when the script has only
+one serialized GameObject field. Read the C# declaration if the tool asks
+you to disambiguate. For a
+scene-only color change, use the color material tool on the requested body
+renderers. Use an existing asset folder and give the new material its own
+path. Both tools save the scene themselves. Leave transforms alone unless
+the brief requests a transform change.
 
 Classify position requests by intent and honor any explicit coordinate space:
 

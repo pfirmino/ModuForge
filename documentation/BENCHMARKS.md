@@ -247,3 +247,36 @@ respectively. These spans exclude OpenCode startup, and the child ran within
 the parent span. This is one successful prefab root wiring fixture. It covers
 a Rigidbody on a regular prefab, with runtime driving, other component
 types, prefab variants, and repeated clean trials still open.
+
+### Rival Car scene-instance wiring and material
+
+December 12, 2026. The brief asked the local harness to create a separate
+Rival Car from the car prefab, attach a chase script, assign the PlayerCar
+scene object to its Inspector target, and recolor the rival body with a
+separate material.
+
+| Observed problem | Framework response |
+| --- | --- |
+| An early handoff confused the name of the new scene GameObject with the source prefab filename. A later scene save passed the short filename, and the model interpreted the error as a closed scene. | Handoffs distinguish source assets and scene instance names. Assembly begins by listing loaded scenes and carries the full asset path into Editor calls. |
+| The programming specialist wrote `Rigidbody.velocity`. Unity 6000.6.3f1 flagged it with CS0618 and offered an API Updater rewrite. The user observed the modal blocking interactive Editor operations. The attachment call could not resolve a compiled MonoBehaviour, and subsequent Editor queries timed out. | The programmer checks the project's Unity version. The dispatcher stages source in a disposable project and compiles with the matching Unity Editor in batch mode before publishing C# changes. It omits `-accept-apiupdate` so the updater declines automatically in staging. Obsolete diagnostics from changed scripts and Unity-upgradable warnings block publication. The orchestrator can pass the diagnostics back for a targeted correction. |
+| The prefab attachment operation targeted the asset, while this brief required changing one scene instance. The assembly agent also passed an absolute script path and guessed the Inspector field name. | A typed scene tool accepts project-relative or in-project absolute script paths, distinguishes the receiving object from the reference object, and discovers the field when there is exactly one serialized `GameObject` field. It verifies the object identity and saves the scene. |
+| The rival needed its own material without altering the player or the source prefab. | A separate typed tool clones the renderer's original material, applies the requested color, and assigns the new asset to the specified scene renderer slots. |
+| The wiring operation saved successfully but initially returned a dirty scene flag. | Move Undo bookkeeping before the save. A separate local verification run read the component reference and saved the full scene path, leaving the live scene clean. |
+
+The batch guard was exercised separately with a probe. Unity emitted CS0618
+for `Rigidbody.velocity`, logged that it skipped the consent dialog, and
+the guard rejected the diagnostic. The corrected `Rigidbody.linearVelocity`
+probe compiled successfully. The final assembly reused the already imported
+`ChaseCar.cs`; it did not run programming and assembly together through
+the new guard in a single clean trial.
+
+A separate read-only preview of the saved `Assets/Scenes/TestScene.unity`
+confirmed one Rival Car with `ChaseCar.targetPlayer` pointing to the
+PlayerCar scene object. Both rival body renderers used
+`Assets/Materials/NewRivalCar.mat` at `#FF0000`. Both player body
+renderers still referenced the original white material. The source prefab,
+C# source, and existing materials retained their checksums. The first
+assembly pass also issued an unrequested transform command on Rival Car.
+Following that pass, the assembly instructions were tightened and the
+verification run issued no transform command. Play Mode behavior and
+repeatability from a clean fixture remain open.

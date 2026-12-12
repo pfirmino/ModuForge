@@ -144,6 +144,16 @@ The same server can add or reuse a root Rigidbody and wire it to a
 serialized reference on an existing script. It verifies the saved
 reference and refuses to overwrite a different existing reference.
 
+For scene instances, the same executable exposes a separate MCP server.
+Its typed operations attach a compiled script and fill an empty GameObject
+reference, or clone a renderer's existing material and change its color.
+They take the full path of a loaded scene and exact hierarchy paths,
+apply changes to scene instances, and save that scene. The material tool
+assigns a new asset to the specified renderer slot. Multiple renderers
+in one call must share the original material in that slot.
+For wiring, specify the field if the script has multiple serialized
+GameObject fields. When exactly one exists, the tool can select it.
+
 - Use `unity-assembly` for existing prefab and scene operations, including
   component attachment and reference assignment.
 - Use `unity-orchestrator` to route a brief to a specialist. Its dispatcher
@@ -152,7 +162,23 @@ reference and refuses to overwrite a different existing reference.
   to programming. The dispatch request accepts a specialist and brief.
   Each report includes the path to the specialist's local run trace.
 - Use `unity-programmer` and `ollama/qwen3-coder:latest` for an explicitly
-  requested C# change. Check Ollama startup logs if the model stalls.
+  requested C# change through the orchestrator. Its dispatcher stages
+  source edits in a disposable Unity project and validates them with the
+  Editor version listed in `ProjectSettings/ProjectVersion.txt`. Install
+  that version in Unity Hub and ensure its license and project packages
+  are available to a batch invocation.
+
+The batch guard omits `-accept-apiupdate`. Unity declines the ScriptUpdater
+prompt in batch mode, and the dispatcher rejects obsolete diagnostics in
+changed C# files or compilation errors before publishing source to the live
+project. Existing obsolete warnings in untouched files are outside this
+gate. The guard returns the batch log path on failure. A direct
+`unity-programmer` session bypasses the dispatcher and its staging guard.
+
+If the live Editor already displays an API Updater prompt from earlier
+edits, choose **No** to decline automatic rewrites, then address the
+diagnostic in source. The guard prevents new prompts from rejected staged
+edits and leaves existing live dialogs to the Editor operator.
 - The live `tools/unity-skill-check --model ...` fixture and some
   `tools/unity-discover` commands target the original TubbyNinja project.
   Use the general smoke test above for a different project.

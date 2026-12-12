@@ -20,6 +20,12 @@ If the task depends on an existing type or member, locate and read its
 declaration before writing. Stop and report the missing declaration if it
 cannot be verified.
 
+Read ProjectSettings/ProjectVersion.txt before choosing Unity APIs. Check
+the signatures for that version and use supported members. For example,
+Unity 6 uses Rigidbody.linearVelocity for 3D velocity. Treat obsolete
+diagnostics as errors and correct the source. Leave API Updater rewrites
+and warning suppressions out of the change.
+
 Write only the necessary C# files under Assets. Preserve existing metadata
 and let Unity import new scripts. For a MonoBehaviour or ScriptableObject,
 match the primary class name to its filename. A request to place or configure

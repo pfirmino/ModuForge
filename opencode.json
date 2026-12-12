@@ -59,12 +59,18 @@
         "protocol": "legacy",
         "codemode": false
       },
+      "unity_scene": {
+        "type": "local",
+        "command": ["unity-prefab-mcp", "--scene"],
+        "protocol": "legacy",
+        "codemode": false
+      },
       "unity_router": {
         "type": "local",
         "command": ["unity-prefab-mcp", "--router"],
         "protocol": "legacy",
         "codemode": false,
-        "timeout": { "execution": 615000 }
+        "timeout": { "execution": 940000 }
       }
     }
   },
