@@ -280,3 +280,90 @@ assembly pass also issued an unrequested transform command on Rival Car.
 Following that pass, the assembly instructions were tightened and the
 verification run issued no transform command. Play Mode behavior and
 repeatability from a clean fixture remain open.
+
+### Clean Rival Car pilot
+
+December 12, 2026. The operator prepared a disposable TubbyNinja copy with
+the original PlayerCar, source prefab, and materials, and removed the
+generated rival, chase script, and red material before launch. The model
+received the desired behavior and acceptance criteria. No operator
+supplied an implementation, issued Editor mutations, or corrected the
+models during an attempt. Fixture resets and deterministic read-only
+checks ran separately. The three launches started with matching Assets,
+Packages, and ProjectSettings inventories and checksums.
+
+- The first run left a rival in memory but failed to save a complete
+  result. The saved-scene verifier found no rival and reported two
+  unintended C# files in the disposable project. OpenCode 2.0.24 used
+  inherited `PWD` as its workspace even though the programmer subprocess
+  started with a staging working directory. That bypassed the source guard.
+  The assembly specialist also selected window renderers in its first
+  body-material request, and the orchestrator incorrectly assigned
+  material work to the programmer.
+- The harness now sets `PWD` to the specialist working directory and runs
+  the programmer under Bubblewrap with the live project mounted read-only.
+  It also tells the orchestrator to keep material work in assembly and
+  preserve the requested field types in C# handoffs. The first sandboxed
+  replay stopped before programming inference when Bun aborted. A
+  version-only probe confirmed OpenCode starts with explicit `/dev` and
+  `/proc` mounts. These were added before the next launch.
+- In the guarded replay, Qwen3 recovered from an overly broad renderer
+  selection and saved one rival with both body renderers red. Qwen3-Coder
+  wrote `ChaseCar.cs` in staging, and the batch guard published the
+  successfully compiled source. Assembly reached the live Editor before
+  the script was imported. A further programmer attempt reintroduced
+  `Rigidbody.velocity`; the batch guard reported CS0618 and kept the
+  published `linearVelocity` source in place. The run reached its 20-minute
+  limit. Reopening the saved scene confirmed the placement and material
+  but found the ChaseCar component and reference missing.
+- The dispatcher now requests and records a bounded live Editor recompile
+  after source publication. The follow-up command returned `up_to_date`,
+  with no compilation errors, and a separate Editor query found the
+  imported ChaseCar MonoBehaviour. A focused Qwen3 assembly session then
+  attached ChaseCar, wired PlayerCar, and saved. The read-only verifier
+  confirmed the reference, the original prefab link, one rival at
+  (5, 0, 0), red on both rival body renderers, and the original player
+  pose and materials. Only TestScene and the expected new source and
+  material assets and their metadata differed from the baseline. This
+  follow-up is outside the clean pilot and does not count as an
+  uninterrupted run.
+
+The pilot therefore does not close M1. Repeatability requires resetting
+to the same baseline and running the unchanged brief with the same harness
+revision. A harness change starts a new series. The roadmap's core gate
+calls for three clean passes per supported case and safe stops on negative
+fixtures. The verifier and comparable cost measurements still need
+coverage across the full core operations matrix.
+
+### Rival Car scene-only retests in the existing Editor
+
+December 12, 2026. The operator prepared separate copies of the saved
+`TestScene.unity` inside the existing TubbyNinja project, removing only
+the preexisting rival from each copied scene before launch. Each trial
+started with PlayerCar, the existing Car prefab and ChaseCar source,
+and an empty rival slot. No additional Unity instance or project was
+started. The operator did not correct the model or edit the scene
+between brief submission and agent completion.
+
+| Trial | Observed result |
+| --- | --- |
+| Routed scene-only trial | The orchestrator reversed the PlayerCar preservation constraint in its handoff. The agent recolored PlayerCar in the test scene, failed to wire the rival, and reported success. The saved-scene verifier failed the trial. The original scene and existing project files retained their checksums. |
+| Direct Qwen3 assembly retest | The model attached ChaseCar, wired PlayerCar, and colored the rival body correctly. The two objects shared the origin, so independent verification rejected the placement. |
+| Direct Qwen3 with typed placement | Passed the baseline check and all nine result checks from a fresh scene copy. The local agent used the typed tools to place Rival Car at world (5, 0, 0), assign `ChaseCar.targetPlayer` to PlayerCar, and set red on both rival body renderers. OpenCode launch to exit took 83 seconds. |
+
+The framework instructs the orchestrator to pass assembly-only briefs
+verbatim. The scene placement tool requires an explicit scene, prefab,
+instance name, and world position. It can check overlap against a
+specified scene object before saving. The scene material tool rejects
+renderer paths outside the specified owner's hierarchy.
+
+A separate read-only preview of `Assets/Scenes/RivalCarM1PlacementTrial.unity`
+confirmed the requested pose, clear renderer bounds, one rival with the
+source prefab link, the exact Inspector reference, and the original
+PlayerCar pose and white materials. The asset audit found only the test
+scene change and new `RivalMaterial.mat` and its metadata. This is one
+uninterrupted direct-assembly pass on the updated harness. It reuses the
+existing script and does not establish guarded programming, orchestrator
+repeatability, or Play Mode behavior.
+
+[Recorded test evidence](benchmarks/rival-car-scene-assembly/evidence.json)

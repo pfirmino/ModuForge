@@ -1,0 +1,134 @@
+{
+  "run_id": "2026-12-12-rival-car-scene-assembly",
+  "unity_version": "6000.6.3f1",
+  "opencode_version": "2.0.24",
+  "model": "ollama/qwen3:latest",
+  "agent": "unity-assembly",
+  "mode": "direct_existing_code",
+  "prior_attempts": [
+    {
+      "mode": "orchestrated",
+      "elapsed_seconds": 330,
+      "passed": false,
+      "failure": "The handoff reversed the PlayerCar preservation requirement. The test scene saved with PlayerCar recolored and no correctly named, wired rival."
+    },
+    {
+      "mode": "direct",
+      "elapsed_seconds": 136,
+      "passed": false,
+      "failure": "The rival was attached, wired, and recolored, but both cars shared the origin."
+    }
+  ],
+  "elapsed_seconds": 83,
+  "brief": "Complete this existing-code assembly task only in Assets/Scenes/RivalCarM1PlacementTrial.unity. Instantiate the existing Car prefab as a new scene GameObject named Rival Car at world (5, 0, 0), clear of the existing PlayerCar. Attach the existing ChaseCar script to Rival Car and assign PlayerCar to its serialized Inspector target. Create a new red material and apply it only to both rival body renderers. Preserve the existing PlayerCar, other loaded scenes, source assets, and C# source. Save the test scene and verify the requested position, reference and materials before declaring success.",
+  "operator_corrections_after_launch": 0,
+  "tool_calls": [
+    {
+      "tool": "unity_editor_scene_list_open",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_scene_get_hierarchy",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_gameobject_find",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_scene_instantiate_prefab",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_scene_attach_and_wire",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_scene_assign_color_material",
+      "status": "completed"
+    },
+    {
+      "tool": "unity_editor_scene_save",
+      "status": "completed"
+    }
+  ],
+  "baseline": {
+    "scene": "Assets/Scenes/RivalCarM1PlacementTrial.unity",
+    "rivalCount": 0,
+    "playerPosition": "(0.00000, 0.00000, 0.00000)",
+    "playerRotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+    "playerScale": "(1.00000, 1.00000, 1.00000)",
+    "dirty": false
+  },
+  "saved_scene": {
+    "rivalCount": 1,
+    "playerCount": 1,
+    "chaseCount": 1,
+    "wired": true,
+    "targetField": "targetPlayer",
+    "scriptPath": "Assets/Scripts/ChaseCar.cs",
+    "rendererBoundsOverlap": false,
+    "rigidbodyCount": 1,
+    "prefabSource": "Assets/Prefabs/Car.prefab",
+    "rivalPosition": "(5.00000, 0.00000, 0.00000)",
+    "playerPosition": "(0.00000, 0.00000, 0.00000)",
+    "playerRotation": "(0.00000, 0.00000, 0.00000, 1.00000)",
+    "playerScale": "(1.00000, 1.00000, 1.00000)",
+    "separated": true,
+    "rivalBody": [
+      [
+        "Car_Body_1",
+        "Assets/Materials/RivalMaterial.mat",
+        "FF0000"
+      ],
+      [
+        "Car_Body_2",
+        "Assets/Materials/RivalMaterial.mat",
+        "FF0000"
+      ]
+    ],
+    "playerBody": [
+      [
+        "Car_Body_1",
+        "Assets/Materials/Default.mat",
+        "FFFFFF"
+      ],
+      [
+        "Car_Body_2",
+        "Assets/Materials/Default.mat",
+        "FFFFFF"
+      ]
+    ],
+    "liveLoaded": true,
+    "liveDirty": false
+  },
+  "verification": {
+    "passed": true,
+    "checks": {
+      "clean_baseline": true,
+      "one_rival_and_player": true,
+      "prefab_link": true,
+      "one_chase_script_wired": true,
+      "requested_position_and_clearance": true,
+      "player_pose_preserved": true,
+      "two_red_rival_renderers": true,
+      "player_material_preserved": true,
+      "saved_scene_clean": true,
+      "no_out_of_scope_asset_changes": true
+    },
+    "modified": [
+      "Assets/Scenes/RivalCarM1PlacementTrial.unity"
+    ],
+    "added": [
+      "Assets/Materials/RivalMaterial.mat",
+      "Assets/Materials/RivalMaterial.mat.meta"
+    ],
+    "removed": []
+  },
+  "untested": [
+    "orchestration with the final harness",
+    "new C# generation",
+    "Play Mode",
+    "repeatability"
+  ]
+}

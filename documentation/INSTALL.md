@@ -145,11 +145,14 @@ serialized reference on an existing script. It verifies the saved
 reference and refuses to overwrite a different existing reference.
 
 For scene instances, the same executable exposes a separate MCP server.
-Its typed operations attach a compiled script and fill an empty GameObject
-reference, or clone a renderer's existing material and change its color.
+Its typed operations place a named prefab instance at a world position,
+attach a compiled script and fill an empty GameObject reference, or
+clone a renderer's existing material and change its color.
 They take the full path of a loaded scene and exact hierarchy paths,
 apply changes to scene instances, and save that scene. The material tool
-assigns a new asset to the specified renderer slot. Multiple renderers
+assigns a new asset to a renderer slot within the specified owner hierarchy.
+Prefab placement can check the new instance's renderer bounds against
+an existing scene object before saving. Multiple renderers
 in one call must share the original material in that slot.
 For wiring, specify the field if the script has multiple serialized
 GameObject fields. When exactly one exists, the tool can select it.
@@ -168,12 +171,21 @@ GameObject fields. When exactly one exists, the tool can select it.
   that version in Unity Hub and ensure its license and project packages
   are available to a batch invocation.
 
+Staged programming requires Bubblewrap (`bwrap`). The dispatcher runs
+the programming session with the staging working directory and matching
+`PWD`, and mounts the live project read-only for that session. OpenCode
+can use inherited `PWD` as its workspace even when the subprocess working
+directory differs.
+
 The batch guard omits `-accept-apiupdate`. Unity declines the ScriptUpdater
 prompt in batch mode, and the dispatcher rejects obsolete diagnostics in
 changed C# files or compilation errors before publishing source to the live
 project. Existing obsolete warnings in untouched files are outside this
 gate. The guard returns the batch log path on failure. A direct
 `unity-programmer` session bypasses the dispatcher and its staging guard.
+After publication the dispatcher asks the connected Editor to recompile
+and reports the live result separately. The assembly step waits for live
+compilation evidence before attaching the script.
 
 If the live Editor already displays an API Updater prompt from earlier
 edits, choose **No** to decline automatic rewrites, then address the

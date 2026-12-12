@@ -1,6 +1,7 @@
 """Typed Unity editor operations for scene instances."""
 
 import json
+import math
 from pathlib import Path
 import re
 
@@ -17,6 +18,12 @@ def tool(name, description, properties):
 
 
 SCENE_TOOLS = [
+    tool("instantiate_prefab", "Create and save a named root prefab instance at an explicit world position. "
+         "When clear_of is provided, reject placement if renderer bounds overlap that scene object.",
+         {"scene": SCENE, "prefab": {"type": "string", "description": "Existing .prefab file under Assets."},
+          "name": {"type": "string", "description": "Exact name for the new scene GameObject, not the prefab asset."},
+          "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
+                       "description": "Explicit world X, Y, Z position."}}),
     tool("attach_and_wire", "Attach or reuse one compiled MonoBehaviour on a scene object, "
          "assign another object in the same scene to its empty serialized GameObject field, "
          "and save and verify the scene. Leaves the prefab asset alone.",
@@ -27,11 +34,62 @@ SCENE_TOOLS = [
     tool("assign_color_material", "Clone the first target's existing material with a new color, "
          "assign the new asset to the same material slot on only the specified scene renderers, "
          "and save and verify the scene. Leaves source materials and prefab assets alone.",
-         {"scene": SCENE, "renderers": {"type": "array", "items": NODE, "minItems": 1},
+         {"scene": SCENE, "owner": {**NODE, "description": "Root or subtree allowed to receive the new material."},
+          "renderers": {"type": "array", "items": NODE, "minItems": 1},
           "slot": {"type": "integer", "minimum": 0},
           "material": {"type": "string", "description": "New Assets/... .mat path in an existing folder."},
           "color": {"type": "string", "description": "Color as #RRGGBB."}}),
 ]
+
+INSTANTIATE = """
+var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath);
+if (prefab == null || UnityEditor.PrefabUtility.GetPrefabAssetType(prefab) == UnityEditor.PrefabAssetType.NotAPrefab)
+    throw new System.InvalidOperationException("Expected a prefab asset at " + prefabPath);
+var roots = System.Array.FindAll(scene.GetRootGameObjects(), root => root.name == instanceName);
+if (roots.Length > 1 || (roots.Length == 1 &&
+    UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(roots[0]) != prefab))
+    throw new System.InvalidOperationException("The requested root name is ambiguous or belongs to another object.");
+var position = new UnityEngine.Vector3((float)coordinates[0], (float)coordinates[1], (float)coordinates[2]);
+var obstacle = clearOfPath == "" ? null : FindObject(clearOfPath);
+void ValidatePlacement(UnityEngine.GameObject instance)
+{
+    if (obstacle == null) return;
+    if (obstacle == instance || (instance.transform.position - obstacle.transform.position).sqrMagnitude < 0.0001f)
+        throw new System.InvalidOperationException("The requested position overlaps the obstacle's origin.");
+    foreach (var renderer in instance.GetComponentsInChildren<UnityEngine.Renderer>())
+        foreach (var otherRenderer in obstacle.GetComponentsInChildren<UnityEngine.Renderer>())
+            if (renderer.bounds.Intersects(otherRenderer.bounds))
+                throw new System.InvalidOperationException("The requested position overlaps the obstacle renderer bounds.");
+}
+if (roots.Length == 0)
+{
+    UnityEditor.Undo.IncrementCurrentGroup();
+    var undoGroup = UnityEditor.Undo.GetCurrentGroup();
+    try
+    {
+        var instance = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, scene);
+        UnityEditor.Undo.RegisterCreatedObjectUndo(instance, "Instantiate scene prefab");
+        instance.name = instanceName;
+        instance.transform.position = position;
+        ValidatePlacement(instance);
+        UnityEditor.Undo.CollapseUndoOperations(undoGroup);
+        SaveScene();
+    }
+    catch
+    {
+        UnityEditor.Undo.RevertAllDownToGroup(undoGroup);
+        throw;
+    }
+}
+else
+{
+    if (roots[0].transform.position != position)
+        throw new System.InvalidOperationException("The named instance exists at a different position.");
+    ValidatePlacement(roots[0]);
+}
+return new { scene = scenePath, prefab = prefabPath, hierarchyPath = "/" + instanceName,
+    position = coordinates, changed = roots.Length == 0, verified = !scene.isDirty };
+"""
 
 SCENE_SETUP = """
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode ||
@@ -224,9 +282,12 @@ def hierarchy_path(value):
     return value
 
 
-SCENE_TOOLS[0]["inputSchema"]["properties"]["field"] = {
+next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSchema"]["properties"]["field"] = {
     "type": "string",
     "description": "Exact serialized GameObject field name. Omit when the script has only one.",
+}
+next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["clear_of"] = {
+    **NODE, "description": "Existing scene object that the new instance must be clear of.",
 }
 
 
@@ -237,7 +298,22 @@ def scene_code(name, arguments, project, asset_path):
     scene = asset_path(project, arguments["scene"], ".unity")
     inputs = {"scenePath": scene}
     operation = ATTACH_AND_WIRE
-    if name == "attach_and_wire":
+    if name == "instantiate_prefab":
+        instance_name = arguments["name"]
+        if not isinstance(instance_name, str) or not instance_name.strip() or "/" in instance_name:
+            raise ValueError("Use one nonempty GameObject name without hierarchy separators.")
+        position = arguments["position"]
+        if (not isinstance(position, list) or len(position) != 3
+                or any(type(axis) not in {int, float} or not math.isfinite(axis) or abs(axis) > 3.4e38 for axis in position)):
+            raise ValueError("Position must contain three finite Unity coordinates.")
+        prefab = Path(arguments["prefab"])
+        if prefab.is_absolute():
+            prefab = prefab.resolve().relative_to(project)
+        inputs.update(prefabPath=asset_path(project, prefab.as_posix(), ".prefab"), instanceName=instance_name)
+        inputs["clearOfPath"] = hierarchy_path(arguments["clear_of"]) if "clear_of" in arguments else ""
+        inputs["coordinates"] = position
+        operation = INSTANTIATE
+    elif name == "attach_and_wire":
         field = arguments.get("field", "")
         if not isinstance(field, str) or (field and not re.fullmatch(r"[A-Za-z_]\w*", field, re.ASCII)):
             raise ValueError("Provide the exact serialized field identifier.")
@@ -255,6 +331,9 @@ def scene_code(name, arguments, project, asset_path):
         if not isinstance(renderers, list) or not renderers:
             raise ValueError("Provide at least one renderer hierarchy path.")
         paths = [hierarchy_path(path) for path in renderers]
+        owner = hierarchy_path(arguments["owner"])
+        if any(path != owner and not path.startswith(owner + "/") for path in paths):
+            raise ValueError("All renderers must be within the requested owner's hierarchy.")
         if len(paths) != len(set(paths)) or type(slot) is not int or slot < 0:
             raise ValueError("Use unique renderer paths and a nonnegative integer slot.")
         if not isinstance(color, str) or not re.fullmatch(r"#[0-9a-fA-F]{6}", color):
@@ -272,7 +351,10 @@ def scene_code(name, arguments, project, asset_path):
         operation = ASSIGN_COLOR
     declarations = []
     for key, value in inputs.items():
-        literal = (f"new string[] {{ {', '.join(map(json.dumps, value))} }}"
-                   if isinstance(value, list) else json.dumps(value))
+        if isinstance(value, list):
+            element_type = "double" if key == "coordinates" else "string"
+            literal = f"new {element_type}[] {{ {', '.join(map(json.dumps, value))} }}"
+        else:
+            literal = json.dumps(value)
         declarations.append(f"var {key} = {literal};")
     return "\n".join(declarations) + SCENE_SETUP + operation

@@ -70,7 +70,7 @@
         "command": ["unity-prefab-mcp", "--router"],
         "protocol": "legacy",
         "codemode": false,
-        "timeout": { "execution": 940000 }
+        "timeout": { "execution": 1040000 }
       }
     }
   },

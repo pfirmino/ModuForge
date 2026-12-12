@@ -8,9 +8,11 @@ permissions:
   - { action: glob, resource: "*", effect: allow }
   - { action: read, resource: "*", effect: allow }
   - { action: "unity_editor_*", resource: "*", effect: allow }
+  - { action: unity_editor_prefab_instantiate, resource: "*", effect: deny }
   - { action: unity_prefab_attach_script, resource: "*", effect: allow }
   - { action: unity_prefab_wire_component, resource: "*", effect: allow }
   - { action: unity_scene_attach_and_wire, resource: "*", effect: allow }
+  - { action: unity_scene_instantiate_prefab, resource: "*", effect: allow }
   - { action: unity_scene_assign_color_material, resource: "*", effect: allow }
 ---
 
@@ -34,15 +36,23 @@ resolve it by correcting the supplied arguments.
 
 For scene work, list open scenes first and carry the returned full asset
 path into every scene operation. Use the scene hierarchy for exact object
-paths. For script attachment with a GameObject reference, use the scene
+paths. For a prefab instance, use the scene instantiation tool with the
+source prefab file, requested instance name, and world position. Supply
+the obstacle's hierarchy path with `clear_of` when the brief requires
+separation. For script attachment
+with a GameObject reference, use the scene
 attachment and wiring tool. Its owner receives the script and its reference
 is the object assigned to the field. Omit the field when the script has only
 one serialized GameObject field. Read the C# declaration if the tool asks
 you to disambiguate. For a
 scene-only color change, use the color material tool on the requested body
-renderers. Use an existing asset folder and give the new material its own
+renderers underneath the specified owner. Use an existing asset folder and give the new material its own
 path. Both tools save the scene themselves. Leave transforms alone unless
 the brief requests a transform change.
+Select only the renderer paths for the requested parts. If material slots
+are needed, read the Renderer component's serialized fields before choosing
+them. For native Editor asset arguments, convert absolute Glob paths to
+project-relative Assets paths.
 
 Classify position requests by intent and honor any explicit coordinate space:
 

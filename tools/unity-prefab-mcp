@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -247,28 +248,55 @@ def dispatch(arguments):
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-specialist-"))
     if agent == "unity-programmer":
         project = Path.cwd().resolve()
+        sandbox = shutil.which("bwrap")
+        if not sandbox:
+            raise ValueError("Install Bubblewrap to protect the live Unity project during staged programming.")
         editor = installed_editor(project)
         with tempfile.TemporaryDirectory(prefix="moduforge-source-") as directory:
             staging = Path(directory)
             baseline = stage_project(project, staging)
-            report = run_specialist(agent, model, brief, evidence, staging)
+            prefix = [sandbox, "--die-with-parent", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+                      "--ro-bind", str(project), str(project), "--chdir", str(staging), "--"]
+            report = run_specialist(agent, model, brief, evidence, staging, prefix)
             try:
                 changed = publish_candidate(project, staging, baseline, editor, evidence / "unity-batch.log")
             except subprocess.TimeoutExpired as error:
                 raise ValueError(f"Unity batch validation timed out. Evidence: {evidence}") from error
             report["published_scripts"] = changed
             report["batch_compilation_verified"] = bool(changed)
+            if changed:
+                # Batch builds verify the copied project. The connected Editor must
+                # import the published source before another specialist can attach it.
+                log = evidence / "unity-live-recompile.json"
+                try:
+                    completed = subprocess.run(
+                        ["unity", "recompile", "--project-path", str(project), "--timeout", "90",
+                         "--format", "json"],
+                        capture_output=True, text=True, timeout=100,
+                    )
+                    log.write_text(completed.stdout or completed.stderr)
+                    status = json.loads(completed.stdout) if completed.returncode == 0 else {}
+                    data = status.get("data") or {}
+                    report["live_compilation_verified"] = (
+                        status.get("success") is True
+                        and data.get("status") in {"completed", "up_to_date"}
+                        and not data.get("failed")
+                        and not data.get("compiling")
+                    )
+                except (subprocess.TimeoutExpired, json.JSONDecodeError):
+                    report["live_compilation_verified"] = False
+                report["live_compilation_evidence"] = str(log) if log.exists() else None
             return report
     return run_specialist(agent, model, brief, evidence, Path.cwd())
 
 
-def run_specialist(agent, model, brief, evidence, directory):
+def run_specialist(agent, model, brief, evidence, directory, prefix=()):
     with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
         try:
             result = subprocess.run(
-                ["opencode", "run", "--standalone", "--agent", agent, "--model", model,
+                [*prefix, "opencode", "run", "--standalone", "--agent", agent, "--model", model,
                  "--format", "json", "--", brief],
-                env={**os.environ, "XDG_DATA_HOME": str(evidence / "data")},
+                env={**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")},
                 cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
             )
         except subprocess.TimeoutExpired as error:
@@ -290,7 +318,10 @@ def run_specialist(agent, model, brief, evidence, directory):
     if tool_errors:
         detail = "; ".join(f"{tool}: {error}" for tool, error in tool_errors.items())
         raise ValueError(f"{agent} had unresolved tool errors using {model}: {detail}. Evidence: {evidence}")
-    if result.returncode or any(event.get("type") == "error" for event in events) or not report:
+    if result.returncode:
+        raise ValueError(f"{agent} exited with status {result.returncode} using {model}. "
+                         f"See {evidence / 'stderr.log'}.")
+    if any(event.get("type") == "error" for event in events) or not report:
         raise ValueError(f"{agent} did not produce a completed report using {model}. Evidence: {evidence}")
     return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence)}
 
