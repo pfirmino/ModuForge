@@ -592,18 +592,17 @@ operator corrections during the runs.
 
 [Exact briefs, timings, and results](benchmarks/m1-wiring-retest-2026-12-13/results.json).
 
-### M1 closure
+### M1 status
 
-The project owner accepted and closed M1 on 2026-12-13 based on the
-direct OpenCode test, the clean two-car saved-scene benchmark, repeated
-prefab attachment and Inspector wiring, and the missing-script and
-ambiguous-target safe stops.
+M1 remains open. The recorded passes cover direct OpenCode orchestration,
+the clean two-car saved-scene benchmark, repeated prefab attachment and
+Inspector wiring, and the missing-script and ambiguous-target safe stops.
+Milestone closure requires explicit owner approval.
 
 The final wiring route resolves the attached MonoBehaviour in the named
 scene and requires a unique target before any edit. Qwen3 supplies typed
 arguments for the wiring-only operation, avoiding reliance on a native
 tool call that the model sometimes skipped. Exact missing asset paths
 are checked before dispatch, and confirmed blockers are returned directly
-in OpenCode. The follow-up work is the reusable verifier, controlled
-cold and warm runs with full token and VRAM measurement, and Qwen3-VL
-validation. Play Mode behavior remains outside the saved-scene benchmark.
+in OpenCode. The remaining M1 checks are the reusable verifier, controlled cold and
+warm runs with full token and VRAM measurement, and Qwen3-VL validation. Play Mode behavior remains outside the saved-scene benchmark.
