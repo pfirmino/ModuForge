@@ -1,0 +1,8 @@
+{
+  "camera": true,
+  "clear": true,
+  "playerBody": true,
+  "contrast": true,
+  "light": true,
+  "floor": true
+}

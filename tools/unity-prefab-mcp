@@ -8,13 +8,16 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 
 sys.dont_write_bytecode = True
 
 from unity_request_route import PHASES, classify_request
+from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
 from unity_structured_assembly import run_structured_phase
-from unity_source_guard import installed_editor, publish_candidate, stage_project
+from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor,
+                                live_import_snapshot, publish_candidate, stage_project)
 
 TOOL = {
     "name": "attach_script",
@@ -259,43 +262,69 @@ def edit_prefab(name, arguments):
     return evaluate(project, code)
 
 
-def create_scene(project, arguments):
-    path, template = new_scene_arguments(project, arguments)
+def scene_command(project, *args):
+    response = subprocess.run(
+        ["unity", "command", "scene", *args, "--project-path", str(project), "--format", "json"],
+        capture_output=True, text=True, timeout=45,
+    )
+    if response.returncode:
+        raise unity_command_error(response, "Unity scene " + args[0])
+    return response.stdout
 
-    def command(*args):
-        response = subprocess.run(
-            ["unity", "command", *args, "--project-path", str(project), "--format", "json"],
-            capture_output=True, text=True, timeout=45,
-        )
-        if response.returncode:
-            raise ValueError((response.stdout or response.stderr).strip()[:1500])
-        return response.stdout
 
-    command("scene", "create", "--path", path, "--additive", "true", "--template", template)
-    output = command("scene", "list_open")
+def loaded_scenes(project):
+    output = scene_command(project, "list_open")
     decoder = json.JSONDecoder()
-    open_scenes = []
+    scenes = []
     while output.strip():
         record, end = decoder.raw_decode(output.lstrip())
         output = output.lstrip()[end:]
-        open_scenes.extend(record if isinstance(record, list) else [record])
-    if not any(scene.get("path") == path and scene.get("isLoaded") and not scene.get("isDirty")
-               for scene in open_scenes):
-        raise ValueError(f"Unity did not verify the new loaded scene: {path}")
-    return {"scene": path, "template": template, "verified": True}
+        scenes.extend(record if isinstance(record, list) else [record])
+    return scenes
+
+
+def check_scene_available(project, path):
+    existing = next((scene for scene in loaded_scenes(project)
+                     if scene.get("path") == path and scene.get("isLoaded")), None)
+    if existing is not None:
+        state = "dirty" if existing.get("isDirty") else "clean"
+        raise ValueError(f"Scene path {path} is reserved by a loaded {state} scene. "
+                         "Choose a different unused path or resolve that open scene first.")
+    return new_scene_arguments(project, {"scene": path, "template": "default"})[0]
+
+
+def require_editor_ready(project):
+    state = evaluate(project, """
+return new { verified = true,
+    playing = UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode,
+    compiling = UnityEditor.EditorApplication.isCompiling,
+    updating = UnityEditor.EditorApplication.isUpdating };
+""")
+    inactive = [key for key in ("playing", "compiling", "updating") if state.get(key) is not False]
+    if inactive:
+        raise ValueError("Unity Editor is not ready for scene work: " + ", ".join(inactive) + ".")
+
+
+def create_scene(project, arguments):
+    if arguments.keys() != {"scene", "template"}:
+        raise ValueError("Provide exactly scene and template.")
+    check_scene_available(project, arguments["scene"])
+    require_editor_ready(project)
+    path, template = new_scene_arguments(project, arguments)
+    scene_command(project, "create", "--path", path, "--additive", "true", "--template", template)
+    for attempt in range(5):
+        if any(scene.get("path") == path and scene.get("isLoaded") and not scene.get("isDirty")
+               for scene in loaded_scenes(project)):
+            return {"scene": path, "template": template, "verified": True}
+        if attempt < 4:
+            time.sleep(0.5)
+    raise ValueError(f"Unity did not verify the new loaded scene: {path}")
 
 
 def evaluate(project, code):
-    result = subprocess.run(
-        ["unity", "command", "script", "eval", "--project-path", str(project),
-         "--format", "json", "--code", code],
-        capture_output=True, text=True, timeout=45,
-    )
-    if result.returncode:
-        raise ValueError((result.stdout or result.stderr).strip()[:1500])
-    response = json.loads(result.stdout)
+    response = run_editor_eval(project, code, timeout=30)
     if response.get("verified") is not True:
-        raise ValueError(f"Unity did not verify the Editor edit: {result.stdout[:1200]}")
+        raise ValueError(f"Unity did not verify the Editor edit: {json.dumps(response)[:1200]}")
     return response
 
 
@@ -325,34 +354,28 @@ def dispatch(arguments, phase_tools=(), cube_required=False):
                 guidance += "For Unity 6 3D Rigidbody velocity use linearVelocity. Never use Rigidbody.velocity. "
             guidance += "Preserve explicitly requested serialized reference types and validate generated files before reporting."
             report = run_specialist(agent, model, brief + guidance, evidence, staging, prefix)
+            before = {}
+
+            def snapshot_before_publish(paths):
+                before.update(live_import_snapshot(evaluate, project, paths))
+                if before["busy"] or before["playing"] or before["failed"] is not False:
+                    raise ValueError(f"Unity must be ready and error-free before publishing scripts. Evidence: {evidence}")
+                enable_background_compilation(project, evidence / "unity-auto-tick.json")
+
             try:
-                changed = publish_candidate(project, staging, baseline, editor, evidence / "unity-batch.log")
+                changed = publish_candidate(project, staging, baseline, editor, evidence / "unity-batch.log",
+                                            snapshot_before_publish)
             except subprocess.TimeoutExpired as error:
                 raise ValueError(f"Unity batch validation timed out. Evidence: {evidence}") from error
             report["published_scripts"] = changed
             report["batch_compilation_verified"] = bool(changed)
             if changed:
-                # Batch builds verify the copied project. The connected Editor must
-                # import the published source before another specialist can attach it.
-                log = evidence / "unity-live-recompile.json"
-                try:
-                    completed = subprocess.run(
-                        ["unity", "recompile", "--project-path", str(project), "--timeout", "90",
-                         "--format", "json"],
-                        capture_output=True, text=True, timeout=100,
-                    )
-                    log.write_text(completed.stdout or completed.stderr)
-                    status = json.loads(completed.stdout) if completed.returncode == 0 else {}
-                    data = status.get("data") or {}
-                    report["live_compilation_verified"] = (
-                        status.get("success") is True
-                        and data.get("status") in {"completed", "up_to_date"}
-                        and not data.get("failed")
-                        and not data.get("compiling")
-                    )
-                except (subprocess.TimeoutExpired, json.JSONDecodeError):
-                    report["live_compilation_verified"] = False
-                report["live_compilation_evidence"] = str(log) if log.exists() else None
+                log = evidence / "unity-live-import.json"
+                result = await_live_import(evaluate, project, changed, before, log)
+                report["live_compilation_verified"] = result["success"]
+                report["live_compilation_evidence"] = str(log)
+                if result.get("error"):
+                    report["live_compilation_error"] = result["error"]
             return report
     return run_specialist(agent, model, brief, evidence, Path.cwd(), phase_tools=phase_tools, cube_required=cube_required)
 
@@ -360,7 +383,7 @@ def dispatch(arguments, phase_tools=(), cube_required=False):
 SCENE_RECEIPTS = {
     "unity_scene_create_scene", "unity_scene_create_primitive", "unity_scene_instantiate_prefab",
     "unity_scene_assign_color_material", "unity_scene_attach_and_wire", "unity_prefab_ensure_component",
-    "unity_prefab_attach_script", "unity_prefab_wire_component",
+    "unity_prefab_attach_script", "unity_prefab_wire_component", "unity_scene_offset_local_transform",
 }
 WORKFLOW = {
     "name": "workflow",
@@ -410,7 +433,101 @@ def scene_hierarchy(project, scene):
     return nodes
 
 
-def structured_existing_wiring(project, brief, scene):
+def structured_single_placement(project, brief, scene, prefab, name):
+    scene = asset_path(project, scene, ".unity")
+    prefab = asset_path(project, prefab, ".prefab")
+    toolspec = next(tool["inputSchema"] for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")
+    selected = {"scene": scene, "prefab": prefab, "name": name}
+    properties = {key: value for key, value in toolspec["properties"].items()
+                  if key not in {"on_top_of", "clear_of"}}
+    properties.update({key: {"type": "string", "enum": [value]} for key, value in selected.items()})
+    required = list(toolspec["required"])
+    if re.search(r"\brotat(?:e|ion)\b", brief, re.I):
+        required.append("rotation")
+    schema = {**toolspec, "properties": properties, "required": required}
+    tool = "unity_scene_instantiate_prefab"
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
+
+    def execute(operation, arguments, receipts):
+        if (receipts or not set(required) <= arguments.keys() <= properties.keys()
+                or any(arguments[key] != value for key, value in selected.items())):
+            raise ValueError("Placement must use the one scene, prefab, and instance named in the brief.")
+        return evaluate(project, scene_code("instantiate_prefab", arguments, project, asset_path))
+
+    try:
+        return run_structured_phase(brief, [tool], {tool: schema}, selected, execute, evidence)
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"Scene placement stopped: {error}. Evidence: {evidence}") from error
+
+
+def explicit_local_delta(brief):
+    match = re.search(
+        r"\b(?:(minus|negative|plus|positive)\s+)?"
+        r"(-?\d+(?:\.\d+)?|zero|one|two|three|four|five|six|seven|eight|nine|ten)"
+        r"\s+units?\s+along\s+(?:its\s+)?parent-local\s+([xyz])\b",
+        brief, re.I,
+    )
+    if not match:
+        return None
+    sign, literal, axis = match.groups()
+    words = "zero one two three four five six seven eight nine ten".split()
+    value = words.index(literal.lower()) if literal.lower() in words else float(literal)
+    if sign:
+        value = -abs(value) if sign.lower() in {"minus", "negative"} else abs(value)
+    vector = [0, 0, 0]
+    vector["xyz".index(axis.lower())] = value
+    return vector
+
+
+def structured_local_offset(project, brief, scene, name):
+    scene = asset_path(project, scene, ".unity")
+    target = "/" + name
+    if sum(node["path"] == target for node in scene_hierarchy(project, scene)) != 1:
+        raise ValueError(f"Expected one root {target} in scene {scene}.")
+    tool = "unity_scene_offset_local_transform"
+    schema = next(entry["inputSchema"] for entry in SCENE_TOOLS if entry["name"] == "offset_local_transform")
+    selected = {"scene": scene, "target": target}
+    properties = {**schema["properties"],
+                  **{key: {"type": "string", "enum": [value]} for key, value in selected.items()}}
+    required = list(schema["required"])
+    delta = explicit_local_delta(brief.split("\n\nEarlier user context for reference only;", 1)[0])
+    if delta is not None:
+        properties["position_offset"] = {**properties["position_offset"], "enum": [delta]}
+    if re.search(r"\brotat(?:e|ion)\b", brief, re.I):
+        required.append("rotation_offset")
+    schema = {**schema, "properties": properties, "required": required}
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
+
+    def execute(operation, arguments, receipts):
+        if (receipts or not set(required) <= arguments.keys() <= properties.keys()
+                or any(arguments[key] != value for key, value in selected.items())):
+            raise ValueError("The offset must use the scene and root named in the brief.")
+        if delta is not None and arguments["position_offset"] != delta:
+            raise ValueError("The position offset must match the signed axis in the request.")
+        return evaluate(project, scene_code("offset_local_transform", arguments, project, asset_path))
+
+    try:
+        return run_structured_phase(
+            brief + "\nReturn exactly one call. Input vectors are additive offsets, not final coordinates. "
+            "Use zero on each axis the brief leaves unchanged.",
+            [tool], {tool: schema}, selected, execute, evidence,
+        )
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"Local transform stopped: {error}. Evidence: {evidence}") from error
+
+
+def explicit_wiring_field(brief):
+    for pattern in (
+        r"""\b(?:serialized|inspector)\s+field\s+named\s+[`'"]?([A-Za-z_]\w*)\b""",
+        r"""\b(?:serialized|inspector)\s+[`'"]?([A-Za-z_]\w*)[`'"]?\s+field\b""",
+    ):
+        match = re.search(pattern, brief, re.I)
+        if match and match[1].casefold() not in {"empty", "existing", "reference", "object"}:
+            return match[1]
+    return None
+
+
+def structured_existing_wiring(project, brief, scene, field=None):
     scene = asset_path(project, scene, ".unity")
     nodes = scene_hierarchy(project, scene)
     names = sorted({node["path"] for node in nodes})
@@ -422,7 +539,11 @@ def structured_existing_wiring(project, brief, scene):
         "owner": {"type": "string", "enum": names},
         "reference": {"type": "string", "enum": names},
     })
-    schema = {**schema, "required": [*schema["required"], "component"], "properties": properties}
+    required = [*schema["required"], "component"]
+    if field:
+        properties["field"] = {"type": "string", "enum": [field]}
+        required.append("field")
+    schema = {**schema, "required": required, "properties": properties}
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
 
     def execute(name, arguments, receipts):
@@ -430,6 +551,9 @@ def structured_existing_wiring(project, brief, scene):
                 or arguments.get("reference") not in names or not arguments.get("component")
                 or "script" in arguments):
             raise ValueError("Wiring needs an existing component and paths from the named scene.")
+        field_schema = properties["field"]
+        if "enum" in field_schema and arguments.get("field") not in field_schema["enum"]:
+            raise ValueError("Wiring must use the serialized field named in the brief.")
         return evaluate(project, scene_code("attach_and_wire", arguments, project, asset_path))
 
     try:
@@ -442,7 +566,7 @@ def structured_existing_wiring(project, brief, scene):
         raise ValueError(f"Scene wiring stopped: {error}. Evidence: {evidence}") from error
 
 
-def structured_assembly(brief, phase_tools, handoff, published, cube_required):
+def structured_assembly(brief, phase_tools, handoff, published, cube_required, required_scene=None):
     project = Path.cwd().resolve()
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
     catalog = {f"unity_scene_{tool['name']}": tool["inputSchema"] for tool in SCENE_TOOLS}
@@ -450,6 +574,11 @@ def structured_assembly(brief, phase_tools, handoff, published, cube_required):
         key = "unity_scene_create_primitive"
         schema = catalog[key]
         catalog[key] = {**schema, "properties": {**schema["properties"], "shape": {"type": "string", "enum": ["Cube"]}}}
+    if required_scene and "unity_scene_create_scene" in phase_tools:
+        key = "unity_scene_create_scene"
+        schema = catalog[key]
+        catalog[key] = {**schema, "properties": {**schema["properties"],
+                        "scene": {"type": "string", "enum": [required_scene]}}}
     catalog["unity_prefab_ensure_component"] = ENSURE_COMPONENT["inputSchema"]
     prior_scene = next((r["scene"] for r in handoff if r["tool"] == "unity_scene_create_scene"), None)
     context = {"earlier_receipts": handoff, "compiled_scripts": published, "scene": prior_scene}
@@ -514,6 +643,8 @@ def structured_assembly(brief, phase_tools, handoff, published, cube_required):
         if name == "unity_scene_create_scene":
             if any(r["tool"] == name for r in receipts):
                 raise ValueError("The workflow permits one new scene.")
+            if required_scene and arguments.get("scene") != required_scene:
+                raise ValueError(f"The workflow must create the preflighted scene at {required_scene}.")
             return create_scene(project, arguments)
         if name in {"unity_prefab_ensure_component", "unity_scene_instantiate_prefab"}:
             if arguments.get("prefab") != allowed_prefab:
@@ -521,12 +652,14 @@ def structured_assembly(brief, phase_tools, handoff, published, cube_required):
             if name == "unity_prefab_ensure_component":
                 return edit_prefab("ensure_component", arguments)
             placed = [r["hierarchyPath"] for r in receipts if r["tool"] == name]
-            arguments = {key: value for key, value in arguments.items() if key != "clear_of"}
+            arguments = {key: value for key, value in arguments.items() if key not in {"clear_of", "fit_on_support"}}
             if placed:
                 arguments["clear_of"] = placed[-1]
             support = next((r.get("hierarchyPath") for r in handoff if r["tool"] == "unity_scene_create_primitive"), None)
             if support and re.search(r"\bon the floor\b", brief, re.I):
                 arguments["on_top_of"] = support
+                if not re.search(r"\b(?:coordinate[s]?|world position|at X|at \(|at the origin)\b", brief, re.I):
+                    arguments["fit_on_support"] = True
         scene = prior_scene or next((r["scene"] for r in receipts if r["tool"] == "unity_scene_create_scene"), None)
         if not scene or arguments.get("scene") != scene:
             raise ValueError("The operation must target the verified workflow scene.")
@@ -576,6 +709,25 @@ def run_workflow(arguments, classified_sections=None):
         sections[match[1]] = match[2].strip()
     if classified_sections is not None and set(sections) != set(PHASES):
         sections = classified_sections
+    scene_section = sections.get("Scene", "")
+    scene_paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.unity\b", scene_section))
+    reserved_path = None
+    if not os.environ.get("MODUFORGE_REUSE_SCENE"):
+        project = Path.cwd().resolve()
+        if len(scene_paths) == 1:
+            reserved_path = check_scene_available(project, next(iter(scene_paths)))
+        elif not scene_paths:
+            match = re.search(r"\bscene named ([A-Za-z0-9_-]+)\b", scene_section, re.I)
+            if match:
+                name = match[1] + ".unity"
+                open_paths = {scene.get("path") for scene in loaded_scenes(project) if scene.get("isLoaded")}
+                candidates = (f"Assets/Scenes/{name}", f"Assets/{name}")
+                reserved_path = next((path for path in candidates
+                    if (project / path).parent.is_dir() and not (project / path).exists()
+                    and not (project / path).is_symlink() and path not in open_paths), None)
+                if reserved_path is None:
+                    raise ValueError(f"No unused asset path for {name}. Provide an explicit unused scene path.")
+    require_editor_ready(Path.cwd().resolve())
     reuse = os.environ.get("MODUFORGE_REUSE_SCRIPTS")
     if reuse:
         project = Path.cwd().resolve()
@@ -606,7 +758,8 @@ def run_workflow(arguments, classified_sections=None):
                      + sections.get("Programming", original),
         })
         if not programming.get("batch_compilation_verified") or not programming.get("live_compilation_verified"):
-            raise ValueError(f"Programming did not pass the live compilation gate. Evidence: {programming['evidence']}")
+            failure = programming.get("live_compilation_error") or "Unity did not verify live compilation."
+            raise ValueError(f"Programming did not pass the live compilation gate: {failure} Evidence: {programming['evidence']}")
 
     published = programming["published_scripts"]
     completed = []
@@ -619,7 +772,7 @@ def run_workflow(arguments, classified_sections=None):
         scene = asset_path(Path.cwd().resolve(), resume_scene, ".unity")
         handoff.append({"tool": "unity_scene_create_scene", "scene": scene})
         first_phase = len(WORKFLOW_PHASES)
-    use_structured = bool(reuse)
+    use_structured = bool(reuse or reserved_path)
     for index, (phase, required) in enumerate(WORKFLOW_PHASES[first_phase - 1:], start=first_phase):
         section = ("Scene", "Placement", "Materials", "Wiring")[index - 1]
         phase_brief = sections.get(section, original)
@@ -630,16 +783,22 @@ def run_workflow(arguments, classified_sections=None):
             "phase_tools": required,
             "cube_required": index == 1 and bool(re.search(r"\bcube\b", phase_brief, re.I)),
         }
+        if index == 1 and reserved_path:
+            brief += f"\nUse exactly this preflighted scene path: {reserved_path}"
         if use_structured:
-            result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"])
+            result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"], reserved_path)
         else:
             try:
                 result = dispatch({"agent": "unity-assembly", "brief": brief}, **phase_args)
             except EmptySpecialistResponse as error:
                 use_structured = True
-                result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"])
+                result = structured_assembly(brief, required, handoff, published, phase_args["cube_required"], reserved_path)
                 result["empty_attempt"] = str(error)
         receipts = result["receipts"]
+        if index == 1 and reserved_path and any(
+            item["tool"] == "unity_scene_create_scene" and item.get("scene") != reserved_path for item in receipts
+        ):
+            raise ValueError(f"The scene receipt must match {reserved_path}. Evidence: {result['evidence']}")
         if not set(required) <= {receipt["tool"] for receipt in receipts}:
             raise ValueError(f"Assembly phase {index} lacks a required typed success. Evidence: {result['evidence']}")
         if index == len(WORKFLOW_PHASES):
@@ -699,6 +858,7 @@ def route_request(arguments):
         require_assembly_receipt(assembly)
         return {"route": route, "programming": programming, "assembly": assembly}
     if route == "assembly":
+        require_editor_ready(project)
         current = arguments["brief"]
         script_paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.cs\b", current))
         if len(script_paths) == 1 and re.search(r"\battach\s+the\s+existing\b", current, re.I):
@@ -708,7 +868,19 @@ def route_request(arguments):
                 and re.search(r"\bempty\s+(?:serialized|inspector)\b", current, re.I)
                 and re.search(r"\bexisting\b", current, re.I)
                 and not re.search(r"\b(?:attach|create|add|instantiate|move|rotate)\b", current, re.I)):
-            result = structured_existing_wiring(project, brief, next(iter(scenes)))
+            result = structured_existing_wiring(project, brief, next(iter(scenes)), explicit_wiring_field(current))
+            return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
+        offset = re.search(r"\bmove (?:the )?(?:existing )?(?:linked )?([A-Za-z0-9_-]+) root by\b", current, re.I)
+        if (len(scenes) == 1 and offset and re.search(r"\bparent-local\b", current, re.I)
+                and not re.search(r"\b(?:attach|assign|create|instantiate|recolor|world)\b", current, re.I)):
+            result = structured_local_offset(project, brief, next(iter(scenes)), offset[1])
+            return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
+        prefab_paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.prefab\b", current))
+        instance = re.search(r"\bnamed\s+([A-Za-z0-9_-]+)\b", current, re.I)
+        if (len(scenes) == 1 and len(prefab_paths) == 1 and instance is not None
+                and re.search(r"\b(?:place|instantiate)\s+(?:exactly\s+)?one\b", current, re.I)
+                and not re.search(r"\b(?:wire|attach|assign|create|move|rename|recolor|material|floor|stack|overlap)\b", current, re.I)):
+            result = structured_single_placement(project, brief, next(iter(scenes)), next(iter(prefab_paths)), instance[1])
             return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
     agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
     result = dispatch({"agent": agent, "brief": brief})
@@ -863,7 +1035,10 @@ def respond(request):
                 if name == "create_scene":
                     result = create_scene(project, arguments)
                 else:
-                    result = evaluate(project, scene_code(name, arguments, project, asset_path))
+                    try:
+                        result = evaluate(project, scene_code(name, arguments, project, asset_path))
+                    except UnityCommandTimeout as error:
+                        raise ValueError(f"{error} Inspect the saved asset before retrying a scene edit.") from error
             else:
                 result = edit_prefab(name, arguments)
             output = json.dumps(result)

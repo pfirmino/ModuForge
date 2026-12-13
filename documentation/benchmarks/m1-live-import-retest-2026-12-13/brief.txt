@@ -1,0 +1,10 @@
+## Programming
+Create Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs and Assets/CarTest/M1Import_fnhPDZ/CarChase.cs as MonoBehaviours in the namespace M1Import_fnhPDZ. Expose a serialized Rigidbody field named playerRigidbody for the player. Legacy Up Arrow drives forward; Left and Right Arrow turn. The chase script exposes a serialized GameObject field named target and configurable stopping distance. Move and turn toward the target and stop short of collision. Use APIs supported by this Unity version.
+## Scene
+Create a new scene named TestScene at Assets/Scenes/TestScene.unity. Preserve existing scenes and settings. Include a camera, directional light and 3D Cube floor wide enough for both cars.
+## Placement
+Ensure exactly one Rigidbody on the existing Car prefab root. Place two separate linked instances on the floor in the new scene, named PlayerCar and RivalCar. Keep both in camera view and clear of each other. Preserve the prefab apart from its Rigidbody.
+## Materials
+Apply one new contrasting material to all RivalCar body renderers only. Preserve its other materials and PlayerCar materials.
+## Wiring
+Attach CarPlayerController to PlayerCar and wire its own Rigidbody. Attach CarChase to RivalCar and wire PlayerCar as the GameObject target. Save and verify the new scene.

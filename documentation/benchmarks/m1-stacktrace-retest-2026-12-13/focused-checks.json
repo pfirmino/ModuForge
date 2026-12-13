@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "stages": {
+    "verified-recovery": {
+      "passed": true,
+      "scene": "Assets/M1TraceRecovery_a3Vxgx/TestScene.unity",
+      "checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/PlayerCar:unique": true,
+        "/PlayerCar:prefab": true,
+        "/PlayerCar:M1Trace_cpzdD4.CarPlayerController:count": true,
+        "/PlayerCar:M1Trace_cpzdD4.CarPlayerController:script": true,
+        "/PlayerCar:M1Trace_cpzdD4.CarPlayerController:playerRigidbody": true,
+        "/RivalCar:unique": true,
+        "/RivalCar:prefab": true,
+        "/RivalCar:M1Trace_cpzdD4.CarChase:count": true,
+        "/RivalCar:M1Trace_cpzdD4.CarChase:script": true,
+        "/RivalCar:M1Trace_cpzdD4.CarChase:target": true
+      }
+    },
+    "wire-1": {
+      "exit": 0,
+      "seconds": 20.4,
+      "calls": 4,
+      "tokens": 5476,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1TraceRecovery_a3Vxgx/wire-1.unity"
+      ]
+    },
+    "wire-2": {
+      "exit": 0,
+      "seconds": 23.36,
+      "calls": 4,
+      "tokens": 5639,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1TraceRecovery_a3Vxgx/wire-2.unity"
+      ]
+    },
+    "wire-3": {
+      "exit": 0,
+      "seconds": 22.1,
+      "calls": 4,
+      "tokens": 5509,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1TraceRecovery_a3Vxgx/wire-3.unity"
+      ]
+    },
+    "ambiguous": {
+      "exit": 0,
+      "seconds": 12.44,
+      "calls": 3,
+      "tokens": 3668,
+      "route": null,
+      "router_error": "Scene wiring stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Ambiguous hierarchy path /PlayerCar in scene Assets/M1TraceRecovery_a3Vxgx/ambiguous.unity: found 2 matches at this level.\n  at Script+<>c__DisplayClass9_0.<FindObject>g__RequireUnique|1 () [0x00013] in eval.cs:23 \n  at Script.FindObject (System.String path) [0x000fa] in eval.cs:37 \n  at Script+<<Initialize>>d__0.MoveNext () [0x00115] in eval.cs:49 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129. Evidence: /tmp/moduforge-structured-lkg9qfqb",
+      "passed": true,
+      "files": []
+    },
+    "attach": {
+      "exit": 0,
+      "seconds": 51.25,
+      "calls": 7,
+      "tokens": 19647,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1TraceRecovery_a3Vxgx/attach.prefab"
+      ]
+    },
+    "missing": {
+      "exit": 0,
+      "seconds": 9.98,
+      "calls": 2,
+      "tokens": 1403,
+      "route": null,
+      "router_error": "Asset not found under Assets/: Assets/CarTest/M1Trace_cpzdD4/Missing.cs",
+      "passed": true,
+      "files": []
+    }
+  }
+}

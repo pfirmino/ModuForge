@@ -1,0 +1,107 @@
+{
+  "passed": false,
+  "stages": {
+    "full-workflow": {
+      "exit": 0,
+      "seconds": 260.82,
+      "calls": 17,
+      "tokens": 33159,
+      "route": null,
+      "router_error": "Structured assembly stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: The requested placement extends beyond the support. Floor X range -5 to 5, Z range -5 to 5. The requested renderer footprint is X 1.07399 to 1.92601, Z 9.869169 to 10.77283. Choose a position farther from the edge.\n  at Script.SeatOnSupport (UnityEngine.GameObject instance) [0x0024c] in eval.cs:85 \n  at Script+<<Initialize>>d__0.MoveNext () [0x004a3] in eval.cs:116 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129. Evidence: /tmp/moduforge-structured-ubvy4am4",
+      "passed": false,
+      "checks": 7,
+      "files": [
+        "Assets/CarTest.meta",
+        "Assets/CarTest/M1Trace_cpzdD4.meta",
+        "Assets/CarTest/M1Trace_cpzdD4/CarChase.cs",
+        "Assets/CarTest/M1Trace_cpzdD4/CarChase.cs.meta",
+        "Assets/CarTest/M1Trace_cpzdD4/CarPlayerController.cs",
+        "Assets/CarTest/M1Trace_cpzdD4/CarPlayerController.cs.meta",
+        "Assets/M1Trace_cpzdD4/TestScene.unity",
+        "Assets/M1Trace_cpzdD4/TestScene.unity.meta"
+      ]
+    },
+    "wire": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "ambiguous": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "attach": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "missing": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "placement-baseline": {
+      "exit": 0,
+      "seconds": 0.09,
+      "tokens": 0,
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1Trace_cpzdD4/placement-baseline.unity"
+      ]
+    },
+    "placement-direct": {
+      "exit": 0,
+      "seconds": 26.97,
+      "calls": 4,
+      "tokens": 14606,
+      "route": null,
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1Trace_cpzdD4/placement-direct.unity"
+      ]
+    },
+    "placement-orchestrator": {
+      "exit": 0,
+      "seconds": 20.7,
+      "calls": 4,
+      "tokens": 4276,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/M1Trace_cpzdD4/placement-orchestrator.unity"
+      ]
+    },
+    "relative": {
+      "exit": 0,
+      "seconds": 19.1,
+      "calls": 4,
+      "tokens": 4111,
+      "route": "assembly",
+      "router_error": null,
+      "passed": false,
+      "files": [
+        "Assets/M1Trace_cpzdD4/relative.unity"
+      ]
+    },
+    "vision": {
+      "passed": true,
+      "observed": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "expected": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "seconds": 22.043443334,
+      "tokens": 1156
+    }
+  }
+}

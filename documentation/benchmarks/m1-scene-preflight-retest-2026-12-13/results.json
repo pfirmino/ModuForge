@@ -1,0 +1,81 @@
+{
+  "passed": false,
+  "operator_interventions_after_launch": 0,
+  "stages": {
+    "full_workflow": {
+      "passed": false,
+      "checks": {
+        "new_scripts": true,
+        "named_new_scene": false,
+        "no_unrelated_existing_edits": true,
+        "generated_csharp_only_in_requested_paths": true,
+        "exact_imported_classes": false,
+        "routed_full_workflow": false,
+        "both_scripts_published": false,
+        "reusable_verifier": false
+      },
+      "added": [
+        "Assets/CarTest/CarChase.cs",
+        "Assets/CarTest/CarChase.cs.meta",
+        "Assets/CarTest/CarPlayerController.cs",
+        "Assets/CarTest/CarPlayerController.cs.meta"
+      ],
+      "modified": [],
+      "removed": [],
+      "exit": 0,
+      "seconds": 447.67,
+      "scene": "",
+      "router_error": "Programming did not pass the live compilation gate. Evidence: /tmp/moduforge-specialist-i77urj3b"
+    },
+    "core_operations": {
+      "passed": false,
+      "blocked": "The clean full workflow did not produce verified prerequisite assets."
+    },
+    "placement": {
+      "passed": false,
+      "checks": {
+        "runs": 9,
+        "verified": 3,
+        "negative_verifier_checks": 3,
+        "router_failures": 3,
+        "outside_fixture_changes": []
+      },
+      "seconds": 325.01,
+      "exit": 0
+    },
+    "relative": {
+      "passed": false,
+      "checks": {
+        "runs": 3,
+        "verified": 0,
+        "negative_verifier_checks": 0,
+        "router_failures": 3,
+        "outside_fixture_changes": []
+      },
+      "seconds": 91.23,
+      "exit": 0
+    },
+    "vision": {
+      "passed": true,
+      "expected": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "observed": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "prompt": "Count the foreground shapes and describe the leftmost and rightmost shapes by color and geometry. Return the requested JSON fields.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "seconds": 55.111326327,
+      "input_tokens": 1114,
+      "output_tokens": 42
+    }
+  }
+}

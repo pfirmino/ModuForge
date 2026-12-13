@@ -1,0 +1,243 @@
+{
+  "brief": "In the loaded scene Assets/ModuForgeM1Compare_0d26V2_relative/Trial.unity, move the existing linked TrialCar root by minus two units along its parent-local Z axis and rotate it by positive 45 degrees around local Y. Preserve its X and Y coordinates, other rotation axes, prefab link, and the FixtureMarker. Save and verify the scene. Use the existing instance.",
+  "environment": {
+    "unity": "m_EditorVersion: 6000.6.3f1\nm_EditorVersionWithRevision: 6000.6.3f1 (45d8eee7de74)\n",
+    "opencode": "opencode v2.0.24",
+    "ollama": "ollama version is 0.34.4",
+    "model": [
+      {
+        "name": "qwen3:latest",
+        "model": "qwen3:latest",
+        "modified_at": "2026-09-26T14:56:14.629174162-03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB"
+  },
+  "runs": [
+    {
+      "mode": "orchestrator",
+      "run": 1,
+      "condition": "cold",
+      "pre_run_model": "unloaded",
+      "passed": false,
+      "seconds": 28.57,
+      "exit": 0,
+      "failed_checks": [
+        "/TrialCar:position",
+        "/TrialCar:rotation"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "routing",
+          "input": 251,
+          "output": 9
+        },
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 608,
+          "output": 350
+        },
+        {
+          "source": "structured assembly",
+          "input": 437,
+          "output": 64
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1735,
+          "output": 947
+        }
+      ],
+      "reported_input_tokens": 3031,
+      "reported_output_tokens": 1370,
+      "gpu_samples": 51,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10994,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x00081] in eval.cs:8 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": false,
+        "/TrialCar:rotation": false,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 2,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 22.344,
+      "exit": 0,
+      "failed_checks": [
+        "/TrialCar:position",
+        "/TrialCar:rotation"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 608,
+          "output": 356
+        },
+        {
+          "source": "routing",
+          "input": 251,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 437,
+          "output": 64
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1731,
+          "output": 1060
+        }
+      ],
+      "reported_input_tokens": 3027,
+      "reported_output_tokens": 1489,
+      "gpu_samples": 41,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10991,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x00081] in eval.cs:8 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": false,
+        "/TrialCar:rotation": false,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 3,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 37.574,
+      "exit": 0,
+      "failed_checks": [
+        "/TrialCar:position",
+        "/TrialCar:rotation"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 608,
+          "output": 356
+        },
+        {
+          "source": "routing",
+          "input": 251,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 437,
+          "output": 64
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1728,
+          "output": 2218
+        }
+      ],
+      "reported_input_tokens": 3024,
+      "reported_output_tokens": 2647,
+      "gpu_samples": 69,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10988,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x00081] in eval.cs:8 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": false,
+        "/TrialCar:rotation": false,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    }
+  ],
+  "summary": {
+    "orchestrator": {
+      "passes": 0,
+      "runs": 3,
+      "saved_state_passes": 0,
+      "median_seconds": 28.57,
+      "median_seconds_per_pass": null,
+      "reported_tokens": 14588,
+      "reported_tokens_per_verified_task": null,
+      "peak_sampled_ollama_mib": 9838
+    }
+  },
+  "outside_fixture_changes": [],
+  "measurement_notes": "Elapsed time covers action execution, excluding setup, verification, and teardown. Prime state is checked with Ollama before runs. Token counts include reported model requests and title generation. Tool retries count another call to the same tool after an error. VRAM is sampled, including a GPU-wide figure and the Ollama process total. Operator preparation and independent verification are outside the model session."
+}

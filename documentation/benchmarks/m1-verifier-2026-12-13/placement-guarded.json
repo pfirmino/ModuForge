@@ -1,0 +1,231 @@
+{
+  "brief": "In the loaded scene Assets/ModuForgeM1Compare_HHcm3D/Trial.unity, find the existing Car prefab Assets/Prefabs/Car.prefab and place exactly one linked scene instance named TrialCar at world X 2, Y 0, Z 3. Set its world rotation to X 0, Y 45, Z 0 degrees. Keep the existing FixtureMarker and all other assets unchanged. Save and verify the scene.",
+  "environment": {
+    "unity": "m_EditorVersion: 6000.6.3f1\nm_EditorVersionWithRevision: 6000.6.3f1 (45d8eee7de74)\n",
+    "opencode": "opencode v2.0.24",
+    "ollama": "ollama version is 0.34.4",
+    "model": [
+      {
+        "name": "qwen3:latest",
+        "model": "qwen3:latest",
+        "modified_at": "2026-09-26T14:56:14.629174162-03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB"
+  },
+  "runs": [
+    {
+      "mode": "orchestrator",
+      "run": 1,
+      "condition": "cold",
+      "pre_run_model": "unloaded",
+      "passed": true,
+      "seconds": 25.476,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "routing",
+          "input": 261,
+          "output": 9
+        },
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 618,
+          "output": 355
+        },
+        {
+          "source": "structured assembly",
+          "input": 470,
+          "output": 73
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1690,
+          "output": 781
+        }
+      ],
+      "reported_input_tokens": 3039,
+      "reported_output_tokens": 1218,
+      "gpu_samples": 46,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10935,
+      "operator_corrections": 0,
+      "router_confirmed": true,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 2,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": true,
+      "seconds": 24.871,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 618,
+          "output": 602
+        },
+        {
+          "source": "routing",
+          "input": 261,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 470,
+          "output": 73
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1694,
+          "output": 915
+        }
+      ],
+      "reported_input_tokens": 3043,
+      "reported_output_tokens": 1599,
+      "gpu_samples": 46,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10935,
+      "operator_corrections": 0,
+      "router_confirmed": true,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 3,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": true,
+      "seconds": 21.347,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 618,
+          "output": 602
+        },
+        {
+          "source": "routing",
+          "input": 261,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 470,
+          "output": 73
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1688,
+          "output": 714
+        }
+      ],
+      "reported_input_tokens": 3037,
+      "reported_output_tokens": 1398,
+      "gpu_samples": 39,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10936,
+      "operator_corrections": 0,
+      "router_confirmed": true,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    }
+  ],
+  "summary": {
+    "orchestrator": {
+      "passes": 3,
+      "runs": 3,
+      "saved_state_passes": 3,
+      "median_seconds": 24.871,
+      "median_seconds_per_pass": 24.871,
+      "reported_tokens": 13334,
+      "reported_tokens_per_verified_task": 4445,
+      "peak_sampled_ollama_mib": 9838
+    }
+  },
+  "outside_fixture_changes": [],
+  "measurement_notes": "Elapsed time covers action execution, excluding setup, verification, and teardown. Prime state is checked with Ollama before runs. Token counts include reported model requests and title generation. Tool retries count another call to the same tool after an error. VRAM is sampled, including a GPU-wide figure and the Ollama process total. Operator preparation and independent verification are outside the model session."
+}

@@ -604,5 +604,258 @@ scene and requires a unique target before any edit. Qwen3 supplies typed
 arguments for the wiring-only operation, avoiding reliance on a native
 tool call that the model sometimes skipped. Exact missing asset paths
 are checked before dispatch, and confirmed blockers are returned directly
-in OpenCode. The remaining M1 checks are the reusable verifier, controlled cold and
-warm runs with full token and VRAM measurement, and Qwen3-VL validation. Play Mode behavior remains outside the saved-scene benchmark.
+in OpenCode. The verifier, controlled cold and warm runs, and Qwen3-VL smoke test are
+recorded below. Play Mode behavior remains outside the saved-scene benchmark.
+
+### M1 verifier, controlled comparison, and visual smoke test
+
+The reusable `unity-verify` command reads the saved asset in a Unity
+preview and checks the loaded asset for unsaved changes. It passed the
+saved script-attachment and reference-wiring fixtures and rejected four
+deliberately bad expectations or states: wrong position, missing object,
+wrong Inspector reference, and an unsaved scene. The verifier did not
+call a model. [Verifier checks](benchmarks/m1-verifier-2026-12-13/verifier-checks.json)
+
+The placement benchmark reset a disposable scene before each run and
+required the linked Car prefab at world (2, 0, 3), world yaw 45°, and an
+untouched marker and source prefab. The initial cold direct run claimed
+success but saved the wrong rotation. The typed placement tool now accepts
+world Euler rotation and verifies the pose in the same operation. Two
+later orchestrator runs ended without an assembly call, so the router
+now sends explicitly scoped single-prefab requests directly to the bounded
+Qwen3 argument selector. Unity validates the named scene, prefab, instance,
+and world pose. The earlier failures are retained in the record.
+
+| Placement approach | Verified runs | Median action time | Reported tokens per verified task |
+| --- | ---: | ---: | ---: |
+| Deterministic Unity baseline | 3/3 | 0.20 s | 0 |
+| Direct Qwen3 assembly with typed pose | 3/3 | 34.54 s | 15,164 |
+| Direct OpenCode orchestrator with bounded arguments | 3/3 | 24.87 s | 4,445 |
+
+The model comparisons included one confirmed cold start and two confirmed
+warm starts per mode. Runs used Unity 6000.6.3f1, OpenCode 2.0.24, and the
+same Qwen3 digest on an RTX 3090. Peak sampled Ollama VRAM was about
+9.6 GiB. The deterministic baseline did not request a model. In the first
+baseline cohort Ollama was unloaded, while the second baseline cohort
+started with an idle model resident from the preceding run. Timings
+exclude fixture preparation, verification, and teardown. There were no
+operator corrections. The evidence files retain token counts, tool errors
+and retries, and GPU samples summarized per run.
+
+- [Initial placement comparison](benchmarks/m1-verifier-2026-12-13/placement-initial.json)
+- [Typed-rotation comparison](benchmarks/m1-verifier-2026-12-13/placement-rotation-retest.json)
+- [Guarded placement repeats](benchmarks/m1-verifier-2026-12-13/placement-guarded.json)
+
+The local `qwen3-vl:8b-instruct-q4_K_M` smoke test passed all five image
+criteria in 59.6 seconds. It counted two shapes and correctly identified
+the red circle on the left and blue square on the right. This is a
+synthetic visual fixture. [Image fixture](benchmarks/m1-verifier-2026-12-13/visual-fixture.png) ·
+[Visual result](benchmarks/m1-verifier-2026-12-13/visual-result.json)
+
+The relative-transform case also passed three clean orchestrated repeats,
+from 21.0–29.1 seconds, after two corrections. The native assembly runs
+produced the correct saved pose but skipped the readback required for a
+successful routing receipt. The typed offset operation now applies the
+parent-local position delta and local Euler offset, then verifies and saves.
+Its first retest exposed Unity's deferred Undo record leaving the scene
+dirty after save. Flushing Undo before saving fixed this. The final
+independent verifier confirmed a clean scene, the exact pose, the prefab
+link, and the untouched marker on all three runs.
+
+- [Native relative-transform runs](benchmarks/m1-verifier-2026-12-13/relative-initial.json)
+- [Unsaved-state regression runs](benchmarks/m1-verifier-2026-12-13/relative-dirty-retest.json)
+- [Guarded relative-transform repeats](benchmarks/m1-verifier-2026-12-13/relative-guarded.json)
+
+The scoped acceptance evidence is complete and awaits explicit owner
+approval. For this fixture, the feasibility gate is three verified runs per
+case with no operator correction and a safe stop on negative cases. The
+controlled runs used a 210-second per-run timeout. These observations apply
+to the tested fixtures and hardware.
+
+### Final unattended M1 acceptance attempt
+
+On 2026-12-13 the frozen suite submitted the full two-car brief directly
+to the local OpenCode orchestrator. After launch, the operator monitored
+logs and made zero corrective edits, tool calls that changed the project,
+or retries. The suite kept the finished outputs and recorded failed or
+blocked stages.
+
+Qwen3-Coder published exactly the two requested scripts in
+`Assets/CarTest`. Batch compilation passed and the live Editor reported
+zero errors and warnings. The full workflow stopped when Unity refused
+to save the new TestScene. The old TestScene file was absent on disk, but
+the Editor still held its path in a dirty, open scene. Its log stated
+that another open scene already owned the path. The run did not replace
+or discard that open scene. The saved-scene verifier and the dependent
+attachment and wiring cases could not score the full result. The placement
+and relative comparison stages each stopped during Unity fixture saving,
+before any measured runs. Qwen3-VL passed all five criteria in 56.6 seconds.
+
+The unattended acceptance attempt failed. The earlier scoped passes
+remain in the benchmark, and M1 stays open. A subsequent attempt needs
+an Editor preflight that also checks loaded scenes, plus a known clean
+fixture. Any cleanup or framework correction must happen before scoring
+a new unattended run.
+
+[Exact final brief](benchmarks/m1-final-unattended-2026-12-13/brief.txt) ·
+[Stage results](benchmarks/m1-final-unattended-2026-12-13/results.json) ·
+[Live compile receipt](benchmarks/m1-final-unattended-2026-12-13/live-compile.json)
+
+### Scene preflight and unattended retest
+
+The first final run failed because Unity still reserved the deleted
+`Assets/Scenes/TestScene.unity` path for a dirty loaded scene. The router now
+checks loaded scene paths as well as disk state before starting C# work
+for a full scene brief. An explicitly requested reserved path produces
+a blocker. A name-only brief can use a free path in an existing Assets
+directory. The router constrains scene creation to the preflighted path
+and rechecks availability and readiness before Unity writes the scene.
+
+An early rerun stopped before programming because its temporary parent
+directory was absent after the Editor refreshed. The fixture runner then
+used an existing directory and waited for scenes to finish loading before
+activating them. The next unattended rerun regenerated exactly the two
+scripts in `Assets/CarTest` and passed batch compilation. Live Unity
+reported `RECOMPILE_TIMEOUT` after 90 seconds, and its script classes were
+still absent from the live domain. The workflow therefore stopped before
+scene assembly. The earlier scene-path conflict did not recur in that run.
+
+Comparison fixture setup recovered. The three deterministic placement
+baselines passed, but all six model-led placement and all three
+relative-transform runs failed while the live Editor was unready. The
+missing-script-class dependency blocked the independent full-scene
+verifier and attachment and wiring cases. Qwen3-VL passed all five
+criteria. The subsequent readiness probe rejected the stalled Editor before
+programming or mutation. There were no operator corrections during the
+unattended runs. M1 stays open.
+
+- [Loaded dirty path preflight](benchmarks/m1-scene-preflight-retest-2026-12-13/loaded-path-preflight.json)
+- [Rerun brief and outcomes](benchmarks/m1-scene-preflight-retest-2026-12-13/brief.txt) · [Stage results](benchmarks/m1-scene-preflight-retest-2026-12-13/results.json)
+- [Live compile timeout](benchmarks/m1-scene-preflight-retest-2026-12-13/live-compile-timeout.json) · [Stalled Editor preflight](benchmarks/m1-scene-preflight-retest-2026-12-13/stalled-editor-preflight.json)
+
+A separate assembly recovery ran after a guarded restart of the same Unity
+project. Unity reported zero scenes saved or discarded during quit. On
+startup it imported both existing C# classes successfully without regenerating
+or editing them. The headless OpenCode workflow runner used its recorded
+fallback after the orchestrator omitted the workflow call. Qwen3 completed
+all assembly phases at the preflighted `Assets/TestScene.unity` path.
+
+A fresh Unity read confirmed the persisted prefab links, camera framing,
+cube floor, light, contrasting rival body material, both Inspector
+references, and clean save state. This verifies recovery after a stale
+Editor import stall. The full clean unattended attempt remains a failure
+because it stopped before assembly and the recovery reused its scripts.
+
+[Recovery import check](benchmarks/m1-scene-preflight-retest-2026-12-13/recovery-import.json) ·
+[Recovered scene verification](benchmarks/m1-scene-preflight-retest-2026-12-13/recovery-scene.json)
+
+### Live import handoff retest
+
+The old run published the staged scripts, then Unity logged that it had
+noticed the source changes. Live compilation never reached a verified
+assembly reload and the recompile command hit its 90-second deadline.
+The same sources imported after Editor restart. The trace confirms a
+stalled handoff and leaves the precise internal Unity cause unresolved.
+
+The source guard now snapshots the loaded assemblies before publishing,
+lets the Editor import the source, and can queue one refresh when the
+Editor stays idle. It accepts a handoff only when each changed script
+is imported, its assembly module has changed, and Unity reports a
+settled Editor with no compilation failure. A missing import or stale
+assembly still blocks dependent assembly.
+
+The fresh unattended two-car workflow passed all 15 checks in 495.74
+seconds. The live import took 46.99 seconds and needed one queued
+refresh. The local models generated both scripts in a namespaced
+subfolder of `Assets/CarTest` and created `Assets/Scenes/TestScene.unity`.
+The existing recovered scripts and scene were preserved. Independent
+verification confirmed the saved scene and Inspector references.
+
+The broader acceptance suite still failed. Its wiring pilot supplied
+`empty` instead of the named serialized field `target` and stopped
+without mutation. Unity subsequently stopped answering the read-only
+verifier during a prefab attachment repeat and at the start of each
+comparison. The missing-script and ambiguous-target requests both
+stopped without changes and reported their blockers. The legacy
+benchmark text predicate mistakenly scored the precise ambiguous-target
+message as a failure. The Qwen3-VL request also timed out on this rerun.
+Earlier scoped passes remain in the record.
+
+- [Exact brief](benchmarks/m1-live-import-retest-2026-12-13/brief.txt) · [Unattended suite results](benchmarks/m1-live-import-retest-2026-12-13/results.json)
+- [Live import](benchmarks/m1-live-import-retest-2026-12-13/live-import.json) · [Saved-scene verifier](benchmarks/m1-live-import-retest-2026-12-13/saved-scene-verifier.json)
+- [Core case evidence before the timeout](benchmarks/m1-live-import-retest-2026-12-13/core-partial.json)
+
+After the frozen suite ended, the wiring selector was updated to constrain
+explicitly named fields to the requested identifier. The focused retest
+stopped at the read-only Editor readiness query, so the field constraint
+has static validation and still needs a live pass. M1 remains open.
+
+### Stack traces and targeted recovery checks
+
+The first rerun passed the deterministic, direct Qwen3, and orchestrated
+absolute placements, and the visual smoke test. It exposed two distinct
+regressions. In the full workflow, `SeatOnSupport` threw because the
+rival's renderer footprint extended beyond the floor after Qwen3 proposed
+Z=10 on a floor ending at Z=5. The retry repeated the pose. In the separate
+relative move, Qwen3 sent the −2 position delta on X. The verifier caught
+the resulting wrong saved pose. The earlier wiring trace had shown a
+similar argument mismatch when `empty` was supplied as a field name.
+
+For open-coordinate floor placement, Unity now fits the proposed pose
+using the actual prefab renderer footprint and support bounds, checking
+separation and camera framing before saving. Explicit coordinates retain
+the strict placement path. The local-offset route constrains an explicitly
+named signed axis. The wiring route constrains the field explicitly named
+in the current brief and Unity validates it against the existing component.
+A missing Editor reply is an unconfirmed timeout, separate from a
+verified operation result. The assembly router probes Editor readiness
+before moving on to scene work.
+
+The following clean attempt timed out while waiting for isolated batch
+Unity to exit, even though its log had entered shutdown. The live
+Pipeline connection also disappeared. No new C# was published in that
+attempt, and its vision check passed. After Unity reconnected, a
+separate recovery reused the previously generated scripts. All assembly
+phases completed. The first recovery verifier invocation pointed at a
+wrong fixture path. A fresh read using the correct path passed all
+13 saved-scene checks. The focused follow-up passed three standalone
+wiring cases, script attachment, both safe stops, and the independent
+relative-transform replay. No corrections were made inside any of the
+model sessions. M1 remains open pending a clean complete run.
+
+- [Initial run and exact brief](benchmarks/m1-stacktrace-retest-2026-12-13/initial.json) · [Brief](benchmarks/m1-stacktrace-retest-2026-12-13/brief.txt)
+- [Clean retry](benchmarks/m1-stacktrace-retest-2026-12-13/clean-retest.json)
+- [Floor fitting receipt](benchmarks/m1-stacktrace-retest-2026-12-13/floor-placement.jsonl) · [Recovered scene](benchmarks/m1-stacktrace-retest-2026-12-13/recovered-scene.json)
+- [Focused checks](benchmarks/m1-stacktrace-retest-2026-12-13/focused-checks.json) · [Relative verifier](benchmarks/m1-stacktrace-retest-2026-12-13/relative-verification.json)
+
+### Background compilation and clean M1 retest
+
+In the preceding attempt, isolated batch Unity exited successfully. The live
+Editor imported both source assets but did not load their types before the
+120-second deadline. The operator observed that compilation only completed
+after returning focus to Unity. The harness now enables Pipeline automatic
+ticking before publishing, requests `script recompile --focus false`, and
+checks Pipeline status plus fresh assembly IDs before handing off to assembly.
+
+The clean rerun on TubbyNinja passed all 12 stages on the original Editor
+process with zero operator corrections after launch. OpenCode generated both
+scripts under `Assets/Scripts/CarTest` and saved the new scene under
+`Assets/Scenes/M1Trace_NnJ6z1`. The live compilation gate passed in about
+31 seconds. The workflow passed 19 saved-scene checks in 337 seconds with
+39,305 recorded tokens. All three wiring repeats, attachment, both safe
+stops, absolute placement in all three modes, relative movement, and the
+Qwen3-VL image fixture passed. Recorded model usage across the suite was
+124,312 tokens. The saved-scene checks did not exercise real-time driving
+input in Play Mode.
+
+Unity was foregrounded for the clean suite. A separate check ran the same
+live compilation gate on a disposable marker component with Codex in the
+foreground. All 117 sampled focus readings showed Unity in the background.
+The marker type loaded in about 26 seconds and its source and metadata
+were removed afterward. The marker was never supplied to OpenCode.
+
+- [Exact brief](benchmarks/m1-background-compile-2026-12-13/brief.txt) · [Suite results](benchmarks/m1-background-compile-2026-12-13/results.json) · [Saved-scene verifier](benchmarks/m1-background-compile-2026-12-13/verified.json)
+- [Suite compilation receipt](benchmarks/m1-background-compile-2026-12-13/unity-live-import.json) · [Background compilation receipt](benchmarks/m1-background-compile-2026-12-13/probe-live-import.json) · [Background focus samples](benchmarks/m1-background-compile-2026-12-13/probe-focus.json)
+
+The project owner approved M1 closure on 2026-12-13 based on the clean
+acceptance suite and the separate background compilation result.

@@ -1,0 +1,68 @@
+{
+  "passed": false,
+  "stages": {
+    "full-workflow": {
+      "exit": 0,
+      "seconds": 417.08,
+      "calls": 11,
+      "tokens": 27845,
+      "route": null,
+      "router_error": "Unity batch validation timed out. Evidence: /tmp/moduforge-specialist-b1woxizn",
+      "passed": false,
+      "checks": 0,
+      "files": []
+    },
+    "wire": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "ambiguous": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "attach": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "missing": {
+      "passed": false,
+      "blocked": "The full-workflow fixture was not verified."
+    },
+    "placement-baseline": {
+      "passed": false,
+      "error": "RuntimeError: {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    "placement-direct": {
+      "passed": false,
+      "error": "RuntimeError: {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    "placement-orchestrator": {
+      "passed": false,
+      "error": "RuntimeError: {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    "relative": {
+      "passed": false,
+      "error": "RuntimeError: {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    "vision": {
+      "passed": true,
+      "observed": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "expected": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "seconds": 33.215634481,
+      "tokens": 1156
+    }
+  }
+}

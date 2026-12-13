@@ -123,6 +123,39 @@ lists open projects and their Pipeline status.
 
 ## 5. Run a read-only smoke test
 
+To score a saved scene or prefab independently of the model, run
+`unity-verify /path/to/expectations.json --project /path/to/UnityProject`.
+The verifier inspects the saved asset in an isolated Unity preview, and
+checks the live scene or prefab stage for unsaved changes. Exit codes are
+`0` for a pass, `1` for a mismatch, and `2` for unavailable evidence.
+
+The expectations file names an `asset` and an `objects` array. Each entry
+uses a full hierarchy `path` and can check world or local position and rotation,
+local scale, prefab source, and component count, script path, or named
+serialized references. An optional `roots` array checks root names and
+multiplicity. An optional `unchanged` mapping checks SHA-256 hashes of
+protected assets. References specify their hierarchy path and optional Unity
+type. The verifier also requires the reference to be unique within the
+asset and point into the same scene or prefab preview.
+
+Keep expectations and verification outside the model session. For example,
+a saved placement can be checked with:
+
+```json
+{
+  "asset": "Assets/Scenes/TestScene.unity",
+  "objects": [
+    {
+      "path": "/PlayerCar",
+      "prefab": "Assets/Prefabs/Car.prefab",
+      "position": [2, 0, 3],
+      "rotation": [0, 45, 0]
+    }
+  ]
+}
+```
+
+
 Stay in the Unity project root. ModuForge's MCP server uses `.` to select
 the Editor for that project.
 
@@ -199,9 +232,14 @@ changed C# files or compilation errors before publishing source to the live
 project. Existing obsolete warnings in untouched files are outside this
 gate. The guard returns the batch log path on failure. A direct
 `unity-programmer` session bypasses the dispatcher and its staging guard.
-After publication the dispatcher asks the connected Editor to recompile
-and reports the live result separately. The assembly step waits for live
-compilation evidence before attaching the script.
+Before publication the dispatcher snapshots the connected Editor's script
+assemblies and enables the Unity Pipeline session's automatic ticking
+with `editor set_auto_tick`. After publication it calls
+`script recompile --focus false` and polls `script recompile_status`.
+Pipeline can report compilation complete before the domain reload
+finishes, so the dispatcher also verifies imported script assets and
+fresh assembly IDs. The live receipt records both checks. An unverified
+live import blocks dependent Editor assembly.
 The router connection blocks further assembly dispatches after a failed
 programming handoff until a programming call passes both checks.
 

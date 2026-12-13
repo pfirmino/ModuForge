@@ -1,0 +1,64 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/TrialCar:unique": true,
+    "/TrialCar:position": false
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M1Trace_NnJ6z1/placement-baseline.unity",
+    "dirty": false,
+    "roots": [
+      "TrialCar"
+    ],
+    "objects": [
+      {
+        "path": "/TrialCar",
+        "prefab": "Assets/Prefabs/Car.prefab",
+        "position": [
+          2.0,
+          0.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          45.0000038,
+          0.0
+        ],
+        "localPosition": [
+          2.0,
+          0.0,
+          3.0
+        ],
+        "localRotation": [
+          0.0,
+          45.0000038,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {}
+          }
+        ]
+      }
+    ]
+  }
+}

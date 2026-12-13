@@ -50,8 +50,9 @@ named by asset path and is absent, report the exact path and stop.
 For scene work, list open scenes first and carry the returned full asset
 path into every scene operation. Use the scene hierarchy for exact object
 paths. For a prefab instance, use the scene instantiation tool with the
-source prefab file, requested instance name, and world position. Supply
-the obstacle's hierarchy path with `clear_of` when the brief requires
+source prefab file, requested instance name, and world position. Put a
+requested world Euler rotation in its optional `rotation` field. Check
+the saved pose in the returned receipt. Supply the obstacle's hierarchy path with `clear_of` when the brief requires
 separation. For script attachment
 with a GameObject reference, use the scene
 attachment and wiring tool. Its owner receives the script and its reference

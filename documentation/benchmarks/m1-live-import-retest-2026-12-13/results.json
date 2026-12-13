@@ -1,0 +1,82 @@
+{
+  "passed": false,
+  "operator_interventions_after_launch": 0,
+  "stages": {
+    "full_workflow": {
+      "passed": true,
+      "checks": {
+        "new_scripts": true,
+        "named_new_scene": true,
+        "no_unrelated_existing_edits": true,
+        "prefab_rigidbody": true,
+        "one_linked_instance_each": true,
+        "floor_light_and_camera": true,
+        "clear_cars": true,
+        "both_references": true,
+        "saved": true,
+        "distinct_new_rival_body_material": true,
+        "generated_csharp_only_in_requested_paths": true,
+        "exact_imported_classes": true,
+        "routed_full_workflow": true,
+        "both_scripts_published": true,
+        "reusable_verifier": true
+      },
+      "added": [
+        "Assets/CarTest/M1Import_fnhPDZ.meta",
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs",
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs.meta",
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs",
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs.meta",
+        "Assets/Materials/ContrastingMaterial_3.mat",
+        "Assets/Materials/ContrastingMaterial_3.mat.meta",
+        "Assets/Scenes/TestScene.unity",
+        "Assets/Scenes/TestScene.unity.meta"
+      ],
+      "modified": [],
+      "removed": [],
+      "exit": 0,
+      "seconds": 495.74,
+      "scene": "Assets/Scenes/TestScene.unity",
+      "router_error": null
+    },
+    "core_operations": {
+      "passed": false,
+      "runs": 0,
+      "verified": 0,
+      "diagnostics": {
+        "missing": true,
+        "ambiguous": true
+      },
+      "seconds": 583.43,
+      "exit": 1
+    },
+    "placement": {
+      "passed": false,
+      "checks": {
+        "runs": 0,
+        "verified": 0,
+        "negative_verifier_checks": 0,
+        "router_failures": 0,
+        "outside_fixture_changes": null
+      },
+      "seconds": 25.23,
+      "exit": 1
+    },
+    "relative": {
+      "passed": false,
+      "checks": {
+        "runs": 0,
+        "verified": 0,
+        "negative_verifier_checks": 0,
+        "router_failures": 0,
+        "outside_fixture_changes": null
+      },
+      "seconds": 25.22,
+      "exit": 1
+    },
+    "vision": {
+      "passed": false,
+      "error": "TimeoutError: timed out"
+    }
+  }
+}

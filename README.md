@@ -11,7 +11,7 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | --- | --- |
 | Initial Unity interaction proof | Accepted. OpenCode loaded the Unity skill and local Qwen3 completed independently verified prefab placement and simple transforms on TubbyNinja. |
 | M0 Research and scope | The research question and experimental protocol are documented. Broader prior-art review and user interviews are pending. |
-| M1 Feasibility and budgets | Open. Direct OpenCode orchestration, the clean two-car scene, repeated prefab attachment and Inspector wiring, and both safe stops passed on TubbyNinja. The reusable verifier, controlled repeatability and resource measurements, Qwen3-VL smoke test, and owner approval remain pending. |
+| M1 Feasibility and budgets | Passed and approved on 2026-12-13. The unattended acceptance suite passed all 12 stages, and a separate check verified compilation with Unity in the background. See the [benchmark](documentation/BENCHMARKS.md#background-compilation-and-clean-m1-retest). |
 | M2–M8 | Module contracts, a repeatable assembly pipeline, gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
 
 The current implementation includes the OpenCode orchestrator, local specialist agents, and guarded Unity Editor tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.

@@ -30,11 +30,15 @@ SCENE_TOOLS = [
          {"scene": {"type": "string", "description": "Unused Assets/... .unity path in an existing folder."},
           "template": {"type": "string", "enum": ["empty", "default"]}}),
     tool("instantiate_prefab", "Create and save a named root prefab instance at an explicit world position. "
-         "When clear_of is provided, reject placement if renderer bounds overlap that scene object.",
+         "Accepts an optional world Euler rotation in degrees. When clear_of is provided, "
+         "reject placement if renderer bounds overlap that scene object.",
          {"scene": SCENE, "prefab": {"type": "string", "description": "Existing .prefab file under Assets."},
           "name": {"type": "string", "description": "Exact name for the new scene GameObject, not the prefab asset."},
           "position": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3,
                        "description": "Explicit world X, Y, Z position."}}),
+    tool("offset_local_transform", "Move one existing scene object by a parent-local XYZ offset "
+         "and optionally add local Euler angles in degrees. Verify and save the exact scene.",
+         {"scene": SCENE, "target": NODE, "position_offset": VECTOR}),
     tool("attach_and_wire", "Attach or reuse one compiled MonoBehaviour on a scene object, "
          "assign a GameObject or its Rigidbody in the same scene to an empty serialized field, "
          "and save and verify the scene. Leaves the prefab asset alone.",
@@ -87,6 +91,10 @@ if (roots.Length > 1 || (roots.Length == 1 &&
     UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(roots[0]) != prefab))
     throw new System.InvalidOperationException("The requested root name is ambiguous or belongs to another object.");
 var position = new UnityEngine.Vector3((float)coordinates[0], (float)coordinates[1], (float)coordinates[2]);
+bool hasRotation = rotationDegrees.Length == 3;
+var rotation = hasRotation
+    ? UnityEngine.Quaternion.Euler((float)rotationDegrees[0], (float)rotationDegrees[1], (float)rotationDegrees[2])
+    : UnityEngine.Quaternion.identity;
 var obstacle = clearOfPath == "" ? null : FindObject(clearOfPath);
 var support = supportPath == "" ? null : FindObject(supportPath);
 var supportCollider = support == null ? null : support.GetComponent<UnityEngine.BoxCollider>();
@@ -123,6 +131,63 @@ void ValidatePlacement(UnityEngine.GameObject instance)
             if (renderer.bounds.Intersects(otherRenderer.bounds))
                 throw new System.InvalidOperationException("The requested position overlaps the obstacle renderer bounds.");
 }
+void FitOnSupport(UnityEngine.GameObject instance)
+{
+    if (!fitOnSupport) return;
+    var floor = supportCollider.bounds;
+    var parts = instance.GetComponentsInChildren<UnityEngine.Renderer>();
+    if (parts.Length == 0)
+        throw new System.InvalidOperationException("No renderer bounds found for the prefab instance.");
+    var footprint = parts[0].bounds;
+    foreach (var part in parts) footprint.Encapsulate(part.bounds);
+    var origin = instance.transform.position;
+    const float margin = 0.005f;
+    float x0 = origin.x + floor.min.x - footprint.min.x + margin;
+    float x1 = origin.x + floor.max.x - footprint.max.x - margin;
+    float z0 = origin.z + floor.min.z - footprint.min.z + margin;
+    float z1 = origin.z + floor.max.z - footprint.max.z - margin;
+    if (x0 > x1 || z0 > z1)
+        throw new System.InvalidOperationException("The prefab footprint does not fit on the support.");
+    var obstacles = obstacle == null ? new UnityEngine.Renderer[0] :
+        obstacle.GetComponentsInChildren<UnityEngine.Renderer>();
+    var cameras = new System.Collections.Generic.List<UnityEngine.Camera>();
+    foreach (var root in scene.GetRootGameObjects())
+        cameras.AddRange(root.GetComponentsInChildren<UnityEngine.Camera>());
+    var camera = cameras.Count == 1 ? cameras[0] : null;
+    float y = origin.y + floor.max.y - footprint.min.y;
+    float x = UnityEngine.Mathf.Clamp(origin.x, x0, x1);
+    float z = UnityEngine.Mathf.Clamp(origin.z, z0, z1);
+    var xs = new System.Collections.Generic.List<float> { x };
+    var zs = new System.Collections.Generic.List<float> { z };
+    for (int i = 0; i <= 8; i++)
+    {
+        xs.Add(UnityEngine.Mathf.Lerp(x0, x1, i / 8f));
+        zs.Add(UnityEngine.Mathf.Lerp(z0, z1, i / 8f));
+    }
+    var fit = UnityEngine.Vector3.zero;
+    float best = float.PositiveInfinity;
+    foreach (float px in xs)
+    foreach (float pz in zs)
+    {
+        var candidate = new UnityEngine.Vector3(px, y, pz);
+        var delta = candidate - origin;
+        var combined = new UnityEngine.Bounds(footprint.center + delta, footprint.size);
+        bool blocked = false;
+        foreach (var other in obstacles)
+            if (combined.Intersects(other.bounds)) { blocked = true; break; }
+        if (blocked) continue;
+        if (camera != null)
+        {
+            var view = camera.WorldToViewportPoint(candidate);
+            if (view.z <= 0 || view.x < 0 || view.x > 1 || view.y < 0 || view.y > 1) continue;
+        }
+        float distance = delta.sqrMagnitude;
+        if (distance < best) { best = distance; fit = candidate; }
+    }
+    if (float.IsPositiveInfinity(best))
+        throw new System.InvalidOperationException("No unoccupied support position fits the prefab.");
+    instance.transform.position = fit;
+}
 if (roots.Length == 0)
 {
     UnityEditor.Undo.IncrementCurrentGroup();
@@ -133,6 +198,8 @@ if (roots.Length == 0)
         UnityEditor.Undo.RegisterCreatedObjectUndo(instance, "Instantiate scene prefab");
         instance.name = instanceName;
         instance.transform.position = position;
+        if (hasRotation) instance.transform.rotation = rotation;
+        FitOnSupport(instance);
         SeatOnSupport(instance);
         position = instance.transform.position;
         ValidatePlacement(instance);
@@ -147,14 +214,25 @@ if (roots.Length == 0)
 }
 else
 {
-    if (roots[0].transform.position.x != position.x || roots[0].transform.position.z != position.z ||
-        (support == null && roots[0].transform.position.y != position.y))
+    if (!fitOnSupport && (roots[0].transform.position.x != position.x || roots[0].transform.position.z != position.z ||
+        (support == null && roots[0].transform.position.y != position.y)))
         throw new System.InvalidOperationException("The named instance exists at a different position.");
+    if (hasRotation && UnityEngine.Quaternion.Angle(roots[0].transform.rotation, rotation) > 0.05f)
+        throw new System.InvalidOperationException("The named instance exists at a different world rotation.");
     position = roots[0].transform.position;
+    if (fitOnSupport)
+        foreach (var part in roots[0].GetComponentsInChildren<UnityEngine.Renderer>())
+            if (part.bounds.min.x < supportCollider.bounds.min.x || part.bounds.max.x > supportCollider.bounds.max.x ||
+                part.bounds.min.z < supportCollider.bounds.min.z || part.bounds.max.z > supportCollider.bounds.max.z)
+                throw new System.InvalidOperationException("The existing instance extends beyond the requested support.");
     ValidatePlacement(roots[0]);
 }
+var instanceEuler = System.Array.Find(scene.GetRootGameObjects(), root => root.name == instanceName)
+    .transform.eulerAngles;
 return new { scene = scenePath, prefab = prefabPath, hierarchyPath = "/" + instanceName,
-    position = new float[] { position.x, position.y, position.z }, changed = roots.Length == 0, verified = !scene.isDirty };
+    position = new float[] { position.x, position.y, position.z },
+    rotation = new float[] { instanceEuler.x, instanceEuler.y, instanceEuler.z },
+    changed = roots.Length == 0, verified = !scene.isDirty };
 """
 
 SCENE_SETUP = """
@@ -197,6 +275,42 @@ void SaveScene()
     if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene))
         throw new System.InvalidOperationException("Unity could not save the target scene.");
 }
+"""
+
+OFFSET_LOCAL_TRANSFORM = """
+var target = FindObject(targetPath);
+var t = target.transform;
+var position = t.localPosition + new UnityEngine.Vector3(
+    (float)coordinates[0], (float)coordinates[1], (float)coordinates[2]);
+var rotation = t.localRotation;
+if (rotationDegrees.Length == 3)
+    rotation = UnityEngine.Quaternion.Euler(t.localEulerAngles + new UnityEngine.Vector3(
+        (float)rotationDegrees[0], (float)rotationDegrees[1], (float)rotationDegrees[2]));
+UnityEditor.Undo.IncrementCurrentGroup();
+var undoGroup = UnityEditor.Undo.GetCurrentGroup();
+try
+{
+    UnityEditor.Undo.RecordObject(t, "Offset local transform");
+    t.localPosition = position;
+    t.localRotation = rotation;
+    if (UnityEditor.PrefabUtility.IsPartOfPrefabInstance(t))
+        UnityEditor.PrefabUtility.RecordPrefabInstancePropertyModifications(t);
+    if ((t.localPosition - position).sqrMagnitude > 0.000001f ||
+        UnityEngine.Quaternion.Angle(t.localRotation, rotation) > 0.05f)
+        throw new System.InvalidOperationException("The offset did not produce the expected local pose.");
+    UnityEditor.Undo.FlushUndoRecordObjects();
+    UnityEditor.Undo.CollapseUndoOperations(undoGroup);
+    SaveScene();
+}
+catch
+{
+    UnityEditor.Undo.RevertAllDownToGroup(undoGroup);
+    throw;
+}
+var euler = t.localEulerAngles;
+return new { scene = scenePath, hierarchyPath = targetPath,
+    localPosition = new float[] { position.x, position.y, position.z },
+    localRotation = new float[] { euler.x, euler.y, euler.z }, changed = true, verified = !scene.isDirty };
 """
 
 ATTACH_AND_WIRE = """
@@ -379,6 +493,10 @@ def hierarchy_path(value):
     return value
 
 
+next(tool for tool in SCENE_TOOLS if tool["name"] == "offset_local_transform")["inputSchema"]["properties"]["rotation_offset"] = {
+    **VECTOR, "description": "Optional local Euler degree offsets as [X, Y, Z].",
+}
+
 WIRING_SCHEMA = next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSchema"]
 WIRING_SCHEMA["required"].remove("script")
 WIRING_SCHEMA["properties"]["script"]["description"] = (
@@ -393,8 +511,14 @@ WIRING_SCHEMA["properties"]["field"] = {
     "type": "string",
     "description": "Exact serialized GameObject field name. Omit when the script has only one.",
 }
+next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["rotation"] = {
+    **VECTOR, "description": "Optional world Euler rotation in degrees, as [X, Y, Z].",
+}
 next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["on_top_of"] = {
     **NODE, "description": "Optional floor object. Keep explicit X/Z and seat the renderer bounds on its box collider.",
+}
+next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["fit_on_support"] = {
+    "type": "boolean", "description": "Fit a proposed pose to the support when the brief leaves exact coordinates open.",
 }
 next(tool for tool in SCENE_TOOLS if tool["name"] == "instantiate_prefab")["inputSchema"]["properties"]["clear_of"] = {
     **NODE, "description": "Existing scene object that the new instance must be clear of.",
@@ -438,7 +562,10 @@ def scene_code(name, arguments, project, asset_path):
     schema = next(tool["inputSchema"] for tool in SCENE_TOOLS if tool["name"] == name)
     if not set(schema["required"]) <= arguments.keys() <= schema["properties"].keys():
         raise ValueError("Provide the required fields listed in the tool schema.")
-    scene = asset_path(project, arguments["scene"], ".unity")
+    scene_arg = Path(arguments["scene"])
+    if scene_arg.is_absolute():
+        scene_arg = scene_arg.resolve().relative_to(project)
+    scene = asset_path(project, scene_arg.as_posix(), ".unity")
     inputs = {"scenePath": scene}
     operation = ATTACH_AND_WIRE
     if name in {"instantiate_prefab", "create_primitive"}:
@@ -461,9 +588,19 @@ def scene_code(name, arguments, project, asset_path):
             if prefab.is_absolute():
                 prefab = prefab.resolve().relative_to(project)
             inputs["prefabPath"] = asset_path(project, prefab.as_posix(), ".prefab")
-            inputs["clearOfPath"] = hierarchy_path(arguments["clear_of"]) if "clear_of" in arguments else ""
-            inputs["supportPath"] = hierarchy_path(arguments["on_top_of"]) if "on_top_of" in arguments else ""
+            for argument, parameter in (("clear_of", "clearOfPath"), ("on_top_of", "supportPath")):
+                value = arguments.get(argument, "")
+                inputs[parameter] = "" if value == "" else hierarchy_path(value)
+            inputs["rotationDegrees"] = vector(arguments["rotation"]) if "rotation" in arguments else []
+            fit = arguments.get("fit_on_support", False)
+            if type(fit) is not bool or (fit and not inputs["supportPath"]):
+                raise ValueError("fit_on_support requires a named support.")
+            inputs["fitOnSupport"] = fit
             operation = INSTANTIATE
+    elif name == "offset_local_transform":
+        inputs.update(targetPath=hierarchy_path(arguments["target"]), coordinates=vector(arguments["position_offset"]),
+                      rotationDegrees=vector(arguments["rotation_offset"]) if "rotation_offset" in arguments else [])
+        operation = OFFSET_LOCAL_TRANSFORM
     elif name == "attach_and_wire":
         field = arguments.get("field", "")
         if not isinstance(field, str) or (field and not re.fullmatch(r"[A-Za-z_]\w*", field, re.ASCII)):
@@ -515,7 +652,7 @@ def scene_code(name, arguments, project, asset_path):
     declarations = []
     for key, value in inputs.items():
         if isinstance(value, list):
-            element_type = "double" if key in {"coordinates", "size"} else "string"
+            element_type = "double" if key in {"coordinates", "size", "rotationDegrees"} else "string"
             literal = f"new {element_type}[] {{ {', '.join(map(json.dumps, value))} }}"
         else:
             literal = json.dumps(value)

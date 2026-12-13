@@ -1,0 +1,699 @@
+{
+  "brief": "In the loaded scene Assets/ModuForgeM1Compare_0d26V2_placement/Trial.unity, find the existing Car prefab Assets/Prefabs/Car.prefab and place exactly one linked scene instance named TrialCar at world X 2, Y 0, Z 3. Set its world rotation to X 0, Y 45, Z 0 degrees. Keep the existing FixtureMarker and all other assets unchanged. Save and verify the scene.",
+  "environment": {
+    "unity": "m_EditorVersion: 6000.6.3f1\nm_EditorVersionWithRevision: 6000.6.3f1 (45d8eee7de74)\n",
+    "opencode": "opencode v2.0.24",
+    "ollama": "ollama version is 0.34.4",
+    "model": [
+      {
+        "name": "qwen3:latest",
+        "model": "qwen3:latest",
+        "modified_at": "2026-09-26T14:56:14.629174162-03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB"
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "run": 1,
+      "condition": "no-model",
+      "pre_run_model": "loaded",
+      "passed": true,
+      "seconds": 0.114,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [],
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "gpu_samples": 1,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10988,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "baseline",
+      "run": 2,
+      "condition": "no-model",
+      "pre_run_model": "loaded",
+      "passed": true,
+      "seconds": 0.101,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [],
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "gpu_samples": 1,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10995,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "baseline",
+      "run": 3,
+      "condition": "no-model",
+      "pre_run_model": "loaded",
+      "passed": true,
+      "seconds": 0.121,
+      "exit": 0,
+      "failed_checks": [],
+      "error": null,
+      "usage_events": [],
+      "reported_input_tokens": 0,
+      "reported_output_tokens": 0,
+      "gpu_samples": 1,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10995,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "direct",
+      "run": 1,
+      "condition": "cold",
+      "pre_run_model": "unloaded",
+      "passed": false,
+      "seconds": 111.888,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 918
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 2327,
+          "output": 560
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 4591,
+          "output": 628
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 5473,
+          "output": 470
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6076,
+          "output": 351
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6477,
+          "output": 306
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6833,
+          "output": 291
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 7174,
+          "output": 410
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 7755,
+          "output": 388
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 8156,
+          "output": 482
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 8651,
+          "output": 347
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 9011,
+          "output": 347
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 9408,
+          "output": 287
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 9708,
+          "output": 347
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 10068,
+          "output": 287
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 10368,
+          "output": 287
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 10826,
+          "output": 1
+        }
+      ],
+      "reported_input_tokens": 123523,
+      "reported_output_tokens": 6707,
+      "gpu_samples": 203,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10992,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 4,
+      "tool_retries": 4,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "direct",
+      "run": 2,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 58.986,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 618
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 2327,
+          "output": 560
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 4591,
+          "output": 628
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 5473,
+          "output": 470
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6076,
+          "output": 523
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6630,
+          "output": 482
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 7264,
+          "output": 682
+        }
+      ],
+      "reported_input_tokens": 32982,
+      "reported_output_tokens": 3963,
+      "gpu_samples": 108,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10993,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 1,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "direct",
+      "run": 3,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 68.716,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 618
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 2327,
+          "output": 270
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 4591,
+          "output": 628
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 5473,
+          "output": 470
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6076,
+          "output": 377
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6503,
+          "output": 291
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 6826,
+          "output": 418
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 7409,
+          "output": 480
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 8125,
+          "output": 339
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-assembly",
+          "input": 8629,
+          "output": 521
+        }
+      ],
+      "reported_input_tokens": 56580,
+      "reported_output_tokens": 4412,
+      "gpu_samples": 125,
+      "peak_ollama_mib": 9840,
+      "peak_device_mib": 11003,
+      "operator_corrections": 0,
+      "router_confirmed": null,
+      "tool_errors": 3,
+      "tool_retries": 1,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 1,
+      "condition": "cold",
+      "pre_run_model": "unloaded",
+      "passed": false,
+      "seconds": 28.219,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 918
+        },
+        {
+          "source": "routing",
+          "input": 264,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 479,
+          "output": 76
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1739,
+          "output": 563
+        }
+      ],
+      "reported_input_tokens": 3103,
+      "reported_output_tokens": 1566,
+      "gpu_samples": 51,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10985,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Scene placement stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x000bd] in eval.cs:11 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 2,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 23.535,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 618
+        },
+        {
+          "source": "routing",
+          "input": 264,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 479,
+          "output": 76
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1746,
+          "output": 893
+        }
+      ],
+      "reported_input_tokens": 3110,
+      "reported_output_tokens": 1596,
+      "gpu_samples": 43,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10986,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Scene placement stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x000bd] in eval.cs:11 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 3,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 23.354,
+      "exit": 0,
+      "failed_checks": [
+        "roots",
+        "/TrialCar:unique"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 621,
+          "output": 618
+        },
+        {
+          "source": "routing",
+          "input": 264,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 479,
+          "output": 76
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1745,
+          "output": 872
+        }
+      ],
+      "reported_input_tokens": 3109,
+      "reported_output_tokens": 1575,
+      "gpu_samples": 43,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10985,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Scene placement stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Use a ready Editor in the main stage and Edit Mode.\n  at Script+<<Initialize>>d__0.MoveNext () [0x000bd] in eval.cs:11 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": true,
+        "roots": false,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": false,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    }
+  ],
+  "summary": {
+    "baseline": {
+      "passes": 3,
+      "runs": 3,
+      "saved_state_passes": 3,
+      "median_seconds": 0.114,
+      "median_seconds_per_pass": 0.114,
+      "reported_tokens": 0,
+      "reported_tokens_per_verified_task": 0,
+      "peak_sampled_ollama_mib": 9838
+    },
+    "direct": {
+      "passes": 0,
+      "runs": 3,
+      "saved_state_passes": 0,
+      "median_seconds": 68.716,
+      "median_seconds_per_pass": null,
+      "reported_tokens": 228167,
+      "reported_tokens_per_verified_task": null,
+      "peak_sampled_ollama_mib": 9840
+    },
+    "orchestrator": {
+      "passes": 0,
+      "runs": 3,
+      "saved_state_passes": 0,
+      "median_seconds": 23.535,
+      "median_seconds_per_pass": null,
+      "reported_tokens": 14059,
+      "reported_tokens_per_verified_task": null,
+      "peak_sampled_ollama_mib": 9838
+    }
+  },
+  "outside_fixture_changes": [],
+  "measurement_notes": "Elapsed time covers action execution, excluding setup, verification, and teardown. Prime state is checked with Ollama before runs. Token counts include reported model requests and title generation. Tool retries count another call to the same tool after an error. VRAM is sampled, including a GPU-wide figure and the Ollama process total. Operator preparation and independent verification are outside the model session."
+}

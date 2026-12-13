@@ -1,0 +1,19 @@
+{"source": "routing", "input": 447, "output": 6}
+{"source":"opencode","kind":"title","agent":"title","input":804,"output":589}
+{"source": "routing", "input": 363, "output": 282}
+{"source":"opencode","kind":"title","agent":"title","input":957,"output":9}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":2827,"output":292}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":3148,"output":314}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":3491,"output":45}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":3908,"output":30}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":4363,"output":294}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":4755,"output":226}
+{"source": "structured assembly", "input": 394, "output": 33}
+{"source": "structured assembly", "input": 581, "output": 67}
+{"source": "structured assembly", "input": 642, "output": 26}
+{"source": "structured assembly", "input": 919, "output": 81}
+{"source": "structured assembly", "input": 1020, "output": 115}
+{"source": "structured assembly", "input": 1265, "output": 92}
+{"source": "structured assembly", "input": 1537, "output": 65}
+{"source": "structured assembly", "input": 1605, "output": 65}
+{"source":"opencode","kind":"primary","agent":"unity-orchestrator","input":2347,"output":1301}

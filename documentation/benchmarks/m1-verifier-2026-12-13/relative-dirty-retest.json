@@ -1,0 +1,240 @@
+{
+  "brief": "In the loaded scene Assets/ModuForgeM1Compare_W882pF/Trial.unity, move the existing linked TrialCar root by minus two units along its parent-local Z axis and rotate it by positive 45 degrees around local Y. Preserve its X and Y coordinates, other rotation axes, prefab link, and the FixtureMarker. Save and verify the scene. Use the existing instance.",
+  "environment": {
+    "unity": "m_EditorVersion: 6000.6.3f1\nm_EditorVersionWithRevision: 6000.6.3f1 (45d8eee7de74)\n",
+    "opencode": "opencode v2.0.24",
+    "ollama": "ollama version is 0.34.4",
+    "model": [
+      {
+        "name": "qwen3:latest",
+        "model": "qwen3:latest",
+        "modified_at": "2026-09-26T14:56:14.629174162-03:00",
+        "size": 5225388164,
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen3",
+          "families": [
+            "qwen3"
+          ],
+          "parameter_size": "8.2B",
+          "quantization_level": "Q4_K_M",
+          "context_length": 40960,
+          "embedding_length": 4096
+        },
+        "capabilities": [
+          "completion",
+          "tools",
+          "thinking"
+        ]
+      }
+    ],
+    "gpu": "NVIDIA GeForce RTX 3090, 24576 MiB"
+  },
+  "runs": [
+    {
+      "mode": "orchestrator",
+      "run": 1,
+      "condition": "cold",
+      "pre_run_model": "unloaded",
+      "passed": false,
+      "seconds": 19.355,
+      "exit": 0,
+      "failed_checks": [
+        "saved"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "routing",
+          "input": 249,
+          "output": 9
+        },
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 606,
+          "output": 165
+        },
+        {
+          "source": "structured assembly",
+          "input": 431,
+          "output": 62
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1677,
+          "output": 600
+        }
+      ],
+      "reported_input_tokens": 2963,
+      "reported_output_tokens": 836,
+      "gpu_samples": 35,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10931,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: Unity did not verify the Editor edit: {\"scene\":\"Assets/ModuForgeM1Compare_W882pF/Trial.unity\",\"hierarchyPath\":\"/TrialCar\",\"localPosition\":[2.0,0.0,3.0],\"localRotation\":[0.0,45.0000038,0.0],\"changed\":true,\"verified\":false}\n.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": false,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 2,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 24.755,
+      "exit": 0,
+      "failed_checks": [
+        "saved"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 606,
+          "output": 388
+        },
+        {
+          "source": "routing",
+          "input": 249,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 431,
+          "output": 62
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1678,
+          "output": 1182
+        }
+      ],
+      "reported_input_tokens": 2964,
+      "reported_output_tokens": 1641,
+      "gpu_samples": 45,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10931,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: Unity did not verify the Editor edit: {\"scene\":\"Assets/ModuForgeM1Compare_W882pF/Trial.unity\",\"hierarchyPath\":\"/TrialCar\",\"localPosition\":[2.0,0.0,3.0],\"localRotation\":[0.0,45.0000038,0.0],\"changed\":true,\"verified\":false}\n.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": false,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    },
+    {
+      "mode": "orchestrator",
+      "run": 3,
+      "condition": "warm",
+      "pre_run_model": "loaded",
+      "passed": false,
+      "seconds": 24.868,
+      "exit": 0,
+      "failed_checks": [
+        "saved"
+      ],
+      "error": null,
+      "usage_events": [
+        {
+          "source": "opencode",
+          "kind": "title",
+          "agent": "title",
+          "input": 606,
+          "output": 388
+        },
+        {
+          "source": "routing",
+          "input": 249,
+          "output": 9
+        },
+        {
+          "source": "structured assembly",
+          "input": 431,
+          "output": 62
+        },
+        {
+          "source": "opencode",
+          "kind": "primary",
+          "agent": "unity-orchestrator",
+          "input": 1678,
+          "output": 1248
+        }
+      ],
+      "reported_input_tokens": 2964,
+      "reported_output_tokens": 1707,
+      "gpu_samples": 46,
+      "peak_ollama_mib": 9838,
+      "peak_device_mib": 10931,
+      "operator_corrections": 0,
+      "router_confirmed": false,
+      "router_error": "Local transform stopped: Unity did not verify the Editor edit: {\"scene\":\"Assets/ModuForgeM1Compare_W882pF/Trial.unity\",\"hierarchyPath\":\"/TrialCar\",\"localPosition\":[2.0,0.0,3.0],\"localRotation\":[0.0,45.0000038,0.0],\"changed\":true,\"verified\":false}\n.",
+      "tool_errors": 0,
+      "tool_retries": 0,
+      "scoped_checks": {
+        "asset": true,
+        "saved": false,
+        "roots": true,
+        "/FixtureMarker:unique": true,
+        "/FixtureMarker:position": true,
+        "/FixtureMarker:rotation": true,
+        "/TrialCar:unique": true,
+        "/TrialCar:prefab": true,
+        "/TrialCar:position": true,
+        "/TrialCar:rotation": true,
+        "/TrialCar:localScale": true,
+        "unchanged:Assets/Prefabs/Car.prefab": true
+      }
+    }
+  ],
+  "summary": {
+    "orchestrator": {
+      "passes": 0,
+      "runs": 3,
+      "saved_state_passes": 0,
+      "median_seconds": 24.755,
+      "median_seconds_per_pass": null,
+      "reported_tokens": 13075,
+      "reported_tokens_per_verified_task": null,
+      "peak_sampled_ollama_mib": 9838
+    }
+  },
+  "outside_fixture_changes": [],
+  "measurement_notes": "Elapsed time covers action execution, excluding setup, verification, and teardown. Prime state is checked with Ollama before runs. Token counts include reported model requests and title generation. Tool retries count another call to the same tool after an error. VRAM is sampled, including a GPU-wide figure and the Ollama process total. Operator preparation and independent verification are outside the model session."
+}

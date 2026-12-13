@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -110,6 +110,21 @@ export default {
     });
     const verifiedBlockers = new Map();
     await ctx.session.hook("http.response", (event) => {
+      const auditPath = process.env.MODUFORGE_USAGE_JSONL;
+      if (auditPath && event.response.headers.get("content-type")?.includes("text/event-stream")) {
+        // Observe only usage metadata without draining the model's own stream.
+        void event.response.clone().text().then(async (body) => {
+          for (const row of body.split("\n")) {
+            if (!row.startsWith("data: {")) continue;
+            const frame = JSON.parse(row.slice(6));
+            if (!frame.usage) continue;
+            await appendFile(auditPath, JSON.stringify({
+              source: "opencode", kind: event.kind, agent: event.agent,
+              input: frame.usage.prompt_tokens, output: frame.usage.completion_tokens,
+            }) + "\n");
+          }
+        }).catch(() => {});
+      }
       if (event.agent !== "unity-orchestrator" || event.kind !== "primary") return;
       const message = verifiedBlockers.get(event.sessionID);
       if (!message) return;

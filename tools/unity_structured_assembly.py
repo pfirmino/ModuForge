@@ -4,6 +4,8 @@ import json
 from pathlib import Path
 from urllib.request import Request, urlopen
 
+from unity_request_route import record_usage
+
 
 def select_arguments(brief, context, schema, tool_name):
     single = tool_name in {"unity_scene_create_scene", "unity_scene_create_primitive",
@@ -36,6 +38,7 @@ def select_arguments(brief, context, schema, tool_name):
     )
     with urlopen(request, timeout=90) as response:
         envelope = json.load(response)
+    record_usage("structured assembly", envelope)
     calls = json.loads(envelope["message"]["content"])["calls"]
     if not isinstance(calls, list) or not 1 <= len(calls) <= limit or not all(isinstance(item, dict) for item in calls):
         raise ValueError("Structured Unity selection returned an invalid number of argument objects.")

@@ -1,0 +1,188 @@
+{
+  "prefab": {
+    "spec": {
+      "asset": "Assets/ModuForgeM1Core_oAPtlp/attach-1.prefab",
+      "objects": [
+        {
+          "path": "/attach-1",
+          "components": [
+            {
+              "type": "CatTest.CarPlayerController",
+              "script": "Assets/Scripts/CatTest/CarPlayerController.cs"
+            },
+            {
+              "type": "UnityEngine.Rigidbody"
+            }
+          ]
+        }
+      ]
+    },
+    "checks": {
+      "asset": true,
+      "saved": true,
+      "/attach-1:unique": true,
+      "/attach-1:CatTest.CarPlayerController:count": true,
+      "/attach-1:CatTest.CarPlayerController:script": true,
+      "/attach-1:UnityEngine.Rigidbody:count": true
+    }
+  },
+  "scene": {
+    "spec": {
+      "asset": "Assets/ModuForgeM1Core_4Hm30z/wire-1.unity",
+      "roots": [
+        "RivalCar",
+        "PlayerCar",
+        "PlayerCarDecoy"
+      ],
+      "objects": [
+        {
+          "path": "/RivalCar",
+          "components": [
+            {
+              "type": "CatTest.CarChase",
+              "fields": {
+                "target": {
+                  "type": "UnityEngine.GameObject",
+                  "path": "/PlayerCar"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "path": "/PlayerCar",
+          "position": [
+            4,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "prefab": "Assets/Prefabs/Car.prefab"
+        }
+      ]
+    },
+    "checks": {
+      "asset": true,
+      "saved": true,
+      "roots": true,
+      "/RivalCar:unique": true,
+      "/RivalCar:CatTest.CarChase:count": true,
+      "/RivalCar:CatTest.CarChase:target": true,
+      "/PlayerCar:unique": true,
+      "/PlayerCar:position": true,
+      "/PlayerCar:rotation": true,
+      "/PlayerCar:prefab": true
+    }
+  },
+  "missing_object": {
+    "rejected": true,
+    "failed_checks": [
+      "/MissingTrialCar:unique"
+    ],
+    "spec": {
+      "asset": "Assets/ModuForgeM1Compare_JqAlwX/Trial.unity",
+      "objects": [
+        {
+          "path": "/MissingTrialCar"
+        }
+      ]
+    }
+  },
+  "unsaved": {
+    "rejected": true,
+    "failed_checks": [
+      "saved"
+    ],
+    "spec": {
+      "asset": "Assets/ModuForgeM1Compare_JqAlwX/Trial.unity",
+      "roots": [
+        "FixtureMarker",
+        "TrialCar"
+      ],
+      "unchanged": {
+        "Assets/Prefabs/Car.prefab": "5540f6854ee2a80bcb55eed41ef8445eb3727849de88f22b07a78e80b082ed94"
+      },
+      "objects": [
+        {
+          "path": "/FixtureMarker",
+          "position": [
+            -3,
+            0,
+            1
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "path": "/TrialCar",
+          "prefab": "Assets/Prefabs/Car.prefab",
+          "position": [
+            2,
+            0,
+            3
+          ],
+          "rotation": [
+            0,
+            45,
+            0
+          ],
+          "localScale": [
+            1,
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "wrong_pose": {
+    "rejected": true,
+    "failed_checks": [
+      "/TrialCar:position"
+    ],
+    "spec": {
+      "asset": "Assets/ModuForgeM1Compare_JqAlwX/Trial.unity",
+      "objects": [
+        {
+          "path": "/TrialCar",
+          "position": [
+            2,
+            0,
+            4
+          ]
+        }
+      ]
+    }
+  },
+  "wrong_reference": {
+    "rejected": true,
+    "failed_checks": [
+      "/RivalCar:CatTest.CarChase:target"
+    ],
+    "spec": {
+      "asset": "Assets/ModuForgeM1Core_4Hm30z/wire-1.unity",
+      "objects": [
+        {
+          "path": "/RivalCar",
+          "components": [
+            {
+              "type": "CatTest.CarChase",
+              "fields": {
+                "target": {
+                  "path": "/PlayerCarDecoy"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

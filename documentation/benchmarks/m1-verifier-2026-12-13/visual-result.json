@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "model": "qwen3-vl:8b-instruct-q4_K_M",
+  "expected": {
+    "count": 2,
+    "left_color": "red",
+    "left_shape": "circle",
+    "right_color": "blue",
+    "right_shape": "square"
+  },
+  "observed": {
+    "count": 2,
+    "left_color": "red",
+    "left_shape": "circle",
+    "right_color": "blue",
+    "right_shape": "square"
+  },
+  "input_tokens": 1114,
+  "output_tokens": 42,
+  "elapsed_ns": 59590535018,
+  "prompt": "Count the foreground shapes and describe the leftmost and rightmost shapes by color and geometry. Return the requested JSON fields.",
+  "fixture": "visual-fixture.png",
+  "temperature": 0,
+  "seed": 42
+}

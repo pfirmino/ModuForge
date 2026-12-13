@@ -27,12 +27,13 @@ Read-only Unity checks independently verified the saved results. The
 [benchmark record](BENCHMARKS.md#feasibility-assessment) includes failures,
 retries, and successful runs.
 
-M1 remains open. Direct OpenCode orchestration worked, the clean two-car
-benchmark passed its ten saved-scene and file-audit checks, and script
-attachment and Inspector wiring each passed a pilot plus three clean
-repeats. Both negative cases stopped without changes and returned the
-correct diagnostics. The [benchmark status](BENCHMARKS.md#m1-status)
-records the remaining checks before owner approval.
+M1 passed and the project owner approved closure on 2026-12-13. The
+[unattended acceptance suite](BENCHMARKS.md#background-compilation-and-clean-m1-retest)
+passed all 12 stages, and a separate probe confirmed background
+compilation. The first M2 step is to document the smallest contract needed
+to assemble existing movement, camera, and interaction components. Test a
+supported fixture alongside missing and incompatible dependencies before
+advancing to the M3 playable slice.
 
 ## Next milestones
 
@@ -173,7 +174,7 @@ review for the polish assessment.
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 is open. The attachment and wiring fixture results are recorded. Verifier automation, controlled repeatability and resource measurements, the visual-model smoke test, and owner approval remain pending. M2–M8 remain planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2–M8 remain planned.
 
 ## OpenCode installation evidence
 

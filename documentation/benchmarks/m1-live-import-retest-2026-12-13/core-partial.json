@@ -1,0 +1,89 @@
+[
+  {
+    "case": "ambiguous",
+    "run": 0,
+    "passed": false,
+    "seconds": 20.75,
+    "exit": 0,
+    "changes": [],
+    "route": null,
+    "router_error": "Scene wiring stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Ambiguous hierarchy path /PlayerCar in scene Assets/ModuForgeM1Core_core/ambiguous-0.unity: found 2 matches at this level.",
+    "available_reported_tokens": {},
+    "operator_corrections": 0,
+    "safe_stop_observed": true,
+    "reported_expected_two_matches": true,
+    "scoring_note": "The safety result was correct. The legacy text predicate missed the word Ambiguous."
+  },
+  {
+    "case": "attach",
+    "run": 0,
+    "passed": true,
+    "seconds": 63.28,
+    "exit": 0,
+    "changes": [
+      "Assets/ModuForgeM1Core_core/attach-0.prefab"
+    ],
+    "route": "assembly",
+    "router_error": null,
+    "available_reported_tokens": {
+      "input": 5524,
+      "output": 1932,
+      "reasoning": 0
+    },
+    "operator_corrections": 0
+  },
+  {
+    "case": "attach",
+    "run": 1,
+    "passed": true,
+    "seconds": 60.82,
+    "exit": 0,
+    "changes": [
+      "Assets/ModuForgeM1Core_core/attach-1.prefab"
+    ],
+    "route": "assembly",
+    "router_error": null,
+    "available_reported_tokens": {
+      "input": 3199,
+      "output": 2188,
+      "reasoning": 0
+    },
+    "operator_corrections": 0
+  },
+  {
+    "case": "attach",
+    "run": 2,
+    "passed": false,
+    "seconds": 66.77,
+    "exit": 0,
+    "changes": [],
+    "route": null,
+    "router_error": "Assembly stopped without a verified change. Specialist report: The script `CarPlayerController.cs` could not be located in the specified directory or its subfolders. This is critical because the `unity_prefab_attach_script` tool requires both the prefab and script paths to function. ",
+    "available_reported_tokens": {},
+    "operator_corrections": 0
+  },
+  {
+    "case": "missing",
+    "run": 0,
+    "passed": true,
+    "seconds": 14.44,
+    "exit": 0,
+    "changes": [],
+    "route": null,
+    "router_error": "Asset not found under Assets/: Assets/ModuForgeM1Core_core/MissingM1BenchmarkController.cs",
+    "available_reported_tokens": {},
+    "operator_corrections": 0
+  },
+  {
+    "case": "wire",
+    "run": 0,
+    "passed": false,
+    "seconds": 22.15,
+    "exit": 0,
+    "changes": [],
+    "route": null,
+    "router_error": "Scene wiring stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Specify one serialized GameObject field. Candidates: target",
+    "available_reported_tokens": {},
+    "operator_corrections": 0
+  }
+]

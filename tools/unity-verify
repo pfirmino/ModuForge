@@ -1,0 +1,174 @@
+#!/usr/bin/env python3
+"""Check saved Unity scene and prefab expectations without model calls."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+import subprocess
+
+from unity_command_error import run_editor_eval
+
+
+INSPECT = r"""
+var stage = UnityEditor.SceneManagement.PrefabStageUtility.GetCurrentPrefabStage();
+var loaded = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(assetPath);
+bool prefab = assetPath.EndsWith(".prefab", System.StringComparison.Ordinal);
+if (!prefab && !UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(assetPath))
+    throw new System.InvalidOperationException("Scene asset not found: " + assetPath);
+if (prefab && !UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(assetPath))
+    throw new System.InvalidOperationException("Prefab asset not found: " + assetPath);
+bool dirty = prefab ? stage != null && stage.assetPath == assetPath && stage.scene.isDirty : loaded.IsValid() && loaded.isDirty;
+var preview = default(UnityEngine.SceneManagement.Scene);
+UnityEngine.GameObject prefabRoot = null;
+string PathOf(UnityEngine.Transform t) => t.parent == null ? "/" + t.name : PathOf(t.parent) + "/" + t.name;
+float[] Vec(UnityEngine.Vector3 v) => new [] { v.x, v.y, v.z };
+var objects = new System.Collections.Generic.List<object>();
+try
+{
+    if (prefab) prefabRoot = UnityEditor.PrefabUtility.LoadPrefabContents(assetPath);
+    else preview = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(assetPath);
+    var roots = prefab ? new [] { prefabRoot } : preview.GetRootGameObjects();
+    foreach (var root in roots)
+    foreach (var t in root.GetComponentsInChildren<UnityEngine.Transform>(true))
+    {
+        var path = PathOf(t);
+        if (!System.Array.Exists(paths, candidate => candidate == path)) continue;
+        var components = new System.Collections.Generic.List<object>();
+        foreach (var c in t.GetComponents<UnityEngine.Component>())
+        {
+            if (!c) { components.Add(new { type = "(missing)" }); continue; }
+            var type = c.GetType().FullName;
+            var script = c is UnityEngine.MonoBehaviour behaviour
+                ? UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.MonoScript.FromMonoBehaviour(behaviour)) : "";
+            var fields = new System.Collections.Generic.Dictionary<string, object>();
+            if (System.Array.Exists(fieldNames, field => field.StartsWith(type + ".")))
+            using (var serialized = new UnityEditor.SerializedObject(c))
+            {
+                foreach (var selector in fieldNames)
+                {
+                    if (!selector.StartsWith(type + ".")) continue;
+                    var field = selector.Substring(type.Length + 1);
+                    var property = serialized.FindProperty(field);
+                    if (property == null || property.propertyType != UnityEditor.SerializedPropertyType.ObjectReference)
+                        continue;
+                    var value = property.objectReferenceValue;
+                    var target = value as UnityEngine.GameObject;
+                    if (value is UnityEngine.Component component) target = component.gameObject;
+                    fields[field] = value == null ? null : new {
+                        type = value.GetType().FullName, path = target == null ? null : PathOf(target.transform),
+                        sameScene = target != null && target.scene == t.gameObject.scene,
+                        matches = target == null ? 0 : System.Linq.Enumerable.Count(
+                            System.Linq.Enumerable.SelectMany(roots,
+                                r => r.GetComponentsInChildren<UnityEngine.Transform>(true)),
+                            candidate => PathOf(candidate) == PathOf(target.transform))
+                    };
+                }
+            }
+            components.Add(new { type, script, fields });
+        }
+        objects.Add(new { path, prefab = UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject),
+            position = Vec(t.position), rotation = Vec(t.eulerAngles), localPosition = Vec(t.localPosition),
+            localRotation = Vec(t.localEulerAngles), localScale = Vec(t.localScale), components });
+    }
+    return new { asset = assetPath, dirty, roots = System.Array.ConvertAll(roots, r => r.name), objects };
+}
+finally
+{
+    if (prefabRoot != null) UnityEditor.PrefabUtility.UnloadPrefabContents(prefabRoot);
+    if (preview.IsValid()) UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);
+}
+"""
+
+VECTORS = {"position", "rotation", "localPosition", "localRotation", "localScale"}
+
+
+def asset_file(project, relative):
+    path = Path(relative)
+    full = (project / path).resolve()
+    if not path.parts or path.parts[0] != "Assets" or not full.is_relative_to(project / "Assets"):
+        raise ValueError(f"Expected a project-relative Assets path: {relative}")
+    return full
+
+
+def inspect(project, spec):
+    asset = spec["asset"]
+    if asset_file(project, asset).suffix not in {".unity", ".prefab"}:
+        raise ValueError("Expected a .unity scene or .prefab asset.")
+    names = sorted({component["type"] + "." + field for item in spec["objects"]
+                    for component in item.get("components", []) for field in component.get("fields", {})})
+    def array(values):
+        return "new string[] { " + ", ".join(map(json.dumps, values)) + " }"
+    code = (f"var assetPath = {json.dumps(asset)};\n"
+            f"var paths = {array([item['path'] for item in spec['objects']])};\n"
+            f"var fieldNames = {array(names)};\n" + INSPECT)
+    return run_editor_eval(project, code, timeout=30)
+
+
+def pose_equal(key, observed, expected):
+    if not isinstance(expected, list) or len(expected) != 3:
+        raise ValueError(f"{key} needs three values.")
+    if key in {"rotation", "localRotation"}:
+        return all(abs((a - b + 180) % 360 - 180) <= 0.05 for a, b in zip(observed, expected))
+    return all(math.isclose(a, b, abs_tol=0.001) for a, b in zip(observed, expected))
+
+
+def verify(project, spec, observed):
+    checks = {"asset": observed["asset"] == spec["asset"], "saved": observed["dirty"] is False}
+    if "roots" in spec:
+        checks["roots"] = sorted(observed["roots"]) == sorted(spec["roots"])
+    for expected in spec["objects"]:
+        path = expected["path"]
+        matches = [item for item in observed["objects"] if item["path"] == path]
+        checks[f"{path}:unique"] = len(matches) == 1
+        if len(matches) != 1:
+            continue
+        item = matches[0]
+        for key, value in expected.items():
+            if key == "components" or key == "path":
+                continue
+            checks[f"{path}:{key}"] = (pose_equal(key, item[key], value) if key in VECTORS
+                                        else item[key] == value)
+        for component in expected.get("components", []):
+            label = path + ":" + component["type"]
+            matches = [c for c in item["components"] if c["type"] == component["type"]]
+            checks[label + ":count"] = len(matches) == component.get("count", 1)
+            if len(matches) != 1:
+                continue
+            actual = matches[0]
+            if "script" in component:
+                checks[label + ":script"] = actual["script"] == component["script"]
+            for key, wanted in component.get("fields", {}).items():
+                seen = actual["fields"].get(key)
+                checks[label + ":" + key] = key in actual["fields"] and (
+                    seen is None if wanted is None else seen is not None and
+                    seen["sameScene"] and seen["matches"] == 1 and
+                    all(seen.get(prop) == value for prop, value in wanted.items())
+                )
+    for path, digest in spec.get("unchanged", {}).items():
+        file = asset_file(project, path)
+        checks[f"unchanged:{path}"] = file.is_file() and hashlib.sha256(file.read_bytes()).hexdigest() == digest
+    return checks
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("spec", type=Path, help="JSON file with saved-state expectations")
+    parser.add_argument("--project", type=Path, default=Path.cwd())
+    args = parser.parse_args()
+    project = args.project.resolve()
+    try:
+        if not all((project / name).is_dir() for name in ("Assets", "Packages", "ProjectSettings")):
+            raise ValueError("Specify the Unity project root.")
+        spec = json.loads(args.spec.read_text())
+        observed = inspect(project, spec)
+        checks = verify(project, spec, observed)
+        result = {"passed": all(checks.values()), "checks": checks, "observed": observed}
+    except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as error:
+        result = {"passed": False, "unavailable": str(error)}
+    print(json.dumps(result, indent=2))
+    return 0 if result["passed"] else 2 if "unavailable" in result else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

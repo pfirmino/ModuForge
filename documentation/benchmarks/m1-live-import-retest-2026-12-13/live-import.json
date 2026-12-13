@@ -1,0 +1,206 @@
+{
+  "success": true,
+  "command": "live_import",
+  "attempts": [
+    {
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 0.17
+    },
+    {
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 2.29
+    },
+    {
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "queued": true,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": false,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 4.41
+    },
+    {
+      "verified": true,
+      "busy": true,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 16.67
+    },
+    {
+      "verified": true,
+      "busy": true,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 19.15
+    },
+    {
+      "verified": true,
+      "busy": true,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 21.23
+    },
+    {
+      "verified": true,
+      "busy": true,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": null,
+          "assembly_reloaded": false
+        }
+      },
+      "elapsed_seconds": 23.29
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/TubbyNinja. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "queued": false,
+      "sources": {
+        "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": "M1Import_fnhPDZ.CarChase",
+          "assembly_reloaded": true
+        },
+        "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": "M1Import_fnhPDZ.CarPlayerController",
+          "assembly_reloaded": true
+        }
+      },
+      "elapsed_seconds": 46.99
+    }
+  ]
+}

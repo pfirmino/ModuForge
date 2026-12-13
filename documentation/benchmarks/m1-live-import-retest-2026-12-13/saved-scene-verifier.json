@@ -1,0 +1,146 @@
+{
+  "passed": true,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/PlayerCar:unique": true,
+    "/PlayerCar:prefab": true,
+    "/PlayerCar:M1Import_fnhPDZ.CarPlayerController:count": true,
+    "/PlayerCar:M1Import_fnhPDZ.CarPlayerController:script": true,
+    "/PlayerCar:M1Import_fnhPDZ.CarPlayerController:playerRigidbody": true,
+    "/RivalCar:unique": true,
+    "/RivalCar:prefab": true,
+    "/RivalCar:M1Import_fnhPDZ.CarChase:count": true,
+    "/RivalCar:M1Import_fnhPDZ.CarChase:script": true,
+    "/RivalCar:M1Import_fnhPDZ.CarChase:target": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/TestScene.unity",
+    "dirty": false,
+    "roots": [
+      "Main Camera",
+      "Directional Light",
+      "Floor",
+      "PlayerCar",
+      "RivalCar"
+    ],
+    "objects": [
+      {
+        "path": "/PlayerCar",
+        "prefab": "Assets/Prefabs/Car.prefab",
+        "position": [
+          0.0,
+          0.489015937,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.489015937,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "M1Import_fnhPDZ.CarPlayerController",
+            "script": "Assets/CarTest/M1Import_fnhPDZ/CarPlayerController.cs",
+            "fields": {
+              "playerRigidbody": {
+                "type": "UnityEngine.Rigidbody",
+                "path": "/PlayerCar",
+                "sameScene": true,
+                "matches": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/RivalCar",
+        "prefab": "Assets/Prefabs/Car.prefab",
+        "position": [
+          3.0,
+          0.489015937,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          3.0,
+          0.489015937,
+          -3.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "M1Import_fnhPDZ.CarChase",
+            "script": "Assets/CarTest/M1Import_fnhPDZ/CarChase.cs",
+            "fields": {
+              "target": {
+                "type": "UnityEngine.GameObject",
+                "path": "/PlayerCar",
+                "sameScene": true,
+                "matches": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

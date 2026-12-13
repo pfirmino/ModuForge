@@ -1,0 +1,76 @@
+{
+  "passed": false,
+  "operator_interventions_after_launch": 0,
+  "stages": {
+    "full_workflow": {
+      "passed": false,
+      "checks": {
+        "new_scripts": false,
+        "named_new_scene": false,
+        "no_unrelated_existing_edits": true,
+        "generated_csharp_only_in_requested_paths": false,
+        "exact_imported_classes": false,
+        "routed_full_workflow": false,
+        "both_scripts_published": false,
+        "reusable_verifier": false
+      },
+      "added": [],
+      "modified": [],
+      "removed": [],
+      "exit": 0,
+      "seconds": 35.38,
+      "scene": "",
+      "router_error": "Choose an unused .unity path in an existing folder under Assets."
+    },
+    "core_operations": {
+      "passed": false,
+      "blocked": "The clean full workflow did not produce verified prerequisite assets."
+    },
+    "placement": {
+      "passed": false,
+      "checks": {
+        "runs": 0,
+        "verified": 0,
+        "negative_verifier_checks": 0,
+        "router_failures": 0,
+        "outside_fixture_changes": []
+      },
+      "seconds": 1.02,
+      "exit": 1
+    },
+    "relative": {
+      "passed": false,
+      "checks": {
+        "runs": 0,
+        "verified": 0,
+        "negative_verifier_checks": 0,
+        "router_failures": 0,
+        "outside_fixture_changes": []
+      },
+      "seconds": 0.76,
+      "exit": 1
+    },
+    "vision": {
+      "passed": true,
+      "expected": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "observed": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "prompt": "Count the foreground shapes and describe the leftmost and rightmost shapes by color and geometry. Return the requested JSON fields.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "seconds": 8.508660519,
+      "input_tokens": 1114,
+      "output_tokens": 42
+    }
+  }
+}

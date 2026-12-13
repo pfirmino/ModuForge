@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/MissingTrialCar:unique": false
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M1Trace_NnJ6z1/placement-baseline.unity",
+    "dirty": false,
+    "roots": [
+      "TrialCar"
+    ],
+    "objects": []
+  }
+}

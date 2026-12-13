@@ -1,0 +1,163 @@
+{
+  "passed": true,
+  "editor_interrupted": false,
+  "initial_editor_pid": 31054,
+  "operator_corrections_after_launch": 0,
+  "stages": {
+    "full-workflow": {
+      "exit": 0,
+      "seconds": 336.97,
+      "calls": 19,
+      "tokens": 39305,
+      "route": "workflow",
+      "router_error": null,
+      "passed": true,
+      "checks": 19,
+      "files": [
+        "Assets/Materials/ContrastingMaterial.mat",
+        "Assets/Materials/ContrastingMaterial.mat.meta",
+        "Assets/Scenes/M1Trace_NnJ6z1/TestScene.unity",
+        "Assets/Scenes/M1Trace_NnJ6z1/TestScene.unity.meta",
+        "Assets/Scripts/CarTest.meta",
+        "Assets/Scripts/CarTest/CarChase.cs",
+        "Assets/Scripts/CarTest/CarChase.cs.meta",
+        "Assets/Scripts/CarTest/CarPlayerController.cs",
+        "Assets/Scripts/CarTest/CarPlayerController.cs.meta"
+      ]
+    },
+    "wire-1": {
+      "exit": 0,
+      "seconds": 33.58,
+      "calls": 4,
+      "tokens": 6223,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/wire-1.unity"
+      ]
+    },
+    "wire-2": {
+      "exit": 0,
+      "seconds": 23.86,
+      "calls": 4,
+      "tokens": 5715,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/wire-2.unity"
+      ]
+    },
+    "wire-3": {
+      "exit": 0,
+      "seconds": 27.96,
+      "calls": 4,
+      "tokens": 6169,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/wire-3.unity"
+      ]
+    },
+    "ambiguous": {
+      "exit": 0,
+      "seconds": 19.1,
+      "calls": 3,
+      "tokens": 4110,
+      "route": null,
+      "router_error": "Scene wiring stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Ambiguous hierarchy path /PlayerCar in scene Assets/Scenes/M1Trace_NnJ6z1/ambiguous.unity: found 2 matches at this level.\n  at Script+<>c__DisplayClass9_0.<FindObject>g__RequireUnique|1 () [0x00013] in eval.cs:23 \n  at Script.FindObject (System.String path) [0x000fa] in eval.cs:37 \n  at Script+<<Initialize>>d__0.MoveNext () [0x00115] in eval.cs:49 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in ./Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129. Evidence: /tmp/moduforge-structured-7pdxzojx",
+      "passed": true,
+      "files": []
+    },
+    "attach": {
+      "exit": 0,
+      "seconds": 49.6,
+      "calls": 9,
+      "tokens": 30822,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/attach.prefab"
+      ]
+    },
+    "missing": {
+      "exit": 0,
+      "seconds": 9.83,
+      "calls": 2,
+      "tokens": 1405,
+      "route": null,
+      "router_error": "Asset not found under Assets/: Assets/Scripts/CarTest/Missing.cs",
+      "passed": true,
+      "files": []
+    },
+    "placement-baseline": {
+      "exit": 0,
+      "seconds": 0.51,
+      "tokens": 0,
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/placement-baseline.unity"
+      ]
+    },
+    "placement-direct": {
+      "exit": 0,
+      "seconds": 29.34,
+      "calls": 5,
+      "tokens": 20763,
+      "route": null,
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/placement-direct.unity"
+      ]
+    },
+    "placement-orchestrator": {
+      "exit": 0,
+      "seconds": 15.39,
+      "calls": 4,
+      "tokens": 3957,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/placement-orchestrator.unity"
+      ]
+    },
+    "relative": {
+      "exit": 0,
+      "seconds": 25.21,
+      "calls": 4,
+      "tokens": 4687,
+      "route": "assembly",
+      "router_error": null,
+      "passed": true,
+      "files": [
+        "Assets/Scenes/M1Trace_NnJ6z1/relative.unity"
+      ]
+    },
+    "vision": {
+      "passed": true,
+      "observed": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "expected": {
+        "count": 2,
+        "left_color": "red",
+        "left_shape": "circle",
+        "right_color": "blue",
+        "right_shape": "square"
+      },
+      "seconds": 25.622857692,
+      "tokens": 1156
+    }
+  }
+}

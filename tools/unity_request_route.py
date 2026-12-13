@@ -1,5 +1,6 @@
 """Classify direct Unity requests with a bounded, local Ollama exchange."""
 import json
+import os
 import re
 from urllib.request import Request, urlopen
 
@@ -34,6 +35,14 @@ new material assignment and Inspector wiring. Attaching an existing script goes 
 Return only the route. A question about how to make a change must not execute that change."""
 
 
+def record_usage(source, envelope):
+    path = os.environ.get("MODUFORGE_USAGE_JSONL")
+    if path:
+        with open(path, "a", encoding="utf-8") as audit:
+            print(json.dumps({"source": source, "input": envelope.get("prompt_eval_count"),
+                              "output": envelope.get("eval_count")}), file=audit)
+
+
 def structured_reply(instructions, brief, context, schema, tokens):
     request = Request(
         "http://127.0.0.1:11434/api/chat",
@@ -50,6 +59,7 @@ def structured_reply(instructions, brief, context, schema, tokens):
     )
     with urlopen(request, timeout=90) as response:
         envelope = json.load(response)
+    record_usage("routing", envelope)
     return json.loads(envelope["message"]["content"])
 
 

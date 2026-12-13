@@ -5,6 +5,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import time
 
 
 def source_snapshot(project):
@@ -75,7 +76,7 @@ def compile_candidate(editor, staging, log, changed_paths, timeout=300):
                          f"{detail}\nBatch log: {log}")
 
 
-def publish_candidate(project, staging, baseline, editor, log):
+def publish_candidate(project, staging, baseline, editor, log, before_publish):
     candidate = source_snapshot(staging)
     if baseline.keys() - candidate.keys():
         raise ValueError("The programming guard does not publish source deletions")
@@ -89,8 +90,98 @@ def publish_candidate(project, staging, baseline, editor, log):
                 or target.exists() != (path in baseline)
                 or (target.exists() and target.read_bytes() != baseline[path])):
             raise ValueError(f"Live source changed while the candidate was staged: {path}")
+    paths = sorted(str(path) for path in changes)
+    before_publish(paths)
     for path, data in changes.items():
         target = project / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(data)
-    return [str(path) for path in sorted(changes)]
+    return paths
+
+def live_import_snapshot(evaluate, project, paths):
+    literals = ", ".join(map(json.dumps, paths))
+    code = (
+        f"var paths = new string[] {{ {literals} }};\n"
+        + r"""
+bool busy = UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating;
+bool playing = UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode;
+var failedProperty = typeof(UnityEditor.EditorUtility).GetProperty("scriptCompilationFailed",
+    System.Reflection.BindingFlags.Static | System.Reflection.BindingFlags.Public |
+    System.Reflection.BindingFlags.NonPublic);
+bool? failed = failedProperty?.GetValue(null) as bool?;
+var assemblies = new System.Collections.Generic.Dictionary<string, string>();
+foreach (var assembly in System.AppDomain.CurrentDomain.GetAssemblies())
+    if (!assembly.IsDynamic)
+        assemblies[assembly.GetName().Name] = assembly.ManifestModule.ModuleVersionId.ToString();
+var sources = new System.Collections.Generic.Dictionary<string, object>();
+foreach (var path in paths)
+{
+    var script = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(path);
+    var assemblyPath = UnityEditor.Compilation.CompilationPipeline.GetAssemblyNameFromScriptPath(path);
+    var assemblyName = string.IsNullOrEmpty(assemblyPath) ? null : System.IO.Path.GetFileNameWithoutExtension(assemblyPath);
+    sources[path] = new { imported = script != null, assembly = assemblyName, type = script?.GetClass()?.FullName };
+}
+return new { verified = true, busy, playing, failed, assemblies, sources };
+"""
+    )
+    return evaluate(project, code)
+
+
+def pipeline_command(project, *args):
+    result = subprocess.run(
+        ["unity", "command", "--project-path", str(project), "--timeout", "15",
+         "--result-only", *args], capture_output=True, text=True, timeout=18,
+    )
+    if result.returncode:
+        detail = (result.stderr or result.stdout).strip()[:1500]
+        raise ValueError(f"Unity Pipeline command failed (exit {result.returncode}): {detail}")
+    return json.loads(result.stdout)
+
+
+def enable_background_compilation(project, log):
+    result = pipeline_command(project, "editor", "set_auto_tick", "--enabled", "true")
+    log.write_text(json.dumps(result, indent=2) + "\n")
+
+
+def await_live_import(evaluate, project, paths, previous, log, timeout=120):
+    deadline = time.monotonic() + timeout
+    result = {"success": False, "command": "live_import", "attempts": []}
+    error = "The live Editor did not load new assemblies for every published script before the deadline."
+    try:
+        result["recompile"] = pipeline_command(project, "script", "recompile", "--focus", "false")
+    except (ValueError, OSError, subprocess.SubprocessError) as problem:
+        error = f"Could not request live script compilation: {problem}"
+    else:
+        while time.monotonic() < deadline:
+            attempt = {"elapsed_seconds": round(timeout - (deadline - time.monotonic()), 2)}
+            result["attempts"].append(attempt)
+            try:
+                status = pipeline_command(project, "script", "recompile_status")
+                attempt["pipeline"] = status
+                if status.get("failed"):
+                    error = "Unity Pipeline reported a live script compilation failure."
+                    break
+                if status.get("status") in {"completed", "up_to_date"}:
+                    state = live_import_snapshot(evaluate, project, paths)
+                    assemblies = state.pop("assemblies")
+                    for source in state["sources"].values():
+                        name = source["assembly"]
+                        stamp = assemblies.get(name)
+                        source["assembly_reloaded"] = bool(stamp and stamp != previous["assemblies"].get(name))
+                    attempt.update(state)
+                    if state["playing"]:
+                        error = "Unity entered Play Mode before the imported scripts could be verified."
+                        break
+                    if (not state["busy"] and state["failed"] is False
+                            and all(item["imported"] and item["assembly_reloaded"]
+                                    for item in state["sources"].values())):
+                        result["success"] = True
+                        break
+            except (ValueError, OSError, subprocess.SubprocessError) as problem:
+                # Pipeline can briefly disconnect during a domain reload.
+                attempt["probe_error"] = str(problem)[:1000]
+            time.sleep(2)
+    if not result["success"]:
+        result["error"] = error
+    log.write_text(json.dumps(result, indent=2) + "\n")
+    return result
