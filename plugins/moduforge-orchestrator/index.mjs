@@ -83,6 +83,18 @@ async function routeOnce(key, directory, brief, context) {
   return { receipt, result };
 }
 
+function blockerResponse(model, message) {
+  const id = `chatcmpl-${createHash("sha256").update(message).digest("hex").slice(0, 24)}`;
+  const chunk = (delta, reason) => `data: ${JSON.stringify({
+    id, object: "chat.completion.chunk", created: Math.floor(Date.now() / 1000),
+    model, choices: [{ index: 0, delta, finish_reason: reason }],
+  })}\n\n`;
+  return new Response(
+    chunk({ role: "assistant", content: message }, null) + chunk({}, "stop") + "data: [DONE]\n\n",
+    { headers: { "Content-Type": "text/event-stream" } },
+  );
+}
+
 export default {
   id: "moduforge-orchestrator",
   async setup(ctx) {
@@ -96,6 +108,15 @@ export default {
         });
       }
     });
+    const verifiedBlockers = new Map();
+    await ctx.session.hook("http.response", (event) => {
+      if (event.agent !== "unity-orchestrator" || event.kind !== "primary") return;
+      const message = verifiedBlockers.get(event.sessionID);
+      if (!message) return;
+      verifiedBlockers.delete(event.sessionID);
+      void event.response.body?.cancel().catch(() => {});
+      event.response = blockerResponse(event.model.id, message);
+    }, { providerID: "ollama" });
     await ctx.session.hook("context", async (event) => {
       if (event.agent !== "unity-orchestrator" || process.env.MODUFORGE_PROGRAMMING_BRIEF !== undefined) return;
       const users = event.messages.filter((message) => message.role === "user");
@@ -118,10 +139,20 @@ export default {
       } catch (error) {
         routed = { result: { error: error.message } };
       }
+      verifiedBlockers.delete(event.sessionID);
+      const error = routed.result.error ?? "";
+      const reason = error.match(/^Asset not found under Assets\/: [^\n]+/) ??
+        (error.startsWith("Scene wiring stopped:") ? error.match(/(?:Missing|Ambiguous) hierarchy path [^\n]+/) : null);
+      if (reason) {
+        const message = `Stopped before making changes. ${reason[0]}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Report exactly this verified blocker without additions: ${message}` });
+      }
       event.system.push({ type: "text", text: [
         "ModuForge executed guarded routing for the latest user message. Use the result below as evidence.",
         "For answer, answer the question without implying any project action. For clarify, ask a focused question.",
         "For a tool failure or missing verification, report the actual blocker. Never infer success from specialist prose.",
+        "If a blocker was verified, state it directly and include its exact asset path or scene-local match count. Do not ask the user to repeat a completed check.",
         "Report verified actions, compile results and limits. Do not claim any gameplay or Editor checks absent from the receipt.",
         `Receipt file: ${routed.receipt ?? "none"}`,
         JSON.stringify(routed.result).slice(0, 24000),

@@ -37,6 +37,16 @@ alone. A compiler error returned by the prefab tool can come from its
 internal Editor operation. Report that tool error and stop if you cannot
 resolve it by correcting the supplied arguments.
 
+For an existing scene component with an empty Inspector reference, call
+`unity_scene_attach_and_wire` with `component` set to its exact class name.
+Unity resolves the attached script. Omit `script` in this mode. Supply the
+requested scene, owner, target, and field. Use the scene-scoped hierarchy,
+since a global name search can return objects from other scenes. For an
+exact hierarchy path, the wiring tool checks uniqueness within that scene
+before any write. On a missing or ambiguous target, report the tool's
+scene and match count and stop. When an existing script is explicitly
+named by asset path and is absent, report the exact path and stop.
+
 For scene work, list open scenes first and carry the returned full asset
 path into every scene operation. Use the scene hierarchy for exact object
 paths. For a prefab instance, use the scene instantiation tool with the

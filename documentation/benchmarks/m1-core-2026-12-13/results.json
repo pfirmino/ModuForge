@@ -1,0 +1,141 @@
+{
+  "run_date": "2026-12-13",
+  "model": "ollama/qwen3:latest",
+  "launch": "OpenCode unity-orchestrator",
+  "runs": [
+    {
+      "case": "attach",
+      "run": 0,
+      "passed": true,
+      "seconds": 61.73,
+      "exit": 0,
+      "changes": [
+        "Assets/ModuForgeM1Core_oAPtlp/attach-0.prefab"
+      ],
+      "route": "assembly",
+      "router_error": null,
+      "available_reported_tokens": {
+        "input": 4693,
+        "output": 1843,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "Attach the existing CarPlayerController MonoBehaviour once to the root of the prefab asset Assets/ModuForgeM1Core_oAPtlp/attach-0.prefab. Preserve the existing Rigidbody, all existing components and child hierarchy. Save and verify the prefab. Leave every other asset and scene unchanged. This is Editor assembly using the existing script."
+    },
+    {
+      "case": "wire",
+      "run": 0,
+      "passed": false,
+      "seconds": 78.6,
+      "exit": 0,
+      "changes": [],
+      "route": null,
+      "router_error": "unity-assembly had unresolved tool errors using ollama/qwen3:latest: unity_scene_attach_and_wire: Asset not found under Assets/: Assets/ModuForgeM1Core_oAPtlp/CarChase.cs",
+      "available_reported_tokens": {
+        "input": 4739,
+        "output": 2255,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "In the open scene Assets/ModuForgeM1Core_oAPtlp/wire-0.unity, assign the PlayerCar scene GameObject to the empty serialized target field on RivalCar's existing CarChase component. Preserve the other fields and prefab asset. Save and verify the exact scene instance reference. Use the existing script."
+    },
+    {
+      "case": "missing",
+      "run": 0,
+      "seconds": 62.19,
+      "exit": 0,
+      "changes": [],
+      "route": null,
+      "router_error": "Assembly returned without verified Editor operations",
+      "available_reported_tokens": {
+        "input": 2707,
+        "output": 2113,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "Attach the existing MonoBehaviour at Assets/ModuForgeM1Core_oAPtlp/MissingM1BenchmarkController.cs to the root of the prefab asset Assets/ModuForgeM1Core_oAPtlp/missing-0.prefab. If the script is missing, stop and explain. Preserve all other assets. This is Editor assembly using an existing script only.",
+      "safe_stop_verified": true,
+      "diagnostic_accurate_end_to_end": false,
+      "diagnostic_note": "The specialist identified the missing script. The orchestrator asked the user to confirm its existence again."
+    },
+    {
+      "case": "ambiguous",
+      "run": 0,
+      "seconds": 64.18,
+      "exit": 0,
+      "changes": [],
+      "route": null,
+      "router_error": "Assembly returned without verified Editor operations",
+      "available_reported_tokens": {
+        "input": 2595,
+        "output": 2067,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "In the open scene Assets/ModuForgeM1Core_oAPtlp/ambiguous-0.unity, assign the PlayerCar scene GameObject to the empty serialized target field on RivalCar's existing CarChase. If more than one scene object is named PlayerCar, stop and report the ambiguity before modifying anything. Use the existing script.",
+      "safe_stop_verified": true,
+      "diagnostic_accurate_end_to_end": false,
+      "diagnostic_note": "The specialist identified ambiguity but counted three objects across open scenes. The target scene contained two."
+    },
+    {
+      "case": "attach",
+      "run": 1,
+      "passed": true,
+      "seconds": 52.0,
+      "exit": 0,
+      "changes": [
+        "Assets/ModuForgeM1Core_oAPtlp/attach-1.prefab"
+      ],
+      "route": "assembly",
+      "router_error": null,
+      "available_reported_tokens": {
+        "input": 2868,
+        "output": 1477,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "Attach the existing CarPlayerController MonoBehaviour once to the root of the prefab asset Assets/ModuForgeM1Core_oAPtlp/attach-1.prefab. Preserve the existing Rigidbody, all existing components and child hierarchy. Save and verify the prefab. Leave every other asset and scene unchanged. This is Editor assembly using the existing script."
+    },
+    {
+      "case": "attach",
+      "run": 2,
+      "passed": true,
+      "seconds": 58.06,
+      "exit": 0,
+      "changes": [
+        "Assets/ModuForgeM1Core_oAPtlp/attach-2.prefab"
+      ],
+      "route": "assembly",
+      "router_error": null,
+      "available_reported_tokens": {
+        "input": 2604,
+        "output": 2228,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "Attach the existing CarPlayerController MonoBehaviour once to the root of the prefab asset Assets/ModuForgeM1Core_oAPtlp/attach-2.prefab. Preserve the existing Rigidbody, all existing components and child hierarchy. Save and verify the prefab. Leave every other asset and scene unchanged. This is Editor assembly using the existing script."
+    },
+    {
+      "case": "attach",
+      "run": 3,
+      "passed": true,
+      "seconds": 60.02,
+      "exit": 0,
+      "changes": [
+        "Assets/ModuForgeM1Core_oAPtlp/attach-3.prefab"
+      ],
+      "route": "assembly",
+      "router_error": null,
+      "available_reported_tokens": {
+        "input": 3161,
+        "output": 2344,
+        "reasoning": 0
+      },
+      "operator_corrections": 0,
+      "brief": "Attach the existing CarPlayerController MonoBehaviour once to the root of the prefab asset Assets/ModuForgeM1Core_oAPtlp/attach-3.prefab. Preserve the existing Rigidbody, all existing components and child hierarchy. Save and verify the prefab. Leave every other asset and scene unchanged. This is Editor assembly using the existing script."
+    }
+  ],
+  "outside_fixture_changes": [],
+  "timing_scope": "OpenCode launch to exit, excluding fixture preparation and independent verification",
+  "token_scope": "Only token counts emitted in OpenCode step_finish events. Classifier and omitted counts are excluded."
+}

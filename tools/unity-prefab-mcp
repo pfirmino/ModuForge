@@ -393,6 +393,55 @@ class EmptySpecialistResponse(ValueError):
     """The specialist exited normally without any action or final report."""
 
 
+def scene_hierarchy(project, scene):
+    hierarchy = subprocess.check_output(
+        ["unity", "command", "scene", "get_hierarchy", "--path", scene,
+         "--project-path", str(project), "--format", "json"], text=True, timeout=30,
+    )
+    nodes = []
+
+    def visit(node):
+        nodes.append({"path": node["hierarchyPath"], "components": node["components"]})
+        for child in node.get("children", []):
+            visit(child)
+
+    for root in json.loads(hierarchy)["roots"]:
+        visit(root)
+    return nodes
+
+
+def structured_existing_wiring(project, brief, scene):
+    scene = asset_path(project, scene, ".unity")
+    nodes = scene_hierarchy(project, scene)
+    names = sorted({node["path"] for node in nodes})
+    tool = "unity_scene_attach_and_wire"
+    schema = next(entry["inputSchema"] for entry in SCENE_TOOLS if entry["name"] == "attach_and_wire")
+    properties = {key: value for key, value in schema["properties"].items() if key != "script"}
+    properties.update({
+        "scene": {"type": "string", "enum": [scene]},
+        "owner": {"type": "string", "enum": names},
+        "reference": {"type": "string", "enum": names},
+    })
+    schema = {**schema, "required": [*schema["required"], "component"], "properties": properties}
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
+
+    def execute(name, arguments, receipts):
+        if (arguments.get("scene") != scene or arguments.get("owner") not in names
+                or arguments.get("reference") not in names or not arguments.get("component")
+                or "script" in arguments):
+            raise ValueError("Wiring needs an existing component and paths from the named scene.")
+        return evaluate(project, scene_code("attach_and_wire", arguments, project, asset_path))
+
+    try:
+        return run_structured_phase(
+            brief + "\nReturn exactly one call. Pass the exact requested target even when its hierarchy "
+            "path occurs more than once; the Editor checks uniqueness before mutation.",
+            [tool], {tool: schema}, {"scene": scene, "scene_objects": nodes}, execute, evidence,
+        )
+    except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
+        raise ValueError(f"Scene wiring stopped: {error}. Evidence: {evidence}") from error
+
+
 def structured_assembly(brief, phase_tools, handoff, published, cube_required):
     project = Path.cwd().resolve()
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-structured-"))
@@ -429,24 +478,15 @@ def structured_assembly(brief, phase_tools, handoff, published, cube_required):
     body_owner = None
     hierarchy_paths = set()
     if any(name in phase_tools for name in ("unity_scene_assign_color_material", "unity_scene_attach_and_wire")) and prior_scene:
-        hierarchy = subprocess.check_output(
-            ["unity", "command", "scene", "get_hierarchy", "--path", prior_scene,
-             "--project-path", str(project), "--format", "json"], text=True, timeout=30,
-        )
-        nodes = []
-        def visit(node):
-            nodes.append({"path": node["hierarchyPath"], "components": node["components"]})
-            for child in node.get("children", []):
-                visit(child)
-        for root in json.loads(hierarchy)["roots"]:
-            visit(root)
+        nodes = scene_hierarchy(project, prior_scene)
         hierarchy_paths = {node["path"] for node in nodes}
         if "unity_scene_attach_and_wire" in phase_tools:
             root_paths = [node["path"] for node in nodes if node["path"].count("/") == 1]
             context["scene_objects"] = [node for node in nodes if node["path"] in root_paths]
             schema = catalog["unity_scene_attach_and_wire"]
             catalog["unity_scene_attach_and_wire"] = {
-                **schema, "properties": {**schema["properties"],
+                **schema, "required": [*schema["required"], "script"],
+                "properties": {**{key: value for key, value in schema["properties"].items() if key != "component"},
                     "owner": {"type": "string", "enum": root_paths},
                     "reference": {"type": "string", "enum": root_paths}},
             }
@@ -623,7 +663,10 @@ def require_assembly_receipt(result):
         after = tools[last_transform + 1:]
         if {"unity_editor_component_get_fields", "unity_editor_scene_save"} <= set(after):
             return
-    raise ValueError(f"Assembly returned without verified Editor operations. Evidence: {result['evidence']}")
+    raise ValueError(
+        f"Assembly stopped without a verified change. Specialist report: {result['report'][:2000]} "
+        f"Evidence: {result['evidence']}"
+    )
 
 
 def route_request(arguments):
@@ -655,6 +698,18 @@ def route_request(arguments):
                              + "\nVerified compiled scripts: " + ", ".join(programming["published_scripts"])})
         require_assembly_receipt(assembly)
         return {"route": route, "programming": programming, "assembly": assembly}
+    if route == "assembly":
+        current = arguments["brief"]
+        script_paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.cs\b", current))
+        if len(script_paths) == 1 and re.search(r"\battach\s+the\s+existing\b", current, re.I):
+            asset_path(project, next(iter(script_paths)), ".cs")
+        scenes = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.unity\b", current))
+        if (len(scenes) == 1 and re.search(r"\b(?:assign|wire)\b", current, re.I)
+                and re.search(r"\bempty\s+(?:serialized|inspector)\b", current, re.I)
+                and re.search(r"\bexisting\b", current, re.I)
+                and not re.search(r"\b(?:attach|create|add|instantiate|move|rotate)\b", current, re.I)):
+            result = structured_existing_wiring(project, brief, next(iter(scenes)))
+            return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
     agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
     result = dispatch({"agent": agent, "brief": brief})
     if route == "assembly":

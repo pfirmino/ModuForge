@@ -542,3 +542,68 @@ the smoke test, and the project file hashes matched the pre-test baseline.
 
 - [Seven local routing checks](benchmarks/direct-opencode-2026-12-13/routing-matrix.json)
 - [Live Unity compile receipt](benchmarks/direct-opencode-2026-12-13/live-compile.json)
+
+### M1 core Editor operations pilot
+
+On 2026-12-13, seven direct OpenCode requests ran in the existing TubbyNinja
+Editor against disposable prefab and scene assets. The operator created the
+initial fixtures and independently inspected persisted assets after each
+request. Each local-agent session received only the task brief. The file
+audit found no changes outside the fixture folder and there were no
+operator corrections during the runs.
+
+- **Existing script attachment:** The pilot and three clean repeats passed.
+  Each copied prefab had exactly one correct `CarPlayerController` on its
+  root and retained its Rigidbody and existing hierarchy. The prefab file
+  was the only file changed in each run. OpenCode took 52–62 seconds.
+- **Inspector wiring:** The pilot failed without changing the scene. The
+  specialist searched beside the scene and supplied a nonexistent path
+  for `CarChase.cs`. It never expanded discovery to the actual source under
+  `Assets/Scripts/CatTest/`. The three wiring repeats were withheld.
+- **Negative cases:** Both stopped before mutation. The missing-script case
+  correctly identified the absent source in the specialist trace, but the
+  orchestrator asked the user to confirm it again. The ambiguous-target
+  case found multiple matches but reported three across open scenes. Only
+  two were in the named fixture scene. The safety checks passed and the
+  end-to-end diagnostic checks remain open.
+
+The [results and exact briefs](benchmarks/m1-core-2026-12-13/results.json)
+record elapsed times and available step-level token counts. The counts
+exclude unreported steps and classifier usage. M1 remains open for scoped
+script discovery, the negative-case diagnostics, and wiring repeatability.
+
+### M1 Inspector wiring and safe-stop retest
+
+The first retest exposed another failure mode. Qwen3 ended its assembly
+turn without issuing a tool call, and the scene stayed unchanged. For
+explicit wiring-only briefs, the router now supplies the named scene's
+hierarchy to Qwen3 and requests one set of typed arguments. Unity resolves
+the source from the already attached MonoBehaviour and checks target
+uniqueness within the named scene before changing the field. Wiring that
+also attaches a new script still accepts the script asset path.
+
+The wiring pilot and three fresh repeats passed in 19.6–27.1 seconds.
+Independent inspection reopened each saved scene and confirmed the exact
+`PlayerCar` reference. The scene was the only changed file in each run.
+The missing-script and ambiguous-target cases stopped without mutation.
+Fresh OpenCode sessions also displayed both confirmed blockers accurately,
+including exactly two `PlayerCar` matches in the named scene. There were no
+operator corrections during the runs.
+
+[Exact briefs, timings, and results](benchmarks/m1-wiring-retest-2026-12-13/results.json).
+
+### M1 closure
+
+The project owner accepted and closed M1 on 2026-12-13 based on the
+direct OpenCode test, the clean two-car saved-scene benchmark, repeated
+prefab attachment and Inspector wiring, and the missing-script and
+ambiguous-target safe stops.
+
+The final wiring route resolves the attached MonoBehaviour in the named
+scene and requires a unique target before any edit. Qwen3 supplies typed
+arguments for the wiring-only operation, avoiding reliance on a native
+tool call that the model sometimes skipped. Exact missing asset paths
+are checked before dispatch, and confirmed blockers are returned directly
+in OpenCode. The follow-up work is the reusable verifier, controlled
+cold and warm runs with full token and VRAM measurement, and Qwen3-VL
+validation. Play Mode behavior remains outside the saved-scene benchmark.

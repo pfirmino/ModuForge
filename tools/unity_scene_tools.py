@@ -170,10 +170,16 @@ UnityEngine.GameObject FindObject(string path)
 {
     var segments = path.Substring(1).Split('/');
     var current = System.Array.FindAll(scene.GetRootGameObjects(), root => root.name == segments[0]);
-    foreach (var name in System.Linq.Enumerable.Skip(segments, 1))
+    void RequireUnique()
     {
         if (current.Length != 1)
-            throw new System.InvalidOperationException("Missing or ambiguous hierarchy path: " + path);
+            throw new System.InvalidOperationException(
+                (current.Length == 0 ? "Missing" : "Ambiguous") + " hierarchy path " + path +
+                " in scene " + scenePath + ": found " + current.Length + " matches at this level.");
+    }
+    foreach (var name in System.Linq.Enumerable.Skip(segments, 1))
+    {
+        RequireUnique();
         var parent = current[0].transform;
         var children = new System.Collections.Generic.List<UnityEngine.GameObject>();
         for (int i = 0; i < parent.childCount; i++)
@@ -181,8 +187,7 @@ UnityEngine.GameObject FindObject(string path)
                 children.Add(parent.GetChild(i).gameObject);
         current = children.ToArray();
     }
-    if (current.Length != 1)
-        throw new System.InvalidOperationException("Missing or ambiguous hierarchy path: " + path);
+    RequireUnique();
     return current[0];
 }
 
@@ -207,8 +212,24 @@ if (referenceKind == "Rigidbody")
     target = bodies[0];
     referenceType = typeof(UnityEngine.Rigidbody);
 }
-var script = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptPath);
-var type = script?.GetClass();
+System.Type type;
+if (componentName != "")
+{
+    var existing = System.Array.FindAll(owner.GetComponents<UnityEngine.MonoBehaviour>(), behaviour =>
+        behaviour != null && (behaviour.GetType().Name == componentName ||
+                              behaviour.GetType().FullName == componentName));
+    if (existing.Length != 1)
+        throw new System.InvalidOperationException(
+            "Expected exactly one existing " + componentName + " on " + objectPath +
+            " in scene " + scenePath + "; found " + existing.Length + ".");
+    type = existing[0].GetType();
+    scriptPath = UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.MonoScript.FromMonoBehaviour(existing[0]));
+}
+else
+{
+    var script = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.MonoScript>(scriptPath);
+    type = script?.GetClass();
+}
 if (type == null || type.IsAbstract || !typeof(UnityEngine.MonoBehaviour).IsAssignableFrom(type))
     throw new System.InvalidOperationException("Unity has not imported a concrete MonoBehaviour at " + scriptPath);
 var flags = System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.Public |
@@ -358,7 +379,17 @@ def hierarchy_path(value):
     return value
 
 
-next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSchema"]["properties"]["field"] = {
+WIRING_SCHEMA = next(tool for tool in SCENE_TOOLS if tool["name"] == "attach_and_wire")["inputSchema"]
+WIRING_SCHEMA["required"].remove("script")
+WIRING_SCHEMA["properties"]["script"]["description"] = (
+    "Existing .cs asset path when attaching a script. Provide script or component, never both."
+)
+WIRING_SCHEMA["properties"]["component"] = {
+    "type": "string",
+    "description": "Exact class name or fully qualified type of an already attached MonoBehaviour. "
+                   "Use for wiring only; Unity resolves its source. Provide component or script, never both.",
+}
+WIRING_SCHEMA["properties"]["field"] = {
     "type": "string",
     "description": "Exact serialized GameObject field name. Omit when the script has only one.",
 }
@@ -437,18 +468,27 @@ def scene_code(name, arguments, project, asset_path):
         field = arguments.get("field", "")
         if not isinstance(field, str) or (field and not re.fullmatch(r"[A-Za-z_]\w*", field, re.ASCII)):
             raise ValueError("Provide the exact serialized field identifier.")
-        script = Path(arguments["script"])
-        if script.is_absolute():
-            script = script.resolve()
-            if not script.is_relative_to(project / "Assets"):
-                raise ValueError("Script path must be inside the current project's Assets directory.")
-            script = script.relative_to(project)
+        if ("script" in arguments) == ("component" in arguments):
+            raise ValueError("Provide exactly one of script (asset path) or component (existing type).")
+        component = arguments.get("component", "")
+        if "component" in arguments and (not isinstance(component, str) or
+                not re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", component, re.ASCII)):
+            raise ValueError("Provide the name of an existing MonoBehaviour type.")
+        script_path = ""
+        if "script" in arguments:
+            script = Path(arguments["script"])
+            if script.is_absolute():
+                script = script.resolve()
+                if not script.is_relative_to(project / "Assets"):
+                    raise ValueError("Script path must be inside the current project's Assets directory.")
+                script = script.relative_to(project)
+            script_path = asset_path(project, script.as_posix(), ".cs")
         reference_type = arguments.get("reference_type", "GameObject")
         if reference_type not in {"GameObject", "Rigidbody"}:
             raise ValueError("Choose GameObject or Rigidbody reference type.")
         inputs.update(referenceKind=reference_type, objectPath=hierarchy_path(arguments["owner"]),
                       targetPath=hierarchy_path(arguments["reference"]), fieldName=field,
-                      scriptPath=asset_path(project, script.as_posix(), ".cs"))
+                      scriptPath=script_path, componentName=component)
     else:
         renderers, slot, color = (arguments[key] for key in ("renderers", "slot", "color"))
         if not isinstance(renderers, list) or not renderers:
