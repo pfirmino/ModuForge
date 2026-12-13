@@ -11,6 +11,7 @@ import tempfile
 
 sys.dont_write_bytecode = True
 
+from unity_request_route import PHASES, classify_request
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
 from unity_structured_assembly import run_structured_phase
 from unity_source_guard import installed_editor, publish_candidate, stage_project
@@ -69,6 +70,17 @@ DISPATCH = {
             "brief": {"type": "string", "description": "Requested outcome, scope and acceptance criteria."},
         },
         "required": ["agent", "brief"],
+        "additionalProperties": False,
+    },
+}
+
+ROUTE = {
+    "name": "route",
+    "description": "Route the original interactive Unity request through the local classifier and guarded specialists.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {"brief": {"type": "string"}, "context": {"type": "string"}},
+        "required": ["brief", "context"],
         "additionalProperties": False,
     },
 }
@@ -348,6 +360,7 @@ def dispatch(arguments, phase_tools=(), cube_required=False):
 SCENE_RECEIPTS = {
     "unity_scene_create_scene", "unity_scene_create_primitive", "unity_scene_instantiate_prefab",
     "unity_scene_assign_color_material", "unity_scene_attach_and_wire", "unity_prefab_ensure_component",
+    "unity_prefab_attach_script", "unity_prefab_wire_component",
 }
 WORKFLOW = {
     "name": "workflow",
@@ -511,7 +524,7 @@ def structured_assembly(brief, phase_tools, handoff, published, cube_required):
         raise ValueError(f"Structured assembly stopped: {error}. Evidence: {evidence}") from error
 
 
-def run_workflow(arguments):
+def run_workflow(arguments, classified_sections=None):
     if arguments.keys() != {"brief"}:
         raise ValueError("Provide the original brief.")
     original = os.environ.get("MODUFORGE_WORKFLOW_BRIEF") or arguments["brief"]
@@ -521,6 +534,8 @@ def run_workflow(arguments):
     sections = {}
     for match in re.finditer(r"(?ms)^## (Programming|Scene|Placement|Materials|Wiring)\s*\n(.*?)(?=^## |\Z)", original):
         sections[match[1]] = match[2].strip()
+    if classified_sections is not None and set(sections) != set(PHASES):
+        sections = classified_sections
     reuse = os.environ.get("MODUFORGE_REUSE_SCRIPTS")
     if reuse:
         project = Path.cwd().resolve()
@@ -599,6 +614,58 @@ def run_workflow(arguments):
             "assembly": completed, "wiring_only": bool(resume_scene)}
 
 
+def require_assembly_receipt(result):
+    tools = result["completed_tools"]
+    if result["receipts"]:
+        return
+    if "unity_editor_gameobject_set_transform" in tools:
+        last_transform = len(tools) - 1 - tools[::-1].index("unity_editor_gameobject_set_transform")
+        after = tools[last_transform + 1:]
+        if {"unity_editor_component_get_fields", "unity_editor_scene_save"} <= set(after):
+            return
+    raise ValueError(f"Assembly returned without verified Editor operations. Evidence: {result['evidence']}")
+
+
+def route_request(arguments):
+    brief = arguments["brief"]
+    context = arguments["context"]
+    if not isinstance(brief, str) or not brief.strip() or not isinstance(context, str):
+        raise ValueError("Provide the current interactive brief and its preceding context.")
+    project = Path.cwd().resolve()
+    if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
+        raise ValueError("Start the Unity orchestrator from the intended Unity project.")
+    route, sections = classify_request(brief, context)
+    if context and route in {"assembly", "discovery", "programming"}:
+        brief += "\n\nEarlier user context for reference only; execute only the latest request:\n" + context
+    if route in {"answer", "clarify"}:
+        return {"route": route, "executed": False}
+    if route == "workflow":
+        if not all(sections[phase].strip() for phase in PHASES):
+            raise ValueError("The full workflow requires five complete phases.")
+        return {"route": route, "result": run_workflow({"brief": brief}, sections)}
+    if route == "programming_then_assembly":
+        if not sections["Programming"].strip() or not sections["Wiring"].strip():
+            raise ValueError("The mixed request needs separate C# and Editor requirements.")
+        programming = dispatch({"agent": "unity-programmer", "brief":
+                                "Implement only the requested C# source. The assembly specialist owns all Editor changes.\n\n"
+                                + sections["Programming"]})
+        if not (programming.get("batch_compilation_verified") and programming.get("live_compilation_verified")):
+            raise ValueError(f"Programming did not pass both compilation checks. Evidence: {programming['evidence']}")
+        assembly = dispatch({"agent": "unity-assembly", "brief": sections["Wiring"]
+                             + "\nVerified compiled scripts: " + ", ".join(programming["published_scripts"])})
+        require_assembly_receipt(assembly)
+        return {"route": route, "programming": programming, "assembly": assembly}
+    agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
+    result = dispatch({"agent": agent, "brief": brief})
+    if route == "assembly":
+        require_assembly_receipt(result)
+    if route == "discovery" and not result["completed_tools"]:
+        raise ValueError(f"Discovery returned without using a project tool. Evidence: {result['evidence']}")
+    if route == "programming" and not (result.get("batch_compilation_verified") and result.get("live_compilation_verified")):
+        raise ValueError(f"Programming did not publish a verified change. Evidence: {result['evidence']}")
+    return {"route": route, "result": result}
+
+
 def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False):
     env = {**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")}
     env.pop("MODUFORGE_PHASE_TOOLS", None)
@@ -610,7 +677,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
     with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
         try:
             result = subprocess.run(
-                [*prefix, "opencode", "run", "--standalone", "--agent", agent, "--model", model,
+                [*prefix, os.environ.get("MODUFORGE_OPENCODE_BIN", "opencode"), "run", "--standalone", "--agent", agent, "--model", model,
                  "--format", "json", "--", brief],
                 env=env,
                 cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
@@ -623,6 +690,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
     missing_reads = {}
     advisories = []
     receipts = []
+    completed_tools = []
     for event in events:
         if event.get("type") == "tool_use":
             report.clear()
@@ -644,6 +712,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
                 else:
                     tool_errors[tool] = error
             elif state["status"] == "completed":
+                completed_tools.append(part["tool"])
                 tool_errors.pop(part["tool"], None)
                 if part["tool"] in {"read", "write"}:
                     missing_reads.pop(state["input"].get("path"), None)
@@ -674,21 +743,22 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
         raise EmptySpecialistResponse(f"{agent} returned no action or report using {model}. Evidence: {evidence}")
     if any(event.get("type") == "error" for event in events) or not report:
         raise ValueError(f"{agent} did not produce a completed report using {model}. Evidence: {evidence}")
-    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence), "receipts": receipts}
+    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence), "receipts": receipts, "completed_tools": completed_tools}
 
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH, WORKFLOW] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT]
+tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT]
 phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
 if phase_tools and not router:
     tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
     tools = [tool for tool in tools if tool_prefix + tool["name"] in phase_tools]
 programming_blocked = False
+programming_attempted = False
 
 
 def respond(request):
-    global programming_blocked
+    global programming_blocked, programming_attempted
     method = request.get("method")
     if method == "initialize":
         return {"protocolVersion": "2025-03-26", "capabilities": {"tools": {}},
@@ -705,7 +775,17 @@ def respond(request):
             if name not in {tool["name"] for tool in tools}:
                 raise ValueError("Unknown tool")
             arguments = params["arguments"]
-            if router and name == "workflow":
+            programming_brief = os.environ.get("MODUFORGE_PROGRAMMING_BRIEF")
+            if router and programming_brief is not None:
+                if name != "dispatch" or arguments.get("agent") != "unity-programmer":
+                    raise ValueError("This run is scoped to the programming specialist.")
+                if programming_attempted:
+                    raise ValueError("The scoped programming brief has already been dispatched.")
+                programming_attempted = True
+                arguments = {**arguments, "brief": programming_brief}
+            if router and name == "route":
+                result = route_request(arguments)
+            elif router and name == "workflow":
                 programming_blocked = True
                 result = run_workflow(arguments)
                 programming_blocked = False

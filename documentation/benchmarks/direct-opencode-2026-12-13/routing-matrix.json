@@ -1,0 +1,44 @@
+[
+  {
+    "case": "relative transform",
+    "expected": "assembly",
+    "route": "assembly",
+    "passed": true
+  },
+  {
+    "case": "absolute transform",
+    "expected": "assembly",
+    "route": "assembly",
+    "passed": true
+  },
+  {
+    "case": "existing script attachment",
+    "expected": "assembly",
+    "route": "assembly",
+    "passed": true
+  },
+  {
+    "case": "existing component wiring",
+    "expected": "assembly",
+    "route": "assembly",
+    "passed": true
+  },
+  {
+    "case": "new C# repair",
+    "expected": "programming",
+    "route": "programming",
+    "passed": true
+  },
+  {
+    "case": "mixed script and attachment",
+    "expected": "programming_then_assembly",
+    "route": "programming_then_assembly",
+    "passed": true
+  },
+  {
+    "case": "full two-car benchmark",
+    "expected": "workflow",
+    "route": "workflow",
+    "passed": true
+  }
+]

@@ -498,3 +498,47 @@ that window. The operator backed up and removed only the generated scene
 and scripts before launch, then reopened the existing project and waited
 for three readiness checks. No operator edits occurred during the run.
 The M1 assembly result is available for human approval.
+
+### Direct OpenCode orchestrator verification
+
+OpenCode v2.0.24 accepted ordinary user messages addressed to
+`unity-orchestrator`. The server plugin ran the existing guarded router and
+recorded one receipt per user message. This addresses the missing-dispatch
+failure previously masked by the headless runner's fallback. The user
+message remains the source of scope. The local classifier chooses a route,
+and the existing specialists still choose and execute the Unity operations.
+
+- An explanation-only request returned the answer route and ran no specialist.
+- Read-only discovery used Grep and Read to find the source path and confirm
+  the serialized `playerRigidbody` field.
+- The assembly specialist used Unity's typed prefab operation to verify
+  exactly one Rigidbody on the Car prefab root. The prefab was unchanged.
+- The programming specialist generated a disposable MonoBehaviour. Batch
+  compilation and live compilation passed, with zero live errors or warnings.
+  The file audit found only the temporary script and its Unity metadata.
+- Seven classification checks passed for relative and absolute transforms,
+  existing script attachment, existing component wiring, a C# repair, a
+  mixed C# and Editor request, and the exact two-car benchmark brief.
+
+The direct-session checks cover routing, guarded compilation, and a
+verified prefab operation. The full two-car benchmark was classified in
+this pass. Its clean Editor assembly evidence comes from the earlier
+six-minute run. Voice capture and gameplay were outside this retest.
+
+On 2026-12-13 the user reported that testing the orchestrator directly in
+OpenCode worked. This is a separate hands-on confirmation. The request
+text, timing, and operation receipts for that confirmation were not
+provided, so the measured evidence below remains the framework smoke test.
+
+The server plugin uses OpenCode's session context hook to send the latest
+message to the guarded router before the model writes its reply. A
+per-message claim prevents retries from running the same edit twice. The
+bundled Unity MCP executables resolve from the plugin installation.
+Qwen3 selects the specialist route, and the router requires Editor
+evidence for assembly and both compile checks for programming. The
+headless runner also retains an explicit programming mode for C#-only
+benchmarks. The disposable script and its metadata were removed after
+the smoke test, and the project file hashes matched the pre-test baseline.
+
+- [Seven local routing checks](benchmarks/direct-opencode-2026-12-13/routing-matrix.json)
+- [Live Unity compile receipt](benchmarks/direct-opencode-2026-12-13/live-compile.json)

@@ -75,6 +75,7 @@
     }
   },
   "plugins": [
-    "opencode-voice-dictation"
+    "opencode-voice-dictation",
+    "./plugins/moduforge-orchestrator"
   ]
 }

@@ -7,34 +7,55 @@ import sys
 
 
 def main():
-    if len(sys.argv) != 2:
-        print("Usage: unity-workflow-run BRIEF_FILE", file=sys.stderr)
+    arguments = sys.argv[1:]
+    programming = arguments[:1] == ["--programming"]
+    if programming:
+        arguments = arguments[1:]
+    if len(arguments) != 1:
+        print("Usage: unity-workflow-run [--programming] BRIEF_FILE", file=sys.stderr)
         return 2
 
-    brief = Path(sys.argv[1]).read_text()
-    env = {**os.environ, "MODUFORGE_WORKFLOW_BRIEF": brief}
+    brief = Path(arguments[0]).read_text()
+    env = dict(os.environ)
+    if programming:
+        agent = "unity-orchestrator"
+        tool = "dispatch"
+        params = {"agent": "unity-programmer", "brief": brief}
+        env["MODUFORGE_PROGRAMMING_BRIEF"] = brief
+    else:
+        agent = "unity-workflow-orchestrator"
+        tool = "workflow"
+        params = {"brief": brief}
+        env["MODUFORGE_WORKFLOW_BRIEF"] = brief
     with subprocess.Popen(
-        ["opencode", "run", "--standalone", "--agent", "unity-workflow-orchestrator",
+        ["opencode", "run", "--standalone", "--agent", agent,
          "--model", "ollama/qwen3:latest", "--format", "json", "--", brief],
         stdout=subprocess.PIPE, text=True, env=env,
     ) as orchestrator:
-        workflow_status = None
+        tool_status = None
         for line in orchestrator.stdout:
             print(line, end="", flush=True)
             try:
                 event = json.loads(line)
             except json.JSONDecodeError:
                 continue
-            if event.get("type") == "tool_use" and event["part"]["tool"] == "unity_router_workflow":
-                state = event["part"]["state"]
-                workflow_status = int(state["status"] != "completed")
+            if event.get("type") == "tool_use" and event["part"]["tool"].startswith("unity_router_"):
+                part = event["part"]
+                state = part["state"]
+                tool_status = int(part["tool"] != f"unity_router_{tool}" or state["status"] != "completed")
+                if programming and not tool_status:
+                    try:
+                        receipt = json.loads(state["output"])
+                        tool_status = int(not programming_verified(receipt))
+                    except (KeyError, ValueError):
+                        tool_status = 1
         status = orchestrator.wait()
-    if status or workflow_status is not None:
-        return status or workflow_status
+    if status or tool_status is not None:
+        return status or tool_status
 
-    print("Orchestrator did not invoke the workflow. Dispatching the original brief.", file=sys.stderr)
+    print(f"Orchestrator made no router call. Running {tool} with the original brief.", file=sys.stderr)
     request = {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
-               "params": {"name": "workflow", "arguments": {"brief": brief}}}
+               "params": {"name": tool, "arguments": params}}
     router = Path(__file__).with_name("unity-prefab-mcp")
     result = subprocess.run([str(router), "--router"], env=env, text=True,
                             capture_output=True, input=json.dumps(request) + "\n")
@@ -44,7 +65,21 @@ def main():
         return result.returncode
     reply = json.loads(result.stdout)
     print(json.dumps({"type": "workflow_fallback", "reply": reply}), flush=True)
-    return int(bool(reply.get("error") or reply["result"].get("isError")))
+    if reply.get("error") or reply["result"].get("isError"):
+        return 1
+    if programming:
+        receipt = json.loads(reply["result"]["content"][0]["text"])
+        return int(not programming_verified(receipt))
+    return 0
+
+
+def programming_verified(receipt):
+    return (
+        receipt.get("agent") == "unity-programmer"
+        and bool(receipt.get("published_scripts"))
+        and receipt.get("batch_compilation_verified") is True
+        and receipt.get("live_compilation_verified") is True
+    )
 
 
 if __name__ == "__main__":

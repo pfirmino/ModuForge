@@ -166,7 +166,16 @@ hierarchy path of its owner in that scene.
 
 - Use `unity-assembly` for existing prefab and scene operations, including
   component attachment and reference assignment.
-- Use `unity-orchestrator` to route a brief to a specialist. Its dispatcher
+- For direct requests, open OpenCode from the Unity project root and select
+  `unity-orchestrator` with the local Qwen3 model. Submit the request as a
+  normal message. The bundled OpenCode V2 plugin runs the guarded Unity router
+  once per user message and stores its receipt under
+  `${XDG_STATE_HOME:-$HOME/.local/state}/opencode/moduforge/`. Restart a
+  running OpenCode server after updating the configuration. The same hook
+  handles typed and voice-transcribed prompts. Questions can be answered
+  without running a specialist. Write requests should state the intended
+  scene, asset, or C# change explicitly.
+- The orchestrator's dispatcher
   starts a separate headless OpenCode session and waits for its report.
   The harness assigns Qwen3 to discovery and assembly and Qwen3-Coder
   to programming. The dispatch request accepts a specialist and brief.
@@ -203,6 +212,14 @@ workflow-only orchestrator. The dispatcher checks live compilation,
 sequences the scene, placement, materials, and wiring phases, and
 forwards published paths and verified tool receipts. It stops when
 a required Editor operation has no verified receipt.
+
+For an explicitly C#-only brief, run
+`unity-workflow-run --programming /path/to/brief.txt` from the Unity
+project. The orchestrator can dispatch only the programming specialist in
+this mode. If it exits successfully without calling the router, the
+launcher submits the original brief to that specialist once. A failed
+router call is reported without replaying it. The launcher requires
+published C# paths and successful batch and live compilation receipts.
 
 If the live Editor already displays an API Updater prompt from earlier
 edits, choose **No** to decline automatic rewrites, then address the

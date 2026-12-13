@@ -1,0 +1,131 @@
+import { spawn } from "node:child_process";
+import { createHash } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const serverPath = fileURLToPath(new URL("../../tools/unity-prefab-mcp", import.meta.url));
+const stateDirectory = join(process.env.XDG_STATE_HOME || join(homedir(), ".local", "state"), "opencode", "moduforge");
+
+function promptText(content) {
+  if (typeof content === "string") return content;
+  return (content ?? []).filter((part) => part.type === "text").map((part) => part.text).join("\n");
+}
+
+function callRouter(directory, brief, context) {
+  const env = { ...process.env, PWD: directory, MODUFORGE_OPENCODE_BIN: process.execPath };
+  delete env.MODUFORGE_WORKFLOW_BRIEF;
+  delete env.MODUFORGE_REUSE_SCRIPTS;
+  delete env.MODUFORGE_REUSE_SCENE;
+  return new Promise((resolve, reject) => {
+    const child = spawn(serverPath, ["--router"], {
+      cwd: directory,
+      env,
+      stdio: ["pipe", "pipe", "pipe"],
+      timeout: 4_200_000,
+    });
+    let stdout = "";
+    let stderr = "";
+    child.stdout.setEncoding("utf8").on("data", (chunk) => { stdout += chunk; });
+    child.stderr.setEncoding("utf8").on("data", (chunk) => { stderr += chunk; });
+    child.stdin.on("error", reject);
+    child.on("error", reject);
+    child.on("close", (code, signal) => {
+      if (code !== 0) {
+        reject(new Error(`Unity router stopped (${signal ?? code}): ${stderr.trim().slice(-1500)}`));
+        return;
+      }
+      try {
+        const reply = JSON.parse(stdout);
+        const text = reply.result?.content?.[0]?.text;
+        if (reply.error || reply.result?.isError || !text) {
+          resolve({ error: text || reply.error?.message || "Unity router returned no receipt." });
+        } else {
+          resolve(JSON.parse(text));
+        }
+      } catch (error) {
+        reject(error);
+      }
+    });
+    child.stdin.end(JSON.stringify({
+      jsonrpc: "2.0", id: 1, method: "tools/call",
+      params: { name: "route", arguments: { brief, context } },
+    }) + "\n");
+  });
+}
+
+async function routeOnce(key, directory, brief, context) {
+  await mkdir(stateDirectory, { recursive: true, mode: 0o700 });
+  const claim = join(stateDirectory, `${key}.started`);
+  const receipt = join(stateDirectory, `${key}.json`);
+  try {
+    await writeFile(claim, "", { flag: "wx", mode: 0o600 });
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    try {
+      return { receipt, result: JSON.parse(await readFile(receipt, "utf8")) };
+    } catch (readError) {
+      if (readError.code !== "ENOENT") throw readError;
+      return { receipt, result: { error: "This Unity request was already started. Its receipt is pending or the run was interrupted." } };
+    }
+  }
+
+  let result;
+  try {
+    result = await callRouter(directory, brief, context);
+  } catch (error) {
+    result = { error: error.message };
+  }
+  const temporary = `${receipt}.tmp`;
+  await writeFile(temporary, JSON.stringify(result, null, 2) + "\n", { mode: 0o600 });
+  await rename(temporary, receipt);
+  return { receipt, result };
+}
+
+export default {
+  id: "moduforge-orchestrator",
+  async setup(ctx) {
+    await ctx.mcp.transform((editor) => {
+      for (const name of ["unity_prefab", "unity_scene", "unity_router"]) {
+        if (!editor.get(name)) continue;
+        editor.update(name, (server) => {
+          if (server.type === "local" && server.command[0] === "unity-prefab-mcp") {
+            server.command = [serverPath, ...server.command.slice(1)];
+          }
+        });
+      }
+    });
+    await ctx.session.hook("context", async (event) => {
+      if (event.agent !== "unity-orchestrator" || process.env.MODUFORGE_PROGRAMMING_BRIEF !== undefined) return;
+      const users = event.messages.filter((message) => message.role === "user");
+      const latest = users.at(-1);
+      const brief = promptText(latest?.content);
+      if (!latest?.id || !brief.trim()) return;
+
+      // Direct turns run the router once here. Keep the reporting model from issuing a second mutation.
+      for (const tool of Object.keys(event.tools)) delete event.tools[tool];
+      const directory = ctx.location.directory;
+      const key = createHash("sha256").update(JSON.stringify([directory, event.sessionID, latest.id])).digest("hex");
+      const context = users.slice(-4, -1).map((message) => promptText(message.content)).join("\n").slice(-3500);
+      let routed;
+      try {
+        await ctx.permission.assert?.({
+          sessionID: event.sessionID, agent: event.agent,
+          action: "unity_router_route", resources: [directory],
+        });
+        routed = await routeOnce(key, directory, brief, context);
+      } catch (error) {
+        routed = { result: { error: error.message } };
+      }
+      event.system.push({ type: "text", text: [
+        "ModuForge executed guarded routing for the latest user message. Use the result below as evidence.",
+        "For answer, answer the question without implying any project action. For clarify, ask a focused question.",
+        "For a tool failure or missing verification, report the actual blocker. Never infer success from specialist prose.",
+        "Report verified actions, compile results and limits. Do not claim any gameplay or Editor checks absent from the receipt.",
+        `Receipt file: ${routed.receipt ?? "none"}`,
+        JSON.stringify(routed.result).slice(0, 24000),
+      ].join("\n") });
+    }, { providerID: "ollama" });
+  },
+};

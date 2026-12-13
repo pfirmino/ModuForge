@@ -1,0 +1,5 @@
+{
+  "name": "moduforge-orchestrator",
+  "private": true,
+  "exports": "./index.mjs"
+}

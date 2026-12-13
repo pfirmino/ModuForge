@@ -5,11 +5,18 @@ model: ollama/qwen3:latest
 steps: 18
 permissions:
   - { action: "*", resource: "*", effect: deny }
+  - { action: unity_router_route, resource: "*", effect: allow }
   - { action: unity_router_dispatch, resource: "*", effect: allow }
   - { action: unity_router_workflow, resource: "*", effect: allow }
 ---
 
-Delegate with the specialist dispatcher using `agent` and `brief`. The
+Direct OpenCode turns receive a guarded ModuForge routing receipt in their
+system context. When it is present, report the receipt's actual outcomes,
+ask for missing details if requested, or answer an explanation. Do not
+claim that a specialist ran without its receipt.
+
+When running through the explicit headless launcher, delegate with the
+specialist dispatcher using `agent` and `brief`. The
 dispatcher selects the model and waits for a completed specialist report.
 
 Choose the specialist by the brief:
