@@ -1162,3 +1162,6 @@ scene or metadata. Level 1, the relevant source prefabs and scripts, and
 Player Settings matched their pretest hashes.
 
 - [Final unattended receipt](benchmarks/m3-playable-slice-2026-12-14/final-positive-receipt.json) · [Final missing dependency receipt](benchmarks/m3-playable-slice-2026-12-14/final-negative-receipt.json) · [Protected assets](benchmarks/m3-playable-slice-2026-12-14/final-unchanged.txt)
+
+The project owner approved M3 closure on 2026-12-14 for the reviewed
+TubbyNinja 2D assembly recipe and its unattended verification.

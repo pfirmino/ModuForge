@@ -38,8 +38,7 @@ and incompatible bindings blocked both negative cases before mutation.
 M3 assembled a blank disposable TubbyNinja scene from existing movement,
 camera and interaction assets, verified the saved assembly and Play Mode
 interaction, and repeated the run from a fresh destination. The missing
-dependency stopped before any write. The reviewed 2D recipe is ready for
-owner approval. See the [final benchmark](BENCHMARKS.md#m3-visible-prototype-colliders).
+dependency stopped before any write. The project owner approved M3 closure on 2026-12-14. See the [final benchmark](BENCHMARKS.md#m3-visible-prototype-colliders).
 
 ## Next milestones
 
@@ -258,7 +257,7 @@ review for the polish assessment.
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and awaits owner approval. M4–M8 remain planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 is next, and M5–M8 remain planned.
 
 ## OpenCode installation evidence
 
