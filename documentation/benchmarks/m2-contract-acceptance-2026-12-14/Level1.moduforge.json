@@ -1,0 +1,69 @@
+{
+  "asset": "Assets/Scenes/Level1.unity",
+  "objects": [
+    {
+      "path": "/player",
+      "tag": "Player",
+      "active": true,
+      "components": [
+        {
+          "type": "Character",
+          "script": "Assets/Scripts/Character.cs"
+        },
+        {
+          "type": "PlayerController",
+          "script": "Assets/Scripts/PlayerController.cs"
+        },
+        {
+          "type": "UnityEngine.Rigidbody2D"
+        },
+        {
+          "type": "UnityEngine.CapsuleCollider2D"
+        }
+      ]
+    },
+    {
+      "path": "/Main Camera",
+      "components": [
+        {
+          "type": "UnityEngine.Camera"
+        },
+        {
+          "type": "CameraController",
+          "script": "Assets/Scripts/CameraController.cs",
+          "fields": {
+            "target": {
+              "type": "UnityEngine.Transform",
+              "path": "/player"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/M2_SummitExit",
+      "hasTriggerCollider2D": true,
+      "components": [
+        {
+          "type": "LevelExit",
+          "script": "Assets/Scripts/LevelExit.cs",
+          "fields": {
+            "session": {
+              "type": "LevelRunSession",
+              "path": "/LevelRunSession"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/LevelRunSession",
+      "components": [
+        {
+          "type": "LevelRunSession"
+        }
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

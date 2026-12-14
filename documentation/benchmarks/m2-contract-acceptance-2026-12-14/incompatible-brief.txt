@@ -1,0 +1,1 @@
+Assemble an isolated copy of Assets/M2ContractAcceptance/Incompatible.unity at Assets/M2ContractAcceptance/Replay-incompatible.unity using its module contract.

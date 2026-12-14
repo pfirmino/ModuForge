@@ -1,0 +1,1 @@
+Attach the ability prefab Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab to host /player in Assets/Scenes/Level1.unity.

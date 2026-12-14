@@ -12,14 +12,37 @@ import time
 
 sys.dont_write_bytecode = True
 
-from unity_request_route import EXPLANATION, PHASES, classify_request
+from unity_request_route import EXPLANATION, NO_CHANGES, PHASES, classify_request
 from unity_project_kickoff import kickoff
+from unity_module_contract import ROUTE as MODULE_ASSEMBLY, assemble_contract
 from unity_prefab_inspection import find_prefabs, inspect_prefab
+from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
 from unity_structured_assembly import run_structured_phase
 from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor,
                                 live_import_snapshot, publish_candidate, stage_project)
+
+HOST_PREFLIGHT = {
+    "name": "check_host",
+    "description": "Verify the reviewed grounded ability host contract in a saved scene or prefab without writing.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "module": {"type": "string"},
+            "asset": {"type": "string"},
+            "selector": {"oneOf": [
+                {"type": "object", "properties": {"path": {"type": "string"}},
+                 "required": ["path"], "additionalProperties": False},
+                {"type": "object", "properties": {"tag": {"type": "string"}},
+                 "required": ["tag"], "additionalProperties": False},
+            ]},
+        },
+        "required": ["module", "asset", "selector"],
+        "additionalProperties": False,
+    },
+}
+
 
 FIND_PREFABS = {
     "name": "find_candidates",
@@ -904,11 +927,55 @@ def route_request(arguments):
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")
+    module_assembly = MODULE_ASSEMBLY.fullmatch(brief)
+    if module_assembly:
+        return assemble_contract(project, *module_assembly.groups())
+    modules = set(ABILITY.findall(brief))
+    host_request = scene_host_request(brief)
+    # Package modules require the specialized ability manager lifecycle, not raw component attachment.
+    module_write = not NO_CHANGES.search(brief) and re.match(
+        r'^\s*["\x27]?(?:(?:please|(?:can|could) you)\s+)?'
+        r'(?:add|apply|attach|install|instantiate|place|wire)\b', brief, re.I)
+    if module_write and re.search(r"\b(?:do not|don't|never)\s+(?:add|attach|install|instantiate|place|wire)\b",
+                                 brief, re.I):
+        module_write = False
+    if modules and not EXPLANATION.match(brief) and (host_request or module_write):
+        if not host_request or len(modules) != 1:
+            return {"route": "host_preflight", "executed": False, "assemblyBlocked": True,
+                    "reason": "Specify one ability prefab, one scene asset, and an exact host path or unique tag."}
+        module = next(iter(modules))
+        if module_write and host_request[0].endswith(".prefab"):
+            registered = register_ability(project, module, *host_request)
+            if registered.get("verified"):
+                return {"route": "ability_registration", "executed": registered["changed"], "result": registered}
+            return {"route": "host_preflight", "executed": False, "assemblyBlocked": True,
+                    "hostChecks": [registered], "reason": "Host registration did not pass preflight."}
+        host_check = check_host(project, module, *host_request)
+        return {"route": "host_preflight", "executed": False, "assemblyBlocked": True,
+                "hostChecks": [host_check],
+                "reason": "Package ability assembly requires a validated assembly recipe."
+                          if host_check["status"] == "compatible" else "Host compatibility gate did not pass."}
     route, sections = classify_request(brief, context)
     if context and route in {"assembly", "discovery", "programming"}:
         brief += "\n\nEarlier user context for reference only; execute only the latest request:\n" + context
     if route in {"answer", "clarify"}:
         return {"route": route, "executed": False}
+    if route == "discovery" and host_request and PACKAGE.rstrip("/") in arguments["brief"]:
+        requested = re.findall(r"\b(?:double[ -]?jump|wall[ -]?run(?:ning)?)\b", arguments["brief"], re.I)
+        if requested:
+            fragments = ["WallRunModule" if name.lower().startswith("wall") else "DoubleJumpModule"
+                         for name in requested]
+            candidates = find_prefabs(project, PACKAGE + "Prefabs/AbilityModules", sorted(set(fragments)))
+            selected = [item["path"] for item in candidates.get("matches", [])
+                        if set(item["scripts"]).intersection(fragments)]
+            if selected and not candidates.get("truncated"):
+                receipts = [inspect_cases(project, {"asset": module, "cases": [[]]}) for module in selected]
+                checks = [check_host(project, module, *host_request) for module in selected]
+                return {"route": "discovery", "result": {
+                    "report": "Read-only search and scene host preflight for supported package abilities.",
+                    "search": candidates, "inspections": receipts, "hostChecks": checks,
+                    "assemblyBlocked": any(check["status"] != "compatible" for check in checks),
+                }}
     if route == "workflow":
         if not all(sections[phase].strip() for phase in PHASES):
             raise ValueError("The full workflow requires five complete phases.")
@@ -951,6 +1018,9 @@ def route_request(arguments):
             result = structured_single_placement(project, brief, next(iter(scenes)), next(iter(prefab_paths)), instance[1])
             return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
     agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
+    if route == "discovery" and host_request:
+        brief = ("Discover and inspect the requested prefab through Unity. The router owns the read-only "
+                 "target host check after discovery. Report prefab evidence only.\n\n" + brief)
     result = dispatch({"agent": agent, "brief": brief})
     if route == "assembly":
         require_assembly_receipt(result)
@@ -978,10 +1048,16 @@ def route_request(arguments):
         if not result["inspections"] or expected_cases - observed_cases:
             raise ValueError(f"Prefab inspection requires a Unity receipt for all requested cases. Evidence: {result['evidence']}")
         result["report"] = json.dumps(result["inspections"], ensure_ascii=False)
-        if re.search(r"\bhost\b", current, re.I):
+        if host_request:
+            candidates = [receipt["path"] for receipt in result["inspections"]
+                          if ABILITY.fullmatch(receipt.get("path", ""))]
+            result["hostChecks"] = [check_host(project, candidate, *host_request)
+                                    for candidate in sorted(set(candidates))[:4]]
+            result["assemblyBlocked"] = not result["hostChecks"] or any(
+                check["status"] != "compatible" for check in result["hostChecks"])
+        if re.search(r"\bhost\b", current, re.I) and not result.get("hostChecks"):
             result["inspection_notice"] = (
-                "Prefab inspection verifies the selected assets only. Target scene host compatibility "
-                "was not checked by this route. Do not infer host types or recommend assembly from this receipt."
+                "Target scene host compatibility was not checked. Do not infer host types or recommend assembly."
             )
     if route == "programming" and not (result.get("batch_compilation_verified") and result.get("live_compilation_verified")):
         raise ValueError(f"Programming did not publish a verified change. Evidence: {result['evidence']}")
@@ -1086,7 +1162,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT, FIND_PREFABS]
+tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT, FIND_PREFABS, HOST_PREFLIGHT]
 phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
 if phase_tools and not router:
     tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
@@ -1150,6 +1226,8 @@ def respond(request):
                         result = evaluate(project, scene_code(name, arguments, project, asset_path))
                     except UnityCommandTimeout as error:
                         raise ValueError(f"{error} Inspect the saved asset before retrying a scene edit.") from error
+            elif name == "check_host":
+                result = check_host(Path.cwd().resolve(), **arguments)
             elif name == "find_candidates":
                 result = find_prefabs(Path.cwd().resolve(), arguments["folder"], arguments["terms"])
             elif name == "inspect":

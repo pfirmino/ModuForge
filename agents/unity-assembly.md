@@ -106,3 +106,11 @@ changes. If the scene already satisfies the request, avoid duplicates. Choose
 the native operations and arguments needed to complete the task. Save only
 the intended scene and verify the result through Editor tool responses.
 If a required operation is unavailable, report the gap.
+
+
+For a CharacterEditorPackage grounded ability, preserve its manager-based
+lifecycle. An explicit request with the original module prefab, editable
+host prefab, and exact host object path is routed to the saved slot
+registration recipe. Report the registration receipt. For a scene host,
+report its structural preflight result. Do not attach the ability as a
+loose component or instantiate a separate module object as a substitute.

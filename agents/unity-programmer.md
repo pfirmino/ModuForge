@@ -36,6 +36,14 @@ Use descriptive named constants for fixed, meaningful values such as unit
 conversions and algorithm invariants. Keep transient runtime state private.
 Preserve existing serialized names and overrides when editing scripts.
 
+Use `[Min]` or `[Range]` when the brief requires Inspector bounds.
+If the brief specifies an explicit timestep method, make the timestep
+drive the behavior in that method. Check a normal step, a larger step
+that would overshoot, and a zero step before reporting. Keep undeclared
+dependencies out of standalone components. Do not add physics or input
+requirements unless the brief or existing project integration requires them.
+
+
 Write only the necessary C# files under Assets. Preserve existing metadata
 and let Unity import new scripts. For a MonoBehaviour or ScriptableObject,
 match the primary class name to its filename. A request to place or configure

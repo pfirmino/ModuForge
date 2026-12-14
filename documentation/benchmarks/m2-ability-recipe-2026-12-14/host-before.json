@@ -1,0 +1,16 @@
+{
+  "status": "compatible",
+  "asset": "Assets/M2RecipeFixture/DefaultCharacter.prefab",
+  "module": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+  "moduleType": "DoubleJumpModule",
+  "target": "/DefaultCharacter",
+  "requiredHost": "GroundedCharacterController",
+  "requiredCollider": "ControlledCapsuleCollider",
+  "controlledCollider": "ControlledCapsuleCollider",
+  "abilityManager": "AbilityModuleManager",
+  "violations": [],
+  "slotCount": 11,
+  "matchingSlots": 0,
+  "changed": false,
+  "registration": "unregistered"
+}

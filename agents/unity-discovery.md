@@ -55,3 +55,8 @@ Return verified paths and interfaces, including the exact type and field
 names a later specialist needs. A filename alone establishes a candidate.
 If the tools could not search the intended project, report that blocker
 separately from a search that ran and found no matches.
+
+For a CharacterEditorPackage ability host request, focus on finding and
+inspecting the prefab. The router checks the target scene host after
+prefab discovery. Do not attempt host commands or infer host
+requirements from a component name.

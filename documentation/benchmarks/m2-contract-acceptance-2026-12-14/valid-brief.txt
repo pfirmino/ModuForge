@@ -1,0 +1,1 @@
+Assemble an isolated copy of Assets/Scenes/Level1.unity at Assets/M2ContractAcceptance/Replay-valid.unity using its module contract.

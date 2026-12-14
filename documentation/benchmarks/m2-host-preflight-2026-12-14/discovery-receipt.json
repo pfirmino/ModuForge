@@ -1,0 +1,39 @@
+{
+  "route": "discovery",
+  "result": {
+    "report": "Read-only search and scene host preflight for supported package abilities.",
+    "search": {
+      "status": "searched",
+      "scanned": 26,
+      "truncated": false,
+      "matches": [
+        {
+          "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+          "scripts": [
+            "DoubleJumpModule"
+          ],
+          "terms": [
+            "doublejumpmodule"
+          ]
+        }
+      ]
+    },
+    "hostChecks": [
+      {
+        "status": "incompatible",
+        "asset": "Assets/Scenes/Level1.unity",
+        "module": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+        "moduleType": "DoubleJumpModule",
+        "target": "/player",
+        "requiredHost": "GroundedCharacterController",
+        "requiredCollider": "ControlledCapsuleCollider",
+        "controlledCollider": null,
+        "abilityManager": null,
+        "violations": [
+          "Expected one GroundedCharacterController on /player, found 0."
+        ]
+      }
+    ],
+    "assemblyBlocked": true
+  }
+}

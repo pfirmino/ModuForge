@@ -1,0 +1,52 @@
+{
+  "route": "module_assembly",
+  "source": "Assets/M2ContractAcceptance/Incompatible.unity",
+  "target": "Assets/M2ContractAcceptance/Replay-incompatible.unity",
+  "executed": false,
+  "verified": false,
+  "contract": "Assets/M2ContractAcceptance/Incompatible.moduforge.json",
+  "preflight": {
+    "passed": false,
+    "checks": {
+      "asset": true,
+      "saved": true,
+      "/player:unique": true,
+      "/player:tag": true,
+      "/player:active": true,
+      "/player:Character:count": true,
+      "/player:Character:script": true,
+      "/player:PlayerController:count": true,
+      "/player:PlayerController:script": true,
+      "/player:UnityEngine.Rigidbody2D:count": true,
+      "/player:UnityEngine.CapsuleCollider2D:count": true,
+      "/Main Camera:unique": true,
+      "/Main Camera:UnityEngine.Camera:count": true,
+      "/Main Camera:CameraController:count": true,
+      "/Main Camera:CameraController:script": true,
+      "/Main Camera:CameraController:target": false,
+      "/M2_SummitExit:unique": true,
+      "/M2_SummitExit:hasTriggerCollider2D": true,
+      "/M2_SummitExit:LevelExit:count": true,
+      "/M2_SummitExit:LevelExit:script": true,
+      "/M2_SummitExit:LevelExit:session": true,
+      "/LevelRunSession:unique": true,
+      "/LevelRunSession:LevelRunSession:count": true
+    }
+  },
+  "failedBindings": [
+    {
+      "check": "/Main Camera:CameraController:target",
+      "expected": {
+        "type": "UnityEngine.Transform",
+        "path": "/player"
+      },
+      "actual": {
+        "type": "UnityEngine.Transform",
+        "path": "/Main Camera",
+        "sameScene": true,
+        "matches": 1
+      }
+    }
+  ],
+  "reason": "Source module preflight failed before assembly."
+}

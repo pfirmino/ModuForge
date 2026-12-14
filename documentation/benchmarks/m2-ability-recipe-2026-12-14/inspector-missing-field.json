@@ -1,0 +1,13 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/DefaultDoubleJumpModule:unique": true,
+    "/DefaultDoubleJumpModule:DoubleJumpModule:count": true,
+    "/DefaultDoubleJumpModule:DoubleJumpModule:setting:m_UseNormalJumpVelocity": true,
+    "/DefaultDoubleJumpModule:DoubleJumpModule:setting:m_AmountOfDoubleJumpsAllowed": true,
+    "/DefaultDoubleJumpModule:DoubleJumpModule:setting:m_JumpVelocity": true,
+    "/DefaultDoubleJumpModule:DoubleJumpModule:setting:m_DoesNotExist": false
+  }
+}

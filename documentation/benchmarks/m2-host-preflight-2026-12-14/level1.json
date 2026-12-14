@@ -1,0 +1,14 @@
+{
+  "status": "incompatible",
+  "asset": "Assets/Scenes/Level1.unity",
+  "module": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+  "moduleType": "DoubleJumpModule",
+  "target": "/player",
+  "requiredHost": "GroundedCharacterController",
+  "requiredCollider": "ControlledCapsuleCollider",
+  "controlledCollider": null,
+  "abilityManager": null,
+  "violations": [
+    "Expected one GroundedCharacterController on /player, found 0."
+  ]
+}

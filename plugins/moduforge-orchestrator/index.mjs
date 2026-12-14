@@ -155,6 +155,45 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "module_assembly") {
+        const receipt = routed.result;
+        const observed = new Map((receipt.failedBindings ?? []).map((binding) => [binding.check, binding]));
+        const failures = Object.entries((receipt.executed ? receipt.saved : receipt.preflight)?.checks ?? {})
+          .filter(([, passed]) => !passed)
+          .map(([check]) => {
+            const binding = observed.get(check);
+            if (!binding) return `- ${check}`;
+            const show = (value) => value == null ? "empty or unavailable" : value.path ?? value.type ?? "assigned";
+            return `- ${check} expected ${show(binding.expected)} and found ${show(binding.actual)}.`;
+          });
+        const heading = receipt.verified
+          ? `Created and verified ${receipt.target} using ${receipt.contract}.`
+          : receipt.executed ? "The disposable copy was created but did not pass saved-state verification."
+            : "No assembly changes were made.";
+        const details = receipt.reason ?? receipt.preflight?.unavailable;
+        const message = [heading, details, ...failures].filter(Boolean).join("\n");
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified module result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "ability_registration") {
+        const verified = routed.result.result;
+        const state = verified.changed ? "Registered" : "Already registered";
+        const message = `${state} ${verified.moduleType} on ${verified.target} in ${verified.asset}. Unity verified one matching manager slot.`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this registration result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "host_preflight") {
+        const lines = (routed.result.hostChecks ?? []).flatMap((check) => [
+          check.target ? `Unity checked ${check.target} in ${check.asset}: ${check.status}.` : check.reason,
+          ...(check.violations ?? []),
+        ]).filter(Boolean);
+        const message = ["Assembly stopped before any changes.", ...lines, routed.result.reason].join("\n");
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this host preflight result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "kickoff") {
         const questions = Object.values(routed.result.questions);
         const message = questions.length

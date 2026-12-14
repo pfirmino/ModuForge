@@ -1,0 +1,21 @@
+{
+  "route": "ability_registration",
+  "executed": true,
+  "result": {
+    "status": "compatible",
+    "asset": "Assets/M2RecipeReplay/DefaultCharacter.prefab",
+    "module": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+    "moduleType": "DoubleJumpModule",
+    "target": "/DefaultCharacter",
+    "requiredHost": "GroundedCharacterController",
+    "requiredCollider": "ControlledCapsuleCollider",
+    "controlledCollider": "ControlledCapsuleCollider",
+    "abilityManager": "AbilityModuleManager",
+    "violations": [],
+    "slotCount": 12,
+    "matchingSlots": 1,
+    "changed": true,
+    "registration": "registered",
+    "verified": true
+  }
+}

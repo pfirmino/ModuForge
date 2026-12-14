@@ -1,0 +1,9 @@
+{
+  "agent": "unity-programmer",
+  "model": "ollama/qwen3-coder:latest",
+  "published_scripts": [
+    "Assets/M2TuningFixture/M2TunableMover.cs"
+  ],
+  "batch_compilation_verified": true,
+  "live_compilation_verified": true
+}

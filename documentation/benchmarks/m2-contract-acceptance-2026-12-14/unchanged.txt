@@ -1,0 +1,8 @@
+Assets/Scenes/Level1.unity: OK
+Assets/Scripts/Character.cs: OK
+Assets/Scripts/PlayerController.cs: OK
+Assets/Scripts/CameraController.cs: OK
+Assets/Scripts/LevelExit.cs: OK
+Assets/Scripts/LevelRunSession.cs: OK
+Assets/M2ContractAcceptance/Missing.unity: OK
+Assets/M2ContractAcceptance/Incompatible.unity: OK

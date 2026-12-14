@@ -1,0 +1,1 @@
+Find and inspect an existing double jump ability prefab under Assets/CharacterEditorPackage. Check its host compatibility with host /player in Assets/Scenes/Level1.unity. Do not edit or save anything.

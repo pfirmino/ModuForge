@@ -947,3 +947,129 @@ returns structured prefab evidence in place of specialist prose and
 explicitly flags host compatibility as unchecked by prefab inspection.
 
 - [Scoped search probe](benchmarks/m2-character-discovery-2026-12-14/scoped-component-search.json) · [Moving-object replay](benchmarks/m2-character-discovery-2026-12-14/platform-component-search-retest.json) · [Ability replay](benchmarks/m2-character-discovery-2026-12-14/ability-component-search-retest.json)
+
+### M2 grounded ability host preflight
+
+Unity verified the package's existing DefaultCharacter prefab as a
+compatible host for DefaultDoubleJumpModule and rejected Level 1's
+`/player`, which lacks GroundedCharacterController. A missing path and
+the ambiguous Player tag returned unknown. Unity found three saved
+objects with that tag. The normal local OpenCode attachment request
+stopped before dispatch or mutation and reported the missing host type.
+
+- [Compatible package host](benchmarks/m2-host-preflight-2026-12-14/default.json) · [Incompatible Level 1 host](benchmarks/m2-host-preflight-2026-12-14/level1.json) · [Ambiguous tag](benchmarks/m2-host-preflight-2026-12-14/ambiguous-tag.json)
+- [Attachment brief](benchmarks/m2-host-preflight-2026-12-14/attach.txt) · [Guarded attachment receipt](benchmarks/m2-host-preflight-2026-12-14/attachment-receipt.json)
+
+The discovery brief initially depended on the specialist choosing and
+calling the host checker. It missed the tool arguments in one run and
+timed out after finding the prefab in the next. The router now searches
+the scoped package by the requested ability's attached component name,
+inspects the discovered prefab, and checks the explicit scene host.
+The same OpenCode discovery brief found the double-jump prefab and
+blocked reuse on Level 1's `/player`. The original Level 1 scene and
+package files matched their baseline hashes. No new gameplay scripts
+or assembly recipe were introduced in this test.
+
+- [Discovery brief](benchmarks/m2-host-preflight-2026-12-14/discovery.txt) · [Autonomous host receipt](benchmarks/m2-host-preflight-2026-12-14/discovery-receipt.json)
+
+### M2 saved Inspector tuning and ability registration
+
+The saved-state verifier now checks requested serialized numeric, boolean,
+and enum-index values independently of model output. In the shipped
+double-jump prefab it accepted the saved jump settings and rejected a
+wrong value, an absent field, and a numeric expectation for a boolean.
+
+The package's character controller initializes AbilityModuleManager,
+which instantiates the prefabs in `m_AbilitySlots`. The registration recipe
+uses that same serialized array. A disposable copy of DefaultCharacter
+started with 11 slots and no double-jump registration. The harness write
+timed out, but a fresh read found the requested prefab registered once
+in slot 12. The repeat was a verified no-op, and an independent comparison
+confirmed all other slots retained their relative order. Level 1 and
+the package source prefabs matched the initial hashes. On a fresh copy,
+the final router returned verified receipts for both the successful first
+write and the no-op repeat. This verifies
+saved registration for a regular host prefab, with runtime activation
+and scene-host assembly requiring separate evidence.
+
+- [Final first-write receipt](benchmarks/m2-ability-recipe-2026-12-14/final-install.json) · [Final repeat receipt](benchmarks/m2-ability-recipe-2026-12-14/final-repeat.json)
+- [Recipe brief](benchmarks/m2-ability-recipe-2026-12-14/brief.txt) · [Before](benchmarks/m2-ability-recipe-2026-12-14/host-before.json) · [Registered and repeat receipt](benchmarks/m2-ability-recipe-2026-12-14/recheck.json) · [Slot order](benchmarks/m2-ability-recipe-2026-12-14/order.json)
+- [Inspector expectations](benchmarks/m2-ability-recipe-2026-12-14/inspector-expectations.json) · [Positive check](benchmarks/m2-ability-recipe-2026-12-14/inspector-pass.json) · [Wrong value](benchmarks/m2-ability-recipe-2026-12-14/inspector-wrong-value.json) · [Missing field](benchmarks/m2-ability-recipe-2026-12-14/inspector-missing-field.json) · [Wrong type](benchmarks/m2-ability-recipe-2026-12-14/inspector-wrong-type.json)
+
+### M2 generated-script Inspector tuning
+
+The local programmer generated a standalone movement fixture and the
+normal router recorded successful batch compilation and live import.
+The interactive report exceeded the test deadline after the verified
+programming receipt had been recorded. An independent prefab reload
+passed 12 checks, including the default and overridden values and the
+target reference. The generated fields lacked nonnegative Inspector bounds.
+Both movers stayed at x=0 in the behavior test because the generated
+component added an unrequested Rigidbody dependency. Its Step method
+also did not use the explicit timestep. The programmer instructions now
+address Inspector bounds, timestep behavior, and undeclared dependencies.
+
+- [Initial brief](benchmarks/m2-generated-tuning-2026-12-14/initial-brief.txt) · [Programming receipt](benchmarks/m2-generated-tuning-2026-12-14/programming.json) · [Saved Inspector checks](benchmarks/m2-generated-tuning-2026-12-14/saved-settings.json) · [Bound check](benchmarks/m2-generated-tuning-2026-12-14/bounds.json) · [Behavior check](benchmarks/m2-generated-tuning-2026-12-14/behavior.json)
+
+The repair replay used the same saved prefab and the local programmer
+dispatcher. Qwen3-Coder preserved the serialized names and changed only
+the disposable script. Batch compilation and live import succeeded.
+All 12 saved-state checks passed and the prefab hash matched the original.
+Both fields had a nonnegative Inspector bound. From x=0, a zero step
+kept the default mover stationary, a one-second step moved the default
+and tuned instances to x=2 and x=4, and a large step stopped them at
+x=9 and x=7 with the target at x=10. Unity exercised the generated
+`Step(float)` method directly in isolated prefab contents. Level 1 and
+the source character prefab matched their original hashes.
+
+- [Repair brief](benchmarks/m2-generated-tuning-2026-12-14/repair-brief.txt) · [Programming receipt](benchmarks/m2-generated-tuning-2026-12-14/repair-programming.json) · [Saved-state replay](benchmarks/m2-generated-tuning-2026-12-14/repair-saved-settings.json) · [Bounds and behavior](benchmarks/m2-generated-tuning-2026-12-14/repair-behavior.json)
+
+### M2 registered ability in Play Mode
+
+A disposable scene instantiated the character prefab from the verified
+registration replay. The package manager created exactly one
+`DoubleJumpModule`, resolved it by its registered name, and bound it to
+the fixture's own controller. The probe sent one press through the
+package's `ButtonInput.SetOverride` API while the character was airborne.
+Within an advancing frame, the extra-jump count went from one to zero
+and upward-axis velocity reversed from −44.72 to +13.33 units per
+second. The probe observed the jump effect and budget consumption. It
+did not sample the short-lived active flag during that frame. The test
+exercises the package input interface, not physical keyboard mapping.
+
+The Pipeline connection briefly disappeared during entry to Play Mode.
+A subsequent query confirmed the isolated scene and advancing frames.
+The first probe had an Editor callback type error and did not send
+input. The corrected probe passed. Play Mode was stopped, and the
+Editor returned to Level 1 with its previous Play Mode start setting.
+The source character prefab, the registered disposable prefab, and
+Level 1 matched their pretest hashes.
+
+- [Runtime result](benchmarks/m2-ability-runtime-2026-12-14/result.json) · [Probe setup](benchmarks/m2-ability-runtime-2026-12-14/probe.json) · [Restored Editor](benchmarks/m2-ability-runtime-2026-12-14/final-editor.json) · [Asset hash check](benchmarks/m2-ability-runtime-2026-12-14/unchanged.txt)
+
+### M2 colocated contract acceptance replay
+
+Three ordinary local OpenCode requests discovered the source scene's
+colocated contract and checked the saved player, camera, and exit
+bindings. The compatible source passed 23 preflight checks. The
+router copied the existing scene into a new disposable asset and the
+copy passed the same 23 saved-state checks. The missing-reference
+case had an empty camera target. The incompatible-reference case
+pointed the camera target at itself instead of the player. Both
+stopped before creating a destination scene or metadata.
+
+The first replay's receipts were correct, but model-generated summaries
+invented extra failures and misreported the incompatible target as
+empty. The router now formats the result directly from the verifier
+receipt. The final replay passed, and both negative reports named
+only the camera target failure with the actual saved value. Source
+scene and script hashes and the two negative input scenes stayed
+unchanged. The validated recipe materializes an existing assembly as
+a disposable copy. Blank-scene construction remains M3 work.
+
+- [Level 1 sidecar](benchmarks/m2-contract-acceptance-2026-12-14/Level1.moduforge.json) · [Positive receipt](benchmarks/m2-contract-acceptance-2026-12-14/valid.json)
+- [Missing reference](benchmarks/m2-contract-acceptance-2026-12-14/missing.json) · [Wrong reference](benchmarks/m2-contract-acceptance-2026-12-14/incompatible.json) · [Asset hash check](benchmarks/m2-contract-acceptance-2026-12-14/unchanged.txt)
+
+The project owner approved M2 closure on 2026-12-14. The kickoff,
+generated Inspector tuning, and registered ability runtime results are
+recorded above alongside the final contract replay.

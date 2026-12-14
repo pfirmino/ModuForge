@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/M2TuningSaved/DefaultMover:unique": true,
+    "/M2TuningSaved/DefaultMover:M2TuningFixture.M2TunableMover:count": true,
+    "/M2TuningSaved/DefaultMover:M2TuningFixture.M2TunableMover:setting:movementSpeed": true,
+    "/M2TuningSaved/DefaultMover:M2TuningFixture.M2TunableMover:setting:stoppingDistance": true,
+    "/M2TuningSaved/DefaultMover:M2TuningFixture.M2TunableMover:target": true,
+    "/M2TuningSaved/TunedMover:unique": true,
+    "/M2TuningSaved/TunedMover:M2TuningFixture.M2TunableMover:count": true,
+    "/M2TuningSaved/TunedMover:M2TuningFixture.M2TunableMover:setting:movementSpeed": true,
+    "/M2TuningSaved/TunedMover:M2TuningFixture.M2TunableMover:setting:stoppingDistance": true,
+    "/M2TuningSaved/TunedMover:M2TuningFixture.M2TunableMover:target": true
+  }
+}

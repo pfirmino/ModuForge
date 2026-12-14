@@ -42,6 +42,7 @@ try
             var script = c is UnityEngine.MonoBehaviour behaviour
                 ? UnityEditor.AssetDatabase.GetAssetPath(UnityEditor.MonoScript.FromMonoBehaviour(behaviour)) : "";
             var fields = new System.Collections.Generic.Dictionary<string, object>();
+            var settings = new System.Collections.Generic.Dictionary<string, object>();
             if (System.Array.Exists(fieldNames, field => field.StartsWith(type + ".")))
             using (var serialized = new UnityEditor.SerializedObject(c))
             {
@@ -65,7 +66,26 @@ try
                     };
                 }
             }
-            components.Add(new { type, script, fields });
+            if (System.Array.Exists(settingNames, name => name.StartsWith(type + ".")))
+            using (var serialized = new UnityEditor.SerializedObject(c))
+            {
+                foreach (var selector in settingNames)
+                {
+                    if (!selector.StartsWith(type + ".")) continue;
+                    var name = selector.Substring(type.Length + 1);
+                    var property = serialized.FindProperty(name);
+                    if (property == null) continue;
+                    object value = property.propertyType switch {
+                        UnityEditor.SerializedPropertyType.Boolean => property.boolValue,
+                        UnityEditor.SerializedPropertyType.Integer => property.longValue,
+                        UnityEditor.SerializedPropertyType.Float => property.doubleValue,
+                        UnityEditor.SerializedPropertyType.Enum => property.enumValueIndex,
+                        _ => null,
+                    };
+                    if (value != null) settings[name] = value;
+                }
+            }
+            components.Add(new { type, script, fields, settings });
         }
         objects.Add(new { path, prefab = UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject),
             position = Vec(t.position), rotation = Vec(t.eulerAngles), localPosition = Vec(t.localPosition),
@@ -101,11 +121,14 @@ def inspect(project, spec):
         raise ValueError("Expected a .unity scene or .prefab asset.")
     names = sorted({component["type"] + "." + field for item in spec["objects"]
                     for component in item.get("components", []) for field in component.get("fields", {})})
+    settings = sorted({component["type"] + "." + name for item in spec["objects"]
+                       for component in item.get("components", []) for name in component.get("settings", {})})
     def array(values):
         return "new string[] { " + ", ".join(map(json.dumps, values)) + " }"
     code = (f"var assetPath = {json.dumps(asset)};\n"
             f"var paths = {array([item['path'] for item in spec['objects']])};\n"
-            f"var fieldNames = {array(names)};\n" + INSPECT)
+            f"var fieldNames = {array(names)};\n"
+            f"var settingNames = {array(settings)};\n" + INSPECT)
     return run_editor_eval(project, code, timeout=30)
 
 
@@ -142,6 +165,16 @@ def verify(project, spec, observed):
             actual = matches[0]
             if "script" in component:
                 checks[label + ":script"] = actual["script"] == component["script"]
+            for key, wanted in component.get("settings", {}).items():
+                seen = actual["settings"].get(key)
+                if isinstance(wanted, bool):
+                    matched = isinstance(seen, bool) and seen == wanted
+                elif isinstance(wanted, (int, float)):
+                    matched = (type(seen) in {int, float}
+                               and math.isclose(seen, wanted, rel_tol=1e-6, abs_tol=1e-6))
+                else:
+                    raise ValueError(f"{label}.{key} requires a numeric or boolean expectation.")
+                checks[f"{label}:setting:{key}"] = matched
             for key, wanted in component.get("fields", {}).items():
                 seen = actual["fields"].get(key)
                 checks[label + ":" + key] = key in actual["fields"] and (
@@ -159,12 +192,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("spec", type=Path, help="JSON file with saved-state expectations")
     parser.add_argument("--project", type=Path, default=Path.cwd())
+    parser.add_argument("--asset", help="Apply the same saved-state contract to a disposable copy")
     args = parser.parse_args()
     project = args.project.resolve()
     try:
         if not all((project / name).is_dir() for name in ("Assets", "Packages", "ProjectSettings")):
             raise ValueError("Specify the Unity project root.")
         spec = json.loads(args.spec.read_text())
+        if args.asset:
+            spec["asset"] = args.asset
         observed = inspect(project, spec)
         checks = verify(project, spec, observed)
         result = {"passed": all(checks.values()), "checks": checks, "observed": observed}

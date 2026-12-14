@@ -31,3 +31,23 @@ Draft -> reviewed -> tested -> validated -> deprecated. Validated status require
 
 ## Initial candidates
 Input, character motor, jump, camera, health, damage, projectile, patrol enemy, collectibles, progression, UI, spawn, hazards, moving platforms, game state. Start with movement/jump/camera and one interaction; add others only after proof of concept. Wall-run is a useful regression case, not a mandatory first feature.
+
+## Saved-scene module contracts
+
+A scene can carry a version 1 contract beside the asset. For
+`Assets/Scenes/Level1.unity`, use `Assets/Scenes/Level1.moduforge.json`.
+Set `schemaVersion` to 1, `asset` to the project-relative scene path,
+and `objects` to the required hierarchy paths, compiled component types,
+and Inspector bindings. The Level 1 contract covers the existing player
+controller and 2D physics components, the camera target, and the exit
+trigger's session reference.
+
+Through the normal OpenCode Unity orchestrator, request
+`Assemble an isolated copy of Assets/Scenes/Level1.unity at Assets/Tests/Level1Copy.unity using its module contract.`
+The destination folder must exist and the scene path must be unused.
+The router finds only the sidecar next to the named source. It checks
+the saved bindings before the write, copies the existing scene through
+Unity, then applies the same contract to the saved copy. It reports
+the failed checks before copying when the source fails preflight. The
+recipe preserves existing assembly and prefabs in the copy. It does
+not implement assembly from a blank scene.

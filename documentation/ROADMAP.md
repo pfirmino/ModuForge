@@ -30,10 +30,14 @@ retries, and successful runs.
 M1 passed and the project owner approved closure on 2026-12-13. The
 [unattended acceptance suite](BENCHMARKS.md#background-compilation-and-clean-m1-retest)
 passed all 12 stages, and a separate probe confirmed background
-compilation. The first M2 step is to document the smallest contract needed
-to assemble existing movement, camera, and interaction components. Test a
-supported fixture alongside missing and incompatible dependencies before
-advancing to the M3 playable slice.
+compilation. M2 passed and the project owner approved closure on 2026-12-14.
+The [acceptance replay](BENCHMARKS.md#m2-colocated-contract-acceptance-replay)
+verified the saved Level 1 contract and a disposable scene copy. Missing
+and incompatible bindings blocked both negative cases before mutation.
+
+M3 starts with a blank disposable scene and existing validated movement,
+camera, and interaction assets. Verify the saved assembly, observe one
+focused Play Mode interaction, then repeat from a clean fixture.
 
 ## Next milestones
 
@@ -88,6 +92,12 @@ scene asset. Start the Level 1 contract with the existing Character motor,
 `CameraController` and `LevelExit`. Check the scene's actual bindings,
 including the camera's tagged Player and serialized target, and the exit's
 trigger collider and `LevelRunSession` reference.
+
+The [colocated contract replay](BENCHMARKS.md#m2-colocated-contract-acceptance-replay)
+passed through normal local OpenCode. The supported scene passed
+preflight and verification on a disposable copy. A missing camera
+target and an incompatible target both stopped before any write.
+The project owner approved M2 closure on 2026-12-14.
 
 ### M2 project kickoff
 
@@ -246,7 +256,7 @@ review for the polish assessment.
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2–M8 remain planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 is next, and M4–M8 remain planned.
 
 ## OpenCode installation evidence
 

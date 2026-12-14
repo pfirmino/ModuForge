@@ -1,0 +1,1 @@
+{"asset":"Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab","objects":[{"path":"/DefaultDoubleJumpModule","components":[{"type":"DoubleJumpModule","settings":{"m_UseNormalJumpVelocity":true,"m_AmountOfDoubleJumpsAllowed":1,"m_JumpVelocity":0}}]}]}

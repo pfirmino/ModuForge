@@ -1,0 +1,3 @@
+Assets/Scenes/Level1.unity: OK
+Assets/CharacterEditorPackage/Prefabs/CharacterControllers/DefaultCharacter.prefab: OK
+Assets/M2RecipeReplay/DefaultCharacter.prefab: OK

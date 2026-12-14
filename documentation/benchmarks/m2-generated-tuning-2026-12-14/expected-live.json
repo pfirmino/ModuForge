@@ -1,0 +1,41 @@
+{
+  "asset": "Assets/M2TuningFixture/M2TuningSaved.prefab",
+  "objects": [
+    {
+      "path": "/M2TuningSaved/DefaultMover",
+      "components": [
+        {
+          "type": "M2TuningFixture.M2TunableMover",
+          "settings": {
+            "movementSpeed": 2,
+            "stoppingDistance": 1
+          },
+          "fields": {
+            "target": {
+              "type": "UnityEngine.Transform",
+              "path": "/M2TuningSaved/Target"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/M2TuningSaved/TunedMover",
+      "components": [
+        {
+          "type": "M2TuningFixture.M2TunableMover",
+          "settings": {
+            "movementSpeed": 4,
+            "stoppingDistance": 3
+          },
+          "fields": {
+            "target": {
+              "type": "UnityEngine.Transform",
+              "path": "/M2TuningSaved/Target"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

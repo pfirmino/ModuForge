@@ -1,0 +1,1 @@
+Install the ability prefab Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab on host /DefaultCharacter in Assets/M2RecipeFixture/DefaultCharacter.prefab. Preserve all other slots and the source package.
