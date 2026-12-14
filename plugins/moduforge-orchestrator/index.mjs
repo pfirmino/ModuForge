@@ -155,6 +155,24 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "playable_slice_build") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Created ${result.target}, passed ${result.savedChecks} saved checks, and verified movement, jump, camera follow, and exit victory in Play Mode.`
+          : `M3 stopped at ${result.stage}. ${result.reason} [${result.errorCode}] ${result.executed || result.outputPresent ? "The disposable scene exists." : "No scene was created."}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this capability result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "playable_slice_preflight") {
+        const result = routed.result.result;
+        const message = result.passed
+          ? `Playable-slice preflight passed for ${result.assets.length} assets. Unity made no scene changes.`
+          : ["Playable-slice preflight blocked assembly.", ...result.failures.map((failure) => `- ${failure}`)].join("\n");
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified preflight result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "module_assembly") {
         const receipt = routed.result;
         const observed = new Map((receipt.failedBindings ?? []).map((binding) => [binding.check, binding]));

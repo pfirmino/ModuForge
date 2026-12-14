@@ -1,0 +1,54 @@
+{
+  "route": "playable_slice_build",
+  "executed": false,
+  "verified": false,
+  "target": "Assets/M3BlockedReplay/M3Blocked.unity",
+  "stage": "capability_preflight",
+  "errorCode": "M3_CAPABILITY_PREFLIGHT",
+  "reason": "Asset preflight failed. Assets/Prefabs/MissingM3Platform.prefab: prefab is missing or not imported.",
+  "evidence": "/tmp/moduforge-m3-workflow-t8yvftyx",
+  "contract": "Assets/M3BlockedReplay/TubbySlice.m3.json",
+  "preflight": {
+    "passed": false,
+    "failures": [
+      "Assets/Prefabs/MissingM3Platform.prefab: prefab is missing or not imported."
+    ],
+    "assets": [
+      {
+        "path": "Assets/Prefabs/Player_Ninja.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.CapsuleCollider2D",
+          "UnityEngine.Rigidbody2D",
+          "Character",
+          "PlayerController",
+          "UnityEngine.InputSystem.PlayerInput",
+          "UnityEngine.Animator"
+        ],
+        "tag": "Player"
+      },
+      {
+        "path": "Assets/Scripts/CameraController.cs",
+        "type": "CameraController",
+        "fields": {
+          "target": "UnityEngine.Transform"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelRunSession.cs",
+        "type": "LevelRunSession",
+        "fields": {
+          "player": "Character"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelExit.cs",
+        "type": "LevelExit",
+        "fields": {
+          "session": "LevelRunSession"
+        }
+      }
+    ]
+  },
+  "outputPresent": false
+}

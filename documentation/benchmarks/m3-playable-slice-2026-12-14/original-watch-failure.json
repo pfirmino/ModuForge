@@ -1,0 +1,86 @@
+{
+  "route": "playable_slice_build",
+  "executed": true,
+  "verified": false,
+  "target": "Assets/M3Preflight/M3WatchReplay.unity",
+  "stage": "play_mode",
+  "reason": "The Play Mode interaction did not satisfy acceptance.",
+  "errorCode": "M3_PLAY_MODE",
+  "evidence": "/tmp/moduforge-m3-workflow-qymef2ph",
+  "contract": "Assets/M3Preflight/TubbySlice.m3.json",
+  "preflight": {
+    "passed": true,
+    "failures": [],
+    "assets": [
+      {
+        "path": "Assets/Prefabs/Player_Ninja.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.CapsuleCollider2D",
+          "UnityEngine.Rigidbody2D",
+          "Character",
+          "PlayerController",
+          "UnityEngine.InputSystem.PlayerInput",
+          "UnityEngine.Animator"
+        ],
+        "tag": "Player"
+      },
+      {
+        "path": "Assets/Prefabs/Platform.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.BoxCollider2D"
+        ],
+        "tag": "Platform"
+      },
+      {
+        "path": "Assets/Scripts/CameraController.cs",
+        "type": "CameraController",
+        "fields": {
+          "target": "UnityEngine.Transform"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelRunSession.cs",
+        "type": "LevelRunSession",
+        "fields": {
+          "player": "Character"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelExit.cs",
+        "type": "LevelExit",
+        "fields": {
+          "session": "LevelRunSession"
+        }
+      }
+    ]
+  },
+  "savedChecks": 25,
+  "runtime": {
+    "passed": false,
+    "frames": 594,
+    "walking": true,
+    "jumped": true,
+    "clearedObstacle": true,
+    "errors": [],
+    "horizontalTravel": 8.978415,
+    "jumpHeight": 1.52029467,
+    "cameraFollowed": true,
+    "state": "Victory",
+    "lastPosition": {
+      "x": 3.9784143,
+      "y": 0.7999124
+    },
+    "velocity": {
+      "x": 5.15101767,
+      "y": 0
+    }
+  },
+  "editorRestore": {
+    "restored": true,
+    "activeScene": "Assets/Scenes/Level1.unity"
+  },
+  "outputPresent": true
+}

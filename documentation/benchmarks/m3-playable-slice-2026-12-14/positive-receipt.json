@@ -1,0 +1,85 @@
+{
+  "route": "playable_slice_build",
+  "executed": true,
+  "verified": true,
+  "target": "Assets/M3Preflight/M3CleanReplay.unity",
+  "stage": "complete",
+  "errorCode": null,
+  "reason": "",
+  "evidence": "/tmp/moduforge-m3-workflow-sc2k48pw",
+  "contract": "Assets/M3Preflight/TubbySlice.m3.json",
+  "preflight": {
+    "passed": true,
+    "failures": [],
+    "assets": [
+      {
+        "path": "Assets/Prefabs/Player_Ninja.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.CapsuleCollider2D",
+          "UnityEngine.Rigidbody2D",
+          "Character",
+          "PlayerController",
+          "UnityEngine.InputSystem.PlayerInput",
+          "UnityEngine.Animator"
+        ],
+        "tag": "Player"
+      },
+      {
+        "path": "Assets/Prefabs/Platform.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.BoxCollider2D"
+        ],
+        "tag": "Platform"
+      },
+      {
+        "path": "Assets/Scripts/CameraController.cs",
+        "type": "CameraController",
+        "fields": {
+          "target": "UnityEngine.Transform"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelRunSession.cs",
+        "type": "LevelRunSession",
+        "fields": {
+          "player": "Character"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelExit.cs",
+        "type": "LevelExit",
+        "fields": {
+          "session": "LevelRunSession"
+        }
+      }
+    ]
+  },
+  "savedChecks": 25,
+  "runtime": {
+    "passed": true,
+    "frames": 984,
+    "walking": true,
+    "jumped": true,
+    "clearedObstacle": true,
+    "errors": [],
+    "horizontalTravel": 9.043627,
+    "jumpHeight": 2.0039022,
+    "cameraFollowed": true,
+    "state": "Victory",
+    "lastPosition": {
+      "x": 4.04362631,
+      "y": 1.27892
+    },
+    "velocity": {
+      "x": 5.98802,
+      "y": -5.55616426
+    }
+  },
+  "editorRestore": {
+    "restored": true,
+    "activeScene": "Assets/Scenes/Level1.unity"
+  }
+}

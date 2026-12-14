@@ -1,0 +1,3 @@
+Playable-slice preflight blocked assembly.
+- Assets/Prefabs/MissingM3Platform.prefab: prefab is missing or not imported.
+- Assets/Scripts/CameraController.cs: target expected UnityEngine.Rigidbody2D, found UnityEngine.Transform.

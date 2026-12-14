@@ -1073,3 +1073,92 @@ a disposable copy. Blank-scene construction remains M3 work.
 The project owner approved M2 closure on 2026-12-14. The kickoff,
 generated Inspector tuning, and registered ability runtime results are
 recorded above alongside the final contract replay.
+
+### M3 playable-slice preflight
+
+Normal local OpenCode verified five existing assets before any scene
+write. Unity confirmed the player prefab's root component types and tag,
+the platform collider, and the compiled camera, session and exit scripts'
+serialized reference types. The blocked fixture used a nonexistent
+platform and an incorrect camera target type. The router reported exactly
+those failures and made no scene changes. Level 1 and the five source
+assets retained their original hashes. This is preflight evidence.
+The blank-scene assembly and independent Play Mode gate are pending.
+
+- [Positive contract](benchmarks/m3-slice-preflight-2026-12-14/TubbySlice.json) · [Positive receipt](benchmarks/m3-slice-preflight-2026-12-14/TubbySlice-receipt.json)
+- [Blocked contract](benchmarks/m3-slice-preflight-2026-12-14/BlockedSlice.json) · [Blocked receipt](benchmarks/m3-slice-preflight-2026-12-14/BlockedSlice-receipt.json)
+
+### M3 full brief routing replay
+
+The original full build brief reached the read-only discovery agent.
+The trace shows successful skill, candidate and glob calls followed by a
+denied `ls -R Assets` shell call. The general route classifier treated
+preliminary discovery as the entire task. The reported temporary-directory
+permission explanation was not established by that trace.
+
+A dedicated intent check now recognizes an explicit blank-scene playable
+build before general routing. It does not widen discovery permissions.
+The unchanged brief reached the dedicated route at the normal local
+OpenCode entry point. The router returned `M3_BUILD_NOT_AVAILABLE`
+at capability preflight and made no scene or metadata. All 1,856
+protected source asset hashes matched their baseline. Blank-scene
+assembly and an unattended Play Mode verifier are still pending.
+
+- [Exact brief](benchmarks/m3-routing-retest-2026-12-14/brief.txt) · [Original tool trace](benchmarks/m3-routing-retest-2026-12-14/original-tool-trace.jsonl) · [Replay receipt](benchmarks/m3-routing-retest-2026-12-14/receipt.json)
+
+### M3 blank-scene playable slice
+
+The normal local OpenCode route discovered the reviewed recipe alongside
+the requested output. In two separate runs it started with a blank
+disposable scene, used the existing player and platform prefabs, linked
+the existing camera, session and exit components, and passed 25 saved
+scene checks independently. The automated Play Mode check used a
+virtual keyboard and observed movement, jumping, camera follow and
+the session entering Victory through the exit. The clean repeat also
+verified obstacle clearance, sampled no errors during the input probe,
+and confirmed the Editor returned to Level 1 afterward. No gameplay
+source was generated.
+
+The negative replay used a recipe referencing a missing platform.
+Asset preflight reported the precise missing path and stopped before
+creating either a scene or its metadata. The original Level 1, source
+prefabs and scripts, and Player Settings matched their pretest hashes.
+This evidence covers the reviewed TubbyNinja 2D side-scrolling recipe.
+
+- [Initial brief and result](benchmarks/m3-playable-slice-2026-12-14/initial-brief.txt) · [Initial receipt](benchmarks/m3-playable-slice-2026-12-14/initial-receipt.json)
+- [Recipe contract](benchmarks/m3-playable-slice-2026-12-14/TubbySlice.m3.json) · [Clean repeat receipt](benchmarks/m3-playable-slice-2026-12-14/positive-receipt.json) · [Missing dependency receipt](benchmarks/m3-playable-slice-2026-12-14/negative-receipt.json) · [Asset hashes](benchmarks/m3-playable-slice-2026-12-14/unchanged.txt)
+
+### M3 visible prototype colliders
+
+The 2D recipe assigns Unity's square sprite and URP Sprite-Unlit-Default
+material to the ground and obstacle. The saved-state verifier checks
+their assigned asset paths, enabled sprite renderers, and matching
+box dimensions. The assembly guidance calls for visible primitives
+for solid prototype colliders, including a cube and BoxCollider for
+a 3D box.
+
+The normal replay stopped before scene creation because the open
+M3WatchReplay scene had unsaved edits. An isolated Unity preview using
+the same assembly code rendered the ground and obstacle and confirmed
+that both renderer bounds matched the physical box bounds. Level 1,
+source prefabs and project settings matched their baseline hashes.
+
+The foreground replay passed all 31 saved-state checks, including the
+square sprite and unlit material on each box collider. The auto-timed
+input cleared the obstacle, the camera followed, and the run reached
+Victory with no captured probe errors. The harness restored the previous
+scene. The earlier replay also reached Victory, but the separate
+`x > 4` requirement failed when the exit triggered at x=3.978.
+The verifier now checks actual obstacle clearance and the session's
+Victory state. This lets a valid collider overlap complete the test
+without requiring the player to travel past an arbitrary coordinate.
+
+- [Preview renderer evidence](benchmarks/m3-playable-slice-2026-12-14/preview-visibility.json) · [Original watch failure](benchmarks/m3-playable-slice-2026-12-14/original-watch-failure.json) · [Passing visible replay](benchmarks/m3-playable-slice-2026-12-14/visible-watch-receipt.json)
+
+The final replay used the normal unattended entry point without the watch
+pauses. The current recipe passed 31 saved-state checks and the full Play
+Mode interaction. The missing-platform replay stopped before creating a
+scene or metadata. Level 1, the relevant source prefabs and scripts, and
+Player Settings matched their pretest hashes.
+
+- [Final unattended receipt](benchmarks/m3-playable-slice-2026-12-14/final-positive-receipt.json) · [Final missing dependency receipt](benchmarks/m3-playable-slice-2026-12-14/final-negative-receipt.json) · [Protected assets](benchmarks/m3-playable-slice-2026-12-14/final-unchanged.txt)

@@ -10,7 +10,7 @@ ASSEMBLY = ("assembly",)
 PROGRAMMING = ("programming", "programming_then_assembly", "workflow")
 
 ACTION = re.compile(
-    r"\b(add|apply|assemble|assign|attach|bind|change|connect|create|edit|ensure|fix|generate|"
+    r"\b(add|apply|assemble|assign|attach|bind|build|change|connect|create|edit|ensure|fix|generate|"
     r"instantiate|make|move|place|rename|replace|reset|rotate|set|update|wire|write)\b", re.I,
 )
 EXPLANATION = re.compile(
@@ -28,6 +28,8 @@ answer: explanation or discussion requiring no project inspection.
 clarify: the requested action or target cannot be resolved.
 discovery: inspect the project without edits.
 assembly: change Unity assets/scenes using existing assets and existing scripts.
+When a brief explicitly requests creating or saving an output, preliminary discovery
+and preservation of source assets are requirements of the write workflow, not a discovery-only request.
 programming: explicitly create or edit C# only.
 programming_then_assembly: create or edit C#, then perform Editor changes.
 workflow: complete new-scene brief with C# creation or edits, scene setup, prefab placement,

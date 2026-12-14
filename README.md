@@ -13,7 +13,7 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | M0 Research and scope | The research question and experimental protocol are documented. Broader prior-art review and user interviews are pending. |
 | M1 Feasibility and budgets | Passed and approved on 2026-12-13. The unattended acceptance suite passed all 12 stages, and a separate check verified compilation with Unity in the background. See the [benchmark](documentation/BENCHMARKS.md#background-compilation-and-clean-m1-retest). |
 | M2 Module contracts and discovery | Passed and approved on 2026-12-14. Local OpenCode verified the Level 1 contract and a disposable copy, and blocked both invalid camera bindings before writing. See the [benchmark](documentation/BENCHMARKS.md#m2-colocated-contract-acceptance-replay). |
-| M3 Minimal assembly proof | Next. Assemble one playable scene from existing movement, camera, and interaction assets and verify it in Play Mode. |
+| M3 Minimal assembly proof | Acceptance replay passed for the reviewed 2D TubbyNinja slice. The local harness assembled and verified the scene, replayed the interaction in Play Mode, and blocked a missing dependency before writing. Owner approval is pending. |
 | M4–M8 | Gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
 
 The current implementation includes the OpenCode orchestrator, local specialist agents, and guarded Unity Editor tools. Gameplay, builds, broader Unity skill execution, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.

@@ -1,0 +1,9 @@
+{
+  "route": "playable_slice_build",
+  "executed": false,
+  "verified": false,
+  "target": "Assets/M3Preflight/M3UnattendedSlice.unity",
+  "stage": "capability_preflight",
+  "errorCode": "M3_BUILD_NOT_AVAILABLE",
+  "reason": "The blank-scene assembly recipe and unattended Play Mode verifier are not implemented. The available M3 preflight checks a selected asset contract only."
+}

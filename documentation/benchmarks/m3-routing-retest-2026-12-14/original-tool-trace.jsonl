@@ -1,0 +1,4 @@
+{"tool":"skill","status":"completed","command":null,"error":null}
+{"tool":"unity_prefab_find_candidates","status":"completed","command":null,"error":null}
+{"tool":"glob","status":"completed","command":null,"error":null}
+{"tool":"shell","status":"error","command":"ls -R Assets","error":"Permission denied: shell"}

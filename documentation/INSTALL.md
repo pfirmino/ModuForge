@@ -277,3 +277,18 @@ edits and leaves existing live dialogs to the Editor operator.
   loading a scene or saving assets.
   Compatibility applies to the supplied requirements. Render pipeline
   support and runtime behavior require separate evidence.
+
+### Watch the M3 replay
+
+For the reviewed TubbyNinja 2D recipe, use an unused disposable scene
+path in a folder containing the matching `.m3.json` contract. An
+assembly brief can request a blank playable scene, movement and jump,
+a following camera, and an exit that registers completion. The local
+orchestrator handles preflight, assembly, saved-state verification and
+Play Mode from that one brief.
+
+To watch the automated input, launch OpenCode with
+`MODUFORGE_WATCH_PLAY_MODE=1`. The harness focuses Unity, pauses briefly
+before sending input, holds the result briefly, and restores the previous
+Editor state. The normal benchmark uses the same verification without
+these viewing pauses.

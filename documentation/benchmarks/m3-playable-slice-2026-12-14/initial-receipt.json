@@ -1,0 +1,79 @@
+{
+  "route": "playable_slice_build",
+  "executed": true,
+  "verified": true,
+  "target": "Assets/M3Preflight/M3UnattendedSlice.unity",
+  "stage": "complete",
+  "errorCode": null,
+  "reason": "",
+  "evidence": "/tmp/moduforge-m3-workflow-0t8dj2_g",
+  "contract": "Assets/M3Preflight/TubbySlice.m3.json",
+  "preflight": {
+    "passed": true,
+    "failures": [],
+    "assets": [
+      {
+        "path": "Assets/Prefabs/Player_Ninja.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.CapsuleCollider2D",
+          "UnityEngine.Rigidbody2D",
+          "Character",
+          "PlayerController",
+          "UnityEngine.InputSystem.PlayerInput",
+          "UnityEngine.Animator"
+        ],
+        "tag": "Player"
+      },
+      {
+        "path": "Assets/Prefabs/Platform.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.BoxCollider2D"
+        ],
+        "tag": "Platform"
+      },
+      {
+        "path": "Assets/Scripts/CameraController.cs",
+        "type": "CameraController",
+        "fields": {
+          "target": "UnityEngine.Transform"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelRunSession.cs",
+        "type": "LevelRunSession",
+        "fields": {
+          "player": "Character"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelExit.cs",
+        "type": "LevelExit",
+        "fields": {
+          "session": "LevelRunSession"
+        }
+      }
+    ]
+  },
+  "savedChecks": 25,
+  "runtime": {
+    "passed": true,
+    "frames": 41,
+    "walking": true,
+    "jumped": true,
+    "horizontalTravel": 9.288719,
+    "jumpHeight": 2.89201212,
+    "cameraFollowed": true,
+    "state": "Victory",
+    "lastPosition": {
+      "x": 4.2887187,
+      "y": 2.74538469
+    },
+    "velocity": {
+      "x": 5.990296,
+      "y": -4.34919548
+    }
+  }
+}

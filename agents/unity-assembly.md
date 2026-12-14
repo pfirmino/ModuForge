@@ -114,3 +114,16 @@ host prefab, and exact host object path is routed to the saved slot
 registration recipe. Report the registration receipt. For a scene host,
 report its structural preflight result. Do not attach the ability as a
 loose component or instantiate a separate module object as a substitute.
+
+
+## Visible prototype collision
+
+When building a simple prototype, give each new solid collider a visible
+shape that matches its physical footprint. For a 2D box, use a square
+sprite on a SpriteRenderer with a compatible unlit sprite material.
+For a 3D box, use a cube primitive with a BoxCollider and a visible
+material. Use distinct colors for flooring and obstacles. Trigger-only
+volumes may use separate visual indicators when the brief calls for them.
+Reuse compatible sprites and materials from the project or installed
+packages. Verify saved renderer, shape, material and collider alignment
+before reporting success.

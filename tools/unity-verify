@@ -87,12 +87,21 @@ try
             }
             components.Add(new { type, script, fields, settings });
         }
+        var sprite = t.GetComponent<UnityEngine.SpriteRenderer>();
+        var box = t.GetComponent<UnityEngine.BoxCollider2D>();
+        bool visibleBox = sprite != null && box != null && sprite.enabled && sprite.color.a > 0 &&
+            sprite.sprite != null && sprite.sharedMaterial != null && sprite.sharedMaterial.shader.isSupported &&
+            sprite.drawMode != UnityEngine.SpriteDrawMode.Simple &&
+            (sprite.size - box.size).sqrMagnitude < 0.000001f && box.offset == UnityEngine.Vector2.zero;
         objects.Add(new { path, prefab = UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(t.gameObject),
             position = Vec(t.position), rotation = Vec(t.eulerAngles), localPosition = Vec(t.localPosition),
             localRotation = Vec(t.localEulerAngles), localScale = Vec(t.localScale),
             tag = t.gameObject.tag, active = t.gameObject.activeInHierarchy,
             hasTriggerCollider2D = System.Array.Exists(t.GetComponents<UnityEngine.Collider2D>(),
                 collider => collider.isTrigger),
+            visibleBox2D = visibleBox,
+            spriteAsset = sprite == null ? null : UnityEditor.AssetDatabase.GetAssetPath(sprite.sprite),
+            spriteMaterial = sprite == null ? null : UnityEditor.AssetDatabase.GetAssetPath(sprite.sharedMaterial),
             components });
     }
     return new { asset = assetPath, dirty, roots = System.Array.ConvertAll(roots, r => r.name), objects };

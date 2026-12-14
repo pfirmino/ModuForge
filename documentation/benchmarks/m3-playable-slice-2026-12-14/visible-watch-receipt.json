@@ -1,0 +1,85 @@
+{
+  "route": "playable_slice_build",
+  "executed": true,
+  "verified": true,
+  "target": "Assets/M3Preflight/M3VisibleWatch.unity",
+  "stage": "complete",
+  "reason": "",
+  "errorCode": null,
+  "evidence": "/tmp/moduforge-m3-workflow-m1gkaezi",
+  "contract": "Assets/M3Preflight/TubbySlice.m3.json",
+  "preflight": {
+    "passed": true,
+    "failures": [],
+    "assets": [
+      {
+        "path": "Assets/Prefabs/Player_Ninja.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.CapsuleCollider2D",
+          "UnityEngine.Rigidbody2D",
+          "Character",
+          "PlayerController",
+          "UnityEngine.InputSystem.PlayerInput",
+          "UnityEngine.Animator"
+        ],
+        "tag": "Player"
+      },
+      {
+        "path": "Assets/Prefabs/Platform.prefab",
+        "types": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.BoxCollider2D"
+        ],
+        "tag": "Platform"
+      },
+      {
+        "path": "Assets/Scripts/CameraController.cs",
+        "type": "CameraController",
+        "fields": {
+          "target": "UnityEngine.Transform"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelRunSession.cs",
+        "type": "LevelRunSession",
+        "fields": {
+          "player": "Character"
+        }
+      },
+      {
+        "path": "Assets/Scripts/LevelExit.cs",
+        "type": "LevelExit",
+        "fields": {
+          "session": "LevelRunSession"
+        }
+      }
+    ]
+  },
+  "savedChecks": 31,
+  "runtime": {
+    "passed": true,
+    "frames": 1382,
+    "walking": true,
+    "jumped": true,
+    "clearedObstacle": true,
+    "errors": [],
+    "horizontalTravel": 8.947978,
+    "jumpHeight": 2.47894454,
+    "cameraFollowed": true,
+    "state": "Victory",
+    "lastPosition": {
+      "x": 3.947978,
+      "y": 2.3693428
+    },
+    "velocity": {
+      "x": 5.98685265,
+      "y": -4.30540848
+    }
+  },
+  "editorRestore": {
+    "restored": true,
+    "activeScene": "Assets/M3Preflight/M3WatchReplay.unity"
+  }
+}

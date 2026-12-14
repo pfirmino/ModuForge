@@ -1,0 +1,9 @@
+{
+  "assets": [
+    {"path":"Assets/Prefabs/Player_Ninja.prefab","tag":"Player","components":["Character","PlayerController","UnityEngine.Rigidbody2D","UnityEngine.CapsuleCollider2D"]},
+    {"path":"Assets/Prefabs/Platform.prefab","components":["UnityEngine.BoxCollider2D"]},
+    {"path":"Assets/Scripts/CameraController.cs","type":"CameraController","fields":{"target":"UnityEngine.Transform"}},
+    {"path":"Assets/Scripts/LevelRunSession.cs","type":"LevelRunSession","fields":{"player":"Character"}},
+    {"path":"Assets/Scripts/LevelExit.cs","type":"LevelExit","fields":{"session":"LevelRunSession"}}
+  ]
+}

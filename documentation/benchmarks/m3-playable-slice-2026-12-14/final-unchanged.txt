@@ -1,0 +1,7 @@
+Assets/Scenes/Level1.unity: OK
+Assets/Prefabs/Player_Ninja.prefab: OK
+Assets/Prefabs/Platform.prefab: OK
+Assets/Scripts/CameraController.cs: OK
+Assets/Scripts/LevelRunSession.cs: OK
+Assets/Scripts/LevelExit.cs: OK
+ProjectSettings/ProjectSettings.asset: OK

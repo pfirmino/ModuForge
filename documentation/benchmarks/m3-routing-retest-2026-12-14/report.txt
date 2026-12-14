@@ -1,0 +1,1 @@
+M3 stopped before any scene changes. The blank-scene assembly recipe and unattended Play Mode verifier are not implemented. The available M3 preflight checks a selected asset contract only. [M3_BUILD_NOT_AVAILABLE]
