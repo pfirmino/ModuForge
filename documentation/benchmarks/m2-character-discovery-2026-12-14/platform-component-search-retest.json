@@ -1,0 +1,437 @@
+{
+  "route": "discovery",
+  "agent": "unity-discovery",
+  "model": "ollama/qwen3:latest",
+  "tools": [
+    "glob",
+    "glob",
+    "glob",
+    "unity_prefab_inspect",
+    "unity_prefab_inspect",
+    "unity_prefab_inspect"
+  ],
+  "inspections": [
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "UnityEngine.BoxCollider",
+        "Zipline",
+        "UnityEngine.LineRenderer",
+        "ZiplineRenderer"
+      ],
+      "cases": [
+        {
+          "required": [
+            "UnityEngine.Rigidbody",
+            "UnityEngine.Collider",
+            "CustomMovingPlatform"
+          ],
+          "missingTypes": [
+            "CustomMovingPlatform",
+            "UnityEngine.Collider",
+            "UnityEngine.Rigidbody"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/Zipline.cs",
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/ZiplineRenderer.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "Zipline",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/Zipline.cs"
+        },
+        {
+          "component": "Zipline",
+          "field": "m_Anchor1",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab"
+        },
+        {
+          "component": "Zipline",
+          "field": "m_Anchor2",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab"
+        },
+        {
+          "component": "Zipline",
+          "field": "m_ColPointTransform",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab"
+        },
+        {
+          "component": "ZiplineRenderer",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/ZiplineRenderer.cs"
+        },
+        {
+          "component": "ZiplineRenderer",
+          "field": "m_Renderer",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab"
+        },
+        {
+          "component": "ZiplineRenderer",
+          "field": "m_Zipline",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Zipline.prefab"
+        }
+      ],
+      "scriptSettings": [
+        {
+          "type": "Zipline",
+          "gameObject": "ZiplineScript",
+          "settings": {
+            "m_IsSkateLine": false,
+            "m_LetGoDistance": 0.5
+          }
+        },
+        {
+          "type": "ZiplineRenderer",
+          "gameObject": "LineRenderer",
+          "settings": {
+            "m_Subdivisions": 2
+          }
+        }
+      ]
+    },
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "RunnerDemoBalancer",
+        "RunnerDemoPathMover",
+        "UnityEngine.BoxCollider",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "FixedUpdateRenderInterpolator"
+      ],
+      "cases": [
+        {
+          "required": [
+            "UnityEngine.Rigidbody",
+            "UnityEngine.Collider",
+            "CustomMovingPlatform"
+          ],
+          "missingTypes": [
+            "CustomMovingPlatform",
+            "UnityEngine.Collider",
+            "UnityEngine.Rigidbody"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs",
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoBalancer.cs",
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoPathMover.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "RunnerDemoBalancer",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoBalancer.cs"
+        },
+        {
+          "component": "RunnerDemoPathMover",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoPathMover.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab"
+        }
+      ],
+      "scriptSettings": [
+        {
+          "type": "RunnerDemoBalancer",
+          "gameObject": "SwayingBlock",
+          "settings": {
+            "m_MovementSpeed": 0.5,
+            "m_MaxAngle": 10,
+            "m_StartTime": 0
+          }
+        },
+        {
+          "type": "RunnerDemoPathMover",
+          "gameObject": "SwayingBlock",
+          "settings": {
+            "m_Nodes": {
+              "count": 6
+            },
+            "m_StartFactor": 0,
+            "m_ResetAfterLastNode": true,
+            "m_UseRotationForMovement": false
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (48)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (49)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (50)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (51)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        }
+      ]
+    },
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "UnityEngine.MeshFilter",
+        "UnityEngine.MeshRenderer",
+        "RunnerDemoPathMover",
+        "UnityEngine.BoxCollider",
+        "FixedUpdateRenderInterpolator"
+      ],
+      "cases": [
+        {
+          "required": [
+            "UnityEngine.Rigidbody",
+            "UnityEngine.Collider",
+            "CustomMovingPlatform"
+          ],
+          "missingTypes": [
+            "CustomMovingPlatform",
+            "UnityEngine.Collider",
+            "UnityEngine.Rigidbody"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs",
+        "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoPathMover.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "RunnerDemoPathMover",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoPathMover.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs"
+        },
+        {
+          "component": "FixedUpdateRenderInterpolator",
+          "field": "m_ActualMover",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab"
+        }
+      ],
+      "scriptSettings": [
+        {
+          "type": "RunnerDemoPathMover",
+          "gameObject": "PathFollower",
+          "settings": {
+            "m_Nodes": {
+              "count": 4
+            },
+            "m_StartFactor": 0,
+            "m_ResetAfterLastNode": false,
+            "m_UseRotationForMovement": false
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (4)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (5)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (6)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (7)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        },
+        {
+          "type": "FixedUpdateRenderInterpolator",
+          "gameObject": "Render (8)",
+          "settings": {
+            "m_SpriteInterpolation": 1
+          }
+        }
+      ]
+    }
+  ]
+}

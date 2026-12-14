@@ -1,0 +1,113 @@
+{
+  "route": "discovery",
+  "agent": "unity-discovery",
+  "model": "ollama/qwen3:latest",
+  "tools": [
+    "glob",
+    "glob",
+    "unity_prefab_inspect",
+    "unity_prefab_inspect"
+  ],
+  "inspections": [
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "DoubleJumpModule"
+      ],
+      "cases": [
+        {
+          "required": [
+            "CharacterController",
+            "DoubleJumpModule"
+          ],
+          "missingTypes": [
+            "CharacterController"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/AbilityModules/DoubleJumpModule.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "DoubleJumpModule",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/AbilityModules/DoubleJumpModule.cs"
+        }
+      ],
+      "scriptSettings": [
+        {
+          "type": "DoubleJumpModule",
+          "gameObject": "DefaultDoubleJumpModule",
+          "settings": {
+            "m_Priority": 0,
+            "m_UseNormalJumpVelocity": true,
+            "m_JumpVelocity": 0,
+            "m_AmountOfDoubleJumpsAllowed": 1,
+            "m_ResetDoubleJumpsAfterTouchingWall": true,
+            "m_ResetDoubleJumpsAfterTouchingEdge": true
+          }
+        }
+      ]
+    },
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultWallRunModule.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "WallRunModule"
+      ],
+      "cases": [
+        {
+          "required": [
+            "CharacterController",
+            "WallRunModule"
+          ],
+          "missingTypes": [
+            "CharacterController"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/AbilityModules/WallRunModule.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "WallRunModule",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/AbilityModules/WallRunModule.cs"
+        }
+      ],
+      "scriptSettings": [
+        {
+          "type": "WallRunModule",
+          "gameObject": "DefaultWallRunModule",
+          "settings": {
+            "m_Priority": 2,
+            "m_WallRunGravity": 24,
+            "m_WallRunForce": 15.5,
+            "m_DisableWhenBelowVelocity": true,
+            "m_MinimumUpVelocityOnStart": 0.5,
+            "m_AllowOnlyWhenJustTouchingWall": true,
+            "m_ResetVelocityOnStart": true,
+            "m_ApplyDrag": true
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@ model: ollama/qwen3:latest
 steps: 10
 permissions:
   - { action: "*", resource: "*", effect: deny }
+  - { action: unity_prefab_find_candidates, resource: "*", effect: allow }
   - { action: unity_prefab_inspect, resource: "*", effect: allow }
   - { action: skill, resource: using-unity, effect: allow }
   - { action: read, resource: "*", effect: allow }
@@ -26,7 +27,10 @@ Glob patterns are relative to the supplied path. For example, with
 repeating the project-relative path inside the pattern. If a scoped
 Glob returns nothing, correct the scope or pattern before broadening
 the search. For a behavior request, try short related filename stems
-and grep source comments for the behavior in plain words. Source code
+and grep source comments for the behavior in plain words. If the brief
+provides a package folder, use `unity_prefab_find_candidates` first for
+behavior-based prefab discovery. It checks attached C# component names
+as well as filenames inside that folder. Source code
 can name a behavior differently from the brief. Move from a matching
 script or filename to a concrete prefab and inspect that prefab in
 Unity before concluding. When

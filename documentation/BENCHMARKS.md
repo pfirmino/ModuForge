@@ -933,3 +933,17 @@ checks covered a blank kickoff, the supported camera descriptions, and
 ordinary existing-project prompts that should bypass kickoff.
 
 - [Two-turn kickoff receipts](benchmarks/m2-project-kickoff-2026-12-14/receipts.json)
+
+The next work increment added a scoped Unity candidate search that matches
+prefab filenames and actual attached script names. The direct probe
+inspected 43 prefab candidates and found moving objects by their attached
+`RunnerDemoPathMover` component. In the unattended replay Qwen3 used
+Glob and the typed inspector. It verified SwayingBlock and PathFollower,
+and separately inspected both the default double-jump and wall-run
+modules with their saved settings. Package files and Level 1 matched
+their baseline fingerprints. The agent still gave an unsupported host
+type and guessed about the static one-way platform. The router now
+returns structured prefab evidence in place of specialist prose and
+explicitly flags host compatibility as unchecked by prefab inspection.
+
+- [Scoped search probe](benchmarks/m2-character-discovery-2026-12-14/scoped-component-search.json) · [Moving-object replay](benchmarks/m2-character-discovery-2026-12-14/platform-component-search-retest.json) · [Ability replay](benchmarks/m2-character-discovery-2026-12-14/ability-component-search-retest.json)

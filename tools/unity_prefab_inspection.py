@@ -80,3 +80,59 @@ return new { status, path, required, missingTypes, missingScripts, unresolvedRef
     componentTypes = types, components };
 """
     return run_editor_eval(project, code, timeout=20)
+
+
+def find_prefabs(project, folder, terms):
+    """Find bounded candidates by prefab filename or actual attached script type."""
+    path = Path(folder)
+    if (path.is_absolute() or len(path.parts) < 2 or path.parts[0] not in {"Assets", "Packages"}
+            or ".." in path.parts or not (project / path).is_dir()
+            or not (project / path).resolve().is_relative_to(project)):
+        raise ValueError("Select one existing project-relative folder inside Assets or Packages.")
+    if not isinstance(terms, list) or not 1 <= len(terms) <= 6 or any(
+        not isinstance(term, str) or not 2 <= len(term) <= 48 or not term.strip() for term in terms
+    ):
+        raise ValueError("Supply one to six short filename or component name fragments.")
+    code = f"var folder = {json.dumps(path.as_posix(), ensure_ascii=False)};\n"
+    code += "var terms = new string[] { " + ", ".join(map(json.dumps, terms)) + " };\n"
+    code += r"""
+var ids = UnityEditor.AssetDatabase.FindAssets("t:Prefab", new [] { folder });
+if (ids.Length > 128)
+    return new { status = "narrow_scope", scanned = 0, total = ids.Length };
+string Normalize(string value) => System.Text.RegularExpressions.Regex.Replace(value.ToLowerInvariant(), "[^a-z0-9]", "");
+var needles = System.Array.ConvertAll(terms, Normalize);
+var matches = new System.Collections.Generic.List<object>();
+var ranked = new System.Collections.Generic.List<(int score, string path, object result)>();
+foreach (var id in ids)
+{
+    var path = UnityEditor.AssetDatabase.GUIDToAssetPath(id);
+    var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(path);
+    if (prefab == null) continue;
+    var filename = Normalize(System.IO.Path.GetFileNameWithoutExtension(path));
+    var scripts = new System.Collections.Generic.List<string>();
+    var hits = new System.Collections.Generic.HashSet<string>();
+    foreach (var needle in needles)
+        if (needle.Length > 0 && filename.Contains(needle)) hits.Add(needle);
+    foreach (var script in prefab.GetComponentsInChildren<UnityEngine.MonoBehaviour>(true))
+    {
+        if (script == null) continue;
+        var name = script.GetType().FullName;
+        foreach (var needle in needles)
+        {
+            if (needle.Length == 0 || !Normalize(name).Contains(needle)) continue;
+            hits.Add(needle);
+            if (!scripts.Contains(name)) scripts.Add(name);
+        }
+    }
+    if (hits.Count > 0)
+        ranked.Add((hits.Count, path, new { path, scripts, terms = hits }));
+}
+ranked.Sort((a,b) => a.score == b.score ? System.StringComparer.Ordinal.Compare(a.path,b.path) : b.score.CompareTo(a.score));
+foreach (var candidate in ranked)
+{
+    if (matches.Count == 8) break;
+    matches.Add(candidate.result);
+}
+return new { status = "searched", scanned = ids.Length, truncated = ranked.Count > matches.Count, matches };
+"""
+    return run_editor_eval(project, code, timeout=20)

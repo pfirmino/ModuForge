@@ -1,0 +1,81 @@
+{
+  "status": "searched",
+  "scanned": 43,
+  "truncated": false,
+  "matches": [
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/CharacterControllers/ClassicCharacter.prefab",
+      "scripts": [
+        "CapsuleMovingColliderSolver",
+        "MovementStateText"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/CharacterControllers/DefaultCharacter.prefab",
+      "scripts": [
+        "CapsuleMovingColliderSolver",
+        "MovementStateText"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/CharacterControllers/HeroCubeCharacter.prefab",
+      "scripts": [
+        "CapsuleMovingColliderSolver"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/Fingers.prefab",
+      "scripts": [
+        "RunnerDemoMover"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/MovingTuningFork.prefab",
+      "scripts": [
+        "RunnerDemoPathMover"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/OneWayPlatform.prefab",
+      "scripts": [
+        "OneWayPlatform"
+      ],
+      "terms": [
+        "platform"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/PathFollower.prefab",
+      "scripts": [
+        "RunnerDemoPathMover"
+      ],
+      "terms": [
+        "mov"
+      ]
+    },
+    {
+      "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/SwayingBlock.prefab",
+      "scripts": [
+        "RunnerDemoPathMover"
+      ],
+      "terms": [
+        "mov"
+      ]
+    }
+  ]
+}

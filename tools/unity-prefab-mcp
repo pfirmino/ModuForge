@@ -14,12 +14,28 @@ sys.dont_write_bytecode = True
 
 from unity_request_route import EXPLANATION, PHASES, classify_request
 from unity_project_kickoff import kickoff
-from unity_prefab_inspection import inspect_prefab
+from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
 from unity_structured_assembly import run_structured_phase
 from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor,
                                 live_import_snapshot, publish_candidate, stage_project)
+
+FIND_PREFABS = {
+    "name": "find_candidates",
+    "description": ("Search an existing package folder for prefabs by filename or attached C# component name. "
+                    "Use short name fragments, for example Move instead of Moving. Read-only."),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "folder": {"type": "string"},
+            "terms": {"type": "array", "minItems": 1, "maxItems": 6, "items": {"type": "string"}},
+        },
+        "required": ["folder", "terms"],
+        "additionalProperties": False,
+    },
+}
+
 
 INSPECT = {
     "name": "inspect",
@@ -961,8 +977,12 @@ def route_request(arguments):
             result["inspections"] = [receipt]
         if not result["inspections"] or expected_cases - observed_cases:
             raise ValueError(f"Prefab inspection requires a Unity receipt for all requested cases. Evidence: {result['evidence']}")
-        if checks:
-            result["report"] = json.dumps(result["inspections"], ensure_ascii=False)
+        result["report"] = json.dumps(result["inspections"], ensure_ascii=False)
+        if re.search(r"\bhost\b", current, re.I):
+            result["inspection_notice"] = (
+                "Prefab inspection verifies the selected assets only. Target scene host compatibility "
+                "was not checked by this route. Do not infer host types or recommend assembly from this receipt."
+            )
     if route == "programming" and not (result.get("batch_compilation_verified") and result.get("live_compilation_verified")):
         raise ValueError(f"Programming did not publish a verified change. Evidence: {result['evidence']}")
     return {"route": route, "result": result}
@@ -1066,7 +1086,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT]
+tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT, FIND_PREFABS]
 phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
 if phase_tools and not router:
     tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
@@ -1130,6 +1150,8 @@ def respond(request):
                         result = evaluate(project, scene_code(name, arguments, project, asset_path))
                     except UnityCommandTimeout as error:
                         raise ValueError(f"{error} Inspect the saved asset before retrying a scene edit.") from error
+            elif name == "find_candidates":
+                result = find_prefabs(Path.cwd().resolve(), arguments["folder"], arguments["terms"])
             elif name == "inspect":
                 result = inspect_cases(Path.cwd().resolve(), arguments)
             else:

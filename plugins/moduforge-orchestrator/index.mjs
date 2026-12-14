@@ -178,6 +178,7 @@ export default {
         "For answer, answer the question without implying any project action. For clarify, ask a focused question.",
         "For a tool failure or missing verification, report the actual blocker. Never infer success from specialist prose.",
         "If a blocker was verified, state it directly and include its exact asset path or scene-local match count. Do not ask the user to repeat a completed check.",
+        routed.result.result?.inspection_notice ?? "",
         "Report verified actions, compile results and limits. Do not claim any gameplay or Editor checks absent from the receipt.",
         `Receipt file: ${routed.receipt ?? "none"}`,
         JSON.stringify(routed.result).slice(0, 24000),
