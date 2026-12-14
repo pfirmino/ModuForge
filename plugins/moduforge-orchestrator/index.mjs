@@ -155,6 +155,15 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "m4_prototype") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Created ${result.target} and passed ${result.savedChecks} saved checks plus the Play Mode interaction suite. Evidence: ${result.evidence}`
+          : `M4 stopped at ${result.stage}. ${result.reason} Outputs: ${result.outputPresent.join(", ") || "none"}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified prototype result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "playable_slice_build") {
         const result = routed.result;
         const message = result.verified

@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "ui.hud.progress_and_counter",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "ui.hud.progress_and_counter",
+    "prototype_start_pause_results"
+  ],
+  "dimensions": [
+    "2d",
+    "3d"
+  ],
+  "assembly": "ModuForge.UI.HudValues",
+  "component": "ModuForge.UI.HudValues.HudValues",
+  "requires": [
+    "UnityEngine.UIElements.UIDocument"
+  ],
+  "recipe": "README.md#assembly"
+}

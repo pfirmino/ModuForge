@@ -1,0 +1,7 @@
+{
+  "name": "ModuForge.Gameplay.Prototype",
+  "rootNamespace": "ModuForge.Gameplay.Prototype",
+  "references": [
+    "Unity.InputSystem"
+  ]
+}

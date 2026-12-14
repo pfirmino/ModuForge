@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.physics.cube_3d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "3d"
+  ],
+  "provides": [
+    "gameplay.physics.cube_3d",
+    "gameplay.physics.sphere_3d"
+  ],
+  "assembly": "ModuForge.Gameplay.Primitives3D",
+  "recipe": "README.md#assembly",
+  "entryPoints": [
+    "PhysicsPrimitives3D.CreateCube",
+    "PhysicsPrimitives3D.CreateSphere"
+  ]
+}

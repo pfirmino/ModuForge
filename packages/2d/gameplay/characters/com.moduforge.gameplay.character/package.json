@@ -1,0 +1,12 @@
+{
+  "name": "com.moduforge.gameplay.character",
+  "version": "0.1.0",
+  "displayName": "ModuForge Character",
+  "description": "Reusable character movement components for ModuForge.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.moduforge.gameplay.prototype": "0.1.0"
+  }
+}

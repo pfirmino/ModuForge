@@ -1,0 +1,11 @@
+{
+  "name": "com.moduforge.gameplay.platforms2d",
+  "version": "0.1.0",
+  "displayName": "ModuForge Shuttle Platform 2D",
+  "description": "Move a 2D platform back and forth between two points at a fixed speed.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.physics2d": "1.0.0"
+  }
+}

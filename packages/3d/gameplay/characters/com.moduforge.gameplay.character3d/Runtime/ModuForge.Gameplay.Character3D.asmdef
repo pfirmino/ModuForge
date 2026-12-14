@@ -1,0 +1,7 @@
+{
+  "name": "ModuForge.Gameplay.Character3D",
+  "rootNamespace": "ModuForge.Gameplay.Character3D",
+  "references": [
+    "ModuForge.Gameplay.Prototype"
+  ]
+}

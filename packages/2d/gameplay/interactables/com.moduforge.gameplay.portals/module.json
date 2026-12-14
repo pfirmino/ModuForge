@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.portals.teleport_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "2d",
+    "3d"
+  ],
+  "provides": [
+    "gameplay.portals.teleport_2d",
+    "gameplay.portals.teleport_3d"
+  ],
+  "assembly": "ModuForge.Gameplay.Portals",
+  "recipe": "README.md#assembly",
+  "components": [
+    "Portal2D",
+    "Portal3D",
+    "PortalTransit"
+  ],
+  "requires": [
+    "Trigger collider",
+    "Arrival Transform",
+    "PortalTransit on traveller"
+  ]
+}

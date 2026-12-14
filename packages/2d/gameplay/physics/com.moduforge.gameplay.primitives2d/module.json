@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.physics.square_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "2d"
+  ],
+  "provides": [
+    "gameplay.physics.square_2d",
+    "gameplay.physics.circle_2d"
+  ],
+  "assembly": "ModuForge.Gameplay.Primitives2D",
+  "recipe": "README.md#assembly",
+  "entryPoints": [
+    "PhysicsPrimitives2D.CreateSquare",
+    "PhysicsPrimitives2D.CreateCircle"
+  ]
+}

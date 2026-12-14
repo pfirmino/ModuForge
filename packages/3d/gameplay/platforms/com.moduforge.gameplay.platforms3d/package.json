@@ -1,0 +1,11 @@
+{
+  "name": "com.moduforge.gameplay.platforms3d",
+  "version": "0.1.0",
+  "displayName": "ModuForge Shuttle Platform 3D",
+  "description": "ModuForge Shuttle Platform 3D components for ModuForge.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.physics": "1.0.0"
+  }
+}

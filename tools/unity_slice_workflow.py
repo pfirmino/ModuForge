@@ -39,7 +39,7 @@ def wait_state(project, expression, timeout=45):
     raise ValueError(error)
 
 
-def play_probe(project, target, key, evidence):
+def play_probe(project, target, key, evidence, *, probe="unity_slice_play_probe.cs", variables="", receipt_timeout=25):
     literal = json.dumps(target)
     start_scene = "UnityEditor.SceneManagement.EditorSceneManager.playModeStartScene"
     previous = run_editor_eval(project, f"return UnityEditor.AssetDatabase.GetAssetPath({start_scene});", timeout=12)
@@ -61,8 +61,8 @@ return true;
         wait_state(project, f"return UnityEngine.Application.isPlaying && {active_scene} == {literal};")
         header = (f"var destination = {literal};\nvar key = {json.dumps(key)};\n"
                   f"var watchSeconds = {4 if watch else 0};\n")
-        run_editor_eval(project, header + (TOOLS / "unity_slice_play_probe.cs").read_text(), timeout=20)
-        receipt = wait_state(project, f"return UnityEditor.SessionState.GetString({json.dumps(key)}, \"\");", timeout=25)
+        run_editor_eval(project, header + variables + (TOOLS / probe).read_text(), timeout=20)
+        receipt = wait_state(project, f"return UnityEditor.SessionState.GetString({json.dumps(key)}, \"\");", timeout=receipt_timeout)
         if watch:
             time.sleep(5)
         return json.loads(receipt)

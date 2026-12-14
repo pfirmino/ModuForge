@@ -1,0 +1,44 @@
+com.moduforge.gameplay.character
+com.moduforge.gameplay.platforms2d
+platform simulated movement
+com.moduforge.gameplay.interactables3d
+trigger retains remaining occupant
+trigger sends final exit
+com.moduforge.effects.sprite-flash
+sprite flash applies tint
+sprite flash restores tint
+com.moduforge.effects.particle-burst
+particle burst count
+com.moduforge.ui.hud-values
+HUD progress and counter values
+com.moduforge.gameplay.prototype
+com.moduforge.gameplay.character
+com.moduforge.gameplay.character3d
+com.moduforge.gameplay.character
+com.moduforge.gameplay.character3d
+com.moduforge.gameplay.prototype
+default Input System actions construct
+com.moduforge.gameplay.prototype
+start and pickup-gated exit
+pause blocks pickup
+resume and pickup consumed once
+exit reaches victory
+restart resets pickup for 3D actor
+hazard reaches failure
+com.moduforge.ui.hud-values
+shared UI Toolkit screen builds
+square has sprite material, aligned box collider and Rigidbody2D
+circle has sprite material, aligned circle collider and Rigidbody2D
+cube has mesh material, box collider and Rigidbody
+sphere has mesh material, sphere collider and Rigidbody
+com.moduforge.gameplay.portals
+com.moduforge.gameplay.portals
+com.moduforge.gameplay.portals
+2D portal relocates body, preserves velocity and blocks immediate return
+com.moduforge.gameplay.portals
+com.moduforge.gameplay.portals
+3D portal relocates Rigidbody and clears velocity when requested
+com.moduforge.gameplay.portals
+3D portal relocates CharacterController and preserves its enabled state
+com.moduforge.gameplay.platforms3d
+3D platform moves its kinematic body in a simulated step

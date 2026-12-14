@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.platforms.shuttle_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "gameplay.platforms.shuttle_2d"
+  ],
+  "dimensions": [
+    "2d"
+  ],
+  "assembly": "ModuForge.Gameplay.Platforms2D",
+  "component": "ModuForge.Gameplay.Platforms2D.ShuttlePlatform2D",
+  "requires": [
+    "UnityEngine.Rigidbody2D"
+  ],
+  "recipe": "README.md#assembly"
+}

@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.interactables.trigger_occupancy_3d",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "gameplay.interactables.trigger_occupancy_3d"
+  ],
+  "dimensions": [
+    "3d"
+  ],
+  "assembly": "ModuForge.Gameplay.Interactables3D",
+  "component": "ModuForge.Gameplay.Interactables3D.TriggerOccupancy3D",
+  "requires": [
+    "UnityEngine.Collider (trigger)",
+    "Rigidbody on either overlapping object"
+  ],
+  "recipe": "README.md#assembly"
+}

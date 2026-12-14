@@ -1,0 +1,142 @@
+{
+  "cases": {
+    "OpenCodeSideA": {
+      "openCodeMessage": "M4 stopped at preflight. {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /tmp/moduforge-m4-suite.KWpdmH. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n} Outputs: none.",
+      "result": {
+        "route": "m4_prototype",
+        "stage": "preflight",
+        "target": "Assets/M4Tests/OpenCodeSideA.unity",
+        "executed": false,
+        "verified": false,
+        "reason": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /tmp/moduforge-m4-suite.KWpdmH. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}",
+        "outputPresent": []
+      },
+      "wallSeconds": 25.6
+    },
+    "OpenCodeThirdA": {
+      "openCodeMessage": "M4 stopped at preflight. {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /tmp/moduforge-m4-suite.KWpdmH. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n} Outputs: none.",
+      "result": {
+        "route": "m4_prototype",
+        "stage": "preflight",
+        "target": "Assets/M4Tests/OpenCodeThirdA.unity",
+        "executed": false,
+        "verified": false,
+        "reason": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /tmp/moduforge-m4-suite.KWpdmH. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}",
+        "outputPresent": []
+      },
+      "wallSeconds": 7.75
+    },
+    "OpenCodeSideB": {
+      "openCodeMessage": "Created Assets/M4Tests/OpenCodeSideB.unity and passed 44 saved checks plus the Play Mode interaction suite.",
+      "result": {
+        "route": "m4_prototype",
+        "stage": "complete",
+        "target": "Assets/M4Tests/OpenCodeSideB.unity",
+        "executed": true,
+        "verified": true,
+        "savedChecks": 44,
+        "outputPresent": [
+          "Assets/M4Tests/OpenCodeSideB.unity",
+          "Assets/M4Tests/OpenCodeSideB-Panel.asset",
+          "Assets/M4Tests/OpenCodeSideB.unity.meta",
+          "Assets/M4Tests/OpenCodeSideB-Panel.asset.meta"
+        ]
+      },
+      "wallSeconds": 14.93,
+      "runtime": {
+        "passed": true,
+        "error": "",
+        "phase": "complete",
+        "frames": 1392,
+        "moved": true,
+        "jumped": true,
+        "cleared": true,
+        "cameraFollowed": true,
+        "orbitVerified": true,
+        "orbitDegrees": 0.0,
+        "pickup": true,
+        "effectVerified": true,
+        "effectReset": true,
+        "hudUpdated": true,
+        "paused": true,
+        "resumed": true,
+        "victory": true,
+        "restarted": true,
+        "failed": true,
+        "restartedAfterFailure": true,
+        "jumpHeight": 2.42827368,
+        "distance": 9.123438,
+        "errors": [],
+        "position": "(-5.00, 1.00, 0.00)"
+      },
+      "restore": {
+        "restored": true,
+        "activeScene": "Assets/Original.unity"
+      }
+    },
+    "OpenCodeThirdB": {
+      "openCodeMessage": "Created Assets/M4Tests/OpenCodeThirdB.unity and passed 38 saved checks plus the Play Mode interaction suite.",
+      "result": {
+        "route": "m4_prototype",
+        "stage": "complete",
+        "target": "Assets/M4Tests/OpenCodeThirdB.unity",
+        "executed": true,
+        "verified": true,
+        "savedChecks": 38,
+        "outputPresent": [
+          "Assets/M4Tests/OpenCodeThirdB.unity",
+          "Assets/M4Tests/OpenCodeThirdB-Panel.asset",
+          "Assets/M4Tests/OpenCodeThirdB.unity.meta",
+          "Assets/M4Tests/OpenCodeThirdB-Panel.asset.meta"
+        ]
+      },
+      "wallSeconds": 12.4,
+      "runtime": {
+        "passed": true,
+        "error": "",
+        "phase": "complete",
+        "frames": 2300,
+        "moved": true,
+        "jumped": true,
+        "cleared": true,
+        "cameraFollowed": true,
+        "orbitVerified": true,
+        "orbitDegrees": 27.0000019,
+        "pickup": true,
+        "effectVerified": true,
+        "effectReset": true,
+        "hudUpdated": true,
+        "paused": true,
+        "resumed": true,
+        "victory": true,
+        "restarted": true,
+        "failed": true,
+        "restartedAfterFailure": true,
+        "jumpHeight": 1.39400959,
+        "distance": 9.155375,
+        "errors": [],
+        "position": "(0.00, 1.00, -5.00)"
+      },
+      "restore": {
+        "restored": true,
+        "activeScene": "Assets/Original.unity"
+      }
+    }
+  },
+  "providerUsageEvents": [
+    {
+      "source": "opencode",
+      "kind": "title",
+      "agent": "title",
+      "input": 551,
+      "output": 856
+    },
+    {
+      "source": "opencode",
+      "kind": "title",
+      "agent": "title",
+      "input": 551,
+      "output": 503
+    }
+  ]
+}

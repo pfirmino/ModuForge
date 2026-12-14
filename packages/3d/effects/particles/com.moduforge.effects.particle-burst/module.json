@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "effects.particles.particle_burst",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "effects.particles.particle_burst"
+  ],
+  "dimensions": [
+    "2d",
+    "3d"
+  ],
+  "assembly": "ModuForge.Effects.ParticleBurst",
+  "component": "ModuForge.Effects.ParticleBurst.ParticleBurst",
+  "requires": [
+    "UnityEngine.ParticleSystem"
+  ],
+  "recipe": "README.md#assembly"
+}

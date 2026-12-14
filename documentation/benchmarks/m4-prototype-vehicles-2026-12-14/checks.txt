@@ -1,0 +1,6 @@
+2D player enforces capsule collider
+3D player enforces capsule CharacterController
+PrototypeCar2D saved visuals and input adapter
+2D acceleration preserves vertical velocity
+PrototypeCar3D saved visuals and input adapter
+3D throttle and steering preserve vertical velocity

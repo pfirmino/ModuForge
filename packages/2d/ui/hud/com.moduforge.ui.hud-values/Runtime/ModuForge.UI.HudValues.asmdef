@@ -1,0 +1,7 @@
+{
+  "name": "ModuForge.UI.HudValues",
+  "rootNamespace": "ModuForge.UI.HudValues",
+  "references": [
+    "ModuForge.Gameplay.Prototype"
+  ]
+}

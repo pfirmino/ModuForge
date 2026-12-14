@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "movement.horizontal_motor_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "horizontal_movement_2d",
+    "grounded_jump_2d",
+    "side_view_camera",
+    "objective_trigger_2d"
+  ],
+  "assembly": "ModuForge.Gameplay.Character",
+  "component": "ModuForge.Gameplay.Character.HorizontalMotor2D",
+  "requires": [
+    "UnityEngine.Rigidbody2D"
+  ],
+  "owns": [
+    "Rigidbody2D.linearVelocityX"
+  ],
+  "parameters": {
+    "maximumSpeed": {
+      "type": "float",
+      "units": "world units per second",
+      "min": 0,
+      "default": 5
+    },
+    "acceleration": {
+      "type": "float",
+      "units": "world units per second squared",
+      "min": 0,
+      "default": 25
+    }
+  },
+  "recipe": "README.md#assembly"
+}

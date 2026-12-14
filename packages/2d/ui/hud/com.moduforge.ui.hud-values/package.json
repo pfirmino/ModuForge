@@ -1,0 +1,12 @@
+{
+  "name": "com.moduforge.ui.hud-values",
+  "version": "0.1.0",
+  "displayName": "ModuForge HUD Values",
+  "description": "Bind a UI Toolkit progress bar and optional text counter in a 2D or 3D game's HUD.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.uielements": "1.0.0",
+    "com.moduforge.gameplay.prototype": "0.1.0"
+  }
+}

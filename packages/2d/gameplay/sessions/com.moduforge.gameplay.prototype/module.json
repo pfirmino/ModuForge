@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.prototype_run",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "2d",
+    "3d"
+  ],
+  "provides": [
+    "run_lifecycle",
+    "prototype_input",
+    "pickup_hazard_exit"
+  ],
+  "assembly": "ModuForge.Gameplay.Prototype",
+  "component": "ModuForge.Gameplay.Prototype.PrototypeRun",
+  "requires": [
+    "Unity Input System"
+  ],
+  "recipe": "README.md#assembly"
+}

@@ -12,7 +12,7 @@ Version: 0.1 | 2026-12-08 | Living specification
 | M1 Feasibility and budgets | 3–4 | Local three-model smoke tests, token/VRAM telemetry, bounded search and stop proof |
 | M2 Module contracts and discovery | 5–7 | Colocated docs, targeted terminal search, dependency preflight; no catalog |
 | M3 Minimal assembly proof | 8–10 | Movement/jump/camera/interaction assembled without new code; repeated runs and missing-module stop |
-| M4 Gameplay library | 11–14 | Tested reusable modules and recipes, integration fixtures |
+| M4 Gameplay library | 11–14 | Minimum playable 2D and 3D template sets, shared UI, reusable modules and unattended integration tests |
 | M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX, materials, shaders and animations for the brief |
 | M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
 | M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
@@ -39,6 +39,31 @@ M3 assembled a blank disposable TubbyNinja scene from existing movement,
 camera and interaction assets, verified the saved assembly and Play Mode
 interaction, and repeated the run from a fresh destination. The missing
 dependency stopped before any write. The project owner approved M3 closure on 2026-12-14. See the [final benchmark](BENCHMARKS.md#m3-visible-prototype-colliders).
+
+## M4 reference scope
+
+M4 develops reusable ModuForge gameplay modules from scratch. Use
+TubbyNinja only to run fixtures. Do not derive module implementations
+or architecture from its project-owned scripts, assets, or scenes.
+CharacterEditorPackage and JMO Assets are the only approved reference
+packages installed in that playground. Review only the relevant
+parts of each package. Earlier M1–M3 results remain harness benchmark
+evidence.
+
+M4 uses the [shared library layout](../packages/README.md) to group
+2D and 3D packages by gameplay, effects, and UI. Add more specific
+category folders as modules are developed.
+
+The [M4 prototype baselines](M4_PROTOTYPE_BASELINES.md) define the
+minimum playable 2D and 3D template sets, shared UI, and acceptance
+checks. Both templates now pass clean assembly and Play Mode repeats
+through the deterministic Unity router. The missing-controller and
+existing-destination checks block writes at preflight. The focused camera-orbit and pickup-effect checks passed through both
+the router and local OpenCode. M4 evidence is ready for project owner
+approval.
+[M4 router benchmark](BENCHMARKS.md#m4-blank-prototype-router)
+[Orbit and effects benchmark](BENCHMARKS.md#m4-camera-orbit-and-pickup-effects)
+[Unattended OpenCode acceptance](BENCHMARKS.md#m4-unattended-opencode-acceptance)
 
 ## Next milestones
 

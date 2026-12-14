@@ -1,0 +1,9 @@
+{
+  "name": "com.moduforge.effects.sprite-flash",
+  "version": "0.1.0",
+  "displayName": "ModuForge Sprite Flash 2D",
+  "description": "Apply a short color flash to a 2D sprite after a hit, pickup, or selection.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {}
+}

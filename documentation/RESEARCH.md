@@ -20,3 +20,20 @@ No claim of first-of-kind or proven savings. Compare prior art in RELATED_WORK.m
 
 ## Status
 Hypothesis defined; market interviews, literature review, controlled experiments and independent adoption evidence pending.
+
+## M4 prototype assembly findings
+
+Two briefs completed unattended from the normal local OpenCode entry
+point in a disposable Unity project. The orchestrator used one reviewed
+recipe per brief, and the deterministic harness handled package discovery,
+scene assembly, saved-state checks, and Play Mode checks. The 2D and
+3D cases passed 44 and 38 saved checks respectively and preserved the
+original scene. A missing controller and an unavailable Editor blocked
+their respective negative runs before any assets were written.
+
+These results establish that the harness can assemble and verify two
+supported prototype templates from a brief. They leave open how well a
+model can compose unfamiliar packages and how much time the framework
+saves once authoring and maintenance are counted. The measured runs did
+not require specialist model dispatch, and the captured provider usage
+does not establish total primary model token cost. [M4 acceptance benchmark](BENCHMARKS.md#m4-unattended-opencode-acceptance)

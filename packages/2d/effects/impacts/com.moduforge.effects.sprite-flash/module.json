@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "effects.impacts.sprite_flash_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "provides": [
+    "effects.impacts.sprite_flash_2d"
+  ],
+  "dimensions": [
+    "2d"
+  ],
+  "assembly": "ModuForge.Effects.SpriteFlash",
+  "component": "ModuForge.Effects.SpriteFlash.SpriteFlash2D",
+  "requires": [
+    "UnityEngine.SpriteRenderer"
+  ],
+  "recipe": "README.md#assembly"
+}

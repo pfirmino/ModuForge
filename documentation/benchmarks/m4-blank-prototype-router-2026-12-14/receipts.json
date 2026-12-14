@@ -1,0 +1,365 @@
+{
+  "SideD": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/SideD.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 42,
+      "outputPresent": [
+        "Assets/M4Tests/SideD.unity",
+        "Assets/M4Tests/SideD-Panel.asset",
+        "Assets/M4Tests/SideD.unity.meta",
+        "Assets/M4Tests/SideD-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 1165,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.42827368,
+      "distance": 9.10873,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "SideE": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/SideE.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 42,
+      "outputPresent": [
+        "Assets/M4Tests/SideE.unity",
+        "Assets/M4Tests/SideE-Panel.asset",
+        "Assets/M4Tests/SideE.unity.meta",
+        "Assets/M4Tests/SideE-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 2334,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.42827344,
+      "distance": 9.123438,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "SideF": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/SideF.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 42,
+      "outputPresent": [
+        "Assets/M4Tests/SideF.unity",
+        "Assets/M4Tests/SideF-Panel.asset",
+        "Assets/M4Tests/SideF.unity.meta",
+        "Assets/M4Tests/SideF-Panel.asset.meta"
+      ]
+    },
+    "wallSeconds": 10.29,
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 3640,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.428195,
+      "distance": 9.123438,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    },
+    "savedVerification": {
+      "asset": true,
+      "saved": true,
+      "roots": true,
+      "/Player:unique": true,
+      "/Player:UnityEngine.Rigidbody2D:count": true,
+      "/Player:UnityEngine.CapsuleCollider2D:count": true,
+      "/Player:ModuForge.Gameplay.Character.SideViewActor:count": true,
+      "/Player:ModuForge.Gameplay.Character.SideViewActor:run": true,
+      "/Player:ModuForge.Gameplay.Character.SideViewActor:spawnPoint": true,
+      "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:count": true,
+      "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:actor": true,
+      "/Main Camera:unique": true,
+      "/Main Camera:UnityEngine.Camera:count": true,
+      "/Main Camera:ModuForge.Gameplay.Character.SideViewCamera:count": true,
+      "/Main Camera:ModuForge.Gameplay.Character.SideViewCamera:target": true,
+      "/Run:unique": true,
+      "/Run:ModuForge.Gameplay.Prototype.PrototypeRun:count": true,
+      "/HUD:unique": true,
+      "/HUD:UnityEngine.UIElements.UIDocument:count": true,
+      "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:count": true,
+      "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:run": true,
+      "/Ground:unique": true,
+      "/Ground:visibleBox2D": true,
+      "/Ground:UnityEngine.BoxCollider2D:count": true,
+      "/Obstacle:unique": true,
+      "/Obstacle:visibleBox2D": true,
+      "/Obstacle:UnityEngine.BoxCollider2D:count": true,
+      "/Pickup:unique": true,
+      "/Pickup:hasTriggerCollider2D": true,
+      "/Pickup:ModuForge.Gameplay.Character.ObjectiveTrigger2D:count": true,
+      "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+      "/Exit:unique": true,
+      "/Exit:hasTriggerCollider2D": true,
+      "/Exit:ModuForge.Gameplay.Character.ObjectiveTrigger2D:count": true,
+      "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+      "/Hazard:unique": true,
+      "/Hazard:hasTriggerCollider2D": true,
+      "/Hazard:ModuForge.Gameplay.Character.ObjectiveTrigger2D:count": true,
+      "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true
+    }
+  },
+  "ThirdD": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/ThirdD.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 36,
+      "outputPresent": [
+        "Assets/M4Tests/ThirdD.unity",
+        "Assets/M4Tests/ThirdD-Panel.asset",
+        "Assets/M4Tests/ThirdD.unity.meta",
+        "Assets/M4Tests/ThirdD-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 3039,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.38889194,
+      "distance": 9.186708,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "ThirdE": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/ThirdE.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 36,
+      "outputPresent": [
+        "Assets/M4Tests/ThirdE.unity",
+        "Assets/M4Tests/ThirdE-Panel.asset",
+        "Assets/M4Tests/ThirdE.unity.meta",
+        "Assets/M4Tests/ThirdE-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 3481,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.39470673,
+      "distance": 9.133945,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "ThirdF": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/ThirdF.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 36,
+      "outputPresent": [
+        "Assets/M4Tests/ThirdF.unity",
+        "Assets/M4Tests/ThirdF-Panel.asset",
+        "Assets/M4Tests/ThirdF.unity.meta",
+        "Assets/M4Tests/ThirdF-Panel.asset.meta"
+      ]
+    },
+    "wallSeconds": 10.3,
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 3302,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "pickup": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.38750863,
+      "distance": 9.194491,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    },
+    "savedVerification": {
+      "asset": true,
+      "saved": true,
+      "roots": true,
+      "/Player:unique": true,
+      "/Player:UnityEngine.CharacterController:count": true,
+      "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:count": true,
+      "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:run": true,
+      "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:spawnPoint": true,
+      "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:count": true,
+      "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:actor": true,
+      "/Main Camera:unique": true,
+      "/Main Camera:UnityEngine.Camera:count": true,
+      "/Main Camera:ModuForge.Gameplay.Character3D.ThirdPersonCamera:count": true,
+      "/Main Camera:ModuForge.Gameplay.Character3D.ThirdPersonCamera:target": true,
+      "/Run:unique": true,
+      "/Run:ModuForge.Gameplay.Prototype.PrototypeRun:count": true,
+      "/HUD:unique": true,
+      "/HUD:UnityEngine.UIElements.UIDocument:count": true,
+      "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:count": true,
+      "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:run": true,
+      "/Ground:unique": true,
+      "/Ground:UnityEngine.BoxCollider:count": true,
+      "/Obstacle:unique": true,
+      "/Obstacle:UnityEngine.BoxCollider:count": true,
+      "/Pickup:unique": true,
+      "/Pickup:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+      "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+      "/Exit:unique": true,
+      "/Exit:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+      "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+      "/Hazard:unique": true,
+      "/Hazard:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+      "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+      "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true
+    }
+  },
+  "existing": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "preflight",
+      "target": "Assets/M4Tests/SideF.unity",
+      "executed": false,
+      "verified": false,
+      "reason": "Choose an unused scene path in an existing Assets folder.",
+      "outputPresent": [
+        "Assets/M4Tests/SideF.unity",
+        "Assets/M4Tests/SideF-Panel.asset",
+        "Assets/M4Tests/SideF.unity.meta",
+        "Assets/M4Tests/SideF-Panel.asset.meta"
+      ]
+    }
+  },
+  "missing": {
+    "routeResult": {
+      "route": "m4_prototype",
+      "stage": "preflight",
+      "target": "Assets/M4Tests/MissingController.unity",
+      "executed": false,
+      "verified": false,
+      "reason": "Installed recipe unavailable: Packages/com.moduforge.gameplay.character3d/Recipes/third-person.json",
+      "outputPresent": []
+    }
+  }
+}

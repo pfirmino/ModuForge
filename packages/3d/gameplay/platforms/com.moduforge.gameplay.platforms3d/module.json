@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.platforms.shuttle_3d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "3d"
+  ],
+  "provides": [
+    "gameplay.platforms.shuttle_3d"
+  ],
+  "assembly": "ModuForge.Gameplay.Platforms3D",
+  "recipe": "README.md#assembly",
+  "component": "ModuForge.Gameplay.Platforms3D.ShuttlePlatform3D",
+  "requires": [
+    "Kinematic Rigidbody"
+  ],
+  "owns": [
+    "Rigidbody.position"
+  ]
+}

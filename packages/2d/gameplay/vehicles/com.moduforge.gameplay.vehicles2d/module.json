@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.vehicles.prototype_car_2d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "2d"
+  ],
+  "provides": [
+    "prototype_vehicle_2d"
+  ],
+  "assembly": "ModuForge.Gameplay.Vehicles2D",
+  "component": "ModuForge.Gameplay.Vehicles2D.PrototypeCar2D",
+  "prefab": "Runtime/Prefabs/PrototypeCar2D.prefab",
+  "recipe": "README.md#assembly"
+}

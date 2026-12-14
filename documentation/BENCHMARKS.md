@@ -1165,3 +1165,183 @@ Player Settings matched their pretest hashes.
 
 The project owner approved M3 closure on 2026-12-14 for the reviewed
 TubbyNinja 2D assembly recipe and its unattended verification.
+
+### M4 first shared package
+
+Two fresh Unity 6000.6.3f1 consumers independently installed
+`com.moduforge.gameplay.character` 0.1.0 through Unity Package Manager
+from the same ModuForge folder. Each compiled and loaded the package
+as a local dependency and passed focused Editor checks for Inspector
+defaults, horizontal acceleration, input clamping, braking, and
+preserved vertical velocity. The probe invoked the compiled component's
+fixed-step method directly. A scene-driven Play Mode fixture and local
+OpenCode discovery and assembly remain pending before validation.
+TubbyNinja did not supply source or participate in this package test.
+
+- [Consumer A](benchmarks/m4-shared-package-2026-12-14/ConsumerA.json) · [Consumer B](benchmarks/m4-shared-package-2026-12-14/ConsumerB.json) · [Editor probe](benchmarks/m4-shared-package-2026-12-14/ModuleProbe.cs)
+
+After the shared-package test, the character package moved to
+`packages/2d/gameplay/characters/com.moduforge.gameplay.character`.
+The original receipt still records the pre-move install location.
+
+### M4 gameplay, effects and UI package seed
+
+A fresh Unity 6000.6.3f1 project installed all six ModuForge packages
+together through Unity Package Manager as local dependencies. Five new
+modules passed focused Editor checks. The 2D shuttle moved in a
+controlled Physics2D simulation step. The 3D occupancy component
+reported the first entry and final exit when the probe called its
+callbacks. The sprite flash restored the original tint after a repeat,
+the particle effect emitted its configured count, and the HUD mapped
+progress into the bar's range and displayed a counter.
+
+These checks establish package compatibility and focused component
+behavior. Scene-driven Play Mode, rendered effects and UI layout,
+and unattended OpenCode reuse remain separate acceptance checks.
+The new modules remain draft. The verification project was separate
+from TubbyNinja.
+
+- [Result](benchmarks/m4-library-seed-2026-12-14/result.json) · [Checks](benchmarks/m4-library-seed-2026-12-14/checks.txt) · [Unity Editor probe](benchmarks/m4-library-seed-2026-12-14/LibraryProbe.cs)
+
+### M4 baseline prototype components
+
+A clean Unity 6000.6.3f1 project installed all eight local ModuForge
+packages together and compiled the 2D and 3D baseline components.
+The focused Editor probe loaded both actors and cameras, constructed
+the default Input System actions, and verified the shared UI Toolkit
+screen. It exercised starting a run, a pickup-gated exit, pause
+blocking interactions, resume, single-use pickup, victory, restart
+reset, and failure. The same objective accepted the 2D and 3D actors
+on separate runs. The first attempt stopped on an undefined output
+variable in the Editor probe. The corrected probe passed.
+
+The scene composition JSON files describe the primitives, placement
+and bindings to use for later assembly. This run verifies compiled
+components and direct Editor behavior. Unattended blank-scene
+composition and full Play Mode acceptance are pending for both
+templates. TubbyNinja assets and code were outside the test.
+
+- [Receipt](benchmarks/m4-prototype-components-2026-12-14/result.json) · [Checks](benchmarks/m4-prototype-components-2026-12-14/checks.txt) · [Unity probe](benchmarks/m4-prototype-components-2026-12-14/LibraryProbe.cs)
+
+### M4 portals, moving platforms and physics primitives
+
+A disposable Unity 6000.6.3f1 consumer resolved all twelve local
+packages. The installation process timed out after writing its resolved
+package manifests. A fresh Unity process opened the same consumer and
+passed focused checks on the resolved packages.
+
+Unity verified a 2D portal transfer that preserved momentum and blocked
+an immediate return. A 3D portal moved a Rigidbody and cleared momentum
+when configured to do so, and it moved a CharacterController while
+preserving its enabled state. The 3D shuttle moved a kinematic body in a
+controlled physics step. The primitive factories produced visible square
+and circle sprites with aligned 2D colliders and Rigidbody2D, and visible
+cube and sphere meshes with matching 3D colliders and Rigidbodies.
+The probe called trigger callbacks directly. Scene-driven Play Mode
+and OpenCode placement checks for these variants remain pending.
+
+- [Receipt](benchmarks/m4-portals-and-physics-2026-12-14/result.json) · [Checks](benchmarks/m4-portals-and-physics-2026-12-14/checks.txt) · [Unity probe](benchmarks/m4-portals-and-physics-2026-12-14/LibraryProbe.cs)
+
+### M4 capsule players and prototype vehicles
+
+A disposable Unity 6000.6.3f1 project installed both vehicle packages
+alongside the existing library. Unity enforced a CapsuleCollider2D
+when adding the 2D player and a capsule-shaped CharacterController
+when adding the 3D player. The source Level 1 scene was outside this test.
+
+Unity authored and reloaded both vehicle prefabs. The 2D side-view car
+saved its sprite body, cabin, wheels, input adapter and Rigidbody2D.
+The 3D car saved its primitive mesh body, cabin, wheels, input adapter
+and Rigidbody. The Editor probe verified horizontal acceleration in
+2D and forward throttle with steering in 3D. Both preserved a seeded
+vertical velocity. The exact verified prefab assets and metadata were
+copied into their shared packages. Keyboard and gamepad input and a
+scene-driven driving lap remain untested in this benchmark.
+
+- [Receipt](benchmarks/m4-prototype-vehicles-2026-12-14/result.json) · [Checks](benchmarks/m4-prototype-vehicles-2026-12-14/checks.txt) · [Unity probe](benchmarks/m4-prototype-vehicles-2026-12-14/VehicleProbe.cs)
+
+### M4 blank prototype router
+
+On 2026-12-14, the deterministic Unity router assembled and verified the
+packaged 2D side-view and 3D third-person scenes in a disposable Unity
+6000.6.3f1 project. Each passed three clean destinations with no
+operator correction during an individual run. The final 2D run passed
+42 saved checks in 10.29 seconds. The final 3D run passed 36 saved
+checks in 10.30 seconds. Times cover the router, assembly, saved scene
+verification, Play Mode, and Editor restoration.
+
+The shared Play Mode verifier supplied virtual keyboard input and sent
+submit events to the actual UI Toolkit buttons. Both dimensions passed
+movement, jump and obstacle clearance, camera follow, pickup and HUD
+progress, pause and resume, victory and restart, and hazard failure and
+restart. Each run restored the previous scene and Play Mode start scene.
+The original fixture scene and its metadata retained their hashes.
+Retargeting a verified scene stopped at preflight with all four existing
+output files unchanged. A separate fixture without the 3D controller
+package stopped at preflight with the same Assets hashes and an empty
+destination folder.
+
+The early batch-mode probes timed out at movement because the virtual
+keyboard was subject to Game View focus rules. The probe now sets input
+routing for the duration of the check and restores the previous values.
+The 2D restart check waits for the physics transform to reflect the
+spawn reset before judging the outcome.
+
+This result covers the deterministic router. The local OpenCode/Qwen
+invocation was blocked by automatic approval review under the current
+AGENTS policy. Model token use and end-to-end OpenCode behavior were
+unmeasured. Camera orbit and pickup effects still need acceptance
+coverage.
+
+[Structured receipts](benchmarks/m4-blank-prototype-router-2026-12-14/receipts.json)
+
+### M4 camera orbit and pickup effects
+
+On 2026-12-14, two fresh 2D scenes and two fresh 3D scenes completed
+assembly, saved-scene checks, and the full Play Mode interaction through
+the deterministic Unity router without operator corrections during the
+runs. The saved verifier passed 44 checks per 2D scene and 38 per 3D scene.
+Virtual mouse input orbited the 3D camera by about 27 degrees while the
+player stayed at spawn. Reversing input restored the original heading.
+The pickup event triggered the player sprite flash in 2D and emitted
+particles at the pickup in 3D. The verifier observed both effects
+returning to idle. It also repeated the movement, jump, HUD, pause,
+victory, hazard and restart checks with no Play Mode errors.
+
+The missing-controller case stopped before creating any outputs. The
+original scene and its metadata retained their hashes in the positive
+fixture.
+
+**Blocked test.** Automatic approval review rejected launching
+`opencode run --standalone --agent unity-orchestrator --model ollama/qwen3:latest`.
+It cited the active `No Ollama or Qwen routing` instruction. The command
+never started in this batch. The later [OpenCode acceptance run](#m4-unattended-opencode-acceptance)
+verified the entry point after the routing policy was clarified.
+
+[Structured receipts](benchmarks/m4-orbit-and-effects-2026-12-14/receipts.json)
+
+### M4 unattended OpenCode acceptance
+
+On 2026-12-14 the OpenCode entry point completed both M4 briefs with
+`unity-orchestrator` and `ollama/qwen3:latest`. Each successful run
+received one brief pointing at a fresh destination in the disposable
+Unity project. No operator actions occurred between launch and the final
+OpenCode response. The hook claimed the turn once, routed the supported
+recipe to the deterministic assembly and Play Mode checks, and delivered
+the verified receipt in OpenCode. These supported recipes needed no
+programming or specialist model dispatch. The run verifies the OpenCode
+entry point and the harness. It does not measure model-led scene assembly.
+
+The 2D case passed 44 saved checks in 14.93 seconds, and the 3D case
+passed 38 in 12.40 seconds. Times cover the full OpenCode invocation. Both passed
+the full interaction suite, including pickup effects and 3D camera orbit
+where applicable. The original scene and metadata kept their hashes.
+Ollama usage events were captured where the stream exposed them. They
+do not give a complete measurement of primary model token usage.
+
+The first OpenCode pair reached the router but stopped at preflight with
+`EDITOR_NOT_RUNNING`. Both receipts showed zero outputs. The disposable
+Editor was reopened and its readiness verified before submitting new
+briefs. This setup occurred between runs.
+
+[Structured OpenCode and Unity receipts](benchmarks/m4-opencode-acceptance-2026-12-14/receipts.json)

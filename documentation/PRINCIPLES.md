@@ -15,6 +15,17 @@ Version: 0.1 | 2026-12-08 | Living specification
 10. Model-led evaluation: give the local agent the brief and access to general harness tools. The local agent owns discovery and execution choices. Keep operator-authored task solutions out of the agent session.
 11. Open collaboration: free framework, reproducible evidence, optional donations and sponsorship; no paid feature requirement.
 
+## Reference projects and test fixtures
+
+TubbyNinja is a playground for testing ModuForge. Its project-owned
+assets, source, scenes, and game design must not serve as references,
+templates, or sources for the framework or gameplay library. Build
+ModuForge modules from scratch. The Asset Store packages
+CharacterEditorPackage and JMO Assets may be consulted as third-party
+references when relevant. Test evidence from the playground verifies
+harness behavior. Check each package's license before incorporating
+or redistributing its content.
+
 ## Non-goals for MVP
 Finished commercial games, unrestricted autonomous coding, generative meshes/textures, ComfyUI, model fine-tuning, multi-engine support and guaranteed investor readiness.
 

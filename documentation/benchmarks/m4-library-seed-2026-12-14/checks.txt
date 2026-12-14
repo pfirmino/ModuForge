@@ -1,0 +1,13 @@
+com.moduforge.gameplay.character
+com.moduforge.gameplay.platforms2d
+platform simulated movement
+com.moduforge.gameplay.interactables3d
+trigger retains remaining occupant
+trigger sends final exit
+com.moduforge.effects.sprite-flash
+sprite flash applies tint
+sprite flash restores tint
+com.moduforge.effects.particle-burst
+particle burst count
+com.moduforge.ui.hud-values
+HUD progress and counter values

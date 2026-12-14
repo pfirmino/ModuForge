@@ -1,0 +1,7 @@
+{
+  "name": "ModuForge.Gameplay.Primitives2D",
+  "rootNamespace": "ModuForge.Gameplay.Primitives2D",
+  "includePlatforms": [
+    "Editor"
+  ]
+}

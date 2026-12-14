@@ -1,0 +1,7 @@
+{
+  "name": "ModuForge.Gameplay.Vehicles3D",
+  "rootNamespace": "ModuForge.Gameplay.Vehicles3D",
+  "references": [
+    "ModuForge.Gameplay.Prototype"
+  ]
+}

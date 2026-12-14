@@ -1,0 +1,199 @@
+{
+  "EffectsSideA": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/EffectsSideA.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 44,
+      "outputPresent": [
+        "Assets/M4Tests/EffectsSideA.unity",
+        "Assets/M4Tests/EffectsSideA-Panel.asset",
+        "Assets/M4Tests/EffectsSideA.unity.meta",
+        "Assets/M4Tests/EffectsSideA-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 1188,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 0.0,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.428195,
+      "distance": 9.123438,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "EffectsThirdA": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/EffectsThirdA.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 38,
+      "outputPresent": [
+        "Assets/M4Tests/EffectsThirdA.unity",
+        "Assets/M4Tests/EffectsThirdA-Panel.asset",
+        "Assets/M4Tests/EffectsThirdA.unity.meta",
+        "Assets/M4Tests/EffectsThirdA-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 1700,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 27.0000019,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.38436031,
+      "distance": 9.170149,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    }
+  },
+  "EffectsSideB": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/EffectsSideB.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 44,
+      "outputPresent": [
+        "Assets/M4Tests/EffectsSideB.unity",
+        "Assets/M4Tests/EffectsSideB-Panel.asset",
+        "Assets/M4Tests/EffectsSideB.unity.meta",
+        "Assets/M4Tests/EffectsSideB-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 1146,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 0.0,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.42827344,
+      "distance": 9.123438,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    },
+    "wallSeconds": 11.17
+  },
+  "EffectsThirdB": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/EffectsThirdB.unity",
+      "executed": true,
+      "verified": true,
+      "savedChecks": 38,
+      "outputPresent": [
+        "Assets/M4Tests/EffectsThirdB.unity",
+        "Assets/M4Tests/EffectsThirdB-Panel.asset",
+        "Assets/M4Tests/EffectsThirdB.unity.meta",
+        "Assets/M4Tests/EffectsThirdB-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 2234,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 27.0000019,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.38732409,
+      "distance": 9.150303,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/Original.unity"
+    },
+    "wallSeconds": 10.95
+  },
+  "effects-missing": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "preflight",
+      "target": "Assets/M4Tests/EffectsMissingController.unity",
+      "executed": false,
+      "verified": false,
+      "reason": "Installed recipe unavailable: Packages/com.moduforge.gameplay.character3d/Recipes/third-person.json",
+      "outputPresent": []
+    }
+  }
+}

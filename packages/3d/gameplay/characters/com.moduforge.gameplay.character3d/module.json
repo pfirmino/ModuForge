@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "gameplay.third_person_3d",
+  "version": "0.1.0",
+  "status": "draft",
+  "dimensions": [
+    "3d"
+  ],
+  "provides": [
+    "grounded_movement_3d",
+    "third_person_camera",
+    "objective_trigger_3d"
+  ],
+  "assembly": "ModuForge.Gameplay.Character3D",
+  "component": "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+  "requires": [
+    "UnityEngine.CharacterController",
+    "com.moduforge.gameplay.prototype"
+  ],
+  "recipe": "README.md#assembly"
+}

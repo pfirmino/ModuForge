@@ -7,7 +7,7 @@ A module is a versioned, tested Unity component or coherent group of components 
 
 Proposed colocated layout (illustrative):
 ```text
-packages/gameplay/movement/wall-run/
+packages/2d/gameplay/characters/com.moduforge.gameplay.wall-run/
   README.md
   module.json
   Runtime/WallRun.cs
@@ -17,6 +17,21 @@ packages/gameplay/movement/wall-run/
   Recipes/attach-wall-run.json
 ```
 No aggregated manifest is required. Local metadata is read only after discovery.
+
+## Shared package source
+
+ModuForge-owned reusable modules live in versioned Unity Package Manager
+packages under `packages/` in the ModuForge repository. Each package has
+one `package.json` and a colocated module contract. During development,
+independent Unity projects can install the same local folder. Benchmark
+and release consumers should pin a tested revision. Keep fixture scenes
+and project-specific input or configuration in the consuming project.
+OpenCode scopes discovery to the relevant package and reads its contract
+on demand.
+
+The [library layout](../packages/README.md) starts with `2d` and
+`3d`. Each dimension contains `gameplay`, `effects`, and `ui`,
+with category folders added as packages are introduced.
 
 ## Required local documentation
 Stable ID, version, supported Unity versions, purpose, use cases and exclusions; public interfaces; dependencies and conflicts; configuration ranges/units; lifecycle and ownership; assembly recipe; test commands and evidence; license and provenance. Include common search synonyms in README. Keep documentation concise and link to source ranges when necessary.
