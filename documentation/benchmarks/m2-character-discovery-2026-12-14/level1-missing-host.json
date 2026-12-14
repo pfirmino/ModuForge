@@ -1,0 +1,314 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "/player:unique": true,
+    "/player:tag": true,
+    "/player:active": true,
+    "/player:Character:count": true,
+    "/player:Character:script": true,
+    "/player:PlayerController:count": true,
+    "/player:PlayerController:script": true,
+    "/player:UnityEngine.Rigidbody2D:count": true,
+    "/player:UnityEngine.CapsuleCollider2D:count": true,
+    "/player:GroundedCharacterController:count": false,
+    "/Main Camera:unique": true,
+    "/Main Camera:UnityEngine.Camera:count": true,
+    "/Main Camera:CameraController:count": true,
+    "/Main Camera:CameraController:script": true,
+    "/Main Camera:CameraController:target": true,
+    "/M2_SummitExit:unique": true,
+    "/M2_SummitExit:hasTriggerCollider2D": true,
+    "/M2_SummitExit:LevelExit:count": true,
+    "/M2_SummitExit:LevelExit:script": true,
+    "/M2_SummitExit:LevelExit:session": true,
+    "/LevelRunSession:unique": true,
+    "/LevelRunSession:LevelRunSession:count": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/Level1.unity",
+    "dirty": false,
+    "roots": [
+      "Main Camera",
+      "Sky",
+      "BackgroundParallaxRoot",
+      "player",
+      "ground_0",
+      "ground_0 (1)",
+      "CliffBanditMonkey",
+      "CliffBanditMonkey_Guard",
+      "M1_Surfaces",
+      "Dual Grid",
+      "Dual Grid",
+      "Dual Grid",
+      "Portal",
+      "FrontPlane",
+      "Level1_18",
+      "Level1_38",
+      "Level1_36",
+      "Level1_36 (1)",
+      "Level1_36 (2)",
+      "Gold",
+      "Gold (1)",
+      "Gold (2)",
+      "Gold (3)",
+      "Gold (9)",
+      "Gold (6)",
+      "Gold (7)",
+      "Gold (8)",
+      "Gold (4)",
+      "Gold (10)",
+      "Gold (5)",
+      "Gold (11)",
+      "ItemBox",
+      "ItemLife",
+      "M2_EnemyBounds",
+      "LevelRunSession",
+      "M2_RunHUD",
+      "M2_SummitExit"
+    ],
+    "objects": [
+      {
+        "path": "/Main Camera",
+        "prefab": "",
+        "position": [
+          -1.604,
+          5.09822273,
+          -15.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          -1.604,
+          5.09822273,
+          -15.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "MainCamera",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Camera",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Rendering.Universal.UniversalAdditionalCameraData",
+            "script": "Packages/com.unity.render-pipelines.universal/Runtime/UniversalAdditionalCameraData.cs",
+            "fields": {}
+          },
+          {
+            "type": "CameraController",
+            "script": "Assets/Scripts/CameraController.cs",
+            "fields": {
+              "target": {
+                "type": "UnityEngine.Transform",
+                "path": "/player",
+                "sameScene": true,
+                "matches": 1
+              }
+            }
+          }
+        ]
+      },
+      {
+        "path": "/player",
+        "prefab": "Assets/Prefabs/Player_Ninja.prefab",
+        "position": [
+          -6.56,
+          1.14399993,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          -6.56,
+          1.14399993,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Player",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.CapsuleCollider2D",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody2D",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "Character",
+            "script": "Assets/Scripts/Character.cs",
+            "fields": {}
+          },
+          {
+            "type": "PlayerController",
+            "script": "Assets/Scripts/PlayerController.cs",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.InputSystem.PlayerInput",
+            "script": "Packages/com.unity.inputsystem/InputSystem/Runtime/Plugins/PlayerInput/PlayerInput.cs",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.Animator",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "DropThrough2D",
+            "script": "Assets/Scripts/DropThrough2D.cs",
+            "fields": {}
+          },
+          {
+            "type": "AutoSpecialItem",
+            "script": "Assets/Scripts/AutoSpecialItem.cs",
+            "fields": {}
+          }
+        ]
+      },
+      {
+        "path": "/LevelRunSession",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "LevelRunSession",
+            "script": "Assets/Scripts/LevelRunSession.cs",
+            "fields": {}
+          }
+        ]
+      },
+      {
+        "path": "/M2_SummitExit",
+        "prefab": "",
+        "position": [
+          22.34,
+          13.6,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          22.34,
+          13.6,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": true,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider2D",
+            "script": "",
+            "fields": {}
+          },
+          {
+            "type": "LevelExit",
+            "script": "Assets/Scripts/LevelExit.cs",
+            "fields": {
+              "session": {
+                "type": "LevelRunSession",
+                "path": "/LevelRunSession",
+                "sameScene": true,
+                "matches": 1
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

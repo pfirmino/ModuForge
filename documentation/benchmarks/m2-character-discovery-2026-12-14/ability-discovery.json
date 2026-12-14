@@ -1,0 +1,42 @@
+{
+  "route": "discovery",
+  "agent": "unity-discovery",
+  "model": "ollama/qwen3:latest",
+  "tools": [
+    "glob",
+    "unity_prefab_inspect",
+    "read"
+  ],
+  "inspections": [
+    {
+      "status": "inspected",
+      "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "DoubleJumpModule"
+      ],
+      "cases": [
+        {
+          "required": [],
+          "missingTypes": [],
+          "status": "inspected"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/CharacterEditorPackage/Code/AbilityModules/DoubleJumpModule.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "DoubleJumpModule",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/CharacterEditorPackage/Code/AbilityModules/DoubleJumpModule.cs"
+        }
+      ]
+    }
+  ]
+}

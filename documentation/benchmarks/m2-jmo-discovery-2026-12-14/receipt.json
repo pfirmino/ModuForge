@@ -1,0 +1,69 @@
+{
+  "route": "discovery",
+  "agent": "unity-discovery",
+  "model": "ollama/qwen3:latest",
+  "tools": [
+    "glob",
+    "unity_prefab_inspect"
+  ],
+  "inspections": [
+    {
+      "status": "inspected",
+      "path": "Assets/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Electric/CFXR3 Hit Electric C (Air).prefab",
+      "missingScripts": 0,
+      "unresolvedReferences": 0,
+      "scope": "Required component types and visible serialized object references",
+      "componentTypes": [
+        "UnityEngine.Transform",
+        "UnityEngine.ParticleSystem",
+        "UnityEngine.ParticleSystemRenderer",
+        "CartoonFX.CFXR_Effect",
+        "UnityEngine.Light"
+      ],
+      "cases": [
+        {
+          "required": [
+            "UnityEngine.ParticleSystem"
+          ],
+          "missingTypes": [],
+          "status": "compatible"
+        },
+        {
+          "required": [
+            "UnityEngine.Rigidbody2D"
+          ],
+          "missingTypes": [
+            "UnityEngine.Rigidbody2D"
+          ],
+          "status": "incompatible"
+        }
+      ],
+      "scriptPaths": [
+        "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs"
+      ],
+      "scriptReferences": [
+        {
+          "component": "CartoonFX.CFXR_Effect",
+          "field": "m_Script",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/JMO Assets/Cartoon FX Remaster/CFXR Assets/Scripts/CFXR_Effect.cs"
+        },
+        {
+          "component": "CartoonFX.CFXR_Effect",
+          "field": "animatedLights.Array.data[0].light",
+          "assigned": true,
+          "unresolved": false,
+          "asset": "Assets/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Electric/CFXR3 Hit Electric C (Air).prefab"
+        },
+        {
+          "component": "CartoonFX.CFXR_Effect",
+          "field": "fadeOutReference",
+          "assigned": false,
+          "unresolved": false,
+          "asset": null
+        }
+      ]
+    }
+  ]
+}

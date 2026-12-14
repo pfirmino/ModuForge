@@ -1,0 +1,1 @@
+Find an existing moving platform or moving level object under Assets/CharacterEditorPackage. Inspect the prefab in Unity and report the actual moving component, its source path, and its required references. Distinguish it from a static one-way platform. Use read-only discovery, without saving or editing assets.

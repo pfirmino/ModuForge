@@ -155,6 +155,16 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "kickoff") {
+        const questions = Object.values(routed.result.questions);
+        const message = questions.length
+          ? `Before implementation, I need a few project decisions.\n\n${questions.map((question) => `- ${question}`).join("\n")}`
+          : `Project kickoff is complete.\n\n${Object.entries(routed.result.answers)
+              .map(([field, value]) => `- ${field.replaceAll("_", " ")} — ${value}`).join("\n")}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this project kickoff result exactly: ${message}` });
+        return;
+      }
       const error = routed.result.error ?? "";
       const reason = error.match(/^Asset not found under Assets\/: [^\n]+/) ??
         (error.startsWith("Scene wiring stopped:") ? error.match(/(?:Missing|Ambiguous) hierarchy path [^\n]+/) : null);

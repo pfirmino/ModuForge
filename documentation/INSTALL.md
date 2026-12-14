@@ -208,6 +208,11 @@ hierarchy path of its owner in that scene.
   handles typed and voice-transcribed prompts. Questions can be answered
   without running a specialist. Write requests should state the intended
   scene, asset, or C# change explicitly.
+- For a new game, start with the dimensions, camera or controller perspective,
+  genre and core loop, and variants that affect implementation. The orchestrator
+  asks only about missing decisions. If needed, use labels such as `Genre and
+  core loop:` and `Variants:` in the same session. After the kickoff confirms
+  scope, send the first concrete implementation task.
 - The orchestrator's dispatcher
   starts a separate headless OpenCode session and waits for its report.
   The harness assigns Qwen3 to discovery and assembly and Qwen3-Coder
@@ -263,6 +268,12 @@ If the live Editor already displays an API Updater prompt from earlier
 edits, choose **No** to decline automatic rewrites, then address the
 diagnostic in source. The guard prevents new prompts from rejected staged
 edits and leaves existing live dialogs to the Editor operator.
-- The live `tools/unity-skill-check --model ...` fixture and some
-  `tools/unity-discover` commands target the original TubbyNinja project.
-  Use the general smoke test above for a different project.
+- The live `tools/unity-skill-check --model ...` fixture targets TubbyNinja.
+  For project discovery, run `unity-discover` from the intended Unity
+  project with its Editor connected. `inspect-prefab` takes a quoted
+  prefab path followed by the full names of any required component
+  types. It reads the prefab, visible serialized object references,
+  and a bounded set of saved Inspector values through Unity without
+  loading a scene or saving assets.
+  Compatibility applies to the supplied requirements. Render pipeline
+  support and runtime behavior require separate evidence.

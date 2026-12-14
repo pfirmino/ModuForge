@@ -45,6 +45,78 @@ advancing to the M3 playable slice.
 | 4 · M2 | **Minimal module contracts and preflight.** Use existing movement, camera, and one interaction component, with colocated documentation and bounded filesystem discovery. Define the smallest contract required for typed assembly. | A supported fixture resolves its dependencies and reaches assembly. Missing or incompatible fixtures stop before scene mutation, with evidence explaining the block. |
 | 5 · M3 | **One playable assembly slice.** Wire the validated components into a disposable Unity scene using existing assets and recipes. | Verify saved references and hierarchy, clean compilation, and one focused Play Mode interaction. Repeat the run from a clean fixture and present the evidence for human acceptance. |
 
+### M2 fixtures and autonomous acceptance
+
+Use the existing TubbyNinja assets and scripts for discovery and reuse
+benchmarks. Use Level 1 as a read-only baseline. Run tests that need to
+write scene state on a disposable copy and verify that the original scene
+and its referenced assets are unchanged. Confirm the scene path through
+Unity before running a Level 1 test.
+
+Discover third-party candidates under `Assets/JMO Assets` using the same
+bounded search as project-owned assets. Inspect the selected candidate's
+components, serialized references, and relevant project dependencies.
+Record evidence for a supported candidate and for a missing or incompatible
+dependency that blocks assembly before any write. Package files are
+read-only inputs to these tests.
+
+Include `Assets/CharacterEditorPackage` in the discovery matrix. Run two
+read-only OpenCode briefs scoped to that folder. Give the agent the
+behaviors below and keep exact filenames in the benchmark expectations.
+
+| Discovery brief | Evidence required |
+|---|---|
+| Find an existing moving platform or moving level object and explain how to reuse it. | Report the prefab and the script that actually drives its motion. Inspect the attached component types and required references. A static one-way platform alone does not satisfy this brief. Candidate paths include `Prefabs/LevelObjects/MovingTuningFork.prefab` and scripts such as `Code/Game/DemoObjects/Mover.cs`. Verify any link between them in Unity. |
+| Find an existing character ability for double jump or wall running and explain how to reuse it. | Report the ability prefab, exact script type, exposed configuration, and any required character host or physics dependencies. Candidate paths include `Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab` and `Prefabs/AbilityModules/DefaultPlayer/DefaultWallRunModule.prefab`. Verify the selected prefab's actual script binding and host compatibility. |
+
+For each brief, record the discovery and Unity inspection receipts and
+confirm that the selected package assets and Level 1 were unchanged.
+If host compatibility cannot be verified, report the missing evidence
+and block assembly.
+
+Run acceptance from the normal OpenCode entry point with local models.
+Provide the task brief, starting fixture, and acceptance criteria. The
+harness must discover, inspect, check compatibility, route, and verify
+the result without operator intervention after launch or any paid API.
+Skills, scripts, gates, and routing must work through that same entry
+point. Record the evidence and stop on a failed gate. Human approval
+closes the milestone after the run.
+
+The [first read-only discovery pilot](BENCHMARKS.md#m2-read-only-jmo-discovery)
+verified JMO component checks through local OpenCode and confirmed Level 1's
+scene asset. Start the Level 1 contract with the existing Character motor,
+`CameraController` and `LevelExit`. Check the scene's actual bindings,
+including the camera's tagged Player and serialized target, and the exit's
+trigger collider and `LevelRunSession` reference.
+
+### M2 project kickoff
+
+For a new game implementation, the Unity orchestrator collects the game
+dimensions, camera perspective or controller, genre and core loop, and
+variants that affect implementation. Examples include multiplayer, input
+methods, and procedural versus fixed levels. Reuse decisions already in
+the brief or recent kickoff replies, and ask only about missing decisions.
+The kickoff receipt confirms scope without dispatching Unity work.
+Maintaining an existing project or running a discovery benchmark does not
+invoke kickoff. Verify unanswered, partly answered, and complete briefs,
+plus an existing-project control through the normal OpenCode entry point.
+
+### M2 acceptance for generated scripts
+
+For all new scripts from the Unity programmer specialist, make gameplay
+and design parameters editable in the Inspector wherever Unity
+serialization supports it. Prefer private `[SerializeField]` fields with
+clear names and sensible defaults for values such as speeds, threshold
+distances, durations, and counts. Use descriptive named constants for
+meaningful fixed values where appropriate.
+
+When testing the programmer specialist, use a disposable fixture for a
+representative component with a tunable speed and distance threshold.
+Verify that both fields appear in the
+Inspector, that overrides persist after save and reload, and that changing
+them affects behavior. Review the generated source for descriptive names
+on fixed values that carry domain meaning.
+
 Keep Qwen3 as the default model for these tooling tasks. Continue Coder
 cold-start and script-generation checks separately. Introduce Qwen3-VL when a
 fixture has a visual acceptance criterion. M0 market interviews and prior-art

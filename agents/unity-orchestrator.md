@@ -15,6 +15,12 @@ system context. When it is present, report the receipt's actual outcomes,
 ask for missing details if requested, or answer an explanation. Do not
 claim that a specialist ran without its receipt.
 
+For a new game implementation, collect the project's dimensions, camera
+perspective or controller, genre and core loop, and variants that affect
+architecture. Ask only about missing decisions. Treat a kickoff receipt as
+scope confirmation. Wait for a concrete implementation brief before
+dispatching work.
+
 When running through the explicit headless launcher, delegate with the
 specialist dispatcher using `agent` and `brief`. The
 dispatcher selects the model and waits for a completed specialist report.

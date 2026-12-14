@@ -1,0 +1,13 @@
+{
+  "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+  "status": "compatible",
+  "componentTypes": [
+    "UnityEngine.Transform",
+    "DoubleJumpModule"
+  ],
+  "missingScripts": 0,
+  "unresolvedReferences": 0,
+  "scriptPaths": [
+    "Assets/CharacterEditorPackage/Code/AbilityModules/DoubleJumpModule.cs"
+  ]
+}

@@ -2,19 +2,20 @@
 """Find Unity assembly candidates or check the fixture's live Editor."""
 import argparse
 import itertools
+import json
 from pathlib import Path
 import re
 import subprocess
 import sys
 
-PROJECT = Path("/home/pfirmino/UnityProjects/TubbyNinja")
-ROOTS = [PROJECT / "Packages", PROJECT / "Assets"]
+PROJECT = next((path for path in (Path.cwd(), *Path.cwd().parents)
+                if all((path / name).is_dir() for name in ("Assets", "Packages", "ProjectSettings"))), None)
 EXTENSIONS = "{cs,prefab,unity,asset,json,md,asmdef}"
 LIMIT = 20
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "using-unity"
 
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("action", choices=["find", "guide", "status"])
+parser.add_argument("action", choices=["find", "guide", "status", "inspect-prefab"])
 parser.add_argument("term", nargs="*")
 args = parser.parse_args()
 
@@ -33,6 +34,23 @@ if args.action == "guide":
         print("\nExcerpt ends at line 60.")
     raise SystemExit(0)
 
+if PROJECT is None:
+    parser.error("Run from the intended Unity project directory.")
+
+if args.action == "inspect-prefab":
+    from unity_prefab_inspection import inspect_prefab
+
+    if not 1 <= len(args.term) <= 9 or any(
+        not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,127}", name) for name in args.term[1:]
+    ):
+        parser.error("inspect-prefab expects a quoted prefab path and up to eight full component type names")
+    try:
+        result = inspect_prefab(PROJECT, args.term[0], args.term[1:])
+    except (ValueError, OSError, subprocess.SubprocessError) as error:
+        result = {"status": "unknown", "reason": str(error)}
+    print(json.dumps(result, indent=2))
+    raise SystemExit(0 if result.get("status") in {"compatible", "inspected"} else 1)
+
 if args.action == "status":
     if args.term:
         parser.error("status takes no search terms")
@@ -49,7 +67,7 @@ if not 1 <= len(args.term) <= 3 or any(
 command = ["rg", "--files", "--sort", "path"]
 for term in args.term:
     command.extend(["--iglob", f"*{term}*.{EXTENSIONS}"])
-command.extend(map(str, ROOTS))
+command.extend([str(PROJECT / "Packages"), str(PROJECT / "Assets")])
 with subprocess.Popen(command, stdout=subprocess.PIPE, text=True) as search:
     matches = list(itertools.islice(search.stdout, LIMIT + 1))
     if len(matches) > LIMIT:

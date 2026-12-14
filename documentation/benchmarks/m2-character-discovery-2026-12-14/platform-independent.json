@@ -1,0 +1,20 @@
+{
+  "path": "Assets/CharacterEditorPackage/Prefabs/LevelObjects/MovingTuningFork.prefab",
+  "status": "inspected",
+  "componentTypes": [
+    "UnityEngine.Transform",
+    "RunnerDemoPathMover",
+    "UnityEngine.BoxCollider",
+    "UnityEngine.MeshFilter",
+    "UnityEngine.MeshRenderer",
+    "FixedUpdateRenderInterpolator",
+    "DeathTrigger"
+  ],
+  "missingScripts": 0,
+  "unresolvedReferences": 0,
+  "scriptPaths": [
+    "Assets/CharacterEditorPackage/Code/Game/DemoObjects/FixedUpdateRenderInterpolator.cs",
+    "Assets/CharacterEditorPackage/Code/Game/DemoObjects/RunnerDemoObstacles/RunnerDemoPathMover.cs",
+    "Assets/CharacterEditorPackage/Code/Game/LevelManagement/DeathTrigger.cs"
+  ]
+}

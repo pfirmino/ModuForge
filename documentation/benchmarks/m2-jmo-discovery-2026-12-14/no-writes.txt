@@ -1,0 +1,2 @@
+Assets/Scenes/Level1.unity: OK
+Assets/JMO Assets/Cartoon FX Remaster/CFXR Prefabs/Electric/CFXR3 Hit Electric C (Air).prefab: OK

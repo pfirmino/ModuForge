@@ -26,6 +26,16 @@ Unity 6 uses Rigidbody.linearVelocity for 3D velocity. Treat obsolete
 diagnostics as errors and correct the source. Leave API Updater rewrites
 and warning suppressions out of the change.
 
+Expose gameplay and design values that may need tuning in the Unity
+Inspector wherever the owning component or asset supports serialization.
+Prefer private `[SerializeField]` fields with descriptive names, units
+where useful, and sensible defaults. Examples include speed, acceleration,
+distance thresholds, durations, cooldowns, and counts. Use these fields
+in the behavior so Inspector overrides take effect.
+Use descriptive named constants for fixed, meaningful values such as unit
+conversions and algorithm invariants. Keep transient runtime state private.
+Preserve existing serialized names and overrides when editing scripts.
+
 Write only the necessary C# files under Assets. Preserve existing metadata
 and let Unity import new scripts. For a MonoBehaviour or ScriptableObject,
 match the primary class name to its filename. A request to place or configure

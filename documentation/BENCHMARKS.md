@@ -859,3 +859,77 @@ were removed afterward. The marker was never supplied to OpenCode.
 
 The project owner approved M1 closure on 2026-12-13 based on the clean
 acceptance suite and the separate background compilation result.
+
+### M2 read-only JMO discovery
+
+The regular OpenCode orchestrator routed the brief to local Qwen3 discovery.
+The first attempt found the prefab but gave an incorrect component result
+without inspecting Unity. After introducing a typed inspection tool and
+a receipt requirement, the next attempt omitted inspection and stopped
+at the new gate. The router now also handles a unique discovered prefab
+and explicit component checks through a read-only fallback.
+
+On the final unattended run, the specialist discovered the prefab with
+Glob and called the typed inspection tool itself. Unity verified the
+`ParticleSystem` requirement and rejected the `Rigidbody2D` requirement.
+The separate missing-prefab probe returned unknown and a nonzero exit.
+Unity resolved Level 1 as an imported scene asset. Level 1 and the JMO
+prefab matched their baseline hashes after the run. This checks component
+compatibility and visible serialized references. Level 1 module
+contracts, render compatibility, and Play Mode remain to be tested.
+
+- [Brief](benchmarks/m2-jmo-discovery-2026-12-14/brief.txt) · [OpenCode receipt](benchmarks/m2-jmo-discovery-2026-12-14/receipt.json)
+- [Level 1 resolution](benchmarks/m2-jmo-discovery-2026-12-14/level1.json) · [Missing-prefab evidence](benchmarks/m2-jmo-discovery-2026-12-14/missing-prefab.json) · [Asset hash check](benchmarks/m2-jmo-discovery-2026-12-14/no-writes.txt)
+
+### M2 Level 1 contracts and CharacterEditorPackage
+
+The saved Level 1 fixture passed 23 checks in a read-only preview. It
+binds the camera target to the tagged player, gives the player its
+existing Character, PlayerController and 2D physics components, and
+binds the exit trigger to LevelRunSession. Two negative expectations
+failed independently. A required GroundedCharacterController was absent
+from the player, and a requirement for the camera target to be a
+Rigidbody2D conflicted with the saved Transform reference.
+
+Unity independently resolved MovingTuningFork to RunnerDemoPathMover
+and DefaultDoubleJumpModule to DoubleJumpModule. The moving demo object
+also has DeathTrigger, so its verified movement component alone does
+not establish safe use as a player-carrying platform. DoubleJumpModule
+inherits GroundedControllerAbilityModule, which expects the package's
+GroundedCharacterController and ControlledCapsuleCollider. The Level 1
+host check blocks direct reuse. The prefab allows one extra jump and
+uses the host's normal jump velocity.
+
+The first model run for the moving object found a capsule collision
+solver and inferred behavior without inspecting an actual prefab.
+The ability run stopped on an unsupported find command. The harness
+now documents scope-relative Glob patterns, requires Unity evidence
+for explicit prefab inspection, and exposes saved Inspector settings
+alongside component types and serialized references.
+
+- [Level 1 contract](benchmarks/m2-character-discovery-2026-12-14/level1-contract.json) · [Positive result](benchmarks/m2-character-discovery-2026-12-14/level1-compatible.json)
+- [Missing host](benchmarks/m2-character-discovery-2026-12-14/level1-missing-host.json) · [Incompatible target](benchmarks/m2-character-discovery-2026-12-14/level1-incompatible-target.json)
+- [Independent moving object evidence](benchmarks/m2-character-discovery-2026-12-14/platform-independent.json) · [Independent ability evidence](benchmarks/m2-character-discovery-2026-12-14/ability-independent.json)
+
+One unattended ability rerun resolved the double-jump prefab and its
+actual script via the typed Unity tool. It did not establish host
+compatibility. The final replay still stopped on missing inspection
+evidence for the moving object and an unsupported shell command for
+the ability. Thus the model-led package acceptance remains open even
+though the independent Unity checks succeeded. The fingerprint check
+confirmed that Level 1 and the package files stayed unchanged.
+
+- [Moving-object brief](benchmarks/m2-character-discovery-2026-12-14/platform.txt) · [Ability brief](benchmarks/m2-character-discovery-2026-12-14/ability.txt)
+- [Model-led ability receipt](benchmarks/m2-character-discovery-2026-12-14/ability-discovery.json) · [Saved Inspector evidence](benchmarks/m2-character-discovery-2026-12-14/ability-settings.json)
+- [Final moving-object attempt](benchmarks/m2-character-discovery-2026-12-14/platform-final-attempt.json) · [Final ability attempt](benchmarks/m2-character-discovery-2026-12-14/ability-final-attempt.json)
+
+### M2 project kickoff
+
+An ordinary local OpenCode session received a brief for a new 2D
+top-down game. The orchestrator asked only for the core loop and
+variants. A multiline reply in that same session completed the kickoff.
+Both receipts recorded zero specialist dispatches. Separate router
+checks covered a blank kickoff, the supported camera descriptions, and
+ordinary existing-project prompts that should bypass kickoff.
+
+- [Two-turn kickoff receipts](benchmarks/m2-project-kickoff-2026-12-14/receipts.json)

@@ -1,0 +1,1 @@
+Find the existing JMO Assets Cartoon FX Remaster prefab named CFXR3 Hit Electric C (Air). Inspect its actual Unity components and references. Check compatibility first with a required UnityEngine.ParticleSystem and then with a required UnityEngine.Rigidbody2D. Report the exact prefab path and evidence for both outcomes. This is read-only discovery. Do not edit or save anything.

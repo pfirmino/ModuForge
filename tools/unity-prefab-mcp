@@ -12,12 +12,61 @@ import time
 
 sys.dont_write_bytecode = True
 
-from unity_request_route import PHASES, classify_request
+from unity_request_route import EXPLANATION, PHASES, classify_request
+from unity_project_kickoff import kickoff
+from unity_prefab_inspection import inspect_prefab
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
 from unity_structured_assembly import run_structured_phase
 from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor,
                                 live_import_snapshot, publish_candidate, stage_project)
+
+INSPECT = {
+    "name": "inspect",
+    "description": ("Read a prefab and its serialized references in Unity. "
+                    "Run each list of required full component types as an independent compatibility case."),
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "asset": {"type": "string"},
+            "cases": {"type": "array", "minItems": 1, "maxItems": 4,
+                      "items": {"type": "array", "maxItems": 8, "items": {"type": "string"}}},
+        },
+        "required": ["asset", "cases"],
+        "additionalProperties": False,
+    },
+}
+
+
+def inspect_cases(project, arguments):
+    asset, cases = arguments["asset"], arguments["cases"]
+    if not isinstance(cases, list) or not 1 <= len(cases) <= 4 or any(
+        not isinstance(case, list) or len(case) > 8 or any(
+            not isinstance(name, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_.]{0,127}", name)
+            for name in case
+        ) for case in cases
+    ):
+        raise ValueError("Give one to four cases of up to eight full component type names each.")
+    observed = inspect_prefab(project, asset, [])
+    results = []
+    for required in cases:
+        missing = sorted(set(required) - set(observed.get("componentTypes", [])))
+        status = observed["status"]
+        if status == "inspected":
+            status = "incompatible" if missing else "compatible" if required else "inspected"
+        results.append({"required": required, "missingTypes": missing, "status": status})
+    links = sorted({row["source"] for row in observed.get("components", []) if row["source"]})
+    references = [
+        {"component": row["type"], **reference}
+        for row in observed.get("components", []) if row["source"]
+        for reference in row["references"]
+    ][:16]
+    return {key: value for key, value in observed.items() if key not in {"components", "required", "missingTypes"}} | {
+        "cases": results, "scriptPaths": links, "scriptReferences": references,
+        "scriptSettings": [{key: row[key] for key in ("type", "gameObject", "settings")}
+                           for row in observed.get("components", []) if row["source"]][:12],
+    }
+
 
 TOOL = {
     "name": "attach_script",
@@ -833,6 +882,9 @@ def route_request(arguments):
     context = arguments["context"]
     if not isinstance(brief, str) or not brief.strip() or not isinstance(context, str):
         raise ValueError("Provide the current interactive brief and its preceding context.")
+    project_kickoff = None if EXPLANATION.match(brief) else kickoff(brief, context)
+    if project_kickoff is not None:
+        return project_kickoff
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")
@@ -888,6 +940,29 @@ def route_request(arguments):
         require_assembly_receipt(result)
     if route == "discovery" and not result["completed_tools"]:
         raise ValueError(f"Discovery returned without using a project tool. Evidence: {result['evidence']}")
+    if (route == "discovery" and re.search(r"\bprefabs?\b", arguments["brief"], re.I)
+            and re.search(r"\b(?:compatib\w*|inspect\w*)\b", arguments["brief"], re.I)):
+        current = arguments["brief"]
+        checks = re.findall(r"\brequired\s+((?:UnityEngine\.)[A-Za-z_][A-Za-z0-9_.]*)\b", current)
+        checks = list(dict.fromkeys(checks))
+        independent = len(checks) == 1 or (len(checks) == 2 and re.search(r"\bfirst\b.*\bthen\b", current, re.I))
+        observed_cases = {tuple(case["required"]) for receipt in result["inspections"]
+                          for case in receipt["cases"]}
+        expected_cases = {(name,) for name in checks} if independent else set()
+        if expected_cases - observed_cases and len(result["prefab_candidates"]) == 1:
+            receipt = inspect_cases(project, {"asset": result["prefab_candidates"][0],
+                                              "cases": [[name] for name in checks]})
+            receipt["source"] = "router_read_only_fallback"
+            result["inspections"] = [receipt]
+            observed_cases = {tuple(case["required"]) for case in receipt["cases"]}
+        if not result["inspections"] and not checks and len(result["prefab_candidates"]) == 1:
+            receipt = inspect_cases(project, {"asset": result["prefab_candidates"][0], "cases": [[]]})
+            receipt["source"] = "router_read_only_fallback"
+            result["inspections"] = [receipt]
+        if not result["inspections"] or expected_cases - observed_cases:
+            raise ValueError(f"Prefab inspection requires a Unity receipt for all requested cases. Evidence: {result['evidence']}")
+        if checks:
+            result["report"] = json.dumps(result["inspections"], ensure_ascii=False)
     if route == "programming" and not (result.get("batch_compilation_verified") and result.get("live_compilation_verified")):
         raise ValueError(f"Programming did not publish a verified change. Evidence: {result['evidence']}")
     return {"route": route, "result": result}
@@ -917,6 +992,8 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
     missing_reads = {}
     advisories = []
     receipts = []
+    inspections = []
+    prefab_candidates = set()
     completed_tools = []
     for event in events:
         if event.get("type") == "tool_use":
@@ -943,6 +1020,20 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
                 tool_errors.pop(part["tool"], None)
                 if part["tool"] in {"read", "write"}:
                     missing_reads.pop(state["input"].get("path"), None)
+                if agent == "unity-discovery" and part["tool"] == "glob":
+                    for line in state.get("output", "").splitlines():
+                        candidate = (directory / line.strip()).resolve()
+                        if (candidate.is_relative_to(directory.resolve()) and candidate.suffix == ".prefab"
+                                and candidate.is_file()):
+                            prefab_candidates.add(candidate.relative_to(directory.resolve()).as_posix())
+                if part["tool"] == "unity_prefab_inspect":
+                    try:
+                        inspection = json.loads(state["output"])
+                    except (KeyError, TypeError, json.JSONDecodeError):
+                        pass
+                    else:
+                        if isinstance(inspection, dict) and "cases" in inspection:
+                            inspections.append(inspection)
                 if part["tool"] in SCENE_RECEIPTS:
                     try:
                         output = json.loads(state.get("output", ""))
@@ -970,12 +1061,12 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
         raise EmptySpecialistResponse(f"{agent} returned no action or report using {model}. Evidence: {evidence}")
     if any(event.get("type") == "error" for event in events) or not report:
         raise ValueError(f"{agent} did not produce a completed report using {model}. Evidence: {evidence}")
-    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence), "receipts": receipts, "completed_tools": completed_tools}
+    return {"agent": agent, "model": model, "report": "\n".join(report), "evidence": str(evidence), "receipts": receipts, "inspections": inspections, "prefab_candidates": sorted(prefab_candidates), "completed_tools": completed_tools}
 
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT]
+tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT]
 phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
 if phase_tools and not router:
     tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
@@ -1039,6 +1130,8 @@ def respond(request):
                         result = evaluate(project, scene_code(name, arguments, project, asset_path))
                     except UnityCommandTimeout as error:
                         raise ValueError(f"{error} Inspect the saved asset before retrying a scene edit.") from error
+            elif name == "inspect":
+                result = inspect_cases(Path.cwd().resolve(), arguments)
             else:
                 result = edit_prefab(name, arguments)
             output = json.dumps(result)

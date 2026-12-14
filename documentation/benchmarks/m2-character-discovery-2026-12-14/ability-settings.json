@@ -1,0 +1,14 @@
+{
+  "path": "Assets/CharacterEditorPackage/Prefabs/AbilityModules/DefaultPlayer/DefaultDoubleJumpModule.prefab",
+  "status": "compatible",
+  "settings": [
+    {
+      "m_Priority": 0,
+      "m_UseNormalJumpVelocity": true,
+      "m_JumpVelocity": 0.0,
+      "m_AmountOfDoubleJumpsAllowed": 1,
+      "m_ResetDoubleJumpsAfterTouchingWall": true,
+      "m_ResetDoubleJumpsAfterTouchingEdge": true
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "route": "kickoff",
+    "executed": false,
+    "answers": {
+      "dimension": "2D",
+      "perspective": "top-down"
+    },
+    "questions": {
+      "core_loop": "What genre is it, and what does the player do repeatedly?",
+      "variants": "Which variants matter for the first playable version, such as single-player or multiplayer, fixed levels or procedural runs, or touch versus keyboard? Say none if no variant needs to be decided yet."
+    },
+    "ready": false
+  },
+  {
+    "route": "kickoff",
+    "executed": false,
+    "answers": {
+      "dimension": "2D",
+      "perspective": "top-down",
+      "core_loop": "puzzle, push blocks onto goals.",
+      "variants": "single-player fixed levels."
+    },
+    "questions": {},
+    "ready": true
+  }
+]
