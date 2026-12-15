@@ -18,6 +18,11 @@ REQUEST = re.compile(
     r'(Assets/[\w./ -]+\.unity)(?: using the reusable ModuForge packages)?[.!]?["\x27]?\s*$',
     re.IGNORECASE,
 )
+REPLAY = re.compile(
+    r'^\s*["\x27]?replay the (2d side-view|3d third-person) prototype at '
+    r'(Assets/[\w./ -]+\.unity)[.!]?["\x27]?\s*$',
+    re.IGNORECASE,
+)
 RECIPES = {
     "2d side-view": ("com.moduforge.gameplay.character", "side-view"),
     "3d third-person": ("com.moduforge.gameplay.character3d", "third-person"),
@@ -103,7 +108,8 @@ def saved_spec(target, recipe):
 
 
 def run_m4(project, brief):
-    match = REQUEST.fullmatch(brief)
+    replay = REPLAY.fullmatch(brief)
+    match = replay or REQUEST.fullmatch(brief)
     if not match:
         return None
     selection, target = match.groups()
@@ -113,7 +119,7 @@ def run_m4(project, brief):
     artifacts = (scene, panel, Path(str(scene) + ".meta"), Path(str(panel) + ".meta"))
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-m4-workflow-"))
     result = {"route": "m4_prototype", "stage": "preflight", "target": target,
-              "executed": False, "verified": False, "evidence": str(evidence)}
+              "executed": False, "verified": False, "replay": replay is not None, "evidence": str(evidence)}
 
     def save(name, data):
         (evidence / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
@@ -123,20 +129,25 @@ def run_m4(project, brief):
 
     try:
         if (".." in Path(target).parts or not scene.resolve().is_relative_to(project / "Assets")
-                or not scene.parent.is_dir() or any(path.exists() for path in artifacts)):
+                or not scene.parent.is_dir()):
+            raise ValueError("Choose a Unity scene path in an existing Assets folder.")
+        if replay and not all(path.is_file() for path in artifacts):
+            raise ValueError("Replay requires a saved M4 scene and its companion panel asset.")
+        if not replay and any(path.exists() for path in artifacts):
             raise ValueError("Choose an unused scene path in an existing Assets folder.")
         recipe = recipe_preflight(project, selection)
         save("recipe", recipe)
         two_d = str(recipe["dimension"] == "2d").lower()
         mode = f"var twoD = {two_d};\n"
-        header = (f"var destination = {json.dumps(target)};\n"
-                  f"var panelPath = {json.dumps(panel.relative_to(project).as_posix())};\n"
-                  f"var recipe = Newtonsoft.Json.Linq.JObject.Parse({json.dumps(json.dumps(recipe))});\n" + mode)
-        result["stage"] = "assembly"
-        assembly = run_editor_eval(project, header + (TOOLS / "unity_m4_assembly.cs").read_text(), timeout=65)
-        result["executed"] = assembly["saved"] is True
-        if not result["executed"]:
-            raise ValueError("Unity did not confirm scene assembly.")
+        if not replay:
+            header = (f"var destination = {json.dumps(target)};\n"
+                      f"var panelPath = {json.dumps(panel.relative_to(project).as_posix())};\n"
+                      f"var recipe = Newtonsoft.Json.Linq.JObject.Parse({json.dumps(json.dumps(recipe))});\n" + mode)
+            result["stage"] = "assembly"
+            assembly = run_editor_eval(project, header + (TOOLS / "unity_m4_assembly.cs").read_text(), timeout=65)
+            result["executed"] = assembly["saved"] is True
+            if not result["executed"]:
+                raise ValueError("Unity did not confirm scene assembly.")
         result["stage"] = "saved_verification"
         save("expected", saved_spec(target, recipe))
         saved = verify_contract(project, evidence / "expected.json")
@@ -148,7 +159,7 @@ def run_m4(project, brief):
         result["stage"] = "play_mode"
         original = hashes()
         runtime = play_probe(project, target, evidence.name, evidence, probe="unity_m4_play_probe.cs",
-                             variables=mode, receipt_timeout=35)
+                             variables=mode, receipt_timeout=45)
         save("runtime", runtime)
         if hashes() != original:
             raise ValueError("Play Mode changed a saved scene or panel asset.")

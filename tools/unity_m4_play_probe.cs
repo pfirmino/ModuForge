@@ -20,7 +20,7 @@ var burst = twoD ? null : UnityEngine.GameObject.Find("Pickup Effect").GetCompon
 var start = actor.transform.position;
 var cameraStart = camera.transform.position;
 var startFrame = UnityEngine.Time.frameCount;
-var deadline = UnityEditor.EditorApplication.timeSinceStartup + 24;
+var deadline = UnityEditor.EditorApplication.timeSinceStartup + 24 + watchSeconds * 3;
 var errors = new System.Collections.Generic.List<string>();
 UnityEngine.Application.LogCallback log = (message, stack, kind) =>
 {
@@ -93,7 +93,7 @@ tick = () =>
         var now = UnityEditor.EditorApplication.timeSinceStartup;
         var position = actor.transform.position;
         if (now > deadline) { Finish("Timed out waiting for " + phase); return; }
-        if (phase == "begin" && now - elapsedAt > 0.35)
+        if (phase == "begin" && now - elapsedAt > 0.35 + watchSeconds)
         {
             Click("Play");
             phase = "settle";
@@ -186,7 +186,7 @@ tick = () =>
                 phase = "winning reset";
             }
         }
-        if (phase == "winning reset" && now - elapsedAt > 0.15)
+        if (phase == "winning reset" && now - elapsedAt > 0.15 + watchSeconds)
         {
             Click("Restart");
             phase = "verify win reset";
@@ -219,7 +219,7 @@ tick = () =>
             elapsedAt = now;
             phase = "failure reset";
         }
-        else if (phase == "failure reset" && now - elapsedAt > 0.15)
+        else if (phase == "failure reset" && now - elapsedAt > 0.15 + watchSeconds)
         {
             Click("Restart");
             phase = "verify failure reset";

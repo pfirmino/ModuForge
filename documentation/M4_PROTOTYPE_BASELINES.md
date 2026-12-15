@@ -71,6 +71,32 @@ when collecting the item, and the 3D pickup emits a one-shot burst at
 the pickup location. Both recipes also passed from the normal local
 OpenCode entry point. [Unattended OpenCode benchmark](BENCHMARKS.md#m4-unattended-opencode-acceptance)
 
+## Watch a saved prototype playtest
+
+Set `MODUFORGE_WATCH_PLAY_MODE=1` when launching OpenCode and submit
+one replay brief at a time from the Unity project root.
+
+- `Replay the 2D side-view prototype at Assets/M4Tests/OpenCodeSideB.unity.`
+- `Replay the 3D third-person prototype at Assets/M4Tests/OpenCodeThirdB.unity.`
+
+Use the actual scene paths in your project. The harness checks the saved
+scene, opens Play Mode, and drives the interaction suite. Watch mode
+brings the Editor forward and holds the start and result screens for
+viewing. Replay checks that the saved scene and companion panel files
+keep their hashes.
+
+## Copy a 2D palette to a saved 3D prototype
+
+Submit a brief such as `Copy the color palette from Assets/M4Tests/OpenCodeSideB.unity to Assets/M4Tests/OpenCodeThirdB.unity as mesh materials.`
+
+The router reads sprite colors from the saved source scene and matches
+target meshes by their full hierarchy paths. It opens the target if
+needed, clones each mesh's existing material into a distinct scene-local
+asset, and verifies the saved assignments against the source palette.
+The source opens privately for inspection. Play Mode, unsaved scene
+edits, ambiguous matches, and an existing output palette block the
+transfer before material creation.
+
 ## Optional fixture variants
 
 The library also includes 2D and 3D portal triggers, kinematic shuttle

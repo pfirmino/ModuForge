@@ -1,0 +1,121 @@
+{
+  "side_view": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/OpenCodeSideB.unity",
+      "executed": false,
+      "verified": true,
+      "replay": true,
+      "savedChecks": 44,
+      "outputPresent": [
+        "Assets/M4Tests/OpenCodeSideB.unity",
+        "Assets/M4Tests/OpenCodeSideB-Panel.asset",
+        "Assets/M4Tests/OpenCodeSideB.unity.meta",
+        "Assets/M4Tests/OpenCodeSideB-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 13346,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 0.0,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 2.42827368,
+      "distance": 9.123438,
+      "errors": [],
+      "position": "(-5.00, 1.00, 0.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/ReplayHome.unity"
+    }
+  },
+  "third_person": {
+    "result": {
+      "route": "m4_prototype",
+      "stage": "complete",
+      "target": "Assets/M4Tests/OpenCodeThirdB.unity",
+      "executed": false,
+      "verified": true,
+      "replay": true,
+      "savedChecks": 38,
+      "outputPresent": [
+        "Assets/M4Tests/OpenCodeThirdB.unity",
+        "Assets/M4Tests/OpenCodeThirdB-Panel.asset",
+        "Assets/M4Tests/OpenCodeThirdB.unity.meta",
+        "Assets/M4Tests/OpenCodeThirdB-Panel.asset.meta"
+      ]
+    },
+    "runtime": {
+      "passed": true,
+      "error": "",
+      "phase": "complete",
+      "frames": 13620,
+      "moved": true,
+      "jumped": true,
+      "cleared": true,
+      "cameraFollowed": true,
+      "orbitVerified": true,
+      "orbitDegrees": 27.0000019,
+      "pickup": true,
+      "effectVerified": true,
+      "effectReset": true,
+      "hudUpdated": true,
+      "paused": true,
+      "resumed": true,
+      "victory": true,
+      "restarted": true,
+      "failed": true,
+      "restartedAfterFailure": true,
+      "jumpHeight": 1.38739252,
+      "distance": 9.14288,
+      "errors": [],
+      "position": "(0.00, 1.00, -5.00)"
+    },
+    "restore": {
+      "restored": true,
+      "activeScene": "Assets/ReplayHome.unity"
+    }
+  },
+  "palette": {
+    "unity": {
+      "route": "scene_palette",
+      "source": "Assets/M4Tests/OpenCodeSideB.unity",
+      "target": "Assets/M4Tests/OpenCodeThirdB.unity",
+      "stage": "complete",
+      "verified": true,
+      "opened": true,
+      "assigned": 6,
+      "colors": {
+        "Player/Player Visual": "#40B2FFFF",
+        "Ground": "#618CA6FF",
+        "Obstacle": "#E68C40FF",
+        "Pickup/Pickup Visual": "#FFEB04FF",
+        "Exit/Exit Visual": "#00FF00FF",
+        "Hazard/Hazard Visual": "#FF0000FF"
+      },
+      "materials": "Assets/M4Tests/OpenCodeThirdB-Palette"
+    },
+    "initialTargetOpen": false,
+    "sourceHashUnchanged": true,
+    "cameraCaptureMatchedManualReference": true,
+    "openCodeExitCode": 124,
+    "openCodeError": "Transport: The socket connection was closed unexpectedly."
+  }
+}

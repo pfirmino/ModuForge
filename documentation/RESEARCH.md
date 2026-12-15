@@ -37,3 +37,10 @@ model can compose unfamiliar packages and how much time the framework
 saves once authoring and maintenance are counted. The measured runs did
 not require specialist model dispatch, and the captured provider usage
 does not establish total primary model token cost. [M4 acceptance benchmark](BENCHMARKS.md#m4-unattended-opencode-acceptance)
+
+The saved-scene replay follow-up confirmed that both verified scenes
+can be exercised again from OpenCode without rebuilding. The
+cross-scene palette test also verified six exact material colors when
+the target started closed. It exposed a separate reporting failure:
+the Unity action succeeded and produced a receipt before the OpenCode
+connection closed. [Replay and palette benchmark](BENCHMARKS.md#m4-saved-scene-replay-and-palette-transfer)

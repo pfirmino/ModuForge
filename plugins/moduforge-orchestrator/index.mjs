@@ -155,10 +155,19 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "scene_palette") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Copied ${result.assigned} sprite colors from ${result.source} into distinct materials in ${result.target}. ${result.opened ? "Opened the target scene. " : ""}Verified the saved materials. Evidence: ${result.evidence}`
+          : `Palette transfer stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified palette result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "m4_prototype") {
         const result = routed.result;
         const message = result.verified
-          ? `Created ${result.target} and passed ${result.savedChecks} saved checks plus the Play Mode interaction suite. Evidence: ${result.evidence}`
+          ? `${result.replay ? "Replayed" : "Created"} ${result.target} and passed ${result.savedChecks} saved checks plus the Play Mode interaction suite. Evidence: ${result.evidence}`
           : `M4 stopped at ${result.stage}. ${result.reason} Outputs: ${result.outputPresent.join(", ") || "none"}. Evidence: ${result.evidence}`;
         verifiedBlockers.set(event.sessionID, message);
         event.system.push({ type: "text", text: `Return this verified prototype result exactly: ${message}` });

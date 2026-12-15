@@ -1345,3 +1345,38 @@ Editor was reopened and its readiness verified before submitting new
 briefs. This setup occurred between runs.
 
 [Structured OpenCode and Unity receipts](benchmarks/m4-opencode-acceptance-2026-12-14/receipts.json)
+
+### M4 saved-scene replay and palette transfer
+
+On 2026-12-15, the original disposable project was unavailable, so
+OpenCode rebuilt the 2D and 3D baselines in the persistent
+`ModuForgeM4Replay` Unity project. A replay brief initially fell through
+to discovery and returned manual instructions. A dedicated replay route
+now accepts the quoted brief format, verifies the saved scene, reuses
+the Play Mode probe, and checks that the scene and panel file hashes
+stay unchanged. Watch mode holds the start and result screens for
+viewing. The replay batch passed 44 saved checks for 2D and 38 for 3D,
+plus the full Play Mode suite for each. Unity restored the home scene.
+
+The first general material request stopped because the target scene was
+closed. Opening it manually resolved that prerequisite, but the next
+attempt still produced no verified assignments. A direct Unity transfer
+established a reference render. Before the unattended retest, the six
+manual materials were reverted and the target was closed.
+
+The new palette route reads the saved 2D sprites in a preview scene and
+matches the 3D meshes by hierarchy path. It opens the target when
+required, clones each mesh's existing shader and material settings into
+a scene-local material, copies the color, saves, and reopens a preview
+to verify each saved assignment. Play Mode, unsaved scene edits,
+ambiguous or missing matches, and an existing output palette block the
+transfer before material creation.
+
+One OpenCode brief triggered the retest without operator intervention.
+Unity confirmed that the harness opened the closed target and verified
+all six distinct materials. The source scene kept its file hash, and
+the captured camera image matched the manual reference byte for byte.
+The Unity operation passed. OpenCode did not display its final reply
+because the invocation timed out with a socket transport error.
+
+[Structured replay and palette receipts](benchmarks/m4-saved-replay-and-palette-2026-12-15/receipts.json)
