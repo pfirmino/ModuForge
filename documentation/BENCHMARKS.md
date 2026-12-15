@@ -1380,3 +1380,128 @@ The Unity operation passed. OpenCode did not display its final reply
 because the invocation timed out with a socket transport error.
 
 [Structured replay and palette receipts](benchmarks/m4-saved-replay-and-palette-2026-12-15/receipts.json)
+
+### M5 colored primitive prefab pilot
+
+On 2026-12-15, local OpenCode generated and placed a primitive monkey
+prefab in a disposable copy of the M4 scene. Duplicate part names had
+blocked the first plan before any asset writes. The harness now assigns
+unique names, requires an explicit RGB color per part, and verifies
+saved material assignments and the ground pivot before placing a linked
+instance. A second scene reused the existing prefab without design or
+material creation.
+
+The mechanical checks passed, but the rendered silhouette did not meet
+the recognizable-object gate. One result used a yellow head. Natural
+brown and tan materials were saved on later attempts, but the mesh
+proportions and visible facial landmarks remained poor. The facial-depth
+check rejected the next buried-face plan and requested one revision.
+The revised plan passed that numeric check and saved a 12-part prefab,
+but the render still did not read as a monkey. Keep the M5 visual
+acceptance gate open. Placement verification alone does not establish
+subject recognition.
+
+[Structured pilot receipts](benchmarks/m5-object-prototype-pilot-2026-12-15/receipts.json)
+
+### M5 Qwen3-VL visual rejection
+
+Local OpenCode evaluated the existing Brown Monkey prefab from the
+failed visual pilot against a fresh destination scene. Unity rendered
+the front, three-quarter, and rear views. Qwen3-VL accepted the brown
+palette but rejected recognition, landmark visibility, and part
+coherence. OpenCode reported the blocker and the destination scene
+retained its SHA-256 hash. This verifies the negative acceptance
+path. An accepted control and a visually successful generated monkey
+remain open.
+
+[Structured Qwen3-VL verdict](benchmarks/m5-visual-gate-2026-12-15/qwen3-vl-review.json)
+
+### M5 parent-relative monkey retest
+
+The specialist replaced absolute part coordinates with parent bounds,
+named attachment points, local offsets, full dimensions, and explicit
+colors. The resolver expands mirror pairs and mirrors descendants
+such as pupils. Early runs exposed a missing mirrored-parent frame,
+centered mirror pairs, and detached geometry from excessive offsets.
+The resolver now inherits mirror frames, spaces centered pairs, and
+bounds attachment offsets.
+
+The final Unity build verified a 12-part prefab and its saved materials.
+The first visual response was truncated. The retried Qwen3-VL review
+used the saved prefab and a shorter structured response. It rejected
+the silhouette and visibility of the face, ears and tail. OpenCode
+stopped at visual verification, and the destination scene retained
+its original SHA-256 hash. Visual acceptance remains open.
+
+[Structured receipts](benchmarks/m5-anchored-prototype-2026-12-15/receipts.json)
+
+### M5 graybox review calibration
+
+The rubric now accepts primitive seams, simple proportions and flat
+materials, while requiring a view for each named landmark. A first
+graybox review returned a false pass despite reporting that the tail
+was missing. A second false pass omitted the tail from its observations.
+The per-landmark review identified the eyes, ears, muzzle and limbs but
+marked the tail missing or unclear. OpenCode blocked placement and the
+disposable scene retained its file hash. A fresh design did not reach
+rendering because the model tried to build the invisible root as geometry.
+
+### M5 unattended colored monkey acceptance
+
+On 2026-12-15, one local OpenCode brief created a fresh 16-part
+`Review Monkey` prefab, verified its materials and pivot, rendered
+three views, and submitted them to Qwen3-VL. The reviewer accepted the
+silhouette, palette, part coherence, and required landmarks. Unity
+saved and verified a linked instance at `(2, 0, -3)` in
+`Assets/M5MonkeyFinal.unity`. The operator prepared the disposable
+scene before launch and inspected evidence after the run, with no
+intervention during generation, review, or placement.
+
+The harness now checks explicitly requested eye and ear pairs, a tail,
+and contrasting eye colors before rendering. An earlier successful
+model verdict still left the arms hard to distinguish in the rendered
+preview. The final rerun used lateral arm sockets and minimum
+proportions relative to the torso, producing visible arm geometry.
+This is evidence for the tested brief and fixture.
+
+[Final placement receipt](benchmarks/m5-unattended-monkey-2026-12-15/result.json)
+[Qwen3-VL verdict](benchmarks/m5-unattended-monkey-2026-12-15/visual.json)
+
+### M5 four-animal batch
+
+Four local OpenCode briefs ran against separate disposable scenes.
+The resolver adds a front head and distinct front and rear leg
+attachments for quadruped briefs. All four generated colored prefabs
+and rendered them for local Qwen3-VL. The dog and pig passed the
+model's gate and were placed as linked prefab instances. The monkey
+and cow failed visual acceptance, and their destination scene hashes
+remained unchanged. The rejected prefabs were retained for inspection.
+
+The monkey verdict missed some facial landmarks visible to a human
+in the front render. The cow review marked its limbs and tail
+unclear. The accepted dog and pig are rough grayboxes with very short
+visible limbs relative to the torso. This batch measures the current
+acceptance behavior and does not establish consistent animal modeling
+quality.
+
+[Four-animal batch receipts](benchmarks/m5-animal-batch-2026-12-15/receipts.json)
+
+### M5 animal body-plan retest
+
+The generator now selects a body plan before composing parts. The
+resolver centers a single head, nose, and muzzle or snout, rejects
+duplicate central features, and applies different torso and head
+rules for bipeds and quadrupeds. Each accepted run generated a new
+prefab, passed local Qwen3-VL review, and saved a linked instance in
+its own disposable scene. The monkey was upright and bipedal. The
+dog, cow and pig selected the quadruped plan. The dog initially
+stopped before writing when its nose was assigned zero thickness.
+After adding minimum thickness for a flat detail, the fresh retry
+passed. Bird and serpentine plans were checked in the resolver
+but were not run through Unity in this batch.
+
+The renders are still rough grayboxes. The monkey has an unrequested
+tuft. The cow's dark patches are hard to see at three-quarter view,
+and the pig's legs still read as short stubs.
+
+[Animal body-plan receipts](benchmarks/m5-animal-anatomy-2026-12-15/receipts.json)

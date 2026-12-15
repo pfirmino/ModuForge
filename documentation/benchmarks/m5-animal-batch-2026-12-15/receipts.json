@@ -1,0 +1,274 @@
+{
+  "Monkey": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "visual_verification",
+      "verified": false,
+      "scene": "Assets/M5AnimalBatchMonkey.unity",
+      "prefab": "Assets/Batch Monkey-Prototype/Batch Monkey.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 14,
+        "colors": {
+          "Torso": "#8B4513",
+          "Head": "#A0522D",
+          "Ears Right": "#D2B48C",
+          "Ears Left": "#D2B48C",
+          "InnerEars Right": "#F5DEB3",
+          "InnerEars Left": "#F5DEB3",
+          "Eyes Right": "#000000",
+          "Eyes Left": "#000000",
+          "Muzzle": "#D2691E",
+          "Tail": "#8B4513",
+          "Foreleg Right": "#8B4513",
+          "Foreleg Left": "#8B4513",
+          "Hindleg Right": "#8B4513",
+          "Hindleg Left": "#8B4513"
+        },
+        "dimensions": [
+          1.2,
+          1.16446328,
+          3.249443
+        ]
+      },
+      "visualVerification": {
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": false,
+        "recognizable": false,
+        "landmarks_visible": false,
+        "coherent_parts": false,
+        "appropriate_palette": true,
+        "missing_or_unclear_landmarks": [
+          "eyes",
+          "ears",
+          "muzzle",
+          "arms",
+          "legs",
+          "tail"
+        ],
+        "observations": [
+          "The front view shows no visible eyes or ears, and the muzzle is obscured by the head geometry.",
+          "The three-quarter view reveals no clear ears or tail attachment point, and the legs are not distinct.",
+          "The rear view shows no tail, and the head and body geometry do not support the required landmark cues."
+        ],
+        "landmark_views": {
+          "eyes": "missing_or_unclear",
+          "ears": "missing_or_unclear",
+          "muzzle": "missing_or_unclear",
+          "tail": "missing_or_unclear",
+          "limbs": "missing_or_unclear"
+        }
+      },
+      "reason": "Qwen3-VL rejected the rendered prototype (recognizable, landmarks_visible, coherent_parts). Missing or unclear: arms, ears, eyes, legs, limbs, muzzle, tail. The front view shows no visible eyes or ears, and the muzzle is obscured by the head geometry. The three-quarter view reveals no clear ears or tail attachment point, and the legs are not distinct. The rear view shows no tail, and the head and body geometry do not support the required landmark cues."
+    },
+    "sceneFileUnchanged": true
+  },
+  "Dog": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5AnimalBatchDog.unity",
+      "prefab": "Assets/Batch Dog-Prototype/Batch Dog.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 15,
+        "colors": {
+          "Torso": "#8B4513",
+          "Head": "#A0522D",
+          "Ears Right": "#D2B48C",
+          "Ears Left": "#D2B48C",
+          "InnerEars Right": "#FFF8DC",
+          "InnerEars Left": "#FFF8DC",
+          "Muzzle": "#F5DEB3",
+          "Nose": "#000000",
+          "Eyes Right": "#000000",
+          "Eyes Left": "#000000",
+          "Tail": "#8B4513",
+          "Foreleg Right": "#8B4513",
+          "Foreleg Left": "#8B4513",
+          "Hindleg Right": "#8B4513",
+          "Hindleg Left": "#8B4513"
+        },
+        "dimensions": [
+          1.2,
+          0.63,
+          2.938377
+        ]
+      },
+      "visualVerification": {
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true,
+        "recognizable": true,
+        "landmarks_visible": true,
+        "coherent_parts": true,
+        "appropriate_palette": true,
+        "missing_or_unclear_landmarks": [],
+        "observations": [
+          "The front view clearly shows the dog's head with distinct floppy ears, dark eyes, and a tan muzzle with a black nose.",
+          "The three-quarter view confirms the horizontal body shape and visible legs, with the tail clearly attached at the rear hips.",
+          "The rear view shows the tail extending from the hip area, confirming its attachment point and visibility."
+        ],
+        "landmark_views": {
+          "eyes": "front",
+          "ears": "front",
+          "muzzle": "front",
+          "tail": "three-quarter",
+          "limbs": "front"
+        }
+      },
+      "placement": {
+        "scene": "Assets/M5AnimalBatchDog.unity",
+        "prefab": "Assets/Batch Dog-Prototype/Batch Dog.prefab",
+        "hierarchyPath": "/Batch Dog",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "sceneFileUnchanged": false
+  },
+  "Cow": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "visual_verification",
+      "verified": false,
+      "scene": "Assets/M5AnimalBatchCow.unity",
+      "prefab": "Assets/Batch Cow-Prototype/Batch Cow.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 21,
+        "colors": {
+          "Torso": "#F5F5F5",
+          "Head": "#F5F5F5",
+          "Muzzle Right": "#FFB6C1",
+          "Muzzle Left": "#FFB6C1",
+          "Ears Right": "#A9A9A9",
+          "Ears Left": "#A9A9A9",
+          "InnerEar Right": "#D2B48C",
+          "InnerEar Left": "#D2B48C",
+          "Eyes Right": "#000000",
+          "Eyes Left": "#000000",
+          "Pupils Right": "#000000",
+          "Pupils Left": "#000000",
+          "Tail": "#A9A9A9",
+          "Horns Right": "#8B4513",
+          "Horns Left": "#8B4513",
+          "Foreleg Right": "#A9A9A9",
+          "Foreleg Left": "#A9A9A9",
+          "Hindleg Right": "#A9A9A9",
+          "Hindleg Left": "#A9A9A9",
+          "DarkPatch1": "#8B4513",
+          "DarkPatch2": "#8B4513"
+        },
+        "dimensions": [
+          2.88999987,
+          1.39,
+          4.23277664
+        ]
+      },
+      "visualVerification": {
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": false,
+        "recognizable": true,
+        "landmarks_visible": false,
+        "coherent_parts": true,
+        "appropriate_palette": true,
+        "missing_or_unclear_landmarks": [],
+        "observations": [
+          "The front view clearly shows the pink muzzle and two small brown horns on the head, fulfilling the brief's landmark requirements.",
+          "The three-quarter view confirms the white body, pink muzzle, and brown horns are visible, with the head and body proportions appearing coherent.",
+          "The rear view shows the white body and a small brown patch on the back, but the tail attachment point is not visible, making tail attachment uncertain."
+        ],
+        "landmark_views": {
+          "muzzle": "front",
+          "tail": "missing_or_unclear",
+          "limbs": "missing_or_unclear"
+        }
+      },
+      "reason": "Qwen3-VL rejected the rendered prototype (landmarks_visible). Missing or unclear: limbs, tail. The front view clearly shows the pink muzzle and two small brown horns on the head, fulfilling the brief's landmark requirements. The three-quarter view confirms the white body, pink muzzle, and brown horns are visible, with the head and body proportions appearing coherent. The rear view shows the white body and a small brown patch on the back, but the tail attachment point is not visible, making tail attachment uncertain."
+    },
+    "sceneFileUnchanged": true
+  },
+  "Pig": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5AnimalBatchPig.unity",
+      "prefab": "Assets/Batch Pig-Prototype/Batch Pig.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 15,
+        "colors": {
+          "Torso": "#FFB6C1",
+          "Head": "#FFB6C1",
+          "Ears Right": "#FFA0A0",
+          "Ears Left": "#FFA0A0",
+          "InnerEar Right": "#FFD700",
+          "InnerEar Left": "#FFD700",
+          "Muzzle": "#FFB6C1",
+          "Nostrils": "#000000",
+          "Eyes Right": "#000000",
+          "Eyes Left": "#000000",
+          "Tail": "#FFB6C1",
+          "Foreleg Right": "#FFB6C1",
+          "Foreleg Left": "#FFB6C1",
+          "Hindleg Right": "#FFB6C1",
+          "Hindleg Left": "#FFB6C1"
+        },
+        "dimensions": [
+          1.2,
+          0.700000048,
+          2.33235359
+        ]
+      },
+      "visualVerification": {
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true,
+        "recognizable": true,
+        "landmarks_visible": true,
+        "coherent_parts": true,
+        "appropriate_palette": true,
+        "missing_or_unclear_landmarks": [],
+        "observations": [
+          "The front view clearly shows the pig's face with distinct black eyes, pink snout, and yellow-tipped ears.",
+          "The three-quarter view confirms the rounded horizontal body, four short legs, and the tail's attachment at the rear hips.",
+          "The rear view shows the tail and the back of the head, confirming the pig's silhouette and landmark placement."
+        ],
+        "landmark_views": {
+          "ears": "front",
+          "tail": "three-quarter",
+          "limbs": "front"
+        }
+      },
+      "placement": {
+        "scene": "Assets/M5AnimalBatchPig.unity",
+        "prefab": "Assets/Batch Pig-Prototype/Batch Pig.prefab",
+        "hierarchyPath": "/Batch Pig",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "sceneFileUnchanged": false
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "model": "qwen3-vl:8b-instruct-q4_K_M",
+  "passed": true,
+  "recognizable": true,
+  "landmarks_visible": true,
+  "coherent_parts": true,
+  "appropriate_palette": true,
+  "missing_or_unclear_landmarks": [],
+  "observations": [
+    "Eyes are clearly visible as dark, contrasting circles on the front view, meeting the requirement.",
+    "Ears are distinct round protrusions on the front and three-quarter views, with tan inner sections visible.",
+    "A tail is clearly visible extending from the rear of the torso in the three-quarter and rear views."
+  ],
+  "landmark_views": {
+    "eyes": "front",
+    "ears": "front",
+    "muzzle": "front",
+    "tail": "three-quarter",
+    "limbs": "front"
+  }
+}

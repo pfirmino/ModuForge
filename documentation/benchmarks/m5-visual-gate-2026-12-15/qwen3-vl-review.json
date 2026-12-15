@@ -1,0 +1,17 @@
+{
+  "model": "qwen3-vl:8b-instruct-q4_K_M",
+  "passed": false,
+  "recognizable": false,
+  "landmarks_visible": false,
+  "coherent_parts": false,
+  "appropriate_palette": true,
+  "observations": [
+    "The silhouette does not resemble a monkey. It appears to be a stylized rocket or missile with fins and a nose cone.",
+    "No eyes are visible in any of the three views.",
+    "No round ears are visible in any of the three views.",
+    "There is no lighter tan muzzle; the entire object is a uniform brown color.",
+    "There is no tail; the object ends in a pointed nose cone and a small vertical stabilizer.",
+    "The parts are coherent in form but do not constitute a monkey. The fins are attached and proportionate to the body, but they are not monkey-like features.",
+    "The color palette is appropriate for a stylized monkey (brown tones), but the object is not a monkey, so the palette is irrelevant to the subject."
+  ]
+}

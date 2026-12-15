@@ -1,0 +1,191 @@
+{
+  "duplicate_names": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "design",
+      "verified": false,
+      "scene": "Assets/M5MissingPrefab.unity",
+      "prefab": "Assets/Monkey-Prototype/Monkey.prefab",
+      "reused": false,
+      "reason": "Every part needs a unique hierarchy name."
+    },
+    "observation": "Stopped in design before asset creation."
+  },
+  "first_colored_prefab": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5MissingPrefab.unity",
+      "prefab": "Assets/Monkey-Prototype/Monkey.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 12,
+        "colors": {
+          "Head": "#FFD700",
+          "Ears": "#A0522D",
+          "Ears 2": "#A0522D",
+          "Eyes": "#FFFFFF",
+          "Eyes 2": "#FFFFFF",
+          "Nose": "#8B4513",
+          "Mouth": "#8B4513",
+          "Body": "#8B4513",
+          "Arms": "#8B4513",
+          "Arms 2": "#8B4513",
+          "Legs": "#8B4513",
+          "Legs 2": "#8B4513"
+        },
+        "dimensions": [
+          0.400000036,
+          1.0,
+          0.3
+        ]
+      },
+      "placement": {
+        "scene": "Assets/M5MissingPrefab.unity",
+        "prefab": "Assets/Monkey-Prototype/Monkey.prefab",
+        "hierarchyPath": "/Monkey",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "observation": "Rendered silhouette failed: yellow head and hidden facial features."
+  },
+  "natural_palette": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5ColorPrototype.unity",
+      "prefab": "Assets/Illustration Monkey-Prototype/Illustration Monkey.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 11,
+        "colors": {
+          "Head": "#8B4513",
+          "Muzzle": "#D2B48C",
+          "Ears": "#8B4513",
+          "Inner Ears": "#D2B48C",
+          "Eyes": "#000000",
+          "Eyebrows": "#654321",
+          "Tail": "#8B4513",
+          "Body": "#8B4513",
+          "Arms": "#8B4513",
+          "Legs": "#8B4513",
+          "Feet": "#8B4513"
+        },
+        "dimensions": [
+          1.0,
+          2.4,
+          1.0
+        ]
+      },
+      "placement": {
+        "scene": "Assets/M5ColorPrototype.unity",
+        "prefab": "Assets/Illustration Monkey-Prototype/Illustration Monkey.prefab",
+        "hierarchyPath": "/Illustration Monkey",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "observation": "Brown and tan materials verified; facial details remained hidden in the preview."
+  },
+  "reuse": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5ColorReuse.unity",
+      "prefab": "Assets/Illustration Monkey-Prototype/Illustration Monkey.prefab",
+      "reused": true,
+      "placement": {
+        "scene": "Assets/M5ColorReuse.unity",
+        "prefab": "Assets/Illustration Monkey-Prototype/Illustration Monkey.prefab",
+        "hierarchyPath": "/Illustration Monkey",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "observation": "Reused the existing prefab and verified linked placement."
+  },
+  "facial_depth_retry": {
+    "receipt": {
+      "route": "object_prototype",
+      "stage": "complete",
+      "verified": true,
+      "scene": "Assets/M5Readability.unity",
+      "prefab": "Assets/Brown Monkey-Prototype/Brown Monkey.prefab",
+      "reused": false,
+      "prefabVerification": {
+        "partCount": 12,
+        "colors": {
+          "Head": "#8B4513",
+          "Eyes": "#FFFFFF",
+          "Eyes 2": "#FFFFFF",
+          "Muzzle": "#D2B48C",
+          "Ears": "#8B4513",
+          "Ears 2": "#8B4513",
+          "Tail": "#8B4513",
+          "Body": "#8B4513",
+          "Arms": "#8B4513",
+          "Arms 2": "#8B4513",
+          "Legs": "#8B4513",
+          "Legs 2": "#8B4513"
+        },
+        "dimensions": [
+          0.3,
+          1.89999986,
+          0.475000024
+        ]
+      },
+      "placement": {
+        "scene": "Assets/M5Readability.unity",
+        "prefab": "Assets/Brown Monkey-Prototype/Brown Monkey.prefab",
+        "hierarchyPath": "/Brown Monkey",
+        "position": [
+          2.0,
+          0.0,
+          -3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    },
+    "observation": "First design failed depth check, second built and placed. Rendered silhouette still failed."
+  }
+}

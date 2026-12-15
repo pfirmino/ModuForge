@@ -1,0 +1,52 @@
+var preview = UnityEditor.SceneManagement.EditorSceneManager.NewPreviewScene();
+var previous = UnityEngine.RenderTexture.active;
+UnityEngine.RenderTexture buffer = null;
+UnityEngine.Texture2D image = null;
+try
+{
+    var prefab = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.GameObject>(prefabPath);
+    var instance = (UnityEngine.GameObject)UnityEditor.PrefabUtility.InstantiatePrefab(prefab, preview);
+    var renderers = instance.GetComponentsInChildren<UnityEngine.Renderer>();
+    var bounds = renderers[0].bounds;
+    foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
+    var cameraObject = new UnityEngine.GameObject("Preview Camera");
+    UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject, preview);
+    var camera = cameraObject.AddComponent<UnityEngine.Camera>();
+    camera.scene = preview;
+    camera.orthographic = true;
+    camera.orthographicSize = bounds.size.magnitude * 0.6f;
+    camera.clearFlags = UnityEngine.CameraClearFlags.SolidColor;
+    camera.backgroundColor = new UnityEngine.Color(0.22f,0.29f,0.36f);
+    foreach (var angles in new[] { new UnityEngine.Vector3(32f, -25f, 0f), new UnityEngine.Vector3(16f, 155f, 0f) })
+    {
+        var lamp = new UnityEngine.GameObject("Preview Light");
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(lamp, preview);
+        var light = lamp.AddComponent<UnityEngine.Light>();
+        light.type = UnityEngine.LightType.Directional;
+        light.intensity = 0.85f;
+        lamp.transform.rotation = UnityEngine.Quaternion.Euler(angles);
+    }
+    buffer = UnityEngine.RenderTexture.GetTemporary(512, 512, 24);
+    camera.targetTexture = buffer;
+    image = new UnityEngine.Texture2D(512, 512);
+    var views = new[] { new UnityEngine.Vector3(0f, 0f, -1f), new UnityEngine.Vector3(0.65f, 0.25f, -1f),
+        new UnityEngine.Vector3(0.65f, 0.25f, 1f) };
+    for (int i = 0; i < views.Length; i++)
+    {
+        camera.transform.position = bounds.center + views[i].normalized * (bounds.size.magnitude + 2f);
+        camera.transform.LookAt(bounds.center);
+        camera.Render();
+        UnityEngine.RenderTexture.active = buffer;
+        image.ReadPixels(new UnityEngine.Rect(0, 0, 512, 512), 0, 0);
+        System.IO.File.WriteAllBytes(renderPaths[i], UnityEngine.ImageConversion.EncodeToPNG(image));
+    }
+    camera.targetTexture = null;
+    return true;
+}
+finally
+{
+    UnityEngine.RenderTexture.active = previous;
+    if (buffer != null) UnityEngine.RenderTexture.ReleaseTemporary(buffer);
+    if (image != null) UnityEngine.Object.DestroyImmediate(image);
+    UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(preview);
+}

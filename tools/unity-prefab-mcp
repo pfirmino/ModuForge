@@ -19,6 +19,7 @@ from unity_slice_preflight import ROUTE as SLICE_PREFLIGHT, preflight as preflig
 from unity_slice_workflow import run_slice
 from unity_m4_workflow import run_m4
 from unity_scene_palette import run_scene_palette
+from unity_object_prototype import run_object_prototype
 from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
@@ -931,6 +932,9 @@ def route_request(arguments):
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")
+    object_prototype = None if NO_CHANGES.search(brief) else run_object_prototype(project, brief, asset_path)
+    if object_prototype is not None:
+        return object_prototype
     palette = None if NO_CHANGES.search(brief) else run_scene_palette(project, brief)
     if palette is not None:
         return palette

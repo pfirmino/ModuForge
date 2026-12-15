@@ -44,3 +44,33 @@ cross-scene palette test also verified six exact material colors when
 the target started closed. It exposed a separate reporting failure:
 the Unity action succeeded and produced a receipt before the OpenCode
 connection closed. [Replay and palette benchmark](BENCHMARKS.md#m4-saved-scene-replay-and-palette-transfer)
+
+## M5 external evidence for Qwen-assisted 3D prototyping
+
+[ShapeCraft](https://openreview.net/pdf?id=skS03tzYNw) used
+Qwen3-235B-A22B to decompose a description into a hierarchy and
+translate geometry and placement into bounding volumes and shape
+programs. Its Qwen-VL-Max evaluator received three preset rendered
+views and supplied feedback during bounded refinement. The authors
+reported a VQA pass rate of 0.44 on their MARVEL subset. This is
+evidence for the workflow and its limits with those models.
+
+The [animated pagoda demo](https://aartiles.github.io/local-model-benchmarks-site/demos/blender-mcp-pagoda-sushi-v160/)
+documents a Qwen 3.8 Flash Next run that built a scene in a live
+Blender instance over MCP and checked it using a separate headless
+Blender. The recorded build and render establish one successful
+architectural example with a different model and harness.
+
+[BlenderFORGE](https://arxiv.org/abs/2611.10768) combined an isolated
+Blender sandbox, rendered observations, and structured state checks.
+Its fine-tuned Qwen3-VL-8B improved on placement, shape-key, lighting
+and material tasks. Those experiments cover editing known scenes.
+De novo character modeling in Unity remains a separate test.
+
+For ModuForge, the next generation experiment should make head and
+torso the parent forms and express eyes, ears, muzzle, limbs and
+tail as relative attachments. The visual gate now renders front,
+three-quarter and rear views, then asks local Qwen3-VL to separately
+judge subject recognition, landmark visibility, part coherence and
+palette suitability. A failed or unavailable review blocks scene
+placement, leaving the saved candidate and the receipts for review.

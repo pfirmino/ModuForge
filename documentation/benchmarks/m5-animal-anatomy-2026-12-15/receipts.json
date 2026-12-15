@@ -1,0 +1,298 @@
+{
+  "monkey": {
+    "route": "object_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scene": "Assets/M5AnatomyMonkey.unity",
+    "prefab": "Assets/Anatomy Monkey-Prototype/Anatomy Monkey.prefab",
+    "reused": false,
+    "bodyPlan": "biped",
+    "prefabVerification": {
+      "partCount": 15,
+      "colors": {
+        "Torso": "#8B4513",
+        "Head": "#8B4513",
+        "Ears Right": "#A0522D",
+        "Ears Left": "#A0522D",
+        "InnerEars Right": "#D2691E",
+        "InnerEars Left": "#D2691E",
+        "Eyes Right": "#000000",
+        "Eyes Left": "#000000",
+        "Muzzle": "#D2691E",
+        "Tail": "#8B4513",
+        "Arms Right": "#8B4513",
+        "Arms Left": "#8B4513",
+        "Legs Right": "#8B4513",
+        "Legs Left": "#8B4513",
+        "Ponytail": "#8B4513"
+      },
+      "dimensions": [
+        0.7392,
+        1.67399991,
+        1.31594992
+      ]
+    },
+    "visualVerification": {
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true,
+      "recognizable": true,
+      "landmarks_visible": true,
+      "coherent_parts": true,
+      "appropriate_palette": true,
+      "missing_or_unclear_landmarks": [],
+      "observations": [
+        "Eyes are visible as dark, distinct dots on the head in all views, contrasting against the brown fur.",
+        "Round ears are clearly visible as separate features on the head in the front and three-quarter views.",
+        "A tail is clearly visible extending from the rear hips in the three-quarter and rear views."
+      ],
+      "landmark_views": {
+        "eyes": "front",
+        "ears": "front",
+        "muzzle": "front",
+        "tail": "three-quarter",
+        "limbs": "front"
+      }
+    },
+    "placement": {
+      "scene": "Assets/M5AnatomyMonkey.unity",
+      "prefab": "Assets/Anatomy Monkey-Prototype/Anatomy Monkey.prefab",
+      "hierarchyPath": "/Anatomy Monkey",
+      "position": [
+        2.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  },
+  "dog": {
+    "route": "object_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scene": "Assets/M5AnatomyDog.unity",
+    "prefab": "Assets/Anatomy Dog-Prototype/Anatomy Dog.prefab",
+    "reused": false,
+    "bodyPlan": "quadruped",
+    "prefabVerification": {
+      "partCount": 17,
+      "colors": {
+        "Torso": "#8B4513",
+        "Head": "#A0522D",
+        "Ears Right": "#D2B48C",
+        "Ears Left": "#D2B48C",
+        "InnerEars Right": "#F5DEB3",
+        "InnerEars Left": "#F5DEB3",
+        "Muzzle": "#F5DEB3",
+        "Nose": "#000000",
+        "Eyes Right": "#000000",
+        "Eyes Left": "#000000",
+        "Pupils Right": "#000000",
+        "Pupils Left": "#000000",
+        "Tail": "#8B4513",
+        "Foreleg Right": "#8B4513",
+        "Foreleg Left": "#8B4513",
+        "Hindleg Right": "#8B4513",
+        "Hindleg Left": "#8B4513"
+      },
+      "dimensions": [
+        1.2,
+        0.63,
+        3.357777
+      ]
+    },
+    "visualVerification": {
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true,
+      "recognizable": true,
+      "landmarks_visible": true,
+      "coherent_parts": true,
+      "appropriate_palette": true,
+      "missing_or_unclear_landmarks": [],
+      "observations": [
+        "The front view clearly shows the dog's face with distinct dark eyes, floppy ears, and a tan muzzle with a black nose.",
+        "The three-quarter view confirms the dog's body shape and shows the tail extending from the rear, near the hips.",
+        "The rear view shows the tail and the rear legs, confirming the quadruped structure and the tail's attachment point."
+      ],
+      "landmark_views": {
+        "eyes": "front",
+        "ears": "front",
+        "muzzle": "front",
+        "tail": "three-quarter",
+        "limbs": "front"
+      }
+    },
+    "placement": {
+      "scene": "Assets/M5AnatomyDog.unity",
+      "prefab": "Assets/Anatomy Dog-Prototype/Anatomy Dog.prefab",
+      "hierarchyPath": "/Anatomy Dog",
+      "position": [
+        2.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  },
+  "cow": {
+    "route": "object_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scene": "Assets/M5AnatomyCow.unity",
+    "prefab": "Assets/Anatomy Cow-Prototype/Anatomy Cow.prefab",
+    "reused": false,
+    "bodyPlan": "quadruped",
+    "prefabVerification": {
+      "partCount": 18,
+      "colors": {
+        "Torso": "#FFFFFF",
+        "Head": "#FFFFFF",
+        "Muzzle": "#FFB6C1",
+        "Eyes Right": "#000000",
+        "Eyes Left": "#000000",
+        "Ears Right": "#FFFFFF",
+        "Ears Left": "#FFFFFF",
+        "InnerEars Right": "#F5F5F5",
+        "InnerEars Left": "#F5F5F5",
+        "Horns Right": "#8B4513",
+        "Horns Left": "#8B4513",
+        "Tail": "#FFFFFF",
+        "Foreleg Right": "#FFFFFF",
+        "Foreleg Left": "#FFFFFF",
+        "Hindleg Right": "#FFFFFF",
+        "Hindleg Left": "#FFFFFF",
+        "DarkPatch1": "#8B4513",
+        "DarkPatch2": "#8B4513"
+      },
+      "dimensions": [
+        3.0,
+        2.15190554,
+        5.06986427
+      ]
+    },
+    "visualVerification": {
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true,
+      "recognizable": true,
+      "landmarks_visible": true,
+      "coherent_parts": true,
+      "appropriate_palette": true,
+      "missing_or_unclear_landmarks": [],
+      "observations": [
+        "The front view clearly shows two black eyes and two brown horns on the head, with a pink muzzle, meeting the brief's landmark requirements.",
+        "The three-quarter view confirms the horns and eyes are visible, and the rear view shows the tail attached at the hips, fulfilling the brief's tail requirement.",
+        "All required landmarks are visible across the views, and the blocky proportions and flat colors are consistent with a graybox placeholder."
+      ],
+      "landmark_views": {
+        "muzzle": "front",
+        "tail": "rear",
+        "limbs": "front"
+      }
+    },
+    "placement": {
+      "scene": "Assets/M5AnatomyCow.unity",
+      "prefab": "Assets/Anatomy Cow-Prototype/Anatomy Cow.prefab",
+      "hierarchyPath": "/Anatomy Cow",
+      "position": [
+        2.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  },
+  "pig": {
+    "route": "object_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scene": "Assets/M5AnatomyPig.unity",
+    "prefab": "Assets/Anatomy Pig-Prototype/Anatomy Pig.prefab",
+    "reused": false,
+    "bodyPlan": "quadruped",
+    "prefabVerification": {
+      "partCount": 13,
+      "colors": {
+        "Torso": "#FFD1DC",
+        "Head": "#FFB6C1",
+        "Ears Right": "#FFA07A",
+        "Ears Left": "#FFA07A",
+        "InnerEar Right": "#FF69B4",
+        "InnerEar Left": "#FF69B4",
+        "Snout": "#FFB6C1",
+        "Nostrils": "#8B0000",
+        "Tail": "#FFB6C1",
+        "Foreleg Right": "#FFB6C1",
+        "Foreleg Left": "#FFB6C1",
+        "Hindleg Right": "#FFB6C1",
+        "Hindleg Left": "#FFB6C1"
+      },
+      "dimensions": [
+        1.2,
+        0.62,
+        2.16735363
+      ]
+    },
+    "visualVerification": {
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true,
+      "recognizable": true,
+      "landmarks_visible": true,
+      "coherent_parts": true,
+      "appropriate_palette": true,
+      "missing_or_unclear_landmarks": [],
+      "observations": [
+        "The front view clearly shows the pig's snout with dark nostrils and pointed ears, fulfilling the brief's landmark requirements.",
+        "The three-quarter view confirms the snout and ears are visible, and the rear view shows the head and ears from behind, maintaining landmark visibility.",
+        "All views show the pink body, short legs, and the tail at the rear of the hips, with no geometry gaps or burial preventing recognition."
+      ],
+      "landmark_views": {
+        "ears": "front",
+        "tail": "rear",
+        "limbs": "front"
+      }
+    },
+    "placement": {
+      "scene": "Assets/M5AnatomyPig.unity",
+      "prefab": "Assets/Anatomy Pig-Prototype/Anatomy Pig.prefab",
+      "hierarchyPath": "/Anatomy Pig",
+      "position": [
+        2.0,
+        0.0,
+        -3.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  },
+  "dog_initial": {
+    "route": "object_prototype",
+    "stage": "design",
+    "verified": false,
+    "scene": "Assets/M5AnatomyDog.unity",
+    "prefab": "Assets/Anatomy Dog-Prototype/Anatomy Dog.prefab",
+    "reused": false,
+    "reason": "Part Nose falls outside the composition bounds."
+  }
+}

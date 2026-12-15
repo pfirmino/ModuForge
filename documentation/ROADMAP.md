@@ -190,7 +190,7 @@ or new gameplay behavior, resolve that scope separately before proceeding.
 
 The specialist interprets the object's silhouette, scale, parts, and colors.
 It uses reusable Unity tools to compose named primitives, set their local
-transforms, assign materials, and save the hierarchy as a reusable prefab
+transforms, assign a subject-appropriate palette to every visible part, and save the hierarchy as a reusable prefab
 with a suitable root pivot. For example, a greybox monkey could use spheres
 for its head, ears, and hands, with scaled primitives for its torso, limbs,
 and tail. The brief drives the composition. The harness supplies the same
@@ -209,6 +209,22 @@ instance in the intended scene and saves it. A matching-asset fixture shows
 that discovery bypasses prototyping. Failed validation stops the handoff.
 This is planned work after the core Editor operations and minimal assembly
 milestones.
+
+The first integration brief has the form
+`Place a prototype named Monkey in Assets/M5MissingPrefab.unity at (2, 0, -3). Use a recognizable stylized monkey with a natural illustration palette and color every visible part. Simple primitives are fine.`
+The target scene must be open and saved. An exact prefab-name match
+bypasses design. If no match exists, the local specialist supplies part
+names, primitive shapes, sizes, colors, and parent-relative attachment
+points. Before layout, the design selects a body plan such as biped,
+quadruped, bird, or serpentine. The harness resolves anchors and mirrored
+pairs into transforms. A head and nose stay on the centerline, with one
+snout or muzzle allowed per generated creature.
+Unity saves the prefab
+and its materials, verifies each saved color and the ground pivot, then
+places one linked instance after visual approval. Unity renders front,
+three-quarter and rear views for local Qwen3-VL to check recognition,
+landmark visibility, coherence and palette. A rejection stops placement.
+Simplified geometry still requires a palette that fits the subject.
 
 ## Planned M5 specialists: scene audio and VFX
 

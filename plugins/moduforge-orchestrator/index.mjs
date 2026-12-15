@@ -155,6 +155,15 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "object_prototype") {
+        const result = routed.result;
+        const message = result.verified
+          ? `${result.reused ? "Reused" : "Created and verified"} ${result.prefab} and saved a linked instance in ${result.scene}. Evidence: ${result.evidence}`
+          : `Object prototyping stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified prototype result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "scene_palette") {
         const result = routed.result;
         const message = result.verified
