@@ -155,6 +155,15 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "grid_prototype") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Generated matching 3D and 2D grayboxes, passed both Qwen-VL proportion checks, and verified both scene instances. Evidence: ${result.evidence}`
+          : `Grid prototype stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified grid result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "object_prototype") {
         const result = routed.result;
         const message = result.verified

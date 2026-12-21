@@ -226,6 +226,48 @@ three-quarter and rear views for local Qwen3-VL to check recognition,
 landmark visibility, coherence and palette. A rejection stops placement.
 Simplified geometry still requires a palette that fits the subject.
 
+A shared-grid option also supports biped and quadruped body regions in
+`prototype-grids/`. These templates define named volumes in cell units
+and selectable proportion profiles. From one Qwen design, the harness
+creates a 3D primitive prefab and a side-view prefab of individually
+colored SpriteRenderers. Both use the same resolved part centers and
+dimensions. The side view projects Z into horizontal X and preserves Y
+relative to the ground, with the nearer limbs drawn over the farther
+limbs. Qwen3-VL reviews each dimensional variant for recognizability,
+proportions, and palette before placement.
+
+### Shared object template expansion
+
+The quadruped dog passed paired 3D and side-view generation and review.
+The biped grid passed resolver checks and awaits a Unity integration
+run. Extend this foundation in reusable structural families before
+expanding the scene specialists.
+
+| Family | Representative objects | Required structure |
+| --- | --- | --- |
+| Biped | Human, monkey, robot | Upright torso, head, paired limbs and ground pivot |
+| Quadruped | Dog, cow, pig, horse | Horizontal torso, distinct leg pairs, head and tail attachment |
+| Avian and serpentine | Bird, chicken, snake | Body-plan-specific silhouettes, wings or continuous body |
+| Vehicle | Car, truck, bus | Chassis, bodywork, wheel placement, ground clearance |
+| Building | House, shop, warehouse | Foundation, walls, roof, openings and stable footprint |
+| Vegetation | Tree, bush, cactus | Root pivot, trunk or stem, crown or branches |
+| Furniture and environmental props | Chair, table, bench, crate, barrel, rock, fence | Support or contact geometry and subject-specific silhouette |
+
+Keep these templates global. Qwen selects the appropriate family and
+parameters, then chooses parts, shapes and colors within its structural
+constraints. Unfamiliar objects may compose existing templates or propose
+a new grid subject to the same validation. Use each grid for both 3D
+and 2D side-view projections. Each family requires independent
+unattended tests, saved prefab checks, and actual renders evaluated by
+local Qwen3-VL before acceptance. Reuse cases must bypass generation.
+
+Recommended implementation order: finish the biped end-to-end check,
+then test vehicles, buildings and representative environment props.
+Add the avian and serpentine variants and remaining common families
+as the same grid contract supports them. Continue with scene sound,
+mixing, VFX and materials, then animation. Family coverage beyond the
+tested quadruped remains planned.
+
 ## Planned M5 specialists: scene audio and VFX
 
 The orchestrator extracts scene-specific audio and VFX requirements from the

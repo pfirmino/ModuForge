@@ -1,0 +1,256 @@
+{
+  "receipt": {
+    "route": "grid_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scenes": [
+      "Assets/M5GridProjection3D.unity",
+      "Assets/M5GridProjection2D.unity"
+    ],
+    "prefabs": [
+      "Assets/Grid Projection Dog 3D-Prototype/Grid Projection Dog 3D.prefab",
+      "Assets/Grid Projection Dog 2D-Prototype/Grid Projection Dog 2D.prefab"
+    ],
+    "saved": [
+      {
+        "partCount": 13,
+        "colors": {
+          "Torso": "#8B4513",
+          "Head": "#8B4513",
+          "Muzzle": "#A0522D",
+          "Nose": "#654321",
+          "Eyes Right": "#654321",
+          "Eyes Left": "#654321",
+          "Ears Right": "#A0522D",
+          "Ears Left": "#A0522D",
+          "Forelegs Right": "#8B4513",
+          "Forelegs Left": "#8B4513",
+          "Hindlegs Right": "#8B4513",
+          "Hindlegs Left": "#8B4513",
+          "Tail": "#8B4513"
+        },
+        "dimensions": [
+          0.51000005,
+          1.49,
+          1.99499989
+        ]
+      },
+      {
+        "partCount": 13,
+        "verified": true
+      }
+    ],
+    "reviews": [
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The 3D model successfully renders a recognizable dog silhouette with balanced proportions: a medium-sized torso, four long legs providing clear belly clearance, and a head with distinct muzzle and ears. The 2D side view confirms the leg placement and overall form. The brown coloration with a black nose is appropriate, and the simplified primitive style is acceptable for a graybox.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      },
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The 2D side-view dog uses simplified primitives effectively: balanced torso, four visible legs with adequate length and belly clearance, one head with distinct muzzle and black nose, and visible ears and tail. The brown fur and contrasting dark background enhance silhouette recognition. No stubby limbs or oversized torso; proportions are natural and functional for gameplay.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      }
+    ],
+    "placements": [
+      {
+        "scene": "Assets/M5GridProjection3D.unity",
+        "prefab": "Assets/Grid Projection Dog 3D-Prototype/Grid Projection Dog 3D.prefab",
+        "hierarchyPath": "/Grid Projection Dog 3D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      },
+      {
+        "scene": "Assets/M5GridProjection2D.unity",
+        "prefab": "Assets/Grid Projection Dog 2D-Prototype/Grid Projection Dog 2D.prefab",
+        "hierarchyPath": "/Grid Projection Dog 2D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    ]
+  },
+  "design": {
+    "body": "slender",
+    "legs": "long",
+    "head": "medium",
+    "palette": {
+      "body": "#8B4513",
+      "accent": "#A0522D",
+      "detail": "#654321"
+    },
+    "shapes": {
+      "Torso": "Cylinder",
+      "Head": "Sphere",
+      "Muzzle": "Cylinder",
+      "Nose": "Cylinder",
+      "Eyes": "Sphere",
+      "Ears": "Cylinder",
+      "Forelegs": "Cylinder",
+      "Hindlegs": "Cylinder",
+      "Tail": "Cylinder"
+    }
+  },
+  "grid": {
+    "version": 1,
+    "bodyPlan": "quadruped",
+    "cellMeters": 0.1,
+    "regions": [
+      {
+        "name": "Torso",
+        "center": [
+          0,
+          9,
+          0
+        ],
+        "size": [
+          6,
+          6,
+          12
+        ],
+        "role": "body"
+      },
+      {
+        "name": "Head",
+        "center": [
+          0,
+          11,
+          -6
+        ],
+        "size": [
+          5,
+          5,
+          5
+        ],
+        "role": "body"
+      },
+      {
+        "name": "Muzzle",
+        "center": [
+          0,
+          10,
+          -8.5
+        ],
+        "size": [
+          3.5,
+          2.5,
+          3.5
+        ],
+        "role": "accent"
+      },
+      {
+        "name": "Nose",
+        "center": [
+          0,
+          10.4,
+          -10
+        ],
+        "size": [
+          1.8,
+          1.1,
+          0.9
+        ],
+        "role": "detail"
+      },
+      {
+        "name": "Eyes",
+        "center": [
+          1.6,
+          11.9,
+          -7.5
+        ],
+        "size": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "mirror": true,
+        "role": "detail"
+      },
+      {
+        "name": "Ears",
+        "center": [
+          2,
+          12,
+          -5.5
+        ],
+        "size": [
+          1.5,
+          3.7,
+          2
+        ],
+        "mirror": true,
+        "role": "accent"
+      },
+      {
+        "name": "Forelegs",
+        "center": [
+          2,
+          3.5,
+          -3.8
+        ],
+        "size": [
+          1.7,
+          7,
+          1.8
+        ],
+        "mirror": true,
+        "role": "body"
+      },
+      {
+        "name": "Hindlegs",
+        "center": [
+          2,
+          3.5,
+          3.8
+        ],
+        "size": [
+          1.9,
+          7,
+          2
+        ],
+        "mirror": true,
+        "role": "body"
+      },
+      {
+        "name": "Tail",
+        "center": [
+          0,
+          8,
+          7.5
+        ],
+        "size": [
+          1,
+          1,
+          4
+        ],
+        "role": "body"
+      }
+    ]
+  }
+}

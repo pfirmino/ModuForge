@@ -74,3 +74,15 @@ three-quarter and rear views, then asks local Qwen3-VL to separately
 judge subject recognition, landmark visibility, part coherence and
 palette suitability. A failed or unavailable review blocks scene
 placement, leaving the saved candidate and the receipts for review.
+
+## Shared grids for cross-dimensional prototyping
+
+A single quadruped grid design produced an editable 3D primitive prefab
+and a separate 2D sprite hierarchy with shared region centers, dimensions
+and palette. Both completed two unattended OpenCode runs with Qwen3-VL
+proportion approval and saved instance verification. The second run
+corrected the cylinder side projection and tail overlap. The pilot
+supports extending this approach to structural families such as vehicles,
+buildings, vegetation and props. Those families and the biped Unity
+integration still need empirical acceptance evidence.
+[Shared-grid benchmark](BENCHMARKS.md#m5-shared-biped-and-quadruped-grids)

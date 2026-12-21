@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "bodyPlan": "biped",
+  "cellMeters": 0.1,
+  "regions": [
+    {"name":"Torso","center":[0,11,0],"size":[6,8,5],"role":"body"},
+    {"name":"Head","center":[0,17,0],"size":[6,6,6],"role":"body"},
+    {"name":"Arms","center":[4,11,0],"size":[2,7,2],"mirror":true,"role":"body"},
+    {"name":"Legs","center":[1.7,4,0],"size":[2.5,8,3],"mirror":true,"role":"body"},
+    {"name":"Eyes","center":[1.2,17.9,-2.8],"size":[0.8,0.8,0.8],"mirror":true,"role":"detail"}
+  ]
+}

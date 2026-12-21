@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "bodyPlan": "quadruped",
+  "cellMeters": 0.1,
+  "regions": [
+    {"name":"Torso","center":[0,9,0],"size":[6,6,12],"role":"body"},
+    {"name":"Head","center":[0,11,-6],"size":[5,5,5],"role":"body"},
+    {"name":"Muzzle","center":[0,10,-8.5],"size":[3.5,2.5,3.5],"role":"accent"},
+    {"name":"Nose","center":[0,10.4,-10],"size":[1.8,1.1,0.9],"role":"detail"},
+    {"name":"Eyes","center":[1.6,11.9,-7.5],"size":[0.8,0.8,0.8],"mirror":true,"role":"detail"},
+    {"name":"Ears","center":[2,12,-5.5],"size":[1.5,3.7,2],"mirror":true,"role":"accent"},
+    {"name":"Forelegs","center":[2,3.5,-3.8],"size":[1.7,7,1.8],"mirror":true,"role":"body"},
+    {"name":"Hindlegs","center":[2,3.5,3.8],"size":[1.9,7,2],"mirror":true,"role":"body"},
+    {"name":"Tail","center":[0,8,7.5],"size":[1,1,4],"role":"body"}
+  ]
+}

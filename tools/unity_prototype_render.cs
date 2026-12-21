@@ -31,6 +31,12 @@ try
     image = new UnityEngine.Texture2D(512, 512);
     var views = new[] { new UnityEngine.Vector3(0f, 0f, -1f), new UnityEngine.Vector3(0.65f, 0.25f, -1f),
         new UnityEngine.Vector3(0.65f, 0.25f, 1f) };
+    if (renderPaths.Length == 1)
+        views = new[] { new UnityEngine.Vector3(0f, 0f, -1f) };
+    else if (renderPaths.Length == 4)
+        views = new[] { views[0], views[1], views[2], new UnityEngine.Vector3(1f, 0f, 0f) };
+    if (renderPaths.Length != views.Length)
+        throw new System.InvalidOperationException("Render path count must be one, three, or four.");
     for (int i = 0; i < views.Length; i++)
     {
         camera.transform.position = bounds.center + views[i].normalized * (bounds.size.magnitude + 2f);

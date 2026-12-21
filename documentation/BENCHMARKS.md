@@ -1505,3 +1505,28 @@ tuft. The cow's dark patches are hard to see at three-quarter view,
 and the pig's legs still read as short stubs.
 
 [Animal body-plan receipts](benchmarks/m5-animal-anatomy-2026-12-15/receipts.json)
+
+### M5 shared biped and quadruped grids
+
+On 2026-12-21 the harness added shared cell-based region templates for
+biped and quadruped prototypes. Resolver checks verified two or four
+legs respectively, level feet, and matching projected dimensions.
+
+OpenCode generated a dog pair from a single design. Both Unity
+prefabs saved 13 parts from the shared quadruped grid. The 2D prefab
+uses native SpriteRenderers and a depth-derived draw order. Qwen3-VL
+independently accepted recognizability, proportions and palette in
+both dimensional variants. Unity verified each linked scene instance.
+
+An initial OpenCode invocation failed because its Ollama provider
+package was empty. Explicitly specifying the local OpenAI-compatible
+adapter resolved the route. The first successful pair exposed a
+cylinder-to-ellipse projection mismatch and a visible tail gap in the
+2D preview. A fresh unattended pair used a square sprite for a
+cylinder's side silhouette and a slightly overlapping tail region.
+Both visual verdicts and saved scene checks passed again. The side
+view overlaps the near and far leg pairs, and the output is a coarse
+graybox. The biped was tested at the resolver level in this batch.
+
+[Initial receipt](benchmarks/m5-shared-grid-2026-12-21/initial.json)
+[Corrected projection receipt](benchmarks/m5-shared-grid-2026-12-21/projection.json)
