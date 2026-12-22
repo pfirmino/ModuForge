@@ -1,0 +1,223 @@
+{
+  "receipt": {
+    "route": "grid_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scenes": [
+      "Assets/M5GridHouse3D.unity",
+      "Assets/M5GridHouse2D.unity"
+    ],
+    "prefabs": [
+      "Assets/Grid House 3D-Prototype/Grid House 3D.prefab",
+      "Assets/Grid House 2D-Prototype/Grid House 2D.prefab"
+    ],
+    "saved": [
+      {
+        "partCount": 9,
+        "colors": {
+          "Walls": "#8B8B8B",
+          "Roof": "#FFD700",
+          "FrontDoor": "#FFFFFF",
+          "FrontWindows Right": "#FFFFFF",
+          "FrontWindows Left": "#FFFFFF",
+          "SideWindowA Right": "#FFFFFF",
+          "SideWindowA Left": "#FFFFFF",
+          "SideWindowB Right": "#FFFFFF",
+          "SideWindowB Left": "#FFFFFF"
+        },
+        "dimensions": [
+          2.875,
+          2.7875,
+          3.375
+        ]
+      },
+      {
+        "partCount": 9,
+        "verified": true
+      }
+    ],
+    "reviews": [
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The house maintains consistent proportions and a recognizable silhouette across both views. The roof is correctly connected to the walls, and all openings (door and windows) are appropriately sized relative to the structure. The simplified primitives and flat shading are acceptable for this style.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      },
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The house silhouette is clear and recognizable with a flat roof, walls, and windows. The roof is appropriately sized and connected to the walls. Windows are proportionally sized and placed correctly. The door is implied by the white vertical strip, though not explicitly drawn as a door shape. The side window is visible in side view, and the front windows are correctly positioned. The footprint is stable and the forms are connected. The palette uses contrasting colors (yellow roof, white windows) against the gray house and dark background, which is effective for visibility.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      }
+    ],
+    "placements": [
+      {
+        "scene": "Assets/M5GridHouse3D.unity",
+        "prefab": "Assets/Grid House 3D-Prototype/Grid House 3D.prefab",
+        "hierarchyPath": "/Grid House 3D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      },
+      {
+        "scene": "Assets/M5GridHouse2D.unity",
+        "prefab": "Assets/Grid House 2D-Prototype/Grid House 2D.prefab",
+        "hierarchyPath": "/Grid House 2D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    ]
+  },
+  "design": {
+    "body": "medium",
+    "palette": {
+      "body": "#8B8B8B",
+      "accent": "#FFD700",
+      "detail": "#FFFFFF"
+    },
+    "shapes": {
+      "Walls": "Cube",
+      "Roof": "Cube",
+      "FrontDoor": "Cube",
+      "FrontWindows": "Cube",
+      "SideWindowA": "Cube",
+      "SideWindowB": "Cube"
+    }
+  },
+  "grid": {
+    "version": 1,
+    "bodyPlan": "building",
+    "cellMeters": 0.25,
+    "regions": [
+      {
+        "name": "Walls",
+        "center": [
+          0,
+          5,
+          0
+        ],
+        "size": [
+          10,
+          10,
+          12
+        ],
+        "role": "body",
+        "shapes": [
+          "Cube"
+        ]
+      },
+      {
+        "name": "Roof",
+        "center": [
+          0,
+          10.5,
+          0
+        ],
+        "size": [
+          11.5,
+          1.3,
+          13.5
+        ],
+        "role": "accent",
+        "shapes": [
+          "Cube"
+        ]
+      },
+      {
+        "name": "FrontDoor",
+        "center": [
+          0,
+          3,
+          -6.05
+        ],
+        "size": [
+          2.8,
+          6,
+          0.25
+        ],
+        "role": "detail",
+        "shapes": [
+          "Cube"
+        ]
+      },
+      {
+        "name": "FrontWindows",
+        "center": [
+          3.2,
+          6,
+          -6.05
+        ],
+        "size": [
+          2,
+          2.4,
+          0.25
+        ],
+        "mirror": true,
+        "role": "detail",
+        "shapes": [
+          "Cube"
+        ]
+      },
+      {
+        "name": "SideWindowA",
+        "center": [
+          5.05,
+          6,
+          -2.8
+        ],
+        "size": [
+          0.25,
+          2.4,
+          2.5
+        ],
+        "mirror": true,
+        "role": "detail",
+        "shapes": [
+          "Cube"
+        ]
+      },
+      {
+        "name": "SideWindowB",
+        "center": [
+          5.05,
+          6,
+          2.8
+        ],
+        "size": [
+          0.25,
+          2.4,
+          2.5
+        ],
+        "mirror": true,
+        "role": "detail",
+        "shapes": [
+          "Cube"
+        ]
+      }
+    ]
+  },
+  "openCodeExit": 143
+}

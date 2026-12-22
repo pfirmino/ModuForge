@@ -1530,3 +1530,157 @@ graybox. The biped was tested at the resolver level in this batch.
 
 [Initial receipt](benchmarks/m5-shared-grid-2026-12-21/initial.json)
 [Corrected projection receipt](benchmarks/m5-shared-grid-2026-12-21/projection.json)
+
+### M5 unattended biped grid validation
+
+On 2026-12-21, local OpenCode generated a monkey design from the
+shared biped template and created both the 3D primitive prefab and the
+2D side-view sprite prefab. Optional biped landmarks added the ears,
+muzzle and hip-level tail requested in the brief. Both prefabs saved
+12 parts, both Qwen3-VL proportional reviews passed, and both linked
+instances were verified in their respective scenes.
+
+The first run returned a successful OpenCode response. Its 2D arms
+and legs merged visually because the primitives shared a flat color
+and had nearly coincident side silhouettes. The harness received
+a wider staggered stance and near/far limb tints. A second
+independent brief generated two new prefabs and passed both visual
+and placement gates. The final 2D render shows distinct legs and a
+readable near arm. The OpenCode process exited 143 after the router
+had saved the complete successful receipt, so its final console
+response was unavailable. Neither run received operator edits
+between brief submission and saved placement.
+
+[Initial receipt](benchmarks/m5-biped-grid-2026-12-21/initial.json)
+[Improved side projection](benchmarks/m5-biped-grid-2026-12-21/clear-limbs.json)
+
+### M5 vehicle, building and vegetation grid expansion
+
+On 2026-12-21 the shared grid resolver added vehicle, building and
+vegetation families with family-specific proportion criteria. The
+vehicle template maps sideways 3D wheel cylinders to circular side
+sprites. Building openings use thin regions on the corresponding walls.
+Vegetation uses a trunk and connected crown volumes. The local
+specialist chooses the width profile and palette with allowed shapes
+from the template. Each generated pair uses one shared design.
+
+Three separate unattended briefs produced a blue car (nine parts),
+a flat-roof house (nine parts) and a broadleaf tree (five parts).
+All six saved prefab checks and Qwen3-VL reviews passed. Unity also
+verified linked instances in all six disposable scenes. The car and
+house OpenCode reporting processes exited 143 after their complete
+successful router receipts were saved. The tree returned the final
+console response normally. The 2D car shows two side-visible wheel
+silhouettes because the wheel pairs overlap in projection. The 2D
+house shows the side windows and the edge of its front door.
+
+[Car receipt](benchmarks/m5-grid-families-2026-12-21/car.json)
+[House receipt](benchmarks/m5-grid-families-2026-12-21/house.json)
+[Tree receipt](benchmarks/m5-grid-families-2026-12-21/tree.json)
+
+### M5 remaining specialist acceptance — 2026-12-21
+
+Independent OpenCode briefs used the configured local Qwen3 and Qwen3-VL
+models and the normal harness entry points. The operator prepared disposable
+scenes and imported test assets, and changed shared harness code between
+attempts. No operator authored a task solution or intervened during the
+successful runs. Object fixtures were in ModuForgeM4Replay and
+ModuForgeM5Specialists under /home/pfirmino/UnityProjects. The latter
+also contains the audio, material, effect and animation fixtures.
+
+| Check | Observed evidence |
+| --- | --- |
+| Furniture and props | Chair (6 parts) and barrel (4 parts), paired prefab saves, visual reviews and scene placements passed. |
+| Avian and serpentine | Bird (12 parts) and snake (8 parts), paired reviews and placements passed. The initial bird review overlooked the requested yellow beak. A separate palette role and deterministic requested-color gate corrected this; the fresh bird saved #FFD700 and passed both reviews. |
+| Reuse | Existing car pair copied into an independent fixture project, linked into both scenes without changing source prefab or material hashes. A subsequent direct specialist brief verified the existing placements without new design. |
+| Audio | Imported tone linked and played; nonzero audio output and sample advancement observed. Existing mixer Master group verified, loop wrap observed, mute restored. Missing group rejected before scene mutation; scene hash unchanged. |
+| VFX | Existing particle module emitted 16 particles and cleared; a separate direct entry emitted 12. |
+| Material and shader | Target material isolated from its peer; shader compiled and rendered brightness variation from 0.627451 to 1.0 on the Built-in pipeline. Peer materials remained white. |
+| Animation | Saved simple vertical-motion clips bound and played; one-shot completed and loop returned and rose again. |
+| Direct specialists | Object prototyping, sound designer, sound mixer, VFX/material and animator entries passed focused local OpenCode checks. |
+
+Corrections included enabling Unity's built-in audio and animation modules
+in the dedicated fixture, checking dependencies and mixer groups before
+mutation, explicitly retriggering short audio in runtime probes, supporting
+singular animation durations and distances, and safely opening closed target
+scenes for prefab reuse. Runtime probes verified actual playback rather than
+only saved references. The initial cross-project reuse console response
+claimed extra collider properties unsupported by the receipt; the later
+direct specialist response accurately reported reuse. The structured
+receipts are the acceptance evidence.
+
+[Structured receipts](benchmarks/m5-completion-2026-12-21/)
+
+These are representative graybox workflows. Novel object families,
+advanced audio authoring, mixer snapshots, arbitrary shader graphs,
+rigged character animation and multi-specialist orchestration remain
+outside the demonstrated fixtures. No comparable token or elapsed-time
+benchmark was captured for this batch. M5's representative technical
+checks are ready for owner acceptance.
+
+### M5 interactive audio — 2026-12-21
+
+A local OpenCode brief in the existing ModuForgeM5Specialists project
+requested a new scene with two separately clickable primitives, different
+effects from Casual Game Sounds, looping music from Adventure RPG Essentials,
+mixer routing, balanced levels and Play Mode evidence. The initial routing
+misclassified the creation brief as discovery; the discovery specialist
+eventually found both WAV folders but tried a forbidden shell command and
+claimed unverified scene creation. No scene was produced.
+
+A reusable audio-scene route now uses bounded audio-folder discovery and
+local Qwen sound-design selection. The consolidated prototyping package
+supplies a pointer-raycast audio cue and transient signal meter. The first
+two reruns exposed single-item Unity result flattening and invented mixer
+group names; an explicit inventory wrapper and exact existing group lookup
+resolved these. The next unattended run saved
+`Assets/Scenes/M5AudioInteraction.unity` with Overworld music and two
+different effects. The first effect was 28 ms long and escaped frame-based
+audio sampling even though both click counts were one.
+
+A fresh unattended verification run reused the saved scene with the same
+local model-selected clips and levels. Audio-thread peak measurement verified
+both effects (0.242477 and 0.712545); the music advanced 137356 samples,
+music peak was 0.089461, and mixed listener peak was 0.514366 with listener
+volume 1, no pause, and no logged errors. Both pointer raycasts and one
+trigger per cube passed. The Unity project had only the Master mixer group;
+the independent source levels are 0.30 music and 0.80 each effect.
+Distinct mixer buses and physical speaker audibility remain unverified.
+No operator edits took place during model runs.
+
+[Structured receipts](benchmarks/m5-interactive-audio-2026-12-21/)
+
+On 2026-12-22 the project owner confirmed audible playback in the interactive
+audio test scene. The earlier silent M5SoundLoop fixture had no AudioSource
+in the designated project; the interactive scene has three configured
+sources and a camera listener. This supplies human confirmation of audio
+output for the new scene. Separate Music/SFX mixer buses still remain to
+be verified, as does URP runtime validation.
+
+### M5 single-package migration — 2026-12-22
+
+The project owner required all ModuForge-owned Unity components to share a
+single package. Fourteen legacy module packages were relocated into the
+existing prototyping package, now displayed as ModuForge, version 0.2.0.
+The categorized module contracts, source, assemblies and 108 legacy asset
+metadata files were preserved. The package manifest now declares the union
+of external dependencies. Existing asset path consumers and recipe
+preflights were updated.
+
+Unity Package Manager's AddAndRemove operation migrated the existing
+ModuForgeM5Specialists project. Unity reported one registered ModuForge
+package, all 15 component assemblies loaded, and no compilation in
+progress. The Square sprite GUID matched its original metadata.
+Both M4 recipe dependency preflights passed. The original interactive
+audio brief then ran unattended through OpenCode: the same saved scene
+was reused, both clicks registered once, both audio-thread signal peaks
+were nonzero, background music advanced 138297 samples, and mixed listener
+peak was 0.429702 with no logged errors. The owner had independently
+confirmed audible playback before the migration.
+
+This verifies consolidation, installed recipe dependencies and interactive
+audio regression in the existing Built-in pipeline fixture.
+Full M4 gameplay replay after migration, independent mixer buses and URP
+runtime acceptance remain untested in this batch.
+
+[Migration and audio evidence](benchmarks/m5-package-consolidation-2026-12-22/)

@@ -14,7 +14,9 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | M1 Feasibility and budgets | Passed and approved on 2026-12-13. The unattended acceptance suite passed all 12 stages, and a separate check verified compilation with Unity in the background. See the [benchmark](documentation/BENCHMARKS.md#background-compilation-and-clean-m1-retest). |
 | M2 Module contracts and discovery | Passed and approved on 2026-12-14. Local OpenCode verified the Level 1 contract and a disposable copy, and blocked both invalid camera bindings before writing. See the [benchmark](documentation/BENCHMARKS.md#m2-colocated-contract-acceptance-replay). |
 | M3 Minimal assembly proof | Passed and approved on 2026-12-14. Local OpenCode assembled the reviewed 2D TubbyNinja slice from a blank scene, verified the interaction in Play Mode, and blocked a missing dependency before writing. See the [benchmark](documentation/BENCHMARKS.md#m3-visible-prototype-colliders). |
-| M4–M8 | Gameplay modules, visual checks, multi-agent routing, comparative benchmarks, and a public MVP are planned. |
+| M4 | Reusable 2D/3D gameplay modules and unattended integration evidence are ready for owner acceptance. |
+| M5 | Representative graybox, audio, VFX, material, shader and animation tests passed locally; owner acceptance pending. |
+| M6–M8 | Multi-agent routing, comparative benchmarks and a public MVP are planned. |
 
 The current implementation includes the OpenCode orchestrator, local specialist agents, and guarded Unity Editor tools. The reviewed 2D slice has Play Mode evidence. Broader gameplay, builds, Unity skill coverage, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
 
@@ -107,3 +109,5 @@ from compilation or Play Mode evidence.
 For direct programming, select `unity-programmer` and
 `ollama/qwen3-coder:latest`. Existing asset placement stays with the tooling-only
 assembly agent.
+
+All reusable Unity components are installed from the single [ModuForge package](packages/com.moduforge.prototyping/README.md).

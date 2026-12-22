@@ -1,0 +1,6 @@
+{"version":1,"bodyPlan":"furniture","cellMeters":0.1,"regions":[
+ {"name":"Seat","center":[0,5,0],"size":[5,1,5],"role":"body","shapes":["Cube"]},
+ {"name":"Backrest","center":[0,8,2.2],"size":[5,5,1],"role":"accent","shapes":["Cube"]},
+ {"name":"FrontLegs","center":[1.9,2.4,-1.9],"size":[0.8,4.8,0.8],"mirror":true,"role":"detail","shapes":["Cube","Cylinder"]},
+ {"name":"RearLegs","center":[1.9,2.4,1.9],"size":[0.8,4.8,0.8],"mirror":true,"role":"detail","shapes":["Cube","Cylinder"]}
+]}

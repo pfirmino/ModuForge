@@ -51,7 +51,7 @@ parts of each package. Earlier M1–M3 results remain harness benchmark
 evidence.
 
 M4 uses the [shared library layout](../packages/README.md) to group
-2D and 3D packages by gameplay, effects, and UI. Add more specific
+2D and 3D modules by gameplay, effects, and UI. Add more specific
 category folders as modules are developed.
 
 The [M4 prototype baselines](M4_PROTOTYPE_BASELINES.md) define the
@@ -180,7 +180,7 @@ a model claim, or an unsaved in-memory change does not establish completion.
 The gate applies to the defined fixtures. Broader reliability remains a
 separate benchmark question.
 
-## Planned M5 specialist: object prototyping
+## M5 specialist: object prototyping
 
 When a brief calls for an object, search the project for a suitable existing
 asset first. If discovery finds a match, hand it directly to assembly. If no
@@ -227,7 +227,7 @@ landmark visibility, coherence and palette. A rejection stops placement.
 Simplified geometry still requires a palette that fits the subject.
 
 A shared-grid option also supports biped and quadruped body regions in
-`prototype-grids/`. These templates define named volumes in cell units
+`packages/com.moduforge.prototyping/PrototypeGrids/`. These templates define named volumes in cell units
 and selectable proportion profiles. From one Qwen design, the harness
 creates a 3D primitive prefab and a side-view prefab of individually
 colored SpriteRenderers. Both use the same resolved part centers and
@@ -238,9 +238,9 @@ proportions, and palette before placement.
 
 ### Shared object template expansion
 
-The quadruped dog passed paired 3D and side-view generation and review.
-The biped grid passed resolver checks and awaits a Unity integration
-run. Extend this foundation in reusable structural families before
+Both the quadruped dog and biped monkey passed paired 3D and side-view
+generation and review. The biped retest includes optional landmarks,
+a staggered stance, and depth tint for clearer paired limbs. Extend this foundation in reusable structural families before
 expanding the scene specialists.
 
 | Family | Representative objects | Required structure |
@@ -261,14 +261,14 @@ and 2D side-view projections. Each family requires independent
 unattended tests, saved prefab checks, and actual renders evaluated by
 local Qwen3-VL before acceptance. Reuse cases must bypass generation.
 
-Recommended implementation order: finish the biped end-to-end check,
-then test vehicles, buildings and representative environment props.
-Add the avian and serpentine variants and remaining common families
-as the same grid contract supports them. Continue with scene sound,
-mixing, VFX and materials, then animation. Family coverage beyond the
-tested quadruped remains planned.
+Representative car, house, tree, chair, barrel, bird and snake pairs
+passed the shared-grid workflow, in addition to the biped and
+quadruped pilots. The existing car pair was reused across projects,
+with matching projection verified and its source file hashes preserved.
+Broader variants and unfamiliar-object composition remain research
+extensions beyond the representative acceptance set.
 
-## Planned M5 specialists: scene audio and VFX
+## M5 specialists: scene audio and VFX
 
 The orchestrator extracts scene-specific audio and VFX requirements from the
 brief, including the target scene, event or playback trigger, and acceptance
@@ -290,7 +290,7 @@ triggers. Verify the saved references and playback in the final scene before
 accepting the milestone. This stage reuses existing audio assets and keeps
 effects at prototype scope.
 
-## Planned M5 specialization: materials and shaders
+## M5 specialization: materials and shaders
 
 Start with a combined VFX and material specialist. The orchestrator can send
 material-only tasks, such as updating a character's surface color, or a
@@ -313,7 +313,7 @@ behavior in the scene or Play Mode. Confirm unrelated material users are
 preserved. Revisit a separate shader specialist if shader authoring becomes
 a distinct workflow during testing.
 
-## Planned M5 specialist: animation
+## M5 specialist: animation
 
 The orchestrator passes the animation specialist the target object, requested
 motion, trigger or loop, and acceptance criteria from the brief. Discovery
@@ -340,7 +340,7 @@ review for the polish assessment.
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 is next, and M5–M8 remain planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 has representative specialist acceptance evidence ready for owner approval on 2026-12-21. M6–M8 remain planned.
 
 ## OpenCode installation evidence
 
@@ -351,3 +351,7 @@ The headless tool trace returned the existing WallRun script and prefab and a
 6000.6.3f1. The prefab's serialized script GUID matched the script metadata.
 Repeated direct discovery returned the same paths. Missing and invalid search
 inputs were exercised. This was a read-only smoke test. Model-led tests start from a fresh fixture and give the local model the task brief and general harness tools. Model-led [prefab placement and simple transforms](BENCHMARKS.md#feasibility-assessment) have passed on the TubbyNinja fixture. Broader assembly and controlled benchmark runs remain pending.
+
+### M5 package and rendering policy
+
+All explicitly requested new Unity projects use URP with the appropriate renderer. All ModuForge-owned Unity modules, including M4 gameplay and M5 reusable assets and grid templates, share one `com.moduforge.prototyping` package. New prototype prefabs live under `Assets/ModuForge/Prototypes`. Existing project assets retain their paths.

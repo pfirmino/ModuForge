@@ -15,7 +15,7 @@ from unity_slice_workflow import TOOLS, play_probe
 REQUEST = re.compile(
     r'^\s*["\x27]?(?:please\s+)?(?:build|create|assemble) (?:a|the) '
     r'(2d side-view|3d third-person) prototype (?:at|in) '
-    r'(Assets/[\w./ -]+\.unity)(?: using the reusable ModuForge packages)?[.!]?["\x27]?\s*$',
+    r'(Assets/[\w./ -]+\.unity)(?: using the reusable ModuForge packages?)?[.!]?["\x27]?\s*$',
     re.IGNORECASE,
 )
 REPLAY = re.compile(
@@ -24,32 +24,31 @@ REPLAY = re.compile(
     re.IGNORECASE,
 )
 RECIPES = {
-    "2d side-view": ("com.moduforge.gameplay.character", "side-view"),
-    "3d third-person": ("com.moduforge.gameplay.character3d", "third-person"),
+    "2d side-view": ("2d/gameplay/characters/com.moduforge.gameplay.character", "side-view"),
+    "3d third-person": ("3d/gameplay/characters/com.moduforge.gameplay.character3d", "third-person"),
 }
 
 
 def recipe_preflight(project, selection):
-    package, name = RECIPES[selection]
-    asset = f"Packages/{package}/Recipes/{name}.json"
+    module, name = RECIPES[selection]
+    package = "com.moduforge.prototyping"
+    relative = f"Modules/{module}/Recipes/{name}.json"
+    asset = f"Packages/{package}/{relative}"
     recipe = run_editor_eval(project, f"""
 var info = UnityEditor.PackageManager.PackageInfo.FindForAssetPath({json.dumps(asset)});
 if (info == null) return new {{ content = "" }};
-var file = System.IO.Path.Combine(info.resolvedPath, "Recipes", {json.dumps(name + ".json")});
+var file = System.IO.Path.Combine(info.resolvedPath, {json.dumps(relative)});
 return new {{ content = System.IO.File.Exists(file) ? System.IO.File.ReadAllText(file) : "" }};
 """, timeout=12)
     if not recipe["content"]:
         raise ValueError(f"Installed recipe unavailable: {asset}")
     recipe = json.loads(recipe["content"])
     dimension = selection[:2]
-    if recipe["schemaVersion"] != 1 or recipe["dimension"] != dimension or recipe["controllerPackage"] != package:
+    if recipe["schemaVersion"] != 1 or recipe["dimension"] != dimension or recipe["controllerModule"] != Path(module).name:
         raise ValueError(f"Unsupported recipe or package declaration: {asset}")
-    packages = [package, *recipe["sharedPackages"], "com.unity.inputsystem"]
-    if dimension == "2d":
-        packages.append("com.moduforge.gameplay.primitives2d")
+    packages = [package, "com.unity.inputsystem"]
     types = [recipe[section]["component"] for section in ("actor", "camera", "input", "run", "objectives", "ui")]
     effect = recipe["objectives"]["pickupEffect"]
-    packages.append(effect["package"])
     types.extend((recipe["objectives"]["triggerAdapter"], effect["component"]))
     checks = run_editor_eval(project, f"""
 var requiredPackages = new string[] {{ {", ".join(map(json.dumps, packages))} }};

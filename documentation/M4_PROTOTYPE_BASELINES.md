@@ -1,7 +1,7 @@
 # M4 minimum playable prototype sets
 
-M4 defines two reference templates composed from versioned ModuForge
-Unity packages and one shared UI set. Begin with a 2D side-view template
+M4 defines two reference templates composed from versioned modules in the
+single ModuForge Unity package, with one shared UI set. Begin with a 2D side-view template
 and a 3D third-person template. Each demonstrates a complete short
 gameplay loop. Alternate camera perspectives, vehicles, combat,
 simulation effects and polished presentation can extend the library
@@ -24,7 +24,7 @@ and resume work during play.
 
 ## Shared UI set
 
-Use one UI Toolkit package for both templates. The start screen contains
+Use one UI Toolkit module for both templates. The start screen contains
 Play. The HUD shows the collectible count and a progress indicator. The
 pause overlay has Resume and Restart. The result panel shows victory or
 failure with Restart. UI buttons call the shared run actions and render
@@ -33,18 +33,16 @@ can reuse the shared controls when a brief needs those features.
 
 ## Package and recipe boundaries
 
-Group closely related components into cohesive packages. Each template
-recipe selects the dimension-specific actor, input, camera and interaction
-packages and the shared run-state and UI packages. The packages use
-colocated contracts for dependencies, Inspector values and units, and
-ownership of input, transforms and physics. Each recipe pins validated
-package revisions and applies named bindings through the harness.
-Cross-dimension packages have one maintained source location and record
-both supported contexts in their contracts.
+Group closely related components into cohesive modules in the single
+ModuForge package. Each recipe selects the dimension-specific actor, input,
+camera and interaction modules plus shared run-state and UI modules.
+Colocated contracts describe dependencies, Inspector parameters and
+ownership. Recipes apply named bindings through the harness. Cross-dimension
+modules have one maintained source location and record supported contexts.
 
 The first draft components now cover the named gameplay, input, camera,
-objective, and UI roles. The [side-view composition](../packages/2d/gameplay/characters/com.moduforge.gameplay.character/Recipes/side-view.json)
-and [third-person composition](../packages/3d/gameplay/characters/com.moduforge.gameplay.character3d/Recipes/third-person.json)
+objective, and UI roles. The [side-view composition](../packages/com.moduforge.prototyping/Modules/2d/gameplay/characters/com.moduforge.gameplay.character/Recipes/side-view.json)
+and [third-person composition](../packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Recipes/third-person.json)
 specify visible level geometry and required scene bindings. The recipes
 drive blank-scene assembly and Play Mode verification through the M4
 Unity router. The router uses the installed package revisions and an
@@ -54,13 +52,12 @@ interaction checks for each dimension.
 
 Use these briefs with the Unity orchestrator from the Unity project root:
 
-- `Build the 2D side-view prototype at Assets/M4Tests/SideView.unity using the reusable ModuForge packages.`
-- `Build the 3D third-person prototype at Assets/M4Tests/ThirdPerson.unity using the reusable ModuForge packages.`
+- `Build the 2D side-view prototype at Assets/M4Tests/SideView.unity using the reusable ModuForge package.`
+- `Build the 3D third-person prototype at Assets/M4Tests/ThirdPerson.unity using the reusable ModuForge package.`
 
-Install the selected controller package, the shared prototype and HUD
-packages, and Unity's Input System. The 2D route also uses the ModuForge
-2D primitives and sprite flash packages. The 3D route uses the particle
-burst package. Open the intended Unity project with Pipeline
+Install the single ModuForge package, which includes the controllers,
+shared run-state, HUD, primitives, sprite flash and particle burst modules,
+and declares Unity's Input System dependency. Open the intended Unity project with Pipeline
 running and a saved, unmodified scene. Create the destination folder
 before submitting the brief. Choose a fresh destination for each run.
 
@@ -109,7 +106,7 @@ physics dimension.
 ## Acceptance
 
 1. From normal local OpenCode, submit a brief for each template in a clean
-   Unity project. The harness discovers the reviewed packages, checks
+   Unity project. The harness discovers the reviewed modules, checks
    dependencies before writing, assembles a disposable scene, and
    independently verifies the saved result.
 2. In Play Mode, drive input, confirm movement, obstacle clearance,
@@ -119,7 +116,7 @@ physics dimension.
 3. Repeat with clean destinations and a missing-dependency case. A
    missing component must stop before any scene write. Record receipts,
    confirm original assets remain unchanged, and restore Editor state.
-   Run the shared UI package in both templates. Use local models and
+   Run the shared UI module in both templates. Use local models and
    require zero operator corrections after launching each brief.
 
 TubbyNinja may host disposable tests. Its project-owned scripts, assets,

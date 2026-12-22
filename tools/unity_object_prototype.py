@@ -248,7 +248,7 @@ return new {{ ready = true }};
 """, timeout=15)
         if not state["ready"]:
             raise ValueError("The destination scene is unavailable.")
-        prefab = candidates[0] if candidates else f"Assets/{name}-Prototype/{name}.prefab"
+        prefab = candidates[0] if candidates else f"Assets/ModuForge/Prototypes/{name}/{name}.prefab"
         result.update(prefab=prefab, reused=bool(candidates))
         if not candidates:
             result["stage"] = "design"

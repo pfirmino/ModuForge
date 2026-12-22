@@ -1,0 +1,33 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "animation",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/M5AnimationOnce.unity",
+  "specialist": "animation",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/M5AnimationOnce-Prop.anim"
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "animation",
+    "clipLinked": false,
+    "loopMatches": false,
+    "groupMatches": false,
+    "played": false,
+    "peakSamples": 0,
+    "wraps": 0,
+    "audioPeak": 0.0,
+    "muteRestored": false,
+    "peakParticles": 0,
+    "peakY": 1.0,
+    "startY": 0.0,
+    "loopReturned": false,
+    "loopRoseAgain": false,
+    "shaderColorMatched": false,
+    "low": 1.0,
+    "high": 0.0,
+    "errors": []
+  }
+}

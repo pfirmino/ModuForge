@@ -292,3 +292,28 @@ To watch the automated input, launch OpenCode with
 before sending input, holds the result briefly, and restores the previous
 Editor state. The normal benchmark uses the same verification without
 these viewing pauses.
+
+### M5 scene prototyping requirements
+
+For sound and animation operations, enable the built-in Unity modules
+`com.unity.modules.audio` and `com.unity.modules.animation` through
+Package Manager. Particle bursts and paired 2D grids use the corresponding modules inside
+the single ModuForge package.
+
+Use existing imported clips and existing Audio Mixer assets and groups
+for soundtrack and mixing briefs. The routing workflow verifies the
+exact group before adding or changing the scene source. A missing
+group blocks the edit. A mixer can be prepared from Unity's Audio
+Mixer creation menu if the project needs an initial group.
+
+The local specialist entries are `unity-object-prototyping`,
+`unity-sound-designer`, `unity-sound-mixer`, `unity-vfx-material`,
+and `unity-animator`. The orchestrator also handles their supported
+typed briefs directly. See the [agent guidance](../agents/unity-orchestrator.md)
+and the M5 acceptance evidence.
+
+For explicitly requested new projects, select a Universal Render Pipeline template (2D or 3D) in Unity Hub and verify the active pipeline asset. The single shared ModuForge package is located at `packages/com.moduforge.prototyping`; it may be added via Package Manager from its package.json. Existing projects retain their render pipeline unless migration is requested.
+
+### Upgrading from separate ModuForge packages
+
+Install the local manifest at `packages/com.moduforge.prototyping/package.json` (display name ModuForge, version 0.2.0). Remove the fourteen former ModuForge gameplay, UI and effects package entries together in the same Package Manager resolution operation; retain `com.moduforge.prototyping` and other project dependencies. Existing assembly names and asset GUIDs are preserved. Do not save scenes while their package dependencies are temporarily missing. Verify compilation and saved references after migration.

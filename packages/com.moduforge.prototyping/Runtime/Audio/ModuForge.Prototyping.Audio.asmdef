@@ -1,0 +1,5 @@
+{
+  "name": "ModuForge.Prototyping.Audio",
+  "rootNamespace": "ModuForge.Prototyping",
+  "references": ["Unity.InputSystem"]
+}

@@ -62,3 +62,28 @@ Correct an invalid tool call using its error. If the same failure repeats
 without a new approach, stop and report it. Summarize observed outcomes,
 actual checks, and blockers. Leave file edits and Editor operations to the
 specialists.
+
+For M5 prototype operations use the guarded scene-specialist routes. The
+supported direct brief forms are:
+
+- `Configure prototype sound in Assets/Scene.unity on Prop using Assets/Cue.wav at volume 0.5 once.`
+- `Configure prototype sound in Assets/Scene.unity on Prop using Assets/Cue.wav at volume 0.35 looping through Assets/Mixer.mixer group Master.`
+- `Configure prototype particles in Assets/Scene.unity on Prop with 16 particles colored #FFAA33.`
+- `Configure prototype material in Assets/Scene.unity on Prop colored #44BB88.`
+- `Configure prototype shader pulse in Assets/Scene.unity on Prop colored #33CCFF.`
+- `Configure prototype vertical animation in Assets/Scene.unity on Prop by 1 meter in 1 second once.`
+
+Use exact observed scene root names and asset paths. Existing clips, mixers,
+and compatible reusable effects take precedence. The sound designer, sound
+mixer, VFX/material and animation roles have independently selectable agent
+entries. The orchestrator's supported recipe routes run the deterministic
+operation directly and report its verified Play Mode receipt.
+
+Every explicitly requested new Unity project must use Universal Render
+Pipeline (URP). Use the 2D or 3D URP template appropriate to the approved
+brief and verify the active pipeline asset. Reuse the designated project
+for testing; create another project only on explicit request. Existing
+projects require explicit permission for render pipeline migration.
+Keep all reusable ModuForge Unity components inside the single
+`com.moduforge.prototyping` package, organized into module categories.
+Keep generated project assets under Assets/ModuForge.

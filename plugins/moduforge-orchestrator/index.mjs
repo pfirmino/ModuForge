@@ -109,6 +109,14 @@ export default {
       }
     });
     const verifiedBlockers = new Map();
+    const specialistBriefs = new Map([
+      ["unity-object-prototyping", /^(?:place a prototype named|create a shared)\b/i],
+      ["unity-sound-designer", /^configure prototype sound\b(?!.*\bthrough\b)/i],
+      ["unity-sound-mixer", /^configure prototype sound\b.*\bthrough\b/i],
+      ["unity-vfx-material", /^configure prototype (?:particles|material|shader pulse)\b/i],
+      ["unity-animator", /^configure prototype vertical animation\b/i],
+    ]);
+    const routedAgent = (agent) => agent === "unity-orchestrator" || specialistBriefs.has(agent);
     await ctx.session.hook("http.response", (event) => {
       const auditPath = process.env.MODUFORGE_USAGE_JSONL;
       if (auditPath && event.response.headers.get("content-type")?.includes("text/event-stream")) {
@@ -125,7 +133,7 @@ export default {
           }
         }).catch(() => {});
       }
-      if (event.agent !== "unity-orchestrator" || event.kind !== "primary") return;
+      if (!routedAgent(event.agent) || event.kind !== "primary") return;
       const message = verifiedBlockers.get(event.sessionID);
       if (!message) return;
       verifiedBlockers.delete(event.sessionID);
@@ -133,7 +141,7 @@ export default {
       event.response = blockerResponse(event.model.id, message);
     }, { providerID: "ollama" });
     await ctx.session.hook("context", async (event) => {
-      if (event.agent !== "unity-orchestrator" || process.env.MODUFORGE_PROGRAMMING_BRIEF !== undefined) return;
+      if (!routedAgent(event.agent) || process.env.MODUFORGE_PROGRAMMING_BRIEF !== undefined) return;
       const users = event.messages.filter((message) => message.role === "user");
       const latest = users.at(-1);
       const brief = promptText(latest?.content);
@@ -141,6 +149,13 @@ export default {
 
       // Direct turns run the router once here. Keep the reporting model from issuing a second mutation.
       for (const tool of Object.keys(event.tools)) delete event.tools[tool];
+      const specialist = specialistBriefs.get(event.agent);
+      if (specialist && !specialist.test(brief.trim().replace(/^["']/,""))) {
+        const message = "This specialist needs a supported brief within its assigned domain.";
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: message });
+        return;
+      }
       const directory = ctx.location.directory;
       const key = createHash("sha256").update(JSON.stringify([directory, event.sessionID, latest.id])).digest("hex");
       const context = users.slice(-4, -1).map((message) => promptText(message.content)).join("\n").slice(-3500);
@@ -155,10 +170,28 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "audio_scene") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Saved ${result.scene}. Verified music and all pointer-triggered effects in Play Mode. ${result.distinct_mixer_groups ? "Separate mixer groups verified." : "Existing shared mixer group used; independent source levels configured."} Evidence: ${result.evidence}`
+          : `Interactive audio stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified audio scene result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "m5_scene_specialist") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Configured ${result.operation} in ${result.scene}, saved it and passed the focused Play Mode check. Evidence: ${result.evidence}`
+          : `Prototype ${result.operation} stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified specialist result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "grid_prototype") {
         const result = routed.result;
         const message = result.verified
-          ? `Generated matching 3D and 2D grayboxes, passed both Qwen-VL proportion checks, and verified both scene instances. Evidence: ${result.evidence}`
+          ? `${result.reused ? "Reused" : "Generated"} matching 3D and 2D grayboxes, passed both Qwen-VL proportion checks, and verified both scene instances. Evidence: ${result.evidence}`
           : `Grid prototype stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
         verifiedBlockers.set(event.sessionID, message);
         event.system.push({ type: "text", text: `Return this verified grid result exactly: ${message}` });
@@ -250,10 +283,11 @@ export default {
       }
       if (routed.result.route === "kickoff") {
         const questions = Object.values(routed.result.questions);
-        const message = questions.length
+        const kickoffMessage = questions.length
           ? `Before implementation, I need a few project decisions.\n\n${questions.map((question) => `- ${question}`).join("\n")}`
           : `Project kickoff is complete.\n\n${Object.entries(routed.result.answers)
               .map(([field, value]) => `- ${field.replaceAll("_", " ")} — ${value}`).join("\n")}`;
+        const message = kickoffMessage + "\n\nRequired render pipeline: Universal Render Pipeline (URP).";
         verifiedBlockers.set(event.sessionID, message);
         event.system.push({ type: "text", text: `Return this project kickoff result exactly: ${message}` });
         return;

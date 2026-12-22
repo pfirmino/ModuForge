@@ -1,0 +1,246 @@
+{
+  "receipt": {
+    "route": "grid_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scenes": [
+      "Assets/M5GridBipedClear3D.unity",
+      "Assets/M5GridBipedClear2D.unity"
+    ],
+    "prefabs": [
+      "Assets/Biped Monkey Review 3D-Prototype/Biped Monkey Review 3D.prefab",
+      "Assets/Biped Monkey Review 2D-Prototype/Biped Monkey Review 2D.prefab"
+    ],
+    "saved": [
+      {
+        "partCount": 12,
+        "colors": {
+          "Torso": "#8B4513",
+          "Head": "#8B4513",
+          "Arms Right": "#8B4513",
+          "Arms Left": "#8B4513",
+          "Legs Right": "#8B4513",
+          "Legs Left": "#8B4513",
+          "Eyes Right": "#000000",
+          "Eyes Left": "#000000",
+          "Ears Right": "#A0522D",
+          "Ears Left": "#A0522D",
+          "Muzzle": "#A0522D",
+          "Tail": "#8B4513"
+        },
+        "dimensions": [
+          0.85,
+          1.916,
+          1.12500012
+        ]
+      },
+      {
+        "partCount": 12,
+        "verified": true
+      }
+    ],
+    "reviews": [
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The 3D model successfully renders a recognizable upright monkey with balanced proportions: a round head, torso, and legs, with distinct arms and a visible tail. The 2D side view maintains the silhouette and key features. The color palette is consistent, using brown for the body, tan for the muzzle, and dark for the eyes, with no stubby limbs or disconnected parts.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      },
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The 2D side-view blockout successfully renders a recognizable upright brown monkey with balanced proportions: a round head, torso, two distinct arms, two grounded legs, and a visible tail. The silhouette is clean, and the color palette (varied browns, tan muzzle, dark eyes) is consistent with the brief. All required features are present and correctly positioned, with no stubby limbs or disconnected parts.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      }
+    ],
+    "placements": [
+      {
+        "scene": "Assets/M5GridBipedClear3D.unity",
+        "prefab": "Assets/Biped Monkey Review 3D-Prototype/Biped Monkey Review 3D.prefab",
+        "hierarchyPath": "/Biped Monkey Review 3D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      },
+      {
+        "scene": "Assets/M5GridBipedClear2D.unity",
+        "prefab": "Assets/Biped Monkey Review 2D-Prototype/Biped Monkey Review 2D.prefab",
+        "hierarchyPath": "/Biped Monkey Review 2D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    ]
+  },
+  "design": {
+    "body": "slender",
+    "legs": "short",
+    "head": "large",
+    "palette": {
+      "body": "#8B4513",
+      "accent": "#A0522D",
+      "detail": "#000000"
+    },
+    "shapes": {
+      "Torso": "Cylinder",
+      "Head": "Sphere",
+      "Arms": "Cylinder",
+      "Legs": "Cylinder",
+      "Eyes": "Sphere",
+      "Ears": "Sphere",
+      "Muzzle": "Cylinder",
+      "Tail": "Cylinder"
+    }
+  },
+  "grid": {
+    "version": 1,
+    "bodyPlan": "biped",
+    "cellMeters": 0.1,
+    "regions": [
+      {
+        "name": "Torso",
+        "center": [
+          0,
+          11,
+          0
+        ],
+        "size": [
+          6,
+          8,
+          5
+        ],
+        "role": "body"
+      },
+      {
+        "name": "Head",
+        "center": [
+          0,
+          17,
+          0
+        ],
+        "size": [
+          6,
+          6,
+          6
+        ],
+        "role": "body"
+      },
+      {
+        "name": "Arms",
+        "center": [
+          4,
+          11,
+          0
+        ],
+        "size": [
+          2,
+          7,
+          2
+        ],
+        "mirror": true,
+        "role": "body",
+        "mirrorDepth": 0.9
+      },
+      {
+        "name": "Legs",
+        "center": [
+          1.7,
+          4,
+          0
+        ],
+        "size": [
+          2.5,
+          8,
+          3
+        ],
+        "mirror": true,
+        "role": "body",
+        "mirrorDepth": 1.9
+      },
+      {
+        "name": "Eyes",
+        "center": [
+          1.2,
+          17.9,
+          -2.8
+        ],
+        "size": [
+          0.8,
+          0.8,
+          0.8
+        ],
+        "mirror": true,
+        "role": "detail"
+      },
+      {
+        "name": "Ears",
+        "center": [
+          2.9,
+          17,
+          0
+        ],
+        "size": [
+          1.8,
+          2.1,
+          1.5
+        ],
+        "mirror": true,
+        "role": "accent",
+        "when": "\\bears?\\b"
+      },
+      {
+        "name": "Muzzle",
+        "center": [
+          0,
+          16.1,
+          -3
+        ],
+        "size": [
+          3.4,
+          1.8,
+          2.5
+        ],
+        "role": "accent",
+        "when": "\\bmuzzle\\b"
+      },
+      {
+        "name": "Tail",
+        "center": [
+          0,
+          7.7,
+          4.6
+        ],
+        "size": [
+          1.1,
+          1.1,
+          4.8
+        ],
+        "role": "body",
+        "when": "\\btail\\b"
+      }
+    ]
+  },
+  "openCodeExit": 143
+}

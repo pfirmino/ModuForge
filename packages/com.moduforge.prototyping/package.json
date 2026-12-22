@@ -1,0 +1,16 @@
+{
+  "name": "com.moduforge.prototyping",
+  "version": "0.2.0",
+  "displayName": "ModuForge",
+  "description": "Reusable 2D and 3D gameplay, UI, effects, audio and prototype modules.",
+  "unity": "6000.0",
+  "license": "MIT",
+  "dependencies": {
+    "com.unity.modules.audio": "1.0.0",
+    "com.unity.modules.physics": "1.0.0",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.modules.physics2d": "1.0.0",
+    "com.unity.modules.uielements": "1.0.0",
+    "com.unity.modules.particlesystem": "1.0.0"
+  }
+}

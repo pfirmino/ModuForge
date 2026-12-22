@@ -51,5 +51,5 @@ def kickoff(brief, context):
             answers[key] = matches[-1].strip()
 
     questions = {key: question for key, question in QUESTIONS.items() if key not in answers}
-    return {"route": "kickoff", "executed": False, "answers": answers, "questions": questions,
+    return {"route": "kickoff", "executed": False, "answers": answers, "questions": questions, "required_render_pipeline": "URP",
             "ready": not questions}

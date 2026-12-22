@@ -3,7 +3,7 @@ var folder = System.IO.Path.GetDirectoryName(prefabPath).Replace('\\', '/');
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
     throw new System.InvalidOperationException("Exit Play Mode before creating the sprite prefab.");
 
-const string sprites = "Packages/com.moduforge.gameplay.primitives2d/Runtime/Sprites/";
+const string sprites = "Packages/com.moduforge.prototyping/Modules/2d/gameplay/physics/com.moduforge.gameplay.primitives2d/Runtime/Sprites/";
 var circle = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(sprites + "Circle.png");
 var square = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(sprites + "Square.png");
 if (circle == null || square == null)
@@ -19,7 +19,15 @@ if (build)
     {
         var root = new UnityEngine.GameObject(objectName);
         UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, preview);
-        var guid = UnityEditor.AssetDatabase.CreateFolder("Assets", System.IO.Path.GetFileName(folder));
+        var parent = "Assets";
+        foreach (var segment in folder.Substring("Assets/".Length).Split('/'))
+        {
+            var next = parent + "/" + segment;
+            if (!UnityEditor.AssetDatabase.IsValidFolder(next))
+                UnityEditor.AssetDatabase.CreateFolder(parent, segment);
+            parent = next;
+        }
+        var guid = UnityEditor.AssetDatabase.AssetPathToGUID(folder);
         created = UnityEditor.AssetDatabase.GUIDToAssetPath(guid) == folder;
         if (!created) throw new System.InvalidOperationException("Could not create the sprite prefab folder.");
         foreach (var part in parts)

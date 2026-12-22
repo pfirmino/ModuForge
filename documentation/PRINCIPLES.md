@@ -31,3 +31,18 @@ Finished commercial games, unrestricted autonomous coding, generative meshes/tex
 
 ## Change control
 Record decision, rationale, date, affected specs and evidence. User decisions override proposed defaults; changes to hard constraints require explicit approval.
+
+## Unity rendering and project scope
+
+Every new Unity project explicitly requested through ModuForge must use
+Universal Render Pipeline (URP), with the appropriate 2D or 3D renderer
+and an assigned pipeline asset. Verify the active pipeline before declaring
+project setup complete. Existing projects retain their configured pipeline
+unless migration is requested. Reuse the designated Unity project for tests;
+use separate scenes for isolation.
+
+All ModuForge-owned Unity components belong to the single
+`com.moduforge.prototyping` package (display name ModuForge). Keep reusable
+gameplay, UI, effects, audio, animation, materials and prototype assets
+in categorized module folders within it. New modules must never introduce
+a separate Unity package manifest.

@@ -22,7 +22,15 @@ if (build)
             ? "Standard" : "Universal Render Pipeline/Lit");
         if (shader == null || !shader.isSupported)
             throw new System.InvalidOperationException("No supported prototype shader for this render pipeline.");
-        var guid = UnityEditor.AssetDatabase.CreateFolder("Assets", System.IO.Path.GetFileName(folder));
+        var parent = "Assets";
+        foreach (var segment in folder.Substring("Assets/".Length).Split('/'))
+        {
+            var next = parent + "/" + segment;
+            if (!UnityEditor.AssetDatabase.IsValidFolder(next))
+                UnityEditor.AssetDatabase.CreateFolder(parent, segment);
+            parent = next;
+        }
+        var guid = UnityEditor.AssetDatabase.AssetPathToGUID(folder);
         created = UnityEditor.AssetDatabase.GUIDToAssetPath(guid) == folder;
         if (!created) throw new System.InvalidOperationException("Could not create the prototype folder.");
         foreach (var part in parts)

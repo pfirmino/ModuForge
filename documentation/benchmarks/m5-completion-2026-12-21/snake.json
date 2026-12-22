@@ -1,0 +1,91 @@
+{
+  "route": "grid_prototype",
+  "stage": "complete",
+  "verified": true,
+  "scenes": [
+    "Assets/M5GridSnake3D.unity",
+    "Assets/M5GridSnake2D.unity"
+  ],
+  "prefabs": [
+    "Assets/Grid Snake 3D-Prototype/Grid Snake 3D.prefab",
+    "Assets/Grid Snake 2D-Prototype/Grid Snake 2D.prefab"
+  ],
+  "saved": [
+    {
+      "partCount": 8,
+      "colors": {
+        "BodyFront": "#2E8B57",
+        "BodyMid": "#2E8B57",
+        "BodyRear": "#2E8B57",
+        "TailTip": "#006400",
+        "Head": "#2E8B57",
+        "Eyes Right": "#FFFFFF",
+        "Eyes Left": "#FFFFFF",
+        "Muzzle": "#006400"
+      },
+      "dimensions": [
+        0.340000033,
+        0.450000018,
+        1.575
+      ]
+    },
+    {
+      "partCount": 8,
+      "verified": true
+    }
+  ],
+  "reviews": [
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The stylized green snake maintains a continuous, tapering body with a distinct head and tail, using simplified primitives. All views show consistent proportions and a cohesive palette, with no disconnected or disproportioned parts.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    },
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The stylized green snake is clearly rendered with a continuous, tapering body, distinct head with eye, and tail accent \u2014 all in a simplified 2D side view. Proportions are balanced, no limbs, and silhouette remains coherent despite potential overlap in perspective.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    }
+  ],
+  "placements": [
+    {
+      "scene": "Assets/M5GridSnake3D.unity",
+      "prefab": "Assets/Grid Snake 3D-Prototype/Grid Snake 3D.prefab",
+      "hierarchyPath": "/Grid Snake 3D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    },
+    {
+      "scene": "Assets/M5GridSnake2D.unity",
+      "prefab": "Assets/Grid Snake 2D-Prototype/Grid Snake 2D.prefab",
+      "hierarchyPath": "/Grid Snake 2D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  ]
+}

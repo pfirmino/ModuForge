@@ -1,0 +1,63 @@
+{
+  "route": "audio_scene",
+  "stage": "complete",
+  "verified": true,
+  "plan": {
+    "scene": "Assets/Scenes/M5AudioInteraction.unity",
+    "music": "Assets/Adventure RPG Essentials Music Pack v1.1/WAV/04a Overworld 1.wav",
+    "music_volume": 0.3,
+    "mixer": "Assets/NewAudioMixer.mixer",
+    "objects": [
+      {
+        "name": "Cube 1",
+        "shape": "Cube",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav",
+        "color": "#FF6666",
+        "volume": 0.8
+      },
+      {
+        "name": "Cube 2",
+        "shape": "Cube",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-02.wav",
+        "color": "#66FF66",
+        "volume": 0.8
+      }
+    ],
+    "music_group": "Master",
+    "effect_group": "Master"
+  },
+  "scene": "Assets/Scenes/M5AudioInteraction.unity",
+  "distinct_mixer_groups": false,
+  "reused": true,
+  "saved": {
+    "saved": true,
+    "scene": "Assets/Scenes/M5AudioInteraction.unity",
+    "reused": true
+  },
+  "runtime": {
+    "passed": true,
+    "linked": true,
+    "rayHits": [
+      true,
+      true
+    ],
+    "counts": [
+      1,
+      1
+    ],
+    "peaks": [
+      0.24247697,
+      0.712544858
+    ],
+    "threadPeaks": [
+      0.24247697,
+      0.712544858
+    ],
+    "musicAdvance": 137356,
+    "musicPeak": 0.08946063,
+    "listenerPeak": 0.5143656,
+    "listenerVolume": 1.0,
+    "listenerPaused": false,
+    "errors": []
+  }
+}

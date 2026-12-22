@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "bodyPlan": "vegetation",
+  "cellMeters": 0.15,
+  "regions": [
+    {"name":"Trunk","center":[0,5,0],"size":[2.8,10,2.8],"role":"body","shapes":["Cylinder","Cube"]},
+    {"name":"Crown","center":[0,12,0],"size":[10,9,9],"role":"accent","shapes":["Sphere","Cube"]},
+    {"name":"CrownSide","center":[3.2,10.5,0],"size":[5.5,6,6],"mirror":true,"role":"accent","shapes":["Sphere","Cube"],"mirrorDepth":1.5},
+    {"name":"CrownTop","center":[0,15,0],"size":[6,5,6],"role":"detail","shapes":["Sphere","Cube"]}
+  ]
+}

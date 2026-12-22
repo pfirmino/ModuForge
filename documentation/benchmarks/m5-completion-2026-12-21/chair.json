@@ -1,0 +1,89 @@
+{
+  "route": "grid_prototype",
+  "stage": "complete",
+  "verified": true,
+  "scenes": [
+    "Assets/M5GridChair3D.unity",
+    "Assets/M5GridChair2D.unity"
+  ],
+  "prefabs": [
+    "Assets/Grid Chair 3D-Prototype/Grid Chair 3D.prefab",
+    "Assets/Grid Chair 2D-Prototype/Grid Chair 2D.prefab"
+  ],
+  "saved": [
+    {
+      "partCount": 6,
+      "colors": {
+        "Seat": "#8B4513",
+        "Backrest": "#2F4F4F",
+        "FrontLegs Right": "#A0522D",
+        "FrontLegs Left": "#A0522D",
+        "RearLegs Right": "#A0522D",
+        "RearLegs Left": "#A0522D"
+      },
+      "dimensions": [
+        0.575,
+        1.05,
+        0.52
+      ]
+    },
+    {
+      "partCount": 6,
+      "verified": true
+    }
+  ],
+  "reviews": [
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The chair is clearly identifiable with a seat, tall backrest, and four grounded legs. The proportions are stable and consistent across views, with the backrest appearing tall and the legs properly connected to the seat. The palette uses natural, contrasting colors (dark teal and brown) that are visually distinct. All views show the chair as a single, grounded object without disconnected or disproportioned parts.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    },
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The chair is clearly recognizable with a seat, tall backrest, and four grounded legs. The proportions are stable and balanced, with the backrest taller than the seat and legs properly connected. The palette uses natural contrasting colors (dark teal backrest, brown seat/legs) against a muted background, meeting the criteria.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    }
+  ],
+  "placements": [
+    {
+      "scene": "Assets/M5GridChair3D.unity",
+      "prefab": "Assets/Grid Chair 3D-Prototype/Grid Chair 3D.prefab",
+      "hierarchyPath": "/Grid Chair 3D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    },
+    {
+      "scene": "Assets/M5GridChair2D.unity",
+      "prefab": "Assets/Grid Chair 2D-Prototype/Grid Chair 2D.prefab",
+      "hierarchyPath": "/Grid Chair 2D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  ]
+}

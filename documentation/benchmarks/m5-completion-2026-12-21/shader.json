@@ -1,0 +1,30 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "shader",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/M5Shader.unity",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/M5Shader-Prop-shader.mat"
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "shader",
+    "clipLinked": false,
+    "loopMatches": false,
+    "groupMatches": false,
+    "played": false,
+    "peakSamples": 0,
+    "wraps": 0,
+    "audioPeak": 0.0,
+    "muteRestored": false,
+    "peakParticles": 0,
+    "peakY": 0.0,
+    "startY": 0.0,
+    "shaderColorMatched": true,
+    "low": 0.627451,
+    "high": 1.0,
+    "errors": []
+  }
+}

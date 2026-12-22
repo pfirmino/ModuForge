@@ -1,0 +1,31 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "sound",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/M5Mix.unity",
+  "specialist": "sound mixing",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/M5FixtureTone.wav"
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "sound",
+    "clipLinked": true,
+    "loopMatches": true,
+    "groupMatches": true,
+    "played": true,
+    "peakSamples": 43747,
+    "wraps": 1,
+    "audioPeak": 0.009200517,
+    "muteRestored": true,
+    "peakParticles": 0,
+    "peakY": 0.0,
+    "startY": 0.0,
+    "shaderColorMatched": false,
+    "low": 1.0,
+    "high": 0.0,
+    "errors": []
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "route": "grid_prototype",
+  "stage": "complete",
+  "verified": true,
+  "scenes": [
+    "Assets/M5GridBird3D.unity",
+    "Assets/M5GridBird2D.unity"
+  ],
+  "prefabs": [
+    "Assets/Grid Bird 3D-Prototype/Grid Bird 3D.prefab",
+    "Assets/Grid Bird 2D-Prototype/Grid Bird 2D.prefab"
+  ],
+  "saved": [
+    {
+      "partCount": 12,
+      "colors": {
+        "Body": "#8B4513",
+        "Head": "#8B4513",
+        "Beak": "#A0522D",
+        "Eyes Right": "#000000",
+        "Eyes Left": "#000000",
+        "Wings Right": "#A0522D",
+        "Wings Left": "#A0522D",
+        "Legs Right": "#A0522D",
+        "Legs Left": "#A0522D",
+        "Feet Right": "#A0522D",
+        "Feet Left": "#A0522D",
+        "Tail": "#A0522D"
+      },
+      "dimensions": [
+        0.467500031,
+        0.950000048,
+        0.99
+      ]
+    },
+    {
+      "partCount": 12,
+      "verified": true
+    }
+  ],
+  "reviews": [
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The bird is clearly recognizable with a head, beak, wings, two feet, and a tail. While the beak is rendered as brown (not yellow as specified), the overall silhouette and proportions are consistent with a simplified bird. The dark eyes and brown color palette are appropriate for the style.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    },
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The bird is clearly recognizable with a rounded body, head, beak, tail, and two legs. While the beak is brown (not yellow as specified), the silhouette and simplified primitives are appropriate for a 2D side-view blockout. All parts are connected and proportionally balanced, meeting the criteria for a grounded, stylized bird.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    }
+  ],
+  "placements": [
+    {
+      "scene": "Assets/M5GridBird3D.unity",
+      "prefab": "Assets/Grid Bird 3D-Prototype/Grid Bird 3D.prefab",
+      "hierarchyPath": "/Grid Bird 3D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    },
+    {
+      "scene": "Assets/M5GridBird2D.unity",
+      "prefab": "Assets/Grid Bird 2D-Prototype/Grid Bird 2D.prefab",
+      "hierarchyPath": "/Grid Bird 2D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  ]
+}

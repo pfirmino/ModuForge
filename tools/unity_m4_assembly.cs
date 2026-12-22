@@ -51,7 +51,7 @@ void Number(UnityEngine.Component component, string name, int value)
     serialized.ApplyModifiedPropertiesWithoutUndo();
 }
 var square = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(
-    "Packages/com.moduforge.gameplay.primitives2d/Runtime/Sprites/Square.png");
+    "Packages/com.moduforge.prototyping/Modules/2d/gameplay/physics/com.moduforge.gameplay.primitives2d/Runtime/Sprites/Square.png");
 var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
 var material = pipeline == null ? null : UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(twoD
     ? "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat"

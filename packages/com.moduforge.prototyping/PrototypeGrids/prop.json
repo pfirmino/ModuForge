@@ -1,0 +1,6 @@
+{"version":1,"bodyPlan":"prop","cellMeters":0.1,"regions":[
+ {"name":"Container","center":[0,4,0],"size":[6,8,6],"role":"body","shapes":["Cylinder"]},
+ {"name":"LowerBand","center":[0,1.6,0],"size":[6.15,0.5,6.15],"role":"detail","shapes":["Cylinder"]},
+ {"name":"UpperBand","center":[0,6.4,0],"size":[6.15,0.5,6.15],"role":"detail","shapes":["Cylinder"]},
+ {"name":"Lid","center":[0,8,0],"size":[6.1,0.35,6.1],"role":"accent","shapes":["Cylinder"]}
+]}

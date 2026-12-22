@@ -1,0 +1,33 @@
+{
+  "removed_packages": [
+    "com.moduforge.effects.sprite-flash",
+    "com.moduforge.gameplay.character",
+    "com.moduforge.gameplay.portals",
+    "com.moduforge.gameplay.primitives2d",
+    "com.moduforge.gameplay.platforms2d",
+    "com.moduforge.gameplay.prototype",
+    "com.moduforge.gameplay.vehicles2d",
+    "com.moduforge.ui.hud-values",
+    "com.moduforge.effects.particle-burst",
+    "com.moduforge.gameplay.character3d",
+    "com.moduforge.gameplay.interactables3d",
+    "com.moduforge.gameplay.primitives3d",
+    "com.moduforge.gameplay.platforms3d",
+    "com.moduforge.gameplay.vehicles3d"
+  ],
+  "preserved_meta_count": 108,
+  "project": "ModuForgeM5Specialists",
+  "package": "com.moduforge.prototyping",
+  "version": "0.2.0",
+  "registered_moduforge_packages": 1,
+  "loaded_assemblies": 15,
+  "compiling": false,
+  "migration": "success",
+  "sprite_guid": "7c8a450ef2d8442193eece686b278e7b",
+  "verified_recipe_preflights": [
+    "2d side-view",
+    "3d third-person"
+  ],
+  "pipeline": "Built-in",
+  "owner_confirmed_audio": true
+}

@@ -1,0 +1,10 @@
+{"version":1,"bodyPlan":"avian","cellMeters":0.1,"regions":[
+ {"name":"Body","center":[0,5,0],"size":[4.5,5,6],"role":"body","shapes":["Sphere"]},
+ {"name":"Head","center":[0,8,-2.4],"size":[3,3,3],"role":"body","shapes":["Sphere"]},
+ {"name":"Beak","center":[0,7.8,-4.3],"size":[1.6,1.2,2.2],"role":"beak","shapes":["Cube","Sphere"]},
+ {"name":"Eyes","center":[1.2,8.5,-3.3],"size":[0.6,0.6,0.6],"mirror":true,"role":"detail","shapes":["Sphere"]},
+ {"name":"Wings","center":[2.1,5.3,0],"size":[1.3,3,4.8],"mirror":true,"role":"accent","shapes":["Sphere"]},
+ {"name":"Legs","center":[1,1.5,0],"size":[0.6,3,0.6],"mirror":true,"mirrorDepth":0.7,"role":"accent","shapes":["Cylinder"]},
+ {"name":"Feet","center":[1,0.3,-0.6],"size":[1,0.6,1.7],"mirror":true,"mirrorDepth":0.7,"role":"accent","shapes":["Cube"]},
+ {"name":"Tail","center":[0,5.8,3.2],"size":[2.3,1.8,2.6],"role":"accent","shapes":["Sphere"]}
+]}

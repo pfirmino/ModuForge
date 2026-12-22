@@ -1,0 +1,9 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "sound",
+  "stage": "assembly",
+  "verified": false,
+  "scene": "Assets/M5SoundLoop.unity",
+  "specialist": "sound mixing",
+  "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Expected one existing mixer group: MissingGroup\n  at Script+<<Initialize>>d__0.MoveNext () [0x0027f] in eval.cs:30 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129"
+}

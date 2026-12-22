@@ -1,0 +1,186 @@
+{
+  "receipt": {
+    "route": "grid_prototype",
+    "stage": "complete",
+    "verified": true,
+    "scenes": [
+      "Assets/M5GridTree3D.unity",
+      "Assets/M5GridTree2D.unity"
+    ],
+    "prefabs": [
+      "Assets/Grid Tree 3D-Prototype/Grid Tree 3D.prefab",
+      "Assets/Grid Tree 2D-Prototype/Grid Tree 2D.prefab"
+    ],
+    "saved": [
+      {
+        "partCount": 5,
+        "colors": {
+          "Trunk": "#8B4513",
+          "Crown": "#228B22",
+          "CrownSide Right": "#228B22",
+          "CrownSide Left": "#228B22",
+          "CrownTop": "#006400"
+        },
+        "dimensions": [
+          1.51725006,
+          2.625,
+          1.35
+        ]
+      },
+      {
+        "partCount": 5,
+        "verified": true
+      }
+    ],
+    "reviews": [
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The tree maintains a clear, stylized silhouette with a balanced, rooted trunk and a connected, multi-sectioned canopy. The proportions are consistent across all views, using simple primitives to represent the tree's form without distortion or disconnection.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      },
+      {
+        "recognizable": true,
+        "proportions": true,
+        "palette": true,
+        "observations": "The tree uses simple primitives (circle canopy, rectangle trunk) and maintains a balanced, rooted silhouette. The two green crown sections are stacked and connected, with the trunk visibly grounded. Proportions are harmonious \u2014 trunk height is reasonable relative to canopy size \u2014 and the side-view rendering avoids disconnection or distortion.",
+        "model": "qwen3-vl:8b-instruct-q4_K_M",
+        "passed": true
+      }
+    ],
+    "placements": [
+      {
+        "scene": "Assets/M5GridTree3D.unity",
+        "prefab": "Assets/Grid Tree 3D-Prototype/Grid Tree 3D.prefab",
+        "hierarchyPath": "/Grid Tree 3D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      },
+      {
+        "scene": "Assets/M5GridTree2D.unity",
+        "prefab": "Assets/Grid Tree 2D-Prototype/Grid Tree 2D.prefab",
+        "hierarchyPath": "/Grid Tree 2D",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "changed": true,
+        "verified": true
+      }
+    ]
+  },
+  "design": {
+    "body": "slender",
+    "palette": {
+      "body": "#8B4513",
+      "accent": "#228B22",
+      "detail": "#006400"
+    },
+    "shapes": {
+      "Trunk": "Cylinder",
+      "Crown": "Sphere",
+      "CrownSide": "Sphere",
+      "CrownTop": "Sphere"
+    }
+  },
+  "grid": {
+    "version": 1,
+    "bodyPlan": "vegetation",
+    "cellMeters": 0.15,
+    "regions": [
+      {
+        "name": "Trunk",
+        "center": [
+          0,
+          5,
+          0
+        ],
+        "size": [
+          2.8,
+          10,
+          2.8
+        ],
+        "role": "body",
+        "shapes": [
+          "Cylinder",
+          "Cube"
+        ]
+      },
+      {
+        "name": "Crown",
+        "center": [
+          0,
+          12,
+          0
+        ],
+        "size": [
+          10,
+          9,
+          9
+        ],
+        "role": "accent",
+        "shapes": [
+          "Sphere",
+          "Cube"
+        ]
+      },
+      {
+        "name": "CrownSide",
+        "center": [
+          3.2,
+          10.5,
+          0
+        ],
+        "size": [
+          5.5,
+          6,
+          6
+        ],
+        "mirror": true,
+        "role": "accent",
+        "shapes": [
+          "Sphere",
+          "Cube"
+        ],
+        "mirrorDepth": 1.5
+      },
+      {
+        "name": "CrownTop",
+        "center": [
+          0,
+          15,
+          0
+        ],
+        "size": [
+          6,
+          5,
+          6
+        ],
+        "role": "detail",
+        "shapes": [
+          "Sphere",
+          "Cube"
+        ]
+      }
+    ]
+  },
+  "openCodeExit": 0
+}
