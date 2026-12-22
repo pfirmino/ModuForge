@@ -1,0 +1,10 @@
+{
+  "route": "audio_scene",
+  "stage": "sound_design",
+  "verified": false,
+  "reason": "No existing mixer has distinct Music and SFX groups. Create them in Unity Audio Mixer before retrying.",
+  "destination_scene_created": false,
+  "existing_groups": [
+    "Master"
+  ]
+}

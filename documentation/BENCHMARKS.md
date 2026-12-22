@@ -1684,3 +1684,99 @@ Full M4 gameplay replay after migration, independent mixer buses and URP
 runtime acceptance remain untested in this batch.
 
 [Migration and audio evidence](benchmarks/m5-package-consolidation-2026-12-22/)
+
+### M5 URP rendering acceptance — 2026-12-22
+
+The same ModuForgeM5Specialists project was used for reversible render
+pipeline validation. URP 17.6.0 resolved in Unity 6000.6.3f1. A 3D
+Universal Renderer asset and a dedicated 2D Renderer asset were created
+under Assets/ModuForge/Validation. Graphics and Quality settings were
+checkpointed. Existing scenes and their source materials were preserved.
+
+The unattended vehicle brief produced matching 9-part colored prefabs,
+both Qwen3-VL reviews passed, and both linked placements were saved.
+The OpenCode reporter exited 143 after the complete router receipt had
+been saved. Three further unattended M5 specialist briefs passed on
+URP: a material update with 1936 matching rendered pixels, a package
+pulse shader with center brightness changing from 0.635294 to 0.976471,
+and a burst of 24 yellow particles with 182 matching rendered pixels
+and subsequent cleanup. Camera render requests captured the actual
+scene rendering and checked shader support and runtime errors.
+
+The dedicated URP 2D Renderer also rendered the existing sprite prefab.
+The initial separate Qwen-VL review timed out during cold model loading;
+Ollama reported the client connection closed before loading completed.
+A longer bounded visual request deadline and a smaller 12288-token
+visual context addressed the issue. The independent rerun passed
+recognizability, proportions and palette, with the prefab hash unchanged.
+
+The harness explicitly assigns URP Sprite-Unlit-Default and
+ParticlesUnlit materials, references the single package-owned pulse
+shader, and uses SRP render requests for camera capture. The original
+Built-in default and all six inherited Quality settings were restored
+after testing. The approved audio scene hash was unchanged. URP and
+test pipeline assets remain available for reproducing the tests.
+
+[Receipts and rendered images](benchmarks/m5-urp-2026-12-22/)
+
+### M5 independent audio buses — missing-group gate
+
+The interactive audio route now prefers mixers that have both Music and
+SFX (or their recognized aliases), and rejects an explicit independent
+group requirement when either group is absent. In the current project,
+NewAudioMixer has only Master. The unattended OpenCode brief for
+Assets/Scenes/M5IndependentAudio.unity stopped before creating the scene;
+the missing-group receipt identifies the prerequisite. The existing
+approved audio scene is unchanged. Positive independent-bus playback and a reusable mixer template were
+subsequently completed in the [independent audio acceptance](#m5-independent-audio-buses--acceptance). The public API can discover and wire existing
+groups; the audio-setup-mixers workflow requires group creation in the
+Editor UI. No internal group-creation APIs or hand-authored mixer
+serialization were used.
+
+[Missing-group receipt](benchmarks/m5-urp-2026-12-22/independent-mixer-blocked.json)
+
+### M5 independent audio buses — acceptance
+
+The earlier missing-group blocker was resolved by preparing a reusable
+ModuForge mixer through Unity's Audio Mixer UI, in the same designated
+ModuForgeM5Specialists project. The Music and SFX groups are sibling
+children of Master. Both Attenuation volume controls were exposed as
+`MusicVolume` and `SFXVolume` with a 0 dB default. Unity's AssetDatabase
+copied the authored asset into the single ModuForge package at
+`Runtime/Audio/ModuForgeMixer.mixer`. The temporary authoring copy was
+removed, the project's original Master-only mixer was preserved, and
+the earlier approved scene retained its file hash.
+
+The original blocked brief was independently rerun through local
+OpenCode and Qwen. The model discovered `02a Town Theme.wav` and
+`DM-CGS-01.wav` / `DM-CGS-02.wav`, selected the packaged mixer and
+created `Assets/Scenes/M5IndependentAudio.unity`. Unity verified the
+three saved references, one initial click per cube, looping music,
+and actual mixed audio output. No Codex edits or UI actions took
+place during the acceptance run. The one-time UI asset authoring
+was framework development before the run.
+
+The reusable Play Mode probe used the public exposed-parameter API
+and audio-thread measurement to verify the actual mixed signal:
+
+| Phase | Observed listener peak |
+| --- | ---: |
+| Music audible, SFX muted | 0.110570 |
+| Both buses muted | 0.000000 |
+| SFX audible, music muted | 0.712545 |
+| SFX clicked while both buses muted | 0.000000 |
+| Both controls restored, music audible | 0.052410 |
+
+Both independent controls remained unchanged when the other was
+adjusted, the repeated effect cue registered two additional clicks,
+and the original controls were restored. No runtime errors were
+reported. The packaged mixer is discovered automatically, including
+after dependency installation in the normal audio route. A further unattended negative brief explicitly selected the original
+Master-only mixer. The route rejected it before creating any scene,
+even though the packaged mixer was available.
+
+[Independent audio receipts](benchmarks/m5-independent-audio-2026-12-22/)
+
+The final M5 independent-bus and URP validation gates passed. The project
+owner approved M5 closure on 2026-12-22. The next milestone is M6,
+sequential specialist coordination and end-to-end verification.

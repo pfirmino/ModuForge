@@ -1,0 +1,93 @@
+{
+  "route": "audio_scene",
+  "stage": "complete",
+  "verified": true,
+  "plan": {
+    "scene": "Assets/Scenes/M5IndependentAudio.unity",
+    "music": "Assets/Adventure RPG Essentials Music Pack v1.1/WAV/02a Town Theme.wav",
+    "music_volume": 0.3,
+    "mixer": "Packages/com.moduforge.prototyping/Runtime/Audio/ModuForgeMixer.mixer",
+    "objects": [
+      {
+        "name": "Cube 1",
+        "shape": "Cube",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav",
+        "color": "#FF6666",
+        "volume": 0.8
+      },
+      {
+        "name": "Cube 2",
+        "shape": "Cube",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-02.wav",
+        "color": "#66FF66",
+        "volume": 0.8
+      }
+    ],
+    "music_group": "Music",
+    "effect_group": "SFX"
+  },
+  "scene": "Assets/Scenes/M5IndependentAudio.unity",
+  "distinct_mixer_groups": true,
+  "reused": false,
+  "saved": {
+    "saved": true,
+    "scene": "Assets/Scenes/M5IndependentAudio.unity",
+    "objects": [
+      {
+        "name": "Cube 1",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav",
+        "group": "SFX",
+        "level": 0.8
+      },
+      {
+        "name": "Cube 2",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-02.wav",
+        "group": "SFX",
+        "level": 0.8
+      }
+    ],
+    "music": "Assets/Adventure RPG Essentials Music Pack v1.1/WAV/02a Town Theme.wav",
+    "musicGroup": "Music",
+    "effectGroup": "SFX"
+  },
+  "runtime": {
+    "passed": true,
+    "linked": true,
+    "distinctGroups": true,
+    "rayHits": [
+      true,
+      true
+    ],
+    "counts": [
+      1,
+      1
+    ],
+    "peaks": [
+      0.24247697,
+      0.712544858
+    ],
+    "threadPeaks": [
+      0.24247697,
+      0.712544858
+    ],
+    "musicAdvance": 137357,
+    "musicPeak": 0.104196168,
+    "listenerPeak": 0.494027346,
+    "hasControls": true,
+    "busControlsPassed": true,
+    "levelsRestored": true,
+    "finalCounts": [
+      1,
+      3
+    ],
+    "repeatCue": 1,
+    "musicOnlyPeak": 0.110569812,
+    "bothMutedPeak": 0.0,
+    "sfxOnlyPeak": 0.712544858,
+    "sfxMutedPeak": 0.0,
+    "restoredMusicPeak": 0.0524101742,
+    "listenerVolume": 1.0,
+    "listenerPaused": false,
+    "errors": []
+  }
+}

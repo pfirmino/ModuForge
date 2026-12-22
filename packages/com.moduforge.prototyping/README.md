@@ -15,3 +15,14 @@ existing project clip assets and mixer routing, and verifies actual pointer
 events and audio output in Play Mode. It uses existing Music and SFX groups
 where available, or reports a shared Master group with independent source
 levels when they are missing.
+
+URP compatibility has been tested using the Universal Renderer and
+dedicated 2D Renderer. For shared prototypes, the harness references the
+package-owned pulse shader and the active URP sprite and particle
+materials, and captures actual camera output for review.
+
+The bundled `Runtime/Audio/ModuForgeMixer.mixer` provides independent
+Music and SFX buses with exposed `MusicVolume` and `SFXVolume` decibel
+controls. The audio workflow prefers an applicable existing mixer with
+both controls and verifies separate routing and actual listener signal
+attenuation in Play Mode.

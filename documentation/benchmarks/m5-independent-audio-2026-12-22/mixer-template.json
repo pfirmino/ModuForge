@@ -1,0 +1,19 @@
+{
+  "asset": "Packages/com.moduforge.prototyping/Runtime/Audio/ModuForgeMixer.mixer",
+  "guid": "2bdb617966b2b4b778809c401703d5f3",
+  "groups": [
+    "Master",
+    "Music",
+    "SFX"
+  ],
+  "parameters": {
+    "MusicVolume": 0.0,
+    "SFXVolume": 0.0
+  },
+  "created_using": "Unity Audio Mixer UI, copied with AssetDatabase",
+  "original_project_mixer_groups": [
+    "Master"
+  ],
+  "authoring_copy_removed": true,
+  "existing_audio_scene_sha256_unchanged": true
+}

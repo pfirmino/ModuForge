@@ -1,0 +1,37 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "particles",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/Scenes/M5URPParticles.unity",
+  "specialist": "VFX and materials",
+  "saved": {
+    "saved": true,
+    "asset": ""
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "particles",
+    "clipLinked": false,
+    "loopMatches": false,
+    "groupMatches": false,
+    "played": false,
+    "peakSamples": 0,
+    "wraps": 0,
+    "audioPeak": 0.0,
+    "muteRestored": false,
+    "peakParticles": 24,
+    "peakY": 0.0,
+    "startY": 0.0,
+    "loopReturned": false,
+    "loopRoseAgain": false,
+    "shaderColorMatched": false,
+    "low": 1.0,
+    "high": 0.0,
+    "urpVisual": true,
+    "visiblePixels": 182,
+    "visualLow": 1.0,
+    "visualHigh": 0.0,
+    "errors": []
+  }
+}

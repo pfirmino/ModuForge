@@ -317,3 +317,24 @@ For explicitly requested new projects, select a Universal Render Pipeline templa
 ### Upgrading from separate ModuForge packages
 
 Install the local manifest at `packages/com.moduforge.prototyping/package.json` (display name ModuForge, version 0.2.0). Remove the fourteen former ModuForge gameplay, UI and effects package entries together in the same Package Manager resolution operation; retain `com.moduforge.prototyping` and other project dependencies. Existing assembly names and asset GUIDs are preserved. Do not save scenes while their package dependencies are temporarily missing. Verify compilation and saved references after migration.
+
+### URP validation
+
+The shared package has verified representative 3D materials, pulse shaders,
+particle effects and paired sprite/mesh grayboxes on URP 17.6.0 with Unity
+6000.6.3f1. The dedicated URP 2D renderer was separately checked with a
+saved sprite prefab. See the [URP acceptance evidence](BENCHMARKS.md#m5-urp-rendering-acceptance--2026-12-22).
+Use the appropriate active URP renderer for your project. The framework
+selects URP sprite and particle materials and verifies actual camera
+rendering, while retaining support for the existing Built-in fixtures.
+
+### Independent audio mixing
+
+The ModuForge package includes `Runtime/Audio/ModuForgeMixer.mixer`
+with Master, Music and SFX groups and independent exposed
+`MusicVolume` and `SFXVolume` parameters. OpenCode discovers the mixer
+along with the project's installed audio clips and routes the sources.
+The normal workflow installs the shared package when necessary.
+Use the existing audio mixer API to read and set the two exposed
+decibel levels. Independent routing and actual listener attenuation
+were validated in the [M5 benchmark](BENCHMARKS.md#m5-independent-audio-buses--acceptance).

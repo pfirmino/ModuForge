@@ -9,6 +9,12 @@ var square = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Sprite>(sprit
 if (circle == null || square == null)
     throw new System.InvalidOperationException("The ModuForge primitive sprite package is required.");
 
+var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
+var spriteMaterial = pipeline == null ? null : UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(
+    "Packages/com.unity.render-pipelines.universal/Runtime/Materials/Sprite-Unlit-Default.mat");
+if (pipeline != null && (spriteMaterial == null || !spriteMaterial.shader.isSupported))
+    throw new System.InvalidOperationException("Provide a sprite material compatible with the active pipeline.");
+
 if (build)
 {
     if (System.IO.Directory.Exists(folder) || System.IO.File.Exists(folder + ".meta"))
@@ -39,6 +45,7 @@ if (build)
             var renderer = child.AddComponent<UnityEngine.SpriteRenderer>();
             var shape = (string)part["shape"];
             renderer.sprite = shape == "Cube" || shape == "Cylinder" ? square : circle;
+            if (spriteMaterial != null) renderer.sharedMaterial = spriteMaterial;
             var bounds = renderer.sprite.bounds.size;
             child.transform.localScale = new UnityEngine.Vector3((float)part["width"] / bounds.x, (float)part["height"] / bounds.y, 1f);
             if (!UnityEngine.ColorUtility.TryParseHtmlString((string)part["color"], out var color))
@@ -72,7 +79,7 @@ try
         var renderer = child == null ? null : child.GetComponent<UnityEngine.SpriteRenderer>();
         var shape = (string)part["shape"];
         var expectedSprite = shape == "Cube" || shape == "Cylinder" ? square : circle;
-        if (renderer == null || renderer.sprite != expectedSprite || renderer.sortingOrder != (int)part["sort"] ||
+        if (renderer == null || renderer.sprite != expectedSprite || (spriteMaterial != null && renderer.sharedMaterial != spriteMaterial) || renderer.sortingOrder != (int)part["sort"] ||
             !UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.color).Equals(((string)part["color"]).Substring(1), System.StringComparison.OrdinalIgnoreCase) ||
             UnityEngine.Mathf.Abs(child.localPosition.x - (float)part["x"]) > 0.001f ||
             UnityEngine.Mathf.Abs(child.localPosition.y - (float)part["y"]) > 0.001f ||

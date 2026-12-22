@@ -53,8 +53,13 @@ else if (operation == "particles")
     var emission = particle.emission;
     emission.enabled = false;
     var renderer = effect.GetComponent<UnityEngine.ParticleSystemRenderer>();
-    renderer.sharedMaterial = UnityEditor.AssetDatabase.GetBuiltinExtraResource<UnityEngine.Material>("Default-Particle.mat");
-    if (renderer.sharedMaterial == null) throw new System.InvalidOperationException("Particle renderer material is unavailable.");
+    var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
+    renderer.sharedMaterial = pipeline == null
+        ? UnityEditor.AssetDatabase.GetBuiltinExtraResource<UnityEngine.Material>("Default-Particle.mat")
+        : UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(
+            "Packages/com.unity.render-pipelines.universal/Runtime/Materials/ParticlesUnlit.mat");
+    if (renderer.sharedMaterial == null || !renderer.sharedMaterial.shader.isSupported)
+        throw new System.InvalidOperationException("Particle renderer material is unavailable for the active pipeline.");
     var burst = effect.AddComponent(burstType);
     var serialized = new UnityEditor.SerializedObject(burst);
     serialized.FindProperty("particleCount").intValue = (int)amount;

@@ -188,6 +188,15 @@ export default {
         event.system.push({ type: "text", text: `Return this verified specialist result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "grid_visual_review") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Verified ${result.prefab} visually under ${result.pipeline.name}. Prefab unchanged. Evidence: ${result.evidence}`
+          : `Visual review stopped at ${result.stage}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified grid review result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "grid_prototype") {
         const result = routed.result;
         const message = result.verified

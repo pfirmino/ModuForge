@@ -50,12 +50,139 @@ int musicStart = music.timeSamples, musicAdvance = 0;
 int next = 0;
 bool pressed = false;
 var switchTime = start + 0.5;
+bool distinctGroups = music.outputAudioMixerGroup != null &&
+    System.Array.TrueForAll(sources, source => source.outputAudioMixerGroup != null &&
+        source.outputAudioMixerGroup != music.outputAudioMixerGroup);
+var mixer = music.outputAudioMixerGroup == null ? null : music.outputAudioMixerGroup.audioMixer;
+const string musicParameter = "MusicVolume";
+const string sfxParameter = "SFXVolume";
+const float mutedDb = -80f;
+float originalMusic = 0f, originalSfx = 0f;
+bool hasControls = distinctGroups && mixer != null &&
+    mixer.GetFloat(musicParameter, out originalMusic) && mixer.GetFloat(sfxParameter, out originalSfx);
+var listenerMeter = hasControls ? camera.gameObject.AddComponent<ModuForge.Prototyping.AudioSignalMeter>() : null;
+int busCue = 0;
+for (int i = 1; i < sources.Length; i++)
+    if (sources[i].clip.length > sources[busCue].clip.length) busCue = i;
+
+int[] counts = null;
+float[] threadPeaks = null;
+bool basePassed = false;
+int busPhase = -1;
+double busPhaseStart = 0;
+bool busSampling = false;
+bool busPressed = false;
+float busPeak = 0;
+var mixPeaks = new float[5];
 UnityEditor.EditorApplication.CallbackFunction tick = null;
+
+void SendClick(int index, bool down)
+{
+    var state = new UnityEngine.InputSystem.LowLevel.MouseState { position = screenPoints[index] };
+    UnityEngine.InputSystem.InputSystem.QueueStateEvent(mouse,
+        down ? state.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left) : state);
+}
+
+void SetBus(string name, float level, string other, float otherLevel)
+{
+    if (!mixer.SetFloat(name, level) || !mixer.GetFloat(name, out var actual) ||
+        UnityEngine.Mathf.Abs(actual - level) > 0.01f ||
+        !mixer.GetFloat(other, out var unchanged) || UnityEngine.Mathf.Abs(unchanged - otherLevel) > 0.01f)
+        throw new System.InvalidOperationException("Independent mixer volume control failed: " + name);
+}
+
+void StartBusPhase(int phase, double now)
+{
+    busPhase = phase;
+    busPhaseStart = now;
+    busSampling = false;
+    busPressed = false;
+    busPeak = 0;
+    if (phase == 0) SetBus(sfxParameter, mutedDb, musicParameter, originalMusic);
+    else if (phase == 1) SetBus(musicParameter, mutedDb, sfxParameter, mutedDb);
+    else if (phase == 2) SetBus(sfxParameter, originalSfx, musicParameter, mutedDb);
+    else if (phase == 3) SetBus(sfxParameter, mutedDb, musicParameter, mutedDb);
+    else if (phase == 4)
+    {
+        SetBus(musicParameter, originalMusic, sfxParameter, mutedDb);
+        SetBus(sfxParameter, originalSfx, musicParameter, originalMusic);
+    }
+}
+
+void CleanUp()
+{
+    if (hasControls)
+    {
+        mixer.SetFloat(musicParameter, originalMusic);
+        mixer.SetFloat(sfxParameter, originalSfx);
+    }
+    UnityEditor.EditorApplication.update -= tick;
+    UnityEngine.Application.logMessageReceived -= capture;
+    UnityEngine.InputSystem.InputSystem.RemoveDevice(mouse);
+}
+
+void Finish()
+{
+    bool levelsRestored = !hasControls ||
+        (mixer.GetFloat(musicParameter, out var musicLevel) && UnityEngine.Mathf.Abs(musicLevel - originalMusic) < 0.01f &&
+         mixer.GetFloat(sfxParameter, out var sfxLevel) && UnityEngine.Mathf.Abs(sfxLevel - originalSfx) < 0.01f);
+    var finalCounts = System.Array.ConvertAll(cues, cue => cue.TriggerCount);
+    bool repeatClicks = true;
+    if (hasControls)
+        for (int i = 0; i < finalCounts.Length; i++)
+            repeatClicks &= finalCounts[i] == (i == busCue ? 3 : 1);
+    bool busControlsPassed = hasControls && levelsRestored && repeatClicks &&
+        mixPeaks[0] > 0.0001f && mixPeaks[1] < UnityEngine.Mathf.Max(0.001f, mixPeaks[0] * 0.02f) &&
+        mixPeaks[2] > 0.002f && mixPeaks[3] < UnityEngine.Mathf.Max(0.001f, mixPeaks[2] * 0.02f) &&
+        mixPeaks[4] > 0.0001f;
+    bool passed = basePassed && (!hasControls || busControlsPassed) && errors.Count == 0;
+    UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
+        passed, linked, distinctGroups, rayHits, counts, peaks, threadPeaks, musicAdvance, musicPeak, listenerPeak,
+        hasControls, busControlsPassed, levelsRestored, finalCounts, repeatCue = busCue,
+        musicOnlyPeak = mixPeaks[0], bothMutedPeak = mixPeaks[1], sfxOnlyPeak = mixPeaks[2],
+        sfxMutedPeak = mixPeaks[3], restoredMusicPeak = mixPeaks[4],
+        listenerVolume = UnityEngine.AudioListener.volume, listenerPaused = UnityEngine.AudioListener.pause, errors }));
+    CleanUp();
+}
+
 tick = () =>
 {
     try
     {
         double now = UnityEditor.EditorApplication.timeSinceStartup;
+        if (busPhase >= 0)
+        {
+            if (!busSampling)
+            {
+                if (now - busPhaseStart < 0.35) return;
+                listenerMeter.ResetPeak();
+                busPhaseStart = now;
+                busSampling = true;
+                if (busPhase == 2 || busPhase == 3)
+                {
+                    SendClick(busCue, true);
+                    busPressed = true;
+                }
+                return;
+            }
+
+            UnityEngine.AudioListener.GetOutputData(sample, 0);
+            foreach (var value in sample) busPeak = UnityEngine.Mathf.Max(busPeak, UnityEngine.Mathf.Abs(value));
+            busPeak = UnityEngine.Mathf.Max(busPeak, listenerMeter.Peak);
+            if (busPressed && now - busPhaseStart > 0.15)
+            {
+                SendClick(busCue, false);
+                busPressed = false;
+            }
+            var duration = busPhase == 2 || busPhase == 3
+                ? UnityEngine.Mathf.Max(0.6f, sources[busCue].clip.length + 0.3f) : 0.6f;
+            if (now - busPhaseStart < duration) return;
+            mixPeaks[busPhase] = busPeak;
+            if (busPhase < 4) StartBusPhase(busPhase + 1, now);
+            else Finish();
+            return;
+        }
+
         if (music.isPlaying)
         {
             musicAdvance = UnityEngine.Mathf.Max(musicAdvance, music.timeSamples - musicStart);
@@ -72,45 +199,35 @@ tick = () =>
         }
         if (next < sources.Length && now >= switchTime)
         {
-            var state = new UnityEngine.InputSystem.LowLevel.MouseState { position = screenPoints[next] };
+            SendClick(next, !pressed);
             if (!pressed)
             {
-                UnityEngine.InputSystem.InputSystem.QueueStateEvent(mouse,
-                    state.WithButton(UnityEngine.InputSystem.LowLevel.MouseButton.Left));
                 pressed = true;
                 switchTime = now + 0.2;
             }
             else
             {
-                UnityEngine.InputSystem.InputSystem.QueueStateEvent(mouse, state);
                 pressed = false;
+                switchTime = now + UnityEngine.Mathf.Max(0.9f, sources[next].clip.length + 0.15f);
                 next++;
-                switchTime = now + 0.9;
             }
         }
-        if (next < sources.Length || now < switchTime + 0.4)
-            return;
-        var counts = System.Array.ConvertAll(cues, cue => cue.TriggerCount);
-        var threadPeaks = System.Array.ConvertAll(meters, meter => meter.Peak);
+        if (next < sources.Length || now < switchTime + 0.4) return;
+        counts = System.Array.ConvertAll(cues, cue => cue.TriggerCount);
+        threadPeaks = System.Array.ConvertAll(meters, meter => meter.Peak);
         for (int i = 0; i < peaks.Length; i++) peaks[i] = UnityEngine.Mathf.Max(peaks[i], threadPeaks[i]);
-        var passed = linked && System.Array.TrueForAll(rayHits, hit => hit) &&
+        basePassed = linked && System.Array.TrueForAll(rayHits, hit => hit) &&
             System.Array.TrueForAll(counts, count => count == 1) &&
             System.Array.TrueForAll(peaks, peak => peak > 0.00001f) &&
             musicAdvance > 0 && musicPeak > 0.00001f && listenerPeak > 0.00001f &&
             UnityEngine.AudioListener.volume > 0f && !UnityEngine.AudioListener.pause && errors.Count == 0;
-        UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
-            passed, linked, rayHits, counts, peaks, threadPeaks, musicAdvance, musicPeak, listenerPeak,
-            listenerVolume = UnityEngine.AudioListener.volume, listenerPaused = UnityEngine.AudioListener.pause, errors }));
-        UnityEditor.EditorApplication.update -= tick;
-        UnityEngine.Application.logMessageReceived -= capture;
-        UnityEngine.InputSystem.InputSystem.RemoveDevice(mouse);
+        if (basePassed && hasControls) StartBusPhase(0, now);
+        else Finish();
     }
     catch (System.Exception error)
     {
         UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new { passed = false, error = error.Message }));
-        UnityEditor.EditorApplication.update -= tick;
-        UnityEngine.Application.logMessageReceived -= capture;
-        UnityEngine.InputSystem.InputSystem.RemoveDevice(mouse);
+        CleanUp();
     }
 };
 UnityEditor.EditorApplication.update += tick;

@@ -41,7 +41,15 @@ try
     {
         camera.transform.position = bounds.center + views[i].normalized * (bounds.size.magnitude + 2f);
         camera.transform.LookAt(bounds.center);
-        camera.Render();
+        if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null)
+            camera.Render();
+        else
+        {
+            var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = buffer };
+            if (!UnityEngine.Rendering.RenderPipeline.SupportsRenderRequest(camera, request))
+                throw new System.InvalidOperationException("The active render pipeline does not support camera render requests.");
+            UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera, request);
+        }
         UnityEngine.RenderTexture.active = buffer;
         image.ReadPixels(new UnityEngine.Rect(0, 0, 512, 512), 0, 0);
         System.IO.File.WriteAllBytes(renderPaths[i], UnityEngine.ImageConversion.EncodeToPNG(image));

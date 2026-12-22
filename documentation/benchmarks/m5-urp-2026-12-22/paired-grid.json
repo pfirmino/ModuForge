@@ -1,0 +1,93 @@
+{
+  "route": "grid_prototype",
+  "stage": "complete",
+  "verified": true,
+  "scenes": [
+    "Assets/Scenes/M5URPGrid3D.unity",
+    "Assets/Scenes/M5URPGrid2D.unity"
+  ],
+  "prefabs": [
+    "Assets/ModuForge/Prototypes/URP Grid Car 3D/URP Grid Car 3D.prefab",
+    "Assets/ModuForge/Prototypes/URP Grid Car 2D/URP Grid Car 2D.prefab"
+  ],
+  "reused": false,
+  "saved": [
+    {
+      "partCount": 9,
+      "colors": {
+        "Chassis": "#00A86B",
+        "Cabin": "#007A5A",
+        "FrontWheels Right": "#004D40",
+        "FrontWheels Left": "#004D40",
+        "RearWheels Right": "#004D40",
+        "RearWheels Left": "#004D40",
+        "SideWindow Right": "#004D40",
+        "SideWindow Left": "#004D40",
+        "Windshield": "#004D40"
+      },
+      "dimensions": [
+        1.72,
+        1.26,
+        2.8
+      ]
+    },
+    {
+      "partCount": 9,
+      "verified": true
+    }
+  ],
+  "reviews": [
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The car maintains a coherent silhouette with a connected chassis and cabin, round wheels, and correct proportions. The turquoise body, dark wheels, and contrasting dark windows are consistent across views, even with simplified primitives.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    },
+    {
+      "recognizable": true,
+      "proportions": true,
+      "palette": true,
+      "observations": "The car silhouette is clearly recognizable with a connected chassis and cabin, round wheels properly grounded, and proportions that are visually balanced. The turquoise body contrasts well with dark wheels and windows, meeting the palette requirement.",
+      "model": "qwen3-vl:8b-instruct-q4_K_M",
+      "passed": true
+    }
+  ],
+  "placements": [
+    {
+      "scene": "Assets/Scenes/M5URPGrid3D.unity",
+      "prefab": "Assets/ModuForge/Prototypes/URP Grid Car 3D/URP Grid Car 3D.prefab",
+      "hierarchyPath": "/URP Grid Car 3D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    },
+    {
+      "scene": "Assets/Scenes/M5URPGrid2D.unity",
+      "prefab": "Assets/ModuForge/Prototypes/URP Grid Car 2D/URP Grid Car 2D.prefab",
+      "hierarchyPath": "/URP Grid Car 2D",
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed": true,
+      "verified": true
+    }
+  ]
+}

@@ -19,7 +19,10 @@ SCHEMA = object_schema({
 def ollama(path, payload):
     request = Request("http://127.0.0.1:11434/api/" + path, data=json.dumps(payload).encode(),
                       headers={"Content-Type": "application/json"})
-    with urlopen(request, timeout=90) as response:
+    # A cold vision model can take substantially longer to load while Unity imports shaders.
+    # Keep a bounded deadline that accommodates model loading without concurrent models.
+    timeout = 240 if payload.get("model") == MODEL and path == "chat" else 90
+    with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
 
@@ -40,7 +43,7 @@ def review_prototype(image_paths, brief):
     ollama("generate", {"model": "qwen3:latest", "keep_alive": 0})
     envelope = ollama("chat", {
         "model": MODEL, "stream": False, "keep_alive": 0, "think": False,
-        "options": {"temperature": 0, "seed": 42, "num_predict": 850},
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 850},
         "format": schema,
         "messages": [{"role": "user", "images": images, "content": (
             "Review an early graybox built from colored Unity primitives. The goal is a recognizable gameplay "

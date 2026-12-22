@@ -20,7 +20,7 @@ from unity_slice_workflow import run_slice
 from unity_m4_workflow import run_m4
 from unity_scene_palette import run_scene_palette
 from unity_object_prototype import run_object_prototype
-from unity_grid_prototype import run_grid_prototype
+from unity_grid_prototype import run_grid_prototype, run_grid_visual_review
 from unity_m5_scene_specialist import run_m5_scene_specialist
 from unity_audio_scene import run_audio_scene
 from unity_prefab_inspection import find_prefabs, inspect_prefab
@@ -941,6 +941,9 @@ def route_request(arguments):
     specialist = None if NO_CHANGES.search(brief) else run_m5_scene_specialist(project, brief, asset_path)
     if specialist is not None:
         return specialist
+    visual_review = run_grid_visual_review(project, brief, asset_path)
+    if visual_review is not None:
+        return visual_review
     grid = None if NO_CHANGES.search(brief) else run_grid_prototype(project, brief, asset_path)
     if grid is not None:
         return grid

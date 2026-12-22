@@ -25,6 +25,55 @@ bool loopMatches = false;
 bool groupMatches = false;
 bool shaderColorMatched = false;
 float low = 1f, high = 0f;
+bool urpVisual = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null &&
+    (operation == "material" || operation == "shader" || operation == "particles");
+var visualCamera = urpVisual ? UnityEngine.Camera.main : null;
+var visualBuffer = urpVisual ? UnityEngine.RenderTexture.GetTemporary(192, 192, 24) : null;
+var visualImage = urpVisual ? new UnityEngine.Texture2D(192, 192) : null;
+int visiblePixels = 0;
+float visualLow = 1f, visualHigh = 0f;
+double lastCapture = -1;
+bool visualCaptureFailed = false;
+UnityEngine.ColorUtility.TryParseHtmlString(color, out var visualColor);
+bool MatchesColor(UnityEngine.Color pixel)
+{
+    if (pixel.maxColorComponent < 0.12f) return false;
+    var wanted = new UnityEngine.Vector3(visualColor.r, visualColor.g, visualColor.b).normalized;
+    var actual = new UnityEngine.Vector3(pixel.r, pixel.g, pixel.b).normalized;
+    return UnityEngine.Vector3.Dot(wanted, actual) > 0.96f;
+}
+void CaptureVisual()
+{
+    if (visualCamera == null) throw new System.InvalidOperationException("The URP scene has no main camera.");
+    var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = visualBuffer };
+    if (!UnityEngine.Rendering.RenderPipeline.SupportsRenderRequest(visualCamera, request))
+        throw new System.InvalidOperationException("The current pipeline does not support camera render requests.");
+    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(visualCamera, request);
+    var previous = UnityEngine.RenderTexture.active;
+    try
+    {
+        UnityEngine.RenderTexture.active = visualBuffer;
+        visualImage.ReadPixels(new UnityEngine.Rect(0, 0, 192, 192), 0, 0);
+        var viewport = visualCamera.WorldToViewportPoint(target.transform.position);
+        var x = UnityEngine.Mathf.Clamp((int)(viewport.x * 192), 0, 191);
+        var y = UnityEngine.Mathf.Clamp((int)(viewport.y * 192), 0, 191);
+        var pixel = visualImage.GetPixel(x, y);
+        var count = 0;
+        foreach (var candidate in visualImage.GetPixels())
+            if (MatchesColor(candidate)) count++;
+        if (count > visiblePixels)
+        {
+            visiblePixels = count;
+            System.IO.File.WriteAllBytes(visualPath, UnityEngine.ImageConversion.EncodeToPNG(visualImage));
+        }
+        if (MatchesColor(pixel))
+        {
+            visualLow = UnityEngine.Mathf.Min(visualLow, pixel.maxColorComponent);
+            visualHigh = UnityEngine.Mathf.Max(visualHigh, pixel.maxColorComponent);
+        }
+    }
+    finally { UnityEngine.RenderTexture.active = previous; }
+}
 UnityEngine.Application.LogCallback capture = (message, stack, type) =>
 {
     if (type == UnityEngine.LogType.Error || type == UnityEngine.LogType.Exception) errors.Add(message);
@@ -68,8 +117,8 @@ else
         UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.sharedMaterial.color) == UnityEngine.ColorUtility.ToHtmlStringRGB(wanted);
 }
 var sample = new float[64];
-UnityEngine.RenderTexture pixelBuffer = operation == "shader" ? UnityEngine.RenderTexture.GetTemporary(8, 8, 0) : null;
-UnityEngine.Texture2D pixelImage = operation == "shader" ? new UnityEngine.Texture2D(8, 8) : null;
+UnityEngine.RenderTexture pixelBuffer = operation == "shader" && !urpVisual ? UnityEngine.RenderTexture.GetTemporary(8, 8, 0) : null;
+UnityEngine.Texture2D pixelImage = operation == "shader" && !urpVisual ? new UnityEngine.Texture2D(8, 8) : null;
 UnityEditor.EditorApplication.CallbackFunction tick = null;
 tick = () =>
 {
@@ -105,7 +154,7 @@ tick = () =>
             currentY < startY + distance * 0.25f) loopReturned = true;
         if (loopReturned && currentY > startY + distance * 0.7f) loopRoseAgain = true;
     }
-    else if (operation == "shader")
+    else if (operation == "shader" && !urpVisual)
     {
         var previous = UnityEngine.RenderTexture.active;
         UnityEngine.Graphics.Blit(UnityEngine.Texture2D.whiteTexture, pixelBuffer, renderer.sharedMaterial);
@@ -115,6 +164,17 @@ tick = () =>
         low = UnityEngine.Mathf.Min(low,level);
         high = UnityEngine.Mathf.Max(high,level);
         UnityEngine.RenderTexture.active = previous;
+    }
+    if (urpVisual && !visualCaptureFailed && elapsed - lastCapture >= 0.12 &&
+        (operation != "particles" || particles.particleCount > 0))
+    {
+        try { CaptureVisual(); }
+        catch (System.Exception error)
+        {
+            visualCaptureFailed = true;
+            errors.Add(error.Message);
+        }
+        lastCapture = elapsed;
     }
     var duration = operation == "sound" ? source.clip.length + 0.35f :
         operation == "animation" ? amount * (loop ? 2f : 1f) + 0.25f : 1.4f;
@@ -127,7 +187,18 @@ tick = () =>
         UnityEditor.AssetDatabase.GetAssetPath(animation.clip) == resource && oldPeak >= startY + distance * 0.75f &&
         (loop ? loopReturned && loopRoseAgain : !animation.isPlaying);
     else if (operation == "material") passed = shaderColorMatched;
-    else if (operation == "shader") passed = shaderColorMatched && high - low > 0.05f;
+    else if (operation == "shader") passed = shaderColorMatched && (urpVisual || high - low > 0.05f);
+    if (urpVisual)
+    {
+        var renderedMaterial = operation == "particles"
+            ? particles.GetComponent<UnityEngine.ParticleSystemRenderer>().sharedMaterial
+            : renderer.sharedMaterial;
+        passed &= renderedMaterial != null && renderedMaterial.shader.isSupported &&
+            !UnityEditor.ShaderUtil.ShaderHasError(renderedMaterial.shader) && visiblePixels > 4;
+        if (operation == "shader") passed &= visualHigh - visualLow > 0.05f;
+        UnityEngine.RenderTexture.ReleaseTemporary(visualBuffer);
+        UnityEngine.Object.DestroyImmediate(visualImage);
+    }
     UnityEditor.EditorApplication.update -= tick;
     UnityEngine.Application.logMessageReceived -= capture;
     if (pixelBuffer != null) UnityEngine.RenderTexture.ReleaseTemporary(pixelBuffer);
@@ -135,7 +206,7 @@ tick = () =>
     UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
         passed = passed && errors.Count == 0, operation, clipLinked, loopMatches, groupMatches,
         played, peakSamples, wraps, audioPeak, muteRestored, peakParticles, peakY = oldPeak,
-        startY, loopReturned, loopRoseAgain, shaderColorMatched, low, high, errors
+        startY, loopReturned, loopRoseAgain, shaderColorMatched, low, high, urpVisual, visiblePixels, visualLow, visualHigh, errors
     }));
 };
 UnityEditor.EditorApplication.update += tick;

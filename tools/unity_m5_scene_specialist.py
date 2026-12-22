@@ -93,22 +93,11 @@ if (!System.Array.Exists(packages, package => package.name == {json.dumps(module
 return true;
 """, timeout=15)
         if operation == "shader":
-            resource = "Assets/ModuForge/PrototypePulse.shader"
-            if (project / "Assets/ModuForge-PrototypePulse.shader").is_file():
-                resource = "Assets/ModuForge-PrototypePulse.shader"
-            source = (ROOT / "packages/com.moduforge.prototyping/Runtime/Shaders/PrototypePulse.shader").read_text()
+            resource = "Packages/com.moduforge.prototyping/Runtime/Shaders/PrototypePulse.shader"
             run_editor_eval(project, f"""
-var path = {json.dumps(resource)};
-var source = {json.dumps(source)};
-if (System.IO.File.Exists(path) && System.IO.File.ReadAllText(path) != source)
-    throw new System.InvalidOperationException("The shader path is occupied by a different asset.");
-if (!System.IO.File.Exists(path))
-{{
-    if (!UnityEditor.AssetDatabase.IsValidFolder("Assets/ModuForge"))
-        UnityEditor.AssetDatabase.CreateFolder("Assets", "ModuForge");
-    System.IO.File.WriteAllText(path, source);
-}}
-UnityEditor.AssetDatabase.ImportAsset(path, UnityEditor.ImportAssetOptions.ForceSynchronousImport);
+var shader = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Shader>({json.dumps(resource)});
+if (shader == null || !shader.isSupported || UnityEditor.ShaderUtil.ShaderHasError(shader))
+    throw new System.InvalidOperationException("The shared ModuForge pulse shader is unavailable or unsupported.");
 return true;
 """, timeout=25)
         config = {"operation": operation, "resource": resource, "mixerPath": mixer_path or "",
@@ -125,7 +114,8 @@ return true;
         result["stage"] = "play_mode"
         result["runtime"] = play_probe(project, destination, evidence.name, evidence,
                                        probe="unity_m5_specialist_probe.cs",
-                                       variables=f"var targetName = {json.dumps(target_name)};\n"+variables,
+                                       variables=f"var targetName = {json.dumps(target_name)};\n"
+                                                 f"var visualPath = {json.dumps(str(evidence / 'render.png'))};\n"+variables,
                                        receipt_timeout=20)
         if not result["runtime"]["passed"]:
             raise ValueError("The focused runtime verification did not pass.")

@@ -16,6 +16,7 @@ from unity_slice_workflow import pipeline, play_probe, wait_state
 ROOT = Path(__file__).resolve().parent.parent
 PACKAGE = ROOT / "packages/com.moduforge.prototyping"
 TYPE = "ModuForge.Prototyping.PointerAudioCue, ModuForge.Prototyping.Audio"
+MIXER_ASSET = "Packages/com.moduforge.prototyping/Runtime/Audio/ModuForgeMixer.mixer"
 EXTENSIONS = {".wav", ".ogg", ".mp3", ".aiff", ".aif"}
 
 def supported(brief):
@@ -38,7 +39,36 @@ def discover(project):
         raise ValueError("No existing audio assets were found.")
     return {folder: sorted(paths) for folder, paths in sorted(folders.items())}
 
+MUSIC_GROUP_NAMES = ("music", "bgm", "soundtrack")
+SFX_GROUP_NAMES = ("sfx", "sound effects", "effects")
+
+def find_group(groups, aliases):
+    for alias in aliases:
+        matches = [group for group in groups if group.casefold() == alias]
+        if len(matches) == 1:
+            return matches[0]
+    return None
+
+def independent_groups(mixer):
+    return (find_group(mixer["groups"], MUSIC_GROUP_NAMES) is not None
+            and find_group(mixer["groups"], SFX_GROUP_NAMES) is not None)
+
+def requires_independent_groups(brief):
+    return bool(re.search(r"\b(?:separate|independent|distinct|dedicated)\b[^.!?\n]{0,70}\b(?:mixer|buses|groups)\b", brief, re.I)
+                or re.search(r"\b(?:music|bgm)\s+and\s+(?:sfx|sound effects?)\s+(?:mixer\s+)?(?:buses|groups)\b", brief, re.I))
+
 def select_plan(brief, folders, mixers):
+    # Explicit asset paths take priority over the default shared mixer.
+    explicit = [mixer for mixer in mixers if mixer["path"] in brief]
+    if explicit:
+        mixers = explicit
+    # Prefer an existing mixer that can independently route music and effects.
+    complete = [mixer for mixer in mixers if independent_groups(mixer)]
+    if complete:
+        controlled = [mixer for mixer in complete if mixer.get("independentVolumeControls")]
+        mixers = controlled or complete
+    elif requires_independent_groups(brief):
+        raise ValueError("No existing mixer has distinct Music and SFX groups. Create them in Unity Audio Mixer before retrying.")
     # First identify only relevant folders, then select from real clip paths.
     names = list(folders)
     if len(names) > 150:
@@ -76,14 +106,10 @@ def select_plan(brief, folders, mixers):
             "objects": {"type": "array", "minItems": 1, "maxItems": 6, "items": item},
         }), 1800)
     groups = next(row["groups"] for row in mixers if row["path"] == plan["mixer"])
-    def group_for(aliases):
-        for alias in aliases:
-            matches = [group for group in groups if group.casefold() == alias]
-            if len(matches) == 1:
-                return matches[0]
+    plan["music_group"] = find_group(groups, (*MUSIC_GROUP_NAMES, "master"))
+    plan["effect_group"] = find_group(groups, (*SFX_GROUP_NAMES, "master"))
+    if not plan["music_group"] or not plan["effect_group"]:
         raise ValueError("The mixer has no suitable existing group or Master fallback.")
-    plan["music_group"] = group_for(("music", "bgm", "soundtrack", "master"))
-    plan["effect_group"] = group_for(("sfx", "sound effects", "effects", "master"))
     objects = plan["objects"]
     if not 1 <= len(objects) <= 6 or len({item["name"] for item in objects}) != len(objects):
         raise ValueError("Expected unique names for one to six click targets.")
@@ -105,13 +131,30 @@ def run_audio_scene(project, brief):
     result = {"route": "audio_scene", "stage": "discovery", "verified": False, "evidence": str(evidence)}
     try:
         folders = discover(project)
+        result["stage"] = "dependencies"
+        pipeline(project, "editor", "set_auto_tick", "--enabled", "true")
+        ready = f'return System.Type.GetType({json.dumps(TYPE)}) != null && System.Type.GetType("ModuForge.Prototyping.AudioSignalMeter, ModuForge.Prototyping.Audio")?.GetMethod("ResetPeak") != null && !UnityEditor.EditorApplication.isCompiling;'
+        if not run_editor_eval(project, ready, timeout=15):
+            run_editor_eval(project, f"""
+if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
+    throw new System.InvalidOperationException("Exit Play Mode before importing the reusable audio module.");
+var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
+if (System.Array.Exists(packages, package => package.name == "com.moduforge.prototyping"))
+    UnityEditor.AssetDatabase.Refresh();
+else
+    UnityEditor.PackageManager.Client.Add({json.dumps("file:" + str(PACKAGE))});
+return true;
+""", timeout=20)
+            wait_state(project, ready, timeout=120)
+        result["stage"] = "discovery"
         mixers = run_editor_eval(project, """
 var data = new System.Collections.Generic.List<object>();
 foreach (var guid in UnityEditor.AssetDatabase.FindAssets("t:AudioMixer"))
 {
     var path = UnityEditor.AssetDatabase.GUIDToAssetPath(guid);
     var mixer = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Audio.AudioMixer>(path);
-    if (mixer != null) data.Add(new { path, groups = System.Array.ConvertAll(mixer.FindMatchingGroups(""), group => group.name) });
+    if (mixer != null) data.Add(new { path, groups = System.Array.ConvertAll(mixer.FindMatchingGroups(""), group => group.name),
+        independentVolumeControls = mixer.GetFloat("MusicVolume", out _) && mixer.GetFloat("SFXVolume", out _) });
 }
 return new { mixers = data };
 """, timeout=20)["mixers"]
@@ -125,21 +168,6 @@ return new { mixers = data };
         (evidence / "plan.json").write_text(json.dumps(plan, indent=2))
         reused = (project / plan["scene"]).is_file()
         result["reused"] = reused
-        result["stage"] = "dependencies"
-        pipeline(project, "editor", "set_auto_tick", "--enabled", "true")
-        ready = f'return System.Type.GetType({json.dumps(TYPE)}) != null && System.Type.GetType("ModuForge.Prototyping.AudioSignalMeter, ModuForge.Prototyping.Audio") != null && !UnityEditor.EditorApplication.isCompiling;'
-        if not run_editor_eval(project, ready, timeout=15):
-            run_editor_eval(project, f"""
-if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
-    throw new System.InvalidOperationException("Exit Play Mode before importing the reusable audio module.");
-var packages = UnityEditor.PackageManager.PackageInfo.GetAllRegisteredPackages();
-if (System.Array.Exists(packages, package => package.name == "com.moduforge.prototyping"))
-    UnityEditor.AssetDatabase.Refresh();
-else
-    UnityEditor.PackageManager.Client.Add({json.dumps("file:" + str(PACKAGE))});
-return true;
-""", timeout=20)
-            wait_state(project, ready, timeout=120)
         result["stage"] = "assembly"
         header = f"var planJson = {json.dumps(json.dumps(plan))};\n"
         if reused:
@@ -150,7 +178,11 @@ return true;
                 raise ValueError("Unity did not save the scene.")
         result["stage"] = "play_mode"
         result["runtime"] = play_probe(project, plan["scene"], evidence.name, evidence,
-            probe="unity_audio_scene_probe.cs", variables=header, receipt_timeout=25)
+            probe="unity_audio_scene_probe.cs", variables=header, receipt_timeout=45)
+        if result["distinct_mixer_groups"] and not result["runtime"].get("distinctGroups"):
+            raise ValueError("Music and SFX were not independently routed.")
+        if requires_independent_groups(brief) and plan["mixer"] == MIXER_ASSET and not result["runtime"].get("busControlsPassed"):
+            raise ValueError("Independent audio bus attenuation was not verified.")
         if not result["runtime"]["passed"]:
             raise ValueError("Interactive audio verification failed.")
         result.update(stage="complete", verified=True)

@@ -173,7 +173,7 @@ def review(paths, brief, dimension, body_plan):
     proportion_criteria = criteria[body_plan]
     envelope = ollama("chat", {
         "model": MODEL, "stream": False, "keep_alive": 0, "think": False,
-        "options": {"temperature": 0, "seed": 42, "num_predict": 450}, "format": schema,
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 450}, "format": schema,
         "messages": [{"role": "user", "images": images, "content":
             f"Evaluate a simple colored gameplay blockout in {dimension}. Brief: {brief}. "
             "Judge the rendered evidence. Accept simplified primitives. Check recognizable silhouette and palette. "
@@ -286,6 +286,48 @@ return scene.isLoaded;
             if receipt.get("verified") is not True:
                 raise ValueError("Unity did not verify saved grid prefab placement.")
             result["placements"].append(receipt)
+        result.update(stage="complete", verified=True)
+    except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
+        result["reason"] = str(error)
+    (evidence / "result.json").write_text(json.dumps(result, indent=2) + "\n")
+    return result
+
+
+VISUAL_REVIEW_REQUEST = re.compile(
+    r'^\s*["\x27]?review the (2d|3d) '
+    r'(biped|quadruped|vehicle|building|vegetation|furniture|prop|avian|serpentine) grid prefab at '
+    r'(Assets/[\w ./-]+?\.prefab)\.\s+(.+?)["\x27]?\s*$', re.I | re.S,
+)
+
+
+def run_grid_visual_review(project, brief, asset_path):
+    """Recheck a saved dimensional variant under the currently active renderer."""
+    match = VISUAL_REVIEW_REQUEST.fullmatch(brief)
+    if not match:
+        return None
+    dimension, family, prefab, description = match.groups()
+    evidence = Path(tempfile.mkdtemp(prefix="moduforge-grid-review-"))
+    result = {"route": "grid_visual_review", "stage": "preflight", "verified": False,
+              "prefab": prefab, "evidence": str(evidence)}
+    try:
+        prefab = asset_path(project, prefab, ".prefab")
+        before = hashlib.sha256((project / prefab).read_bytes()).hexdigest()
+        result["pipeline"] = run_editor_eval(project, """
+var pipeline = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline;
+return new { name = pipeline == null ? "Built-in" : pipeline.name,
+    type = pipeline == null ? "Built-in" : pipeline.GetType().FullName,
+    asset = UnityEditor.AssetDatabase.GetAssetPath(pipeline) };
+""", timeout=15)
+        result["stage"] = "render"
+        paths = [evidence / name for name in (
+            ("side-2d.png",) if dimension.lower() == "2d" else ("front.png", "three-quarter.png", "rear.png", "side.png"))]
+        render(project, prefab, paths)
+        result["stage"] = "visual_verification"
+        ollama("generate", {"model": "qwen3:latest", "keep_alive": 0})
+        result["review"] = review(paths, description, "2D side view" if dimension.lower() == "2d" else "3D", family.lower())
+        result["prefab_unchanged"] = hashlib.sha256((project / prefab).read_bytes()).hexdigest() == before
+        if not result["review"]["passed"] or not result["prefab_unchanged"]:
+            raise ValueError("The visual review or unchanged-prefab check failed.")
         result.update(stage="complete", verified=True)
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as error:
         result["reason"] = str(error)
