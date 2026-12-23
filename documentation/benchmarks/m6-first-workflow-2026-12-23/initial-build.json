@@ -1,0 +1,250 @@
+{
+  "route": "m6_workflow",
+  "verified": false,
+  "stage": "play_mode",
+  "evidence": "/tmp/moduforge-m6-a7n5aoko",
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "plan": {
+          "scene": "Assets/Scenes/M6FollowDemo.unity",
+          "prototype": "M6Dog",
+          "description": "A recognizable brown quadruped dog graybox prototype with a single head, dark eyes, four legs, ears and a tail, using colored primitives",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "target": "FollowTarget",
+          "target_position": [
+            4,
+            0,
+            0
+          ],
+          "target_shape": "Cube",
+          "script": "Assets/Scripts/M6/M6FollowTarget.cs",
+          "reference_field": "target",
+          "speed": 2,
+          "stop_distance": 0.75
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ]
+    },
+    {
+      "stage": "scene",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "scene": "Assets/Scenes/M6FollowDemo.unity",
+        "template": "default",
+        "verified": true
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ]
+    },
+    {
+      "stage": "prototype",
+      "role": "discovery, object prototyping and Qwen-VL",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "route": "object_prototype",
+        "stage": "complete",
+        "verified": true,
+        "evidence": "/tmp/moduforge-object-prototype-x04gpn72",
+        "scene": "Assets/Scenes/M6FollowDemo.unity",
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+        "reused": false,
+        "bodyPlan": "quadruped",
+        "prefabVerification": {
+          "partCount": 16,
+          "colors": {
+            "Torso": "#8B4513",
+            "Head": "#A0522D",
+            "Ears Right": "#D2B48C",
+            "Ears Left": "#D2B48C",
+            "InnerEar Right": "#F5DEB3",
+            "InnerEar Left": "#F5DEB3",
+            "Muzzle": "#D2B48C",
+            "Eyes Right": "#000000",
+            "Eyes Left": "#000000",
+            "Pupils Right": "#000000",
+            "Pupils Left": "#000000",
+            "Tail": "#8B4513",
+            "Foreleg Right": "#8B4513",
+            "Foreleg Left": "#8B4513",
+            "Hindleg Right": "#8B4513",
+            "Hindleg Left": "#8B4513"
+          },
+          "dimensions": [
+            1.2,
+            1.10648429,
+            3.065563
+          ]
+        },
+        "visualVerification": {
+          "model": "qwen3-vl:8b-instruct-q4_K_M",
+          "passed": true,
+          "recognizable": true,
+          "landmarks_visible": true,
+          "coherent_parts": true,
+          "appropriate_palette": true,
+          "missing_or_unclear_landmarks": [],
+          "observations": [
+            "The front view clearly shows the head with distinct dark eyes and ears, and the body's silhouette is recognizable as a quadruped.",
+            "The three-quarter view confirms the head's position and the tail's attachment at the rear, with the tail visible extending downward.",
+            "The rear view shows the tail's full length and the body's rounded form, with the head's position confirmed by the visible ears and eyes."
+          ],
+          "landmark_views": {
+            "eyes": "front",
+            "ears": "front",
+            "tail": "three-quarter",
+            "limbs": "front"
+          }
+        },
+        "placement": {
+          "scene": "Assets/Scenes/M6FollowDemo.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "hierarchyPath": "/M6Dog",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "changed": true,
+          "verified": true
+        }
+      },
+      "resident_after": []
+    },
+    {
+      "stage": "programming",
+      "role": "programmer",
+      "status": "passed",
+      "model": "qwen3-coder:latest",
+      "resident_before": [],
+      "receipt": {
+        "verified": true,
+        "published_script": "Assets/Scripts/M6/M6FollowTarget.cs",
+        "live_compilation_verified": true,
+        "evidence": "/tmp/moduforge-m6-a7n5aoko/programmer",
+        "model": "ollama/qwen3-coder:latest"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3-coder:latest",
+          "vram_bytes": 22726710394
+        }
+      ]
+    },
+    {
+      "stage": "assembly",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "verified": true,
+        "target": {
+          "scene": "Assets/Scenes/M6FollowDemo.unity",
+          "hierarchyPath": "/FollowTarget",
+          "position": [
+            4.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "verified": true
+        },
+        "wiring": {
+          "scene": "Assets/Scenes/M6FollowDemo.unity",
+          "owner": "/M6Dog",
+          "target": "/FollowTarget",
+          "script": "Assets/Scripts/M6/M6FollowTarget.cs",
+          "field": "target",
+          "changed": true,
+          "verified": true
+        },
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3-coder:latest",
+          "vram_bytes": 22726710394
+        }
+      ]
+    },
+    {
+      "stage": "play_mode",
+      "role": "deterministic verifier",
+      "status": "failed",
+      "model": null,
+      "reason": "Command '['unity', 'command', '--project-path', '/home/pfirmino/UnityProjects/ModuForgeM5Specialists', '--timeout', '25', 'editor', 'set_auto_tick', '--enabled', 'true']' timed out after 35 seconds"
+    }
+  ],
+  "budget": {
+    "seconds": 1200,
+    "tokens": 60000,
+    "max_stages": 7
+  },
+  "elapsed_seconds": 675.72,
+  "observed_tokens": 34448,
+  "usage_records": 11,
+  "plan": {
+    "scene": "Assets/Scenes/M6FollowDemo.unity",
+    "prototype": "M6Dog",
+    "description": "A recognizable brown quadruped dog graybox prototype with a single head, dark eyes, four legs, ears and a tail, using colored primitives",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": "FollowTarget",
+    "target_position": [
+      4,
+      0,
+      0
+    ],
+    "target_shape": "Cube",
+    "script": "Assets/Scripts/M6/M6FollowTarget.cs",
+    "reference_field": "target",
+    "speed": 2,
+    "stop_distance": 0.75
+  },
+  "reason": "Command '['unity', 'command', '--project-path', '/home/pfirmino/UnityProjects/ModuForgeM5Specialists', '--timeout', '25', 'editor', 'set_auto_tick', '--enabled', 'true']' timed out after 35 seconds"
+}

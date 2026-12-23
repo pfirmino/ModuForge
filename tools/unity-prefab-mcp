@@ -23,6 +23,7 @@ from unity_object_prototype import run_object_prototype
 from unity_grid_prototype import run_grid_prototype, run_grid_visual_review
 from unity_m5_scene_specialist import run_m5_scene_specialist
 from unity_audio_scene import run_audio_scene
+from unity_m6_workflow import run_m6_workflow
 from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
@@ -924,6 +925,97 @@ def require_assembly_receipt(result):
     )
 
 
+def program_m6_script(project, plan, evidence, timeout, failure=None):
+    """Stage one new source file, then compile only in the designated live project."""
+    relative = Path(plan["script"])
+    target = project / relative
+    meta = Path(str(target) + ".meta")
+    original = target.read_bytes() if failure is not None and target.is_file() else None
+    if failure is not None and (original is None or not meta.is_file()):
+        raise ValueError("Recovery requires an existing script and metadata.")
+    if failure is None and (target.exists() or meta.exists()):
+        raise ValueError("The planned script already exists.")
+    sandbox = shutil.which("bwrap")
+    if not sandbox:
+        raise ValueError("Install Bubblewrap for isolated source authoring.")
+    programming_evidence = evidence / ("programmer-repair" if failure is not None else "programmer")
+    programming_evidence.mkdir()
+    with tempfile.TemporaryDirectory(prefix="moduforge-source-only-") as directory:
+        staging = Path(directory)
+        (staging / "Assets").mkdir()
+        (staging / "ProjectSettings").mkdir()
+        shutil.copyfile(project / "ProjectSettings/ProjectVersion.txt", staging / "ProjectSettings/ProjectVersion.txt")
+        (staging / relative.parent).mkdir(parents=True, exist_ok=True)
+        prefix = [sandbox, "--die-with-parent", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
+                  "--ro-bind", str(project), str(project), "--chdir", str(staging), "--"]
+        brief = (
+            f"Author only the new project-specific script {relative.as_posix()} in this source-only "
+            f"candidate directory. Asset discovery and prefab reuse were already completed by the previous stage. "
+            "This standalone component requires only UnityEngine; read ProjectSettings/ProjectVersion.txt in the candidate workspace. "
+            "Use only relative paths within this candidate workspace; do not search the external Unity project. "
+            f"Create a MonoBehaviour {relative.stem} with serialized GameObject field "
+            f"{plan['reference_field']} for the stationary target. Automatically follow the target "
+            f"in Play Mode at {plan['speed']} meters per second, stopping at {plan['stop_distance']} meters. "
+            "Expose the speed and stopping distance in Inspector, keep movement time-based and avoid overshoot. "
+            "Use current Unity APIs, no physics or input dependencies unless required, no editor actions, "
+            "no unrelated files. Read back the completed script once, then immediately finish with a short text report. Do not repeat searches or reads after verifying the source."
+        )
+        if failure is not None:
+            (staging / relative).write_bytes(original)
+            brief = (
+                f"Correct only the existing candidate {relative.as_posix()} using runtime verifier evidence {json.dumps(failure)}. "
+                f"Expected speed {plan['speed']} meters per second and stopping distance {plan['stop_distance']} meters. "
+                "Diagnose the measured behavior. Preserve class, namespace, serialized field names and types "
+                "and reference binding. Check normal, large and zero timesteps. "
+                "Use only relative paths within this candidate workspace. Do not edit other files or perform editor actions. Read back the corrected source once, then finish with a short text report and no further tool calls."
+            )
+        try:
+            report = run_specialist("unity-programmer", SPECIALIST_MODELS["unity-programmer"], brief,
+                                    programming_evidence, staging, prefix, timeout=timeout)
+        except ValueError:
+            # Preserve only the local model's candidate as diagnostic evidence, never publish it on failure.
+            candidate = staging / relative
+            if candidate.is_file() and candidate.resolve().is_relative_to(staging / "Assets"):
+                shutil.copyfile(candidate, programming_evidence / "candidate.cs")
+            raise
+        files = sorted(path.relative_to(staging) for path in (staging / "Assets").rglob("*.cs"))
+        if files != [relative]:
+            raise ValueError("Programmer did not produce exactly the planned new script.")
+        source = (staging / relative).read_text()
+        if re.search(r"\b(?:UnityEditor|System\.IO|System\.Net|System\.Diagnostics|DllImport)\b|\.velocity\b", source):
+            raise ValueError("The source candidate uses an unsupported API for this runtime component.")
+        before = live_import_snapshot(evaluate, project, [relative.as_posix()])
+        if before["busy"] or before["playing"] or before["failed"] is not False:
+            raise ValueError("Unity must be ready and error-free before publishing the new script.")
+        enable_background_compilation(project, programming_evidence / "unity-auto-tick.json")
+        if failure is None and (target.exists() or meta.exists()):
+            raise ValueError("The script path became occupied during programming.")
+        if original is not None and (not target.is_file() or target.read_bytes() != original):
+            raise ValueError("The existing source changed during recovery.")
+        if original is not None and source.encode() == original:
+            raise ValueError("Recovery produced no source change.")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(source)
+        compilation = await_live_import(evaluate, project, [relative.as_posix()], before,
+                                       programming_evidence / "unity-live-import.json")
+        if not compilation["success"]:
+            # Only revert the newly created candidate if it is still identical.
+            if target.is_file() and target.read_text() == source:
+                if original is not None:
+                    target.write_bytes(original)
+                else:
+                    target.unlink()
+                    if meta.is_file():
+                        meta.unlink()
+                try:
+                    run_editor_eval(project, "UnityEditor.AssetDatabase.Refresh(); return true;", timeout=15)
+                except (ValueError, OSError, subprocess.SubprocessError):
+                    pass
+            return {"verified": False, "reason": compilation.get("error"), "evidence": report["evidence"]}
+        return {"verified": True, "published_script": relative.as_posix(),
+                "live_compilation_verified": True, "evidence": report["evidence"], "model": report["model"]}
+
+
 def route_request(arguments):
     brief = arguments["brief"]
     context = arguments["context"]
@@ -935,6 +1027,11 @@ def route_request(arguments):
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")
+    integrated = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_m6_workflow(
+        project, brief, context, asset_path=asset_path, create_scene=create_scene,
+        require_ready=require_editor_ready, program=program_m6_script)
+    if integrated is not None:
+        return integrated
     audio_scene = None if NO_CHANGES.search(brief) else run_audio_scene(project, brief)
     if audio_scene is not None:
         return audio_scene
@@ -1100,7 +1197,7 @@ def route_request(arguments):
     return {"route": route, "result": result}
 
 
-def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False):
+def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False, timeout=600):
     env = {**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")}
     env.pop("MODUFORGE_PHASE_TOOLS", None)
     env.pop("MODUFORGE_REQUIRE_CUBE", None)
@@ -1114,7 +1211,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
                 [*prefix, os.environ.get("MODUFORGE_OPENCODE_BIN", "opencode"), "run", "--standalone", "--agent", agent, "--model", model,
                  "--format", "json", "--", brief],
                 env=env,
-                cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=600,
+                cwd=directory, stdin=subprocess.DEVNULL, stdout=trace, stderr=errors, timeout=timeout,
             )
         except subprocess.TimeoutExpired as error:
             raise ValueError(f"{agent} timed out using {model}. Evidence: {evidence}") from error

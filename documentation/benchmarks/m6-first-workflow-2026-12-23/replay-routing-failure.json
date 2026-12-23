@@ -1,0 +1,32 @@
+{
+  "route": "m6_workflow",
+  "verified": false,
+  "stage": "planning",
+  "evidence": "/tmp/moduforge-m6-m1tb8bl1",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": false,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "failed",
+      "model": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "reason": "Choose an unused .unity path in an existing folder under Assets."
+    }
+  ],
+  "budget": {
+    "seconds": 1200,
+    "tokens": 60000,
+    "max_stages": 7
+  },
+  "elapsed_seconds": 12.629,
+  "observed_tokens": 388,
+  "usage_records": 1,
+  "reason": "Choose an unused .unity path in an existing folder under Assets."
+}

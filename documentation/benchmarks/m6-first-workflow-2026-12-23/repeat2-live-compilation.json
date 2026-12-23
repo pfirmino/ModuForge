@@ -1,0 +1,99 @@
+{
+  "success": true,
+  "command": "live_import",
+  "attempts": [
+    {
+      "elapsed_seconds": 3.16,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 5.38,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 7.4,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 9.43,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 11.45,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 14.35,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 16.39,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 18.42,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 20.46,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 22.49,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 24.52,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 26.54,
+      "pipeline": {
+        "status": "completed",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      },
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "sources": {
+        "Assets/Scripts/M6/M6FollowTargetRepeat2.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": "M6.M6FollowTargetRepeat2",
+          "assembly_reloaded": true
+        }
+      }
+    }
+  ],
+  "recompile": {
+    "status": "compiling"
+  }
+}

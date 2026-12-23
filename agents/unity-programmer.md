@@ -54,3 +54,15 @@ Read back the changed source and report the actual paths and checks. Compilation
 or gameplay status requires separate Editor evidence. Report any remaining
 checks and scope blockers. Leave scenes, prefabs, packages and project settings
 to their respective workflows.
+
+For movement toward a target with a nonzero stopping radius, preserve the
+requested separation throughout the approach. A stop condition must not
+teleport the moving object to the target. Limit travel to the remaining
+permitted distance even on a large timestep. Speed and distance have
+different units and must remain independently tunable. When a verifier
+reports a behavior mismatch, diagnose its measured values against the
+requested behavior before correcting the existing source.
+
+Once the requested source has been written and read back successfully,
+finish with a concise text report and no further tool calls. Avoid
+repeating identical searches, reads, or completion reports.

@@ -1780,3 +1780,84 @@ even though the packaged mixer was available.
 The final M5 independent-bus and URP validation gates passed. The project
 owner approved M5 closure on 2026-12-22. The next milestone is M6,
 sequential specialist coordination and end-to-end verification.
+
+### M6 first integrated prototype and programming slice — 2026-12-23
+
+The initial controller uses a typed Qwen3 plan, sequential verified
+handoffs, the existing object-prototyping and visual-review tools,
+Qwen3-Coder for one source-only candidate, live compilation, deterministic
+target/reference assembly and a focused movement probe. Each stage writes
+structured evidence and checks model residency and cumulative observed
+usage at boundaries. All Unity work used ModuForgeM5Specialists.
+
+| Run | Result | Observed tokens | Router elapsed |
+| --- | --- | ---: | ---: |
+| First launch | Legacy route selected incorrectly; textual plan only, no saved artifacts | Not measured | Not measured |
+| Corrected initial build | Planning, scene, new prefab and visual acceptance, programmer, live compilation and assembly passed; Play Mode setup timed out | 34,448 | 675.72 s |
+| Saved-state replay (first attempt) | Quoted replay prefix missed; unused-scene guard refused mutation | 388 | 12.629 s |
+| Corrected saved-state replay | Saved prefab and reference checks passed; speed 2.000001 m/s, final distance 0.749559 m, stationary target, no errors | 388 | 17.402 s |
+| Clean-destination repeat | Existing prefab reused and reviewed; new scene saved; coder session timed out before publication; dependent assembly blocked | 21,813 | 669.481 s |
+
+The initial route match was broadened to recognize movement phrasing.
+A source-only candidate replaced the full-project source staging path for
+this M6 slice; it compiled in the designated Editor. The coder is unloaded
+before deterministic assembly and runtime verification to reduce resource
+pressure. The replay checks the actual saved reference and measures speed,
+stopping distance and sustained stillness in Play Mode without changing the
+saved assets. The repeat exposed a further cold-load/child deadline issue;
+the controller now reserves time for later stages and permits a bounded
+larger programmer deadline, preserves unpublished candidate evidence, and
+records per-stage duration. This latest change awaits uninterrupted repeat
+validation. No paid model performed the scene or script generation, and
+no operator edited the scene or source during the runs.
+
+[Exact briefs and receipts](benchmarks/m6-first-workflow-2026-12-23/)
+
+### M6 uninterrupted repeat after deadline correction
+
+On 2026-12-23 the same integration brief was submitted with fresh scene
+and script paths. Planning, scene creation, prefab reuse, Qwen-VL review,
+Qwen3-Coder source authoring, live compilation and target/reference
+assembly all passed in 383.162 s total. The programmer stage took
+253.693 s; the previous process timeout did not recur. Available
+usage records total 46,694 tokens.
+
+The final runtime probe failed: measured movement speed was 2.00000024
+m/s, but minimum and final distance were 0 m rather than the requested
+0.75 m. The locally generated script explicitly assigns the target's
+position when the stopping threshold is reached. The harness rejected
+completion, restored Edit Mode and preserved the existing test scene,
+prior partial scene, original script and reused prefab hashes. The
+operator made no edits during the run. See the
+[repeat and compilation receipts](benchmarks/m6-first-workflow-2026-12-23/).
+
+### M6 stopping-distance correction and unattended integration — 2026-12-23
+
+| Run | Result | Observed tokens | Router elapsed |
+| --- | --- | ---: | ---: |
+| Repeat3 | Compilation passed; repeated programmer reads exhausted budget | 111,639 | 594.822 s |
+| Repeat4 | Assembly passed; saved-state gate blocked by an unrelated dirty scene | 38,958 | 601.014 s |
+| Repeat4 replay | Passed, 0.75 m final separation | 396 | 20.326 s |
+| Repeat5 | Programmer external-directory search denied | 24,434 | 245.394 s |
+| Repeat6 | All six integrated stages passed in one launch | 28,761 | 279.657 s |
+
+The harness gained stopping-radius and timestep guidance, a bounded
+runtime-evidence-driven programming correction, a concise completion
+rule, and a source-workspace boundary aligned with prior asset discovery.
+Saved-state verification now checks the requested loaded scene while
+protecting unsaved work when opening a different scene.
+
+Repeat6 completed planning, scene creation, prototype reuse and Qwen-VL
+review, local Qwen3-Coder authoring and live compilation, assembly and
+Inspector wiring, saved-reference validation, and Play Mode verification.
+Unity measured 1.99999988 m/s and a final separation of 0.745094061 m
+against the requested 0.75 m, using the unchanged acceptance tolerance.
+No runtime errors occurred, and the Editor returned to Edit Mode.
+The run required one brief and no operator intervention.
+
+The automatic correction branch did not execute in the passing run.
+Live evidence of that recovery branch remains pending, and M6 is
+still in development.
+
+[Integration findings](M6_INTEGRATION.md) ·
+[Exact briefs and historical receipts](benchmarks/m6-first-workflow-2026-12-23/).

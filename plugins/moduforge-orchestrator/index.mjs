@@ -170,6 +170,16 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "m6_workflow") {
+        const result = routed.result;
+        const completed = result.stages.filter(stage => stage.status === "passed").map(stage => stage.stage).join(", ");
+        const message = result.verified
+          ? `Completed the integrated workflow in ${result.scene}. Verified stages: ${completed}. Evidence: ${result.evidence}`
+          : `Integrated workflow stopped at ${result.stage}. Completed stages: ${completed || "none"}. ${result.reason} Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified workflow result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "audio_scene") {
         const result = routed.result;
         const message = result.verified

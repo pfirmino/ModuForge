@@ -16,7 +16,8 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | M3 Minimal assembly proof | Passed and approved on 2026-12-14. Local OpenCode assembled the reviewed 2D TubbyNinja slice from a blank scene, verified the interaction in Play Mode, and blocked a missing dependency before writing. See the [benchmark](documentation/BENCHMARKS.md#m3-visible-prototype-colliders). |
 | M4 | Reusable 2D/3D gameplay modules and unattended integration evidence are ready for owner acceptance. |
 | M5 | Passed and approved on 2026-12-22. Representative graybox, audio, VFX, material, shader and animation tests passed locally, including URP and independent Music/SFX bus verification. See the [final benchmark](documentation/BENCHMARKS.md#m5-independent-audio-buses--acceptance). |
-| M6–M8 | Multi-agent routing, comparative benchmarks and a public MVP are planned. |
+| M6 | In development. [First integrated workflow](documentation/M6_INTEGRATION.md) coordinates prototype generation, programming, assembly and runtime verification. |
+| M7–M8 | Comparative benchmarks and a public MVP are planned. |
 
 The current implementation includes the OpenCode orchestrator, local specialist agents, and guarded Unity Editor tools. The reviewed 2D slice has Play Mode evidence. Broader gameplay, builds, Unity skill coverage, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
 

@@ -1,0 +1,154 @@
+{
+  "route": "m6_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/tmp/moduforge-m6-0i67v32c",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": true,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "plan": {
+          "scene": "Assets/Scenes/M6FollowDemoRepeat4.unity",
+          "prototype": "M6Dog",
+          "description": "brown quadruped dog prototype",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "target": "FollowTarget",
+          "target_position": [
+            4,
+            0,
+            0
+          ],
+          "target_shape": "Cube",
+          "script": "Assets/Scripts/M6/M6FollowTargetRepeat4.cs",
+          "reference_field": "target",
+          "speed": 2,
+          "stop_distance": 0.75
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 8.234
+    },
+    {
+      "stage": "saved_validation",
+      "role": "deterministic saved-reference verifier",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "verified": true,
+        "scene": "Assets/Scenes/M6FollowDemoRepeat4.unity",
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+        "script": "Assets/Scripts/M6/M6FollowTargetRepeat4.cs",
+        "owner": "M6Dog",
+        "reference": "FollowTarget"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 0.307
+    },
+    {
+      "stage": "play_mode",
+      "role": "deterministic verifier",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 3.92,
+          "expectedInitial": 4.0,
+          "minimum": 0.75,
+          "finalDistance": 0.75,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "measuredSpeed": 1.99999988,
+          "speedVerified": true,
+          "beforeProbe": 3.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.10895753,
+          "errors": []
+        },
+        "saved": {
+          "verified": true,
+          "scene": "Assets/Scenes/M6FollowDemoRepeat4.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "script": "Assets/Scripts/M6/M6FollowTargetRepeat4.cs",
+          "owner": "M6Dog",
+          "reference": "FollowTarget"
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 11.537
+    }
+  ],
+  "budget": {
+    "seconds": 1800,
+    "tokens": 100000,
+    "max_stages": 8
+  },
+  "elapsed_seconds": 20.326,
+  "observed_tokens": 396,
+  "usage_records": 1,
+  "plan": {
+    "scene": "Assets/Scenes/M6FollowDemoRepeat4.unity",
+    "prototype": "M6Dog",
+    "description": "brown quadruped dog prototype",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": "FollowTarget",
+    "target_position": [
+      4,
+      0,
+      0
+    ],
+    "target_shape": "Cube",
+    "script": "Assets/Scripts/M6/M6FollowTargetRepeat4.cs",
+    "reference_field": "target",
+    "speed": 2,
+    "stop_distance": 0.75
+  },
+  "scene": "Assets/Scenes/M6FollowDemoRepeat4.unity"
+}

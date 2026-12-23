@@ -87,3 +87,12 @@ projects require explicit permission for render pipeline migration.
 Keep all reusable ModuForge Unity components inside the single
 `com.moduforge.prototyping` package, organized into module categories.
 Keep generated project assets under Assets/ModuForge.
+
+For the first M6 integrated workflow, coordinate a new prototype scene,
+a new C# follow component, a stationary target and the saved reference
+through the guarded workflow route. Give the original brief with explicit
+scene and script paths, named roots, motion parameters and acceptance
+criteria. A `Replay the integrated follow workflow` request checks the
+existing saved bindings and Play Mode behavior without regenerating them.
+Report the stage receipts and first blocker; do not claim completion
+until actual runtime verification passes.
