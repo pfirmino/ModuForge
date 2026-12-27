@@ -30,6 +30,8 @@ float travelMeters = 0f, travelSeconds = 0f;
 var targetStart = target.transform.position;
 var start = UnityEngine.Time.time;
 float nearSince = -1f;
+var nearPosition = follower.transform.position;
+float maxStationaryDrift = 0f;
 var errors = new System.Collections.Generic.List<string>();
 UnityEngine.Application.LogCallback log = (message, stack, kind) => {
     if (kind == UnityEngine.LogType.Error || kind == UnityEngine.LogType.Exception) errors.Add(message);
@@ -51,7 +53,14 @@ tick = () =>
     previousDistance = distance;
     if (UnityEngine.Mathf.Abs(distance - stop) <= 0.18f)
     {
-        if (nearSince < 0) nearSince = UnityEngine.Time.time;
+        if (nearSince < 0 || UnityEngine.Vector3.Distance(nearPosition, follower.transform.position) > 0.02f)
+        {
+            nearSince = UnityEngine.Time.time;
+            nearPosition = follower.transform.position;
+            maxStationaryDrift = 0f;
+        }
+        maxStationaryDrift = UnityEngine.Mathf.Max(maxStationaryDrift,
+            UnityEngine.Vector3.Distance(nearPosition, follower.transform.position));
     }
     else nearSince = -1f;
     bool stationaryTarget = UnityEngine.Vector3.Distance(targetStart, target.transform.position) < 0.02f;
@@ -64,7 +73,7 @@ tick = () =>
     if (!passed && elapsed < timeout) return;
     UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
         passed, linked, initial, expectedInitial, minimum, finalDistance = distance, stopDistance = stop,
-        stationaryTarget, moved, stopped, measuredSpeed, speedVerified, beforeProbe, restartedForMeasurement, elapsed, errors }));
+        stationaryTarget, moved, stopped, maxStationaryDrift, measuredSpeed, speedVerified, beforeProbe, restartedForMeasurement, elapsed, errors }));
     UnityEditor.EditorApplication.update -= tick;
     UnityEngine.Application.logMessageReceived -= log;
 };

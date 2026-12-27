@@ -6,6 +6,7 @@ import re
 import shutil
 import subprocess
 import time
+from unity_workflow_state import record_tool, WorkflowBudgetExceeded, remaining_time
 
 
 def source_snapshot(project):
@@ -128,9 +129,11 @@ return new { verified = true, busy, playing, failed, assemblies, sources };
 
 
 def pipeline_command(project, *args):
+    record_tool("unity." + ".".join(args[:2]))
+    timeout = max(1, int(remaining_time(15)))
     result = subprocess.run(
-        ["unity", "command", "--project-path", str(project), "--timeout", "15",
-         "--result-only", *args], capture_output=True, text=True, timeout=18,
+        ["unity", "command", "--project-path", str(project), "--timeout", str(timeout),
+         "--result-only", *args], capture_output=True, text=True, timeout=remaining_time(18),
     )
     if result.returncode:
         detail = (result.stderr or result.stdout).strip()[:1500]
@@ -177,6 +180,9 @@ def await_live_import(evaluate, project, paths, previous, log, timeout=120):
                                     for item in state["sources"].values())):
                         result["success"] = True
                         break
+            except WorkflowBudgetExceeded as problem:
+                error = str(problem)
+                break
             except (ValueError, OSError, subprocess.SubprocessError) as problem:
                 # Pipeline can briefly disconnect during a domain reload.
                 attempt["probe_error"] = str(problem)[:1000]

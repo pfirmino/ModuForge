@@ -3,6 +3,7 @@ import json
 import os
 import re
 from urllib.request import Request, urlopen
+from unity_workflow_state import check_token_budget, remaining_time, record_tool
 
 PHASES = ("Programming", "Scene", "Placement", "Materials", "Wiring")
 READ_ONLY = ("answer", "clarify", "discovery")
@@ -46,6 +47,8 @@ def record_usage(source, envelope):
 
 
 def structured_reply(instructions, brief, context, schema, tokens):
+    check_token_budget()
+    record_tool("ollama.chat")
     request = Request(
         "http://127.0.0.1:11434/api/chat",
         data=json.dumps({
@@ -59,7 +62,7 @@ def structured_reply(instructions, brief, context, schema, tokens):
         }).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urlopen(request, timeout=90) as response:
+    with urlopen(request, timeout=remaining_time(90)) as response:
         envelope = json.load(response)
     record_usage("routing", envelope)
     return json.loads(envelope["message"]["content"])

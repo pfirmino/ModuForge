@@ -96,3 +96,19 @@ criteria. A `Replay the integrated follow workflow` request checks the
 existing saved bindings and Play Mode behavior without regenerating them.
 Report the stage receipts and first blocker; do not claim completion
 until actual runtime verification passes.
+
+An explicit "Repair the integrated follow workflow" request authorizes
+one source correction in the named existing scene and script. First
+verify the saved binding and reproduce the actual runtime failure;
+only then delegate the measured discrepancy to the programmer.
+A successful initial runtime check requires no source edits.
+
+Integrated workflows persist a checkpoint after each verified stage.
+A user may request "pause after planning", "pause after assembly", or
+"pause after saved validation" and later say "Resume integrated workflow
+<checkpoint-id>". Resume uses the recorded plan, cumulative limits and
+asset fingerprints. Never repeat a mutation whose completion is unknown.
+Use "mixed-specialist workflow" for integrated follower briefs that
+also request supported material, shader pulse, particle burst, vertical
+animation, existing audio and mixer routing, or packaged run HUD tasks.
+The controller resolves the local specialist plans in dependency order.

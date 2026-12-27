@@ -2,6 +2,7 @@
 
 import json
 import subprocess
+from unity_workflow_state import record_tool, remaining_time
 
 
 class UnityCommandTimeout(ValueError):
@@ -24,11 +25,13 @@ def unity_command_error(result, operation):
 
 
 def run_editor_eval(project, code, timeout):
+    record_tool("unity.script.eval")
+    timeout = max(1, int(remaining_time(timeout)))
     try:
         result = subprocess.run(
             ["unity", "command", "script", "eval", "--project-path", str(project),
              "--timeout", str(timeout), "--format", "json", "--code", code],
-            capture_output=True, text=True, timeout=timeout + 10,
+            capture_output=True, text=True, timeout=remaining_time(timeout + 10),
         )
     except subprocess.TimeoutExpired as error:
         raise UnityCommandTimeout("Unity script eval exceeded the client deadline. Unity did not confirm the result.") from error

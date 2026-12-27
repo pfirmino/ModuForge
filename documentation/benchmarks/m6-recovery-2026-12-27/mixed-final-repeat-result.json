@@ -1,0 +1,837 @@
+{
+  "route": "m6_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-jprdxrhg",
+  "checkpoint": "m6-jprdxrhg",
+  "brief": "\"\\\"\\\\\"\\\\\\\"\\\\\\\\\"Create a new 3D scene Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity in one unattended mixed-specialist workflow. Discover or create a recognizable brown quadruped dog graybox prototype named M6Dog at (0, 0, 0) with one head, dark eyes, four legs, ears and tail. Add stationary cube FollowTarget at (4, 0, 0). Create script Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs to follow that GameObject at 2 meters per second and stop 0.75 meters away, expose tunable values, attach and wire the serialized GameObject field target. Add primitive cube EffectProp at (-2, 0, 0) with a blue #3366FF material and a burst of 20 yellow #FFFF00 particles. Add primitive cube PulseProp at (0, 0, 2) with a green #00FF00 pulsing shader. Add primitive sphere MotionProp at (-1, 0, 2) with a looping vertical animation rising 1 meter over 2 seconds. Add a looping existing sound effect from Casual Game Sounds U6 at volume 0.3 to EffectProp through the SFX mixer group. Add the packaged run HUD named RunHUD with a pickup goal of 3. Verify the saved scene and each specialist behavior in Play Mode and the actual follower movement and stopping distance. Preserve all other assets and scenes.\\\\\\\\\"\\\\\\\"\\\\\"\\\"\"",
+  "context": "",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": false,
+  "repair_existing": false,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "plan": {
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "prototype": "M6Dog",
+          "description": "A recognizable brown quadruped dog graybox prototype with one head, dark eyes, four legs, ears and tail, positioned at (0, 0, 0).",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "target": "FollowTarget",
+          "target_position": [
+            4,
+            0,
+            0
+          ],
+          "target_shape": "Cube",
+          "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+          "reference_field": "target",
+          "speed": 2,
+          "stop_distance": 0.75,
+          "specialists": [
+            {
+              "kind": "primitive",
+              "target": "EffectProp",
+              "shape": "Cube",
+              "position": [
+                -2,
+                0,
+                0
+              ],
+              "id": "1-primitive",
+              "depends_on": [
+                "assembly"
+              ]
+            },
+            {
+              "kind": "primitive",
+              "target": "PulseProp",
+              "shape": "Cube",
+              "position": [
+                0,
+                0,
+                2
+              ],
+              "id": "2-primitive",
+              "depends_on": [
+                "assembly"
+              ]
+            },
+            {
+              "kind": "primitive",
+              "target": "MotionProp",
+              "shape": "Sphere",
+              "position": [
+                -1,
+                0,
+                2
+              ],
+              "id": "3-primitive",
+              "depends_on": [
+                "assembly"
+              ]
+            },
+            {
+              "kind": "material",
+              "target": "EffectProp",
+              "color": "#3366FF",
+              "id": "4-material",
+              "depends_on": [
+                "1-primitive"
+              ]
+            },
+            {
+              "kind": "shader",
+              "target": "PulseProp",
+              "color": "#00FF00",
+              "id": "5-shader",
+              "depends_on": [
+                "2-primitive"
+              ]
+            },
+            {
+              "kind": "particles",
+              "target": "EffectProp",
+              "amount": 20,
+              "color": "#FFFF00",
+              "id": "6-particles",
+              "depends_on": [
+                "4-material"
+              ]
+            },
+            {
+              "kind": "animation",
+              "target": "MotionProp",
+              "amount": 1,
+              "duration": 2,
+              "loop": true,
+              "id": "7-animation",
+              "depends_on": [
+                "3-primitive"
+              ]
+            },
+            {
+              "kind": "sound",
+              "target": "EffectProp",
+              "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav",
+              "amount": 0.3,
+              "loop": true,
+              "group": "SFX",
+              "id": "8-sound",
+              "depends_on": [
+                "6-particles"
+              ]
+            },
+            {
+              "kind": "hud",
+              "target": "RunHUD",
+              "amount": 3,
+              "id": "9-hud",
+              "depends_on": [
+                "assembly"
+              ]
+            }
+          ]
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 9.576
+    },
+    {
+      "stage": "scene",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "template": "default",
+        "verified": true
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 3.343
+    },
+    {
+      "stage": "prototype",
+      "role": "discovery, object prototyping and Qwen-VL",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "route": "object_prototype",
+        "stage": "complete",
+        "verified": true,
+        "evidence": "/tmp/moduforge-object-prototype-ittf0k3f",
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+        "reused": true,
+        "visualVerification": {
+          "model": "qwen3-vl:8b-instruct-q4_K_M",
+          "passed": true,
+          "recognizable": true,
+          "landmarks_visible": true,
+          "coherent_parts": true,
+          "appropriate_palette": true,
+          "missing_or_unclear_landmarks": [],
+          "observations": [
+            "The head, with distinct dark eyes and ears, is clearly visible in all three views, defining the dog's identity.",
+            "The tail is visible in all views, extending from the rear of the body, confirming its presence.",
+            "Four legs are visible in the front and three-quarter views, and the rear view shows the rear legs, confirming quadruped structure."
+          ],
+          "landmark_views": {
+            "eyes": "front",
+            "ears": "front",
+            "tail": "front",
+            "limbs": "front"
+          }
+        },
+        "placement": {
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "hierarchyPath": "/M6Dog",
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "changed": true,
+          "verified": true
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 42.099
+    },
+    {
+      "stage": "programming",
+      "role": "programmer",
+      "status": "passed",
+      "model": "qwen3-coder:latest",
+      "resident_target": "qwen3-coder:latest",
+      "resident_before": [],
+      "receipt": {
+        "verified": true,
+        "published_script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+        "live_compilation_verified": true,
+        "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-jprdxrhg/programmer",
+        "model": "ollama/qwen3-coder:latest"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3-coder:latest",
+          "vram_bytes": 23217213276
+        }
+      ],
+      "elapsed_seconds": 126.04
+    },
+    {
+      "stage": "assembly",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "verified": true,
+        "target": {
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "hierarchyPath": "/FollowTarget",
+          "position": [
+            4.0,
+            0.0,
+            0.0
+          ],
+          "scale": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "verified": true
+        },
+        "wiring": {
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "owner": "/M6Dog",
+          "target": "/FollowTarget",
+          "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+          "field": "target",
+          "changed": true,
+          "verified": true
+        },
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab"
+      },
+      "resident_after": [],
+      "elapsed_seconds": 3.432
+    },
+    {
+      "stage": "specialist:1-primitive",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "hierarchyPath": "/EffectProp",
+        "position": [
+          -2.0,
+          0.0,
+          0.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "verified": true
+      },
+      "resident_after": [],
+      "elapsed_seconds": 0.116
+    },
+    {
+      "stage": "specialist:2-primitive",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "hierarchyPath": "/PulseProp",
+        "position": [
+          0.0,
+          0.0,
+          2.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "verified": true
+      },
+      "resident_after": [],
+      "elapsed_seconds": 0.346
+    },
+    {
+      "stage": "specialist:3-primitive",
+      "role": "assembly",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "hierarchyPath": "/MotionProp",
+        "position": [
+          -1.0,
+          0.0,
+          2.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "verified": true
+      },
+      "resident_after": [],
+      "elapsed_seconds": 0.178
+    },
+    {
+      "stage": "specialist:4-material",
+      "role": "material",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "route": "m5_scene_specialist",
+        "operation": "material",
+        "stage": "complete",
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "evidence": "/tmp/moduforge-m5-scene-ua8ddghd",
+        "specialist": "VFX and materials",
+        "saved": {
+          "saved": true,
+          "asset": "Assets/M6MixedAcceptanceFinalRepeat-EffectProp-material.mat"
+        },
+        "runtime": {
+          "passed": true,
+          "operation": "material",
+          "clipLinked": false,
+          "loopMatches": false,
+          "groupMatches": false,
+          "played": false,
+          "peakSamples": 0,
+          "wraps": 0,
+          "audioPeak": 0.0,
+          "muteRestored": false,
+          "peakParticles": 0,
+          "peakY": 0.0,
+          "startY": 0.0,
+          "loopReturned": false,
+          "loopRoseAgain": false,
+          "shaderColorMatched": true,
+          "low": 1.0,
+          "high": 0.0,
+          "urpVisual": false,
+          "visiblePixels": 0,
+          "visualLow": 1.0,
+          "visualHigh": 0.0,
+          "errors": []
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 8.192
+    },
+    {
+      "stage": "specialist:5-shader",
+      "role": "shader",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "route": "m5_scene_specialist",
+        "operation": "shader",
+        "stage": "complete",
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "evidence": "/tmp/moduforge-m5-scene-5mn2w7ar",
+        "specialist": "VFX and materials",
+        "saved": {
+          "saved": true,
+          "asset": "Assets/M6MixedAcceptanceFinalRepeat-PulseProp-shader.mat"
+        },
+        "runtime": {
+          "passed": true,
+          "operation": "shader",
+          "clipLinked": false,
+          "loopMatches": false,
+          "groupMatches": false,
+          "played": false,
+          "peakSamples": 0,
+          "wraps": 0,
+          "audioPeak": 0.0,
+          "muteRestored": false,
+          "peakParticles": 0,
+          "peakY": 0.0,
+          "startY": 0.0,
+          "loopReturned": false,
+          "loopRoseAgain": false,
+          "shaderColorMatched": true,
+          "low": 0.627451,
+          "high": 1.0,
+          "urpVisual": false,
+          "visiblePixels": 0,
+          "visualLow": 1.0,
+          "visualHigh": 0.0,
+          "errors": []
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 8.159
+    },
+    {
+      "stage": "specialist:6-particles",
+      "role": "VFX",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "route": "m5_scene_specialist",
+        "operation": "particles",
+        "stage": "complete",
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "evidence": "/tmp/moduforge-m5-scene-4981dg79",
+        "specialist": "VFX and materials",
+        "saved": {
+          "saved": true,
+          "asset": ""
+        },
+        "runtime": {
+          "passed": true,
+          "operation": "particles",
+          "clipLinked": false,
+          "loopMatches": false,
+          "groupMatches": false,
+          "played": false,
+          "peakSamples": 0,
+          "wraps": 0,
+          "audioPeak": 0.0,
+          "muteRestored": false,
+          "peakParticles": 20,
+          "peakY": 0.0,
+          "startY": 0.0,
+          "loopReturned": false,
+          "loopRoseAgain": false,
+          "shaderColorMatched": false,
+          "low": 1.0,
+          "high": 0.0,
+          "urpVisual": false,
+          "visiblePixels": 0,
+          "visualLow": 1.0,
+          "visualHigh": 0.0,
+          "errors": []
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 7.243
+    },
+    {
+      "stage": "specialist:7-animation",
+      "role": "animation",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "route": "m5_scene_specialist",
+        "operation": "animation",
+        "stage": "complete",
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "evidence": "/tmp/moduforge-m5-scene-8u52doqj",
+        "specialist": "animation",
+        "saved": {
+          "saved": true,
+          "asset": "Assets/M6MixedAcceptanceFinalRepeat-MotionProp.anim"
+        },
+        "runtime": {
+          "passed": true,
+          "operation": "animation",
+          "clipLinked": false,
+          "loopMatches": false,
+          "groupMatches": false,
+          "played": false,
+          "peakSamples": 0,
+          "wraps": 0,
+          "audioPeak": 0.0,
+          "muteRestored": false,
+          "peakParticles": 0,
+          "peakY": 0.999999464,
+          "startY": 0.0,
+          "loopReturned": true,
+          "loopRoseAgain": true,
+          "shaderColorMatched": false,
+          "low": 1.0,
+          "high": 0.0,
+          "urpVisual": false,
+          "visiblePixels": 0,
+          "visualLow": 1.0,
+          "visualHigh": 0.0,
+          "errors": []
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 9.909
+    },
+    {
+      "stage": "specialist:8-sound",
+      "role": "sound designer and mixing",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "route": "m5_scene_specialist",
+        "operation": "sound",
+        "stage": "complete",
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "evidence": "/tmp/moduforge-m5-scene-7djyz7wx",
+        "specialist": "sound mixing",
+        "saved": {
+          "saved": true,
+          "asset": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav"
+        },
+        "runtime": {
+          "passed": true,
+          "operation": "sound",
+          "clipLinked": true,
+          "loopMatches": true,
+          "groupMatches": true,
+          "played": true,
+          "peakSamples": 1161,
+          "wraps": 22,
+          "audioPeak": 0.2603589,
+          "muteRestored": true,
+          "peakParticles": 0,
+          "peakY": 0.0,
+          "startY": 0.0,
+          "loopReturned": false,
+          "loopRoseAgain": false,
+          "shaderColorMatched": false,
+          "low": 1.0,
+          "high": 0.0,
+          "urpVisual": false,
+          "visiblePixels": 0,
+          "visualLow": 1.0,
+          "visualHigh": 0.0,
+          "errors": []
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 6.889
+    },
+    {
+      "stage": "specialist:9-hud",
+      "role": "UI",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "verified": true,
+        "saved": {
+          "verified": true,
+          "asset": "Assets/M6MixedAcceptanceFinalRepeat-RunHUD-Panel.asset",
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "owner": "RunHUD"
+        },
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "counter": "Collectibles  1 / 3",
+          "progress": 0.333333343,
+          "width": 800.0
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 6.68
+    },
+    {
+      "stage": "play_mode",
+      "role": "deterministic verifier",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [],
+      "receipt": {
+        "verified": true,
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 3.92,
+          "expectedInitial": 4.0,
+          "minimum": 0.748930931,
+          "finalDistance": 0.748930931,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "maxStationaryDrift": 0.007983208,
+          "measuredSpeed": 1.99999762,
+          "speedVerified": true,
+          "beforeProbe": 3.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.18204117,
+          "errors": []
+        },
+        "saved": {
+          "verified": true,
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+          "owner": "M6Dog",
+          "reference": "FollowTarget"
+        }
+      },
+      "resident_after": [],
+      "elapsed_seconds": 8.065
+    }
+  ],
+  "budget": {
+    "seconds": 1800,
+    "tokens": 100000,
+    "max_stages": 20,
+    "tool_calls": 500
+  },
+  "elapsed_seconds": 241.157,
+  "updated_epoch": 1798409077.7668836,
+  "observed_tokens": 35110,
+  "usage_records": 16,
+  "observed_tool_calls": 239,
+  "asset_fingerprints": {
+    "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav": "e5b8f25701eb9c2cdb19def6e9e8cb55ce011c1dbfad044dae80b7225d8c6d98",
+    "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav.meta": "c2e2dcc68e19d9de3447d470c9b5270ab95c55bfa24a2f05858d9208b10911c7",
+    "Assets/M6MixedAcceptanceFinalRepeat-EffectProp-material.mat": "dbdd5bf9ba64602fb43952a850afed513de5c1f2e8b8f7cc60fc81bffe565259",
+    "Assets/M6MixedAcceptanceFinalRepeat-EffectProp-material.mat.meta": "4f4a90c58f4f73bdcba2334da4f9c78af0ec12ed15512cc9ec351a695723e773",
+    "Assets/M6MixedAcceptanceFinalRepeat-MotionProp.anim": "cab30d89597aa1a66bb0c02aa7e41df71f3d84511d5692d2e106133f9999b9be",
+    "Assets/M6MixedAcceptanceFinalRepeat-MotionProp.anim.meta": "f26ecf0f95d8282cb2228aaf7919440caddd33bf9ae8646333a3c74b0b5f68b4",
+    "Assets/M6MixedAcceptanceFinalRepeat-PulseProp-shader.mat": "c3d2709a885ec4a69258d4f1b5051f7672190de22d006ee73f4ab0fc00270759",
+    "Assets/M6MixedAcceptanceFinalRepeat-PulseProp-shader.mat.meta": "085044ec6e7a25bb33b29cccbcb8e078e3b826a6249697627220f8c0e155b343",
+    "Assets/M6MixedAcceptanceFinalRepeat-RunHUD-Panel.asset": "fb3e85f885291b6f8c58fc46058bfdbe4de39bf4978096dcacff1ad39781c599",
+    "Assets/M6MixedAcceptanceFinalRepeat-RunHUD-Panel.asset.meta": "62a49eb964d8727d83345baf2e3d0b6156f8bd3883950b2368ce7335b23c00a5",
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab": "34a1ca8085d2f81d18d948539a0f851b2ef1b13bc5ddab04b2cfef8fef6071d4",
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab.meta": "f4dfe3f1284ee05ba4fe5e6f8a861cbfea419e0ad35e5416c14e9160afe16b95",
+    "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity": "c911019d342cfe831d13e9bdc68d1f4f8acb1d9fb7857d621847211a2877a2c0",
+    "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity.meta": "909227a680bcdff57983357a8d73a6e3e2015f4fad0d5f4d4e75be7ddb565137",
+    "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs": "b57106b289b6de593373aff3684939ee99f2aba22d7f6082e01f10e7026822df",
+    "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs.meta": "1fc63bcc24c63fc68504dc47163a5a1b2a2dea339497211a63119a67c0d3a474"
+  },
+  "plan": {
+    "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+    "prototype": "M6Dog",
+    "description": "A recognizable brown quadruped dog graybox prototype with one head, dark eyes, four legs, ears and tail, positioned at (0, 0, 0).",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": "FollowTarget",
+    "target_position": [
+      4,
+      0,
+      0
+    ],
+    "target_shape": "Cube",
+    "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+    "reference_field": "target",
+    "speed": 2,
+    "stop_distance": 0.75,
+    "specialists": [
+      {
+        "kind": "primitive",
+        "target": "EffectProp",
+        "shape": "Cube",
+        "position": [
+          -2,
+          0,
+          0
+        ],
+        "id": "1-primitive",
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "kind": "primitive",
+        "target": "PulseProp",
+        "shape": "Cube",
+        "position": [
+          0,
+          0,
+          2
+        ],
+        "id": "2-primitive",
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "kind": "primitive",
+        "target": "MotionProp",
+        "shape": "Sphere",
+        "position": [
+          -1,
+          0,
+          2
+        ],
+        "id": "3-primitive",
+        "depends_on": [
+          "assembly"
+        ]
+      },
+      {
+        "kind": "material",
+        "target": "EffectProp",
+        "color": "#3366FF",
+        "id": "4-material",
+        "depends_on": [
+          "1-primitive"
+        ]
+      },
+      {
+        "kind": "shader",
+        "target": "PulseProp",
+        "color": "#00FF00",
+        "id": "5-shader",
+        "depends_on": [
+          "2-primitive"
+        ]
+      },
+      {
+        "kind": "particles",
+        "target": "EffectProp",
+        "amount": 20,
+        "color": "#FFFF00",
+        "id": "6-particles",
+        "depends_on": [
+          "4-material"
+        ]
+      },
+      {
+        "kind": "animation",
+        "target": "MotionProp",
+        "amount": 1,
+        "duration": 2,
+        "loop": true,
+        "id": "7-animation",
+        "depends_on": [
+          "3-primitive"
+        ]
+      },
+      {
+        "kind": "sound",
+        "target": "EffectProp",
+        "clip": "Assets/Casual Game Sounds U6/CasualGameSounds/DM-CGS-01.wav",
+        "amount": 0.3,
+        "loop": true,
+        "group": "SFX",
+        "id": "8-sound",
+        "depends_on": [
+          "6-particles"
+        ]
+      },
+      {
+        "kind": "hud",
+        "target": "RunHUD",
+        "amount": 3,
+        "id": "9-hud",
+        "depends_on": [
+          "assembly"
+        ]
+      }
+    ]
+  },
+  "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity"
+}

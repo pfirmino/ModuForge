@@ -1861,3 +1861,30 @@ still in development.
 
 [Integration findings](M6_INTEGRATION.md) ·
 [Exact briefs and historical receipts](benchmarks/m6-first-workflow-2026-12-23/).
+
+### M6 autonomous recovery and mixed specialist acceptance — 2026-12-27
+
+| Run | Result | Observed tokens | Router elapsed |
+| --- | --- | ---: | ---: |
+| Runtime repair attempt 1 | Compiled; snap-to-target behavior remained; retest failed | 27,935 | 144.931 s |
+| Runtime repair attempt 2 | Reproduced failure, corrected source, recompiled, saved references and 0.75 m stopping distance passed | 23,900 | 54.530 s |
+| Mixed initial execution | Twelve stages passed; short-clip audio verification failed; dependent HUD and final runtime blocked | 36,691 | 252.648 s |
+| Mixed repeat with original distance-band gate | Fifteen reported passes; inspection revealed oscillation and insufficient stillness gate | 40,262 | 240.305 s |
+| Oscillation repair | Strengthened verifier rejected a compiled correction that retained movement reversal | 37,843 | 74.964 s |
+| Mixed final | All fifteen stages passed the strengthened runtime gate | 29,025 | 223.134 s |
+| Mixed final repeat | All fifteen stages passed; 239 recorded tool calls | 35,110 | 241.157 s |
+| Live checkpoint pause/resume | Saved references and fingerprints preserved; runtime passed | 465 | 13.058 s cumulative |
+
+The planning rejection receipts record incorrect names, scope, paths, and
+graph dependencies before mutation. Focused local specialist planning,
+deterministic dependencies, a short-audio timing fix and an actual
+positional-stillness test resolved the failure modes in the final two
+runs. The lock contention test rejected a competing brief before either
+requested asset existed. The checkpoint regression suite passed all
+five tests. Time and token values are observed harness counts; provider
+usage timing and unreported overhead limit exact accounting.
+
+[Exact briefs and historical receipts](benchmarks/m6-recovery-2026-12-27/) ·
+[Implementation findings and acceptance scope](M6_INTEGRATION.md).
+
+The project owner approved M6 closure on 2026-12-27 at the documented representative acceptance scope. M7 experimental validation is next.

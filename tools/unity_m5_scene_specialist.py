@@ -14,7 +14,7 @@ TARGET = r' in (Assets/[\w ./-]+?\.unity) on ([\w -]+?)'
 REQUESTS = {
     "sound": re.compile(r'^\s*["\x27]?configure prototype sound' + TARGET +
                         r' using (Assets/[\w ./-]+?\.(?:wav|ogg|mp3)) at volume (\d+(?:\.\d+)?) '
-                        r'(looping|once)(?: through (Assets/[\w ./-]+?\.mixer) group ([\w -]+?))?[.!]?["\x27]?\s*$', re.I),
+                        r'(looping|once)(?: through ((?:Assets|Packages)/[\w ./-]+?\.mixer) group ([\w -]+?))?[.!]?["\x27]?\s*$', re.I),
     "particles": re.compile(r'^\s*["\x27]?configure prototype particles' + TARGET +
                             r' with (\d+) particles colored (#[0-9a-fA-F]{6})[.!]?["\x27]?\s*$', re.I),
     "material": re.compile(r'^\s*["\x27]?configure prototype material' + TARGET +
@@ -51,7 +51,8 @@ def run_m5_scene_specialist(project, brief, asset_path):
             if not 0 <= amount <= 1:
                 raise ValueError("Volume must be between 0 and 1.")
             if mixer_path:
-                mixer_path = asset_path(project, mixer_path, ".mixer")
+                if mixer_path != "Packages/com.moduforge.prototyping/Runtime/Audio/ModuForgeMixer.mixer":
+                    mixer_path = asset_path(project, mixer_path, ".mixer")
                 result["specialist"] = "sound mixing"
             else:
                 result["specialist"] = "sound designer"
@@ -74,11 +75,15 @@ def run_m5_scene_specialist(project, brief, asset_path):
         run_editor_eval(project, header + """
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode)
     throw new System.InvalidOperationException("Exit Play Mode before configuring the scene.");
-for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
-    if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
-        throw new System.InvalidOperationException("Save open scene edits before configuring a prototype.");
 var scene = UnityEngine.SceneManagement.SceneManager.GetSceneByPath(destination);
-if (!scene.isLoaded) scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(destination);
+if (!scene.isLoaded)
+{
+    for (int i = 0; i < UnityEngine.SceneManagement.SceneManager.sceneCount; i++)
+        if (UnityEngine.SceneManagement.SceneManager.GetSceneAt(i).isDirty)
+            throw new System.InvalidOperationException("Save open scene edits before opening another scene.");
+    scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(destination);
+}
+if (scene.isDirty) throw new System.InvalidOperationException("Save the target scene before configuring a prototype.");
 if (System.Array.FindAll(scene.GetRootGameObjects(), item => item.name == targetName).Length != 1)
     throw new System.InvalidOperationException("Expected one target root.");
 return true;

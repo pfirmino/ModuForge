@@ -1,0 +1,56 @@
+{
+  "route": "m6_workflow",
+  "verified": false,
+  "stage": "planning",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-1qj26o81",
+  "checkpoint": "m6-1qj26o81",
+  "brief": "\"Create a new 3D scene Assets/Scenes/M6MixedAcceptance.unity in one unattended mixed-specialist workflow. Discover or create a recognizable brown quadruped dog graybox prototype named M6Dog at (0, 0, 0) with one head, dark eyes, four legs, ears and tail. Add stationary cube FollowTarget at (4, 0, 0). Create script Assets/Scripts/M6/M6MixedFollow.cs to follow that GameObject at 2 meters per second and stop 0.75 meters away, expose tunable values, attach and wire the serialized GameObject field target. Add primitive cube EffectProp at (-2, 0, 0) with a blue #3366FF material and a burst of 20 yellow #FFFF00 particles. Add primitive cube PulseProp at (0, 0, 2) with a green #00FF00 pulsing shader. Add primitive sphere MotionProp at (-1, 0, 2) with a looping vertical animation rising 1 meter over 2 seconds. Add a looping existing sound effect from Casual Game Sounds U6 at volume 0.3 to EffectProp through the SFX mixer group. Add the packaged run HUD named RunHUD with a pickup goal of 3. Verify the saved scene and each specialist behavior in Play Mode and the actual follower movement and stopping distance. Preserve all other assets and scenes.\"",
+  "context": "",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": false,
+  "repair_existing": false,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "failed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "reason": "Invalid or unauthorized mixed-workflow node or dependency.",
+      "elapsed_seconds": 16.593
+    }
+  ],
+  "budget": {
+    "seconds": 1800,
+    "tokens": 100000,
+    "max_stages": 20
+  },
+  "elapsed_seconds": 23.327,
+  "observed_tokens": 3165,
+  "usage_records": 3,
+  "resume_count": 1,
+  "history": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "failed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "reason": "Invalid prototype, target or reference field in the plan.",
+      "elapsed_seconds": 6.421
+    }
+  ],
+  "reason": "Invalid or unauthorized mixed-workflow node or dependency."
+}

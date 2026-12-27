@@ -1,0 +1,171 @@
+{
+  "route": "m6_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-6d5vzq10",
+  "checkpoint": "m6-6d5vzq10",
+  "brief": "\"Replay the integrated follow workflow in the saved scene Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity. Verify that the brown quadruped dog prototype M6Dog starts at (0, 0, 0), the cube FollowTarget is at (4, 0, 0), and the existing script Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs has serialized GameObject field target wired to FollowTarget. Verify actual movement toward the target at 2 meters per second and stationary stopping 0.75 meters away in Play Mode. Pause after saved validation. Preserve the saved scene, script, prefab and other assets.\"",
+  "context": "",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": true,
+  "repair_existing": false,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "plan": {
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "prototype": "M6Dog",
+          "description": "Brown quadruped dog prototype positioned at (0, 0, 0) in the scene.",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "target": "FollowTarget",
+          "target_position": [
+            4,
+            0,
+            0
+          ],
+          "target_shape": "Cube",
+          "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+          "reference_field": "target",
+          "speed": 2,
+          "stop_distance": 0.75
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 4.689
+    },
+    {
+      "stage": "saved_validation",
+      "role": "deterministic saved-reference verifier",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "verified": true,
+        "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+        "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+        "owner": "M6Dog",
+        "reference": "FollowTarget"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 0.114
+    },
+    {
+      "stage": "play_mode",
+      "role": "deterministic verifier",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 3.92,
+          "expectedInitial": 4.0,
+          "minimum": 0.7483697,
+          "finalDistance": 0.7483697,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "maxStationaryDrift": 0.007999182,
+          "measuredSpeed": 2.00000072,
+          "speedVerified": true,
+          "beforeProbe": 3.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.18187213,
+          "errors": []
+        },
+        "saved": {
+          "verified": true,
+          "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+          "owner": "M6Dog",
+          "reference": "FollowTarget"
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 8.091
+    }
+  ],
+  "budget": {
+    "seconds": 1800,
+    "tokens": 100000,
+    "max_stages": 8,
+    "tool_calls": 200
+  },
+  "elapsed_seconds": 13.058,
+  "updated_epoch": 1798409294.1190104,
+  "observed_tokens": 465,
+  "usage_records": 1,
+  "observed_tool_calls": 32,
+  "asset_fingerprints": {
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab": "34a1ca8085d2f81d18d948539a0f851b2ef1b13bc5ddab04b2cfef8fef6071d4",
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab.meta": "f4dfe3f1284ee05ba4fe5e6f8a861cbfea419e0ad35e5416c14e9160afe16b95",
+    "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity": "c911019d342cfe831d13e9bdc68d1f4f8acb1d9fb7857d621847211a2877a2c0",
+    "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity.meta": "909227a680bcdff57983357a8d73a6e3e2015f4fad0d5f4d4e75be7ddb565137",
+    "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs": "b57106b289b6de593373aff3684939ee99f2aba22d7f6082e01f10e7026822df",
+    "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs.meta": "1fc63bcc24c63fc68504dc47163a5a1b2a2dea339497211a63119a67c0d3a474"
+  },
+  "plan": {
+    "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity",
+    "prototype": "M6Dog",
+    "description": "Brown quadruped dog prototype positioned at (0, 0, 0) in the scene.",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": "FollowTarget",
+    "target_position": [
+      4,
+      0,
+      0
+    ],
+    "target_shape": "Cube",
+    "script": "Assets/Scripts/M6/M6MixedFollowFinalRepeat.cs",
+    "reference_field": "target",
+    "speed": 2,
+    "stop_distance": 0.75
+  },
+  "resume_count": 1,
+  "scene": "Assets/Scenes/M6MixedAcceptanceFinalRepeat.unity"
+}

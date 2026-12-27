@@ -174,8 +174,8 @@ export default {
         const result = routed.result;
         const completed = result.stages.filter(stage => stage.status === "passed").map(stage => stage.stage).join(", ");
         const message = result.verified
-          ? `Completed the integrated workflow in ${result.scene}. Verified stages: ${completed}. Evidence: ${result.evidence}`
-          : `Integrated workflow stopped at ${result.stage}. Completed stages: ${completed || "none"}. ${result.reason} Evidence: ${result.evidence}`;
+          ? `Completed the integrated workflow in ${result.scene}. Verified stages: ${completed}. Evidence: ${result.evidence || "unavailable"}.`
+          : `Integrated workflow stopped at ${result.stage}. Completed stages: ${completed || "none"}. ${result.reason} Evidence: ${result.evidence || "unavailable"}.${result.checkpoint ? ` Checkpoint: ${result.checkpoint}.` : ""}`;
         verifiedBlockers.set(event.sessionID, message);
         event.system.push({ type: "text", text: `Return this verified workflow result exactly: ${message}` });
         return;
@@ -312,6 +312,12 @@ export default {
         return;
       }
       const error = routed.result.error ?? "";
+      if (error.includes("owns the local execution lock")) {
+        const message = "Stopped before any changes. " + error;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Report exactly this verified blocker without additions: ${message}` });
+        return;
+      }
       const reason = error.match(/^Asset not found under Assets\/: [^\n]+/) ??
         (error.startsWith("Scene wiring stopped:") ? error.match(/(?:Missing|Ambiguous) hierarchy path [^\n]+/) : null);
       if (reason) {

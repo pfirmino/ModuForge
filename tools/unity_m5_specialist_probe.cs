@@ -176,7 +176,7 @@ tick = () =>
         }
         lastCapture = elapsed;
     }
-    var duration = operation == "sound" ? source.clip.length + 0.35f :
+    var duration = operation == "sound" ? UnityEngine.Mathf.Max(0.65f, source.clip.length + 0.35f) :
         operation == "animation" ? amount * (loop ? 2f : 1f) + 0.25f : 1.4f;
     if (elapsed < duration) return;
     bool passed = false;

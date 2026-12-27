@@ -11,15 +11,18 @@ import time
 from unity_command_error import run_editor_eval, unity_command_error
 from unity_module_contract import verify_contract
 from unity_slice_preflight import preflight, playable_build_request
+from unity_workflow_state import record_tool, restore_scope, WorkflowBudgetExceeded, remaining_time
 
 
 TOOLS = Path(__file__).resolve().parent
 
 
 def pipeline(project, *arguments):
+    record_tool("unity." + ".".join(arguments[:2]))
+    timeout = max(1, int(remaining_time(25)))
     result = subprocess.run(
-        ["unity", "command", "--project-path", str(project), "--timeout", "25", *arguments],
-        text=True, capture_output=True, timeout=35,
+        ["unity", "command", "--project-path", str(project), "--timeout", str(timeout), *arguments],
+        text=True, capture_output=True, timeout=remaining_time(35),
     )
     if result.returncode:
         raise unity_command_error(result, "Unity Pipeline")
@@ -33,6 +36,8 @@ def wait_state(project, expression, timeout=45):
             result = run_editor_eval(project, expression, timeout=4)
             if result:
                 return result
+        except WorkflowBudgetExceeded:
+            raise
         except (ValueError, OSError, subprocess.SubprocessError) as failure:
             error = str(failure)
         time.sleep(0.5)
@@ -67,23 +72,23 @@ return true;
             time.sleep(5)
         return json.loads(receipt)
     finally:
-        try:
-            # Only stop the disposable scene started by this workflow.
-            if run_editor_eval(project, f"return {playing} && {active_scene} == {literal};", timeout=8):
-                pipeline(project, "editor.playmode", "stop")
-            wait_state(project, stopped)
-            restored = run_editor_eval(project, f'''
-{start_scene} = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>({json.dumps(previous or "")});
-UnityEditor.SessionState.EraseString({json.dumps(key)});
-return new {{ restored = UnityEditor.AssetDatabase.GetAssetPath({start_scene}) == {json.dumps(previous or "")},
-    activeScene = {active_scene} }};
-''', timeout=12)
-            (evidence / "restore.json").write_text(json.dumps(restored, indent=2))
-            if not restored["restored"]:
-                raise ValueError("Unity did not restore the previous Play Mode start scene.")
-        except (ValueError, OSError, subprocess.SubprocessError) as error:
-            raise ValueError(f"Editor restore failed: {error}") from error
-
+        with restore_scope():
+            try:
+                # Only stop the disposable scene started by this workflow.
+                if run_editor_eval(project, f"return {playing} && {active_scene} == {literal};", timeout=8):
+                    pipeline(project, "editor.playmode", "stop")
+                wait_state(project, stopped)
+                restored = run_editor_eval(project, f'''
+    {start_scene} = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>({json.dumps(previous or "")});
+    UnityEditor.SessionState.EraseString({json.dumps(key)});
+    return new {{ restored = UnityEditor.AssetDatabase.GetAssetPath({start_scene}) == {json.dumps(previous or "")},
+        activeScene = {active_scene} }};
+    ''', timeout=12)
+                (evidence / "restore.json").write_text(json.dumps(restored, indent=2))
+                if not restored["restored"]:
+                    raise ValueError("Unity did not restore the previous Play Mode start scene.")
+            except (ValueError, OSError, subprocess.SubprocessError) as error:
+                raise ValueError(f"Editor restore failed: {error}") from error
 
 def saved_spec(target, player, platform):
     box_visual = {

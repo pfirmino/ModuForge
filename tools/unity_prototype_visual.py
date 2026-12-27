@@ -6,6 +6,7 @@ import re
 from urllib.request import Request, urlopen
 
 from unity_request_route import object_schema, record_usage
+from unity_workflow_state import check_token_budget, remaining_time, record_tool
 
 MODEL = "qwen3-vl:8b-instruct-q4_K_M"
 CRITERIA = ("recognizable", "landmarks_visible", "coherent_parts", "appropriate_palette")
@@ -17,12 +18,15 @@ SCHEMA = object_schema({
 
 
 def ollama(path, payload):
+    if path == "chat":
+        check_token_budget()
+    record_tool("ollama." + path)
     request = Request("http://127.0.0.1:11434/api/" + path, data=json.dumps(payload).encode(),
                       headers={"Content-Type": "application/json"})
     # A cold vision model can take substantially longer to load while Unity imports shaders.
     # Keep a bounded deadline that accommodates model loading without concurrent models.
     timeout = 240 if payload.get("model") == MODEL and path == "chat" else 90
-    with urlopen(request, timeout=timeout) as response:
+    with urlopen(request, timeout=remaining_time(timeout)) as response:
         return json.load(response)
 
 

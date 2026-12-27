@@ -1,0 +1,167 @@
+{
+  "route": "m6_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sbgvxong",
+  "checkpoint": "m6-sbgvxong",
+  "brief": "\"Replay the integrated follow workflow in the saved scene Assets/Scenes/M6FollowDemoRepeat2.unity. Verify that the brown quadruped dog prototype M6Dog starts at (0, 0, 0), the cube FollowTarget is at (4, 0, 0), and the existing C# script Assets/Scripts/M6/M6FollowTargetRepeat2.cs has serialized GameObject field target wired to FollowTarget. Verify actual movement toward the target at 2 meters per second and stopping 0.75 meters away in Play Mode. Preserve the saved scene, script, prefab and other assets.\"",
+  "context": "",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "replay": true,
+  "repair_existing": false,
+  "stages": [
+    {
+      "stage": "planning",
+      "role": "orchestrator",
+      "status": "passed",
+      "model": "qwen3:latest",
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "plan": {
+          "scene": "Assets/Scenes/M6FollowDemoRepeat2.unity",
+          "prototype": "M6Dog",
+          "description": "brown quadruped dog prototype",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "target": "FollowTarget",
+          "target_position": [
+            4,
+            0,
+            0
+          ],
+          "target_shape": "Cube",
+          "script": "Assets/Scripts/M6/M6FollowTargetRepeat2.cs",
+          "reference_field": "target",
+          "speed": 2,
+          "stop_distance": 0.75
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 7.355
+    },
+    {
+      "stage": "saved_validation",
+      "role": "deterministic saved-reference verifier",
+      "status": "passed",
+      "model": null,
+      "receipt": {
+        "verified": true,
+        "scene": "Assets/Scenes/M6FollowDemoRepeat2.unity",
+        "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+        "script": "Assets/Scripts/M6/M6FollowTargetRepeat2.cs",
+        "owner": "M6Dog",
+        "reference": "FollowTarget"
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 0.129
+    },
+    {
+      "stage": "play_mode",
+      "role": "deterministic verifier",
+      "status": "passed",
+      "model": null,
+      "resident_target": "qwen3:latest",
+      "resident_before": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "receipt": {
+        "verified": true,
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 3.92,
+          "expectedInitial": 4.0,
+          "minimum": 0.75,
+          "finalDistance": 0.75,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "measuredSpeed": 2.00000072,
+          "speedVerified": true,
+          "beforeProbe": 3.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.09650636,
+          "errors": []
+        },
+        "saved": {
+          "verified": true,
+          "scene": "Assets/Scenes/M6FollowDemoRepeat2.unity",
+          "prefab": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+          "script": "Assets/Scripts/M6/M6FollowTargetRepeat2.cs",
+          "owner": "M6Dog",
+          "reference": "FollowTarget"
+        }
+      },
+      "resident_after": [
+        {
+          "name": "qwen3:latest",
+          "vram_bytes": 9969650892
+        }
+      ],
+      "elapsed_seconds": 7.097
+    }
+  ],
+  "budget": {
+    "seconds": 1800,
+    "tokens": 100000,
+    "max_stages": 8
+  },
+  "elapsed_seconds": 15.659,
+  "observed_tokens": 396,
+  "usage_records": 1,
+  "asset_fingerprints": {
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab": "34a1ca8085d2f81d18d948539a0f851b2ef1b13bc5ddab04b2cfef8fef6071d4",
+    "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab.meta": "f4dfe3f1284ee05ba4fe5e6f8a861cbfea419e0ad35e5416c14e9160afe16b95",
+    "Assets/Scenes/M6FollowDemoRepeat2.unity": "9630a3187fbb4e72a76a8b719daddf08c29590024e36a967fd2e74d81d012049",
+    "Assets/Scenes/M6FollowDemoRepeat2.unity.meta": "008bc595003c49b59edc02061b860be38883a91127a3e5fae17ad1fe2333b51f",
+    "Assets/Scripts/M6/M6FollowTargetRepeat2.cs": "c64fbabb28bf8064cc9fe3adec9331c5686ea58761129a0681efb93b94574de0",
+    "Assets/Scripts/M6/M6FollowTargetRepeat2.cs.meta": "eb8b7dc47888ba394ba76d88f9cce3bc069a279123975f8296b1a24cc922eedf"
+  },
+  "plan": {
+    "scene": "Assets/Scenes/M6FollowDemoRepeat2.unity",
+    "prototype": "M6Dog",
+    "description": "brown quadruped dog prototype",
+    "position": [
+      0,
+      0,
+      0
+    ],
+    "target": "FollowTarget",
+    "target_position": [
+      4,
+      0,
+      0
+    ],
+    "target_shape": "Cube",
+    "script": "Assets/Scripts/M6/M6FollowTargetRepeat2.cs",
+    "reference_field": "target",
+    "speed": 2,
+    "stop_distance": 0.75
+  },
+  "resume_count": 1,
+  "scene": "Assets/Scenes/M6FollowDemoRepeat2.unity"
+}

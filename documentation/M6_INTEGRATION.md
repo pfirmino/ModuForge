@@ -1,6 +1,6 @@
 # M6 multi-agent integration
 
-Status: in development, 2026-12-23.
+Status: passed and approved by the project owner on 2026-12-27.
 
 ## Objective
 
@@ -42,19 +42,24 @@ must also enforce one loaded model. A cross-session execution lock,
 complete per-call accounting and hard in-flight budget enforcement remain
 later M6 work.
 
-## Next increments
+## Acceptance status
 
-- Generalize the planner to typed dependency graphs for audio, VFX,
-  materials, animation and UI and restrict each stage to its declared scope.
-- Add durable checkpoints and safe bounded recovery for interrupted workflows.
-- Enforce shared token/time/tool budgets and one-model residency across
-  concurrent requests.
-- Verify one mixed specialist brief from a clean scene and a failure case
-  that blocks dependent edits, including a repeat run.
-- Obtain owner acceptance after the full M6 integration evidence is recorded.
+| Gate | Evidence |
+|---|---|
+| Sequential specialist handoffs | Two fresh mixed workflows passed all fifteen stages |
+| Runtime correction | Existing failed follow component corrected and reverified by the local coder |
+| Checkpoints and guarded resume | Live pause/resume preserved asset fingerprints; injected interruption regression passed |
+| Shared execution and resource accounting | Cross-session contention rejected before writes; time, measured tokens, tools and stage limits recorded |
+| Failure isolation | Invalid plans rejected before scene creation; failed audio verification blocked the HUD and final runtime stages |
+| Repeatability | Two independent fresh scenes passed the strengthened stillness gate |
+| Owner acceptance | Approved on 2026-12-27 |
 
-All fixture scenes use ModuForgeM5Specialists until the project owner
-explicitly designates another Unity project.
+The integrated slice supports one follower with a stationary target, extra
+primitive roots and one task of each additional specialist type. The typed
+planner uses existing capabilities; broader arbitrary gameplay dependency
+graphs are future development. All fixture scenes use
+ModuForgeM5Specialists until the project owner explicitly designates another
+Unity project.
 
 ## First test results
 
@@ -150,3 +155,92 @@ with no errors and a successful Edit Mode restore. No operator
 intervention occurred after submission. The automatic programming repair
 branch was unnecessary in this passing run and remains unverified by a
 live recovery test.
+
+## Automatic runtime recovery — 2026-12-27
+
+An explicit repair request may target one existing scene and C# asset.
+The first live recovery attempt reproduced a zero-distance failure and
+compiled a local coder correction, but failed its retest because the
+coder retained a snap-to-target branch. The harness strengthened the
+general stopping-radius invariant and required inspection of all
+position assignments. The next unattended run reproduced the failure,
+corrected the source, recompiled and reverified the saved references
+and runtime. Movement was exactly 2 m/s; final and minimum separation
+were exactly 0.75 m, with no errors. The total was 54.530 s and 23,900
+observed tokens. Automatic runtime correction is verified for this
+representative movement failure. See [recovery receipts](benchmarks/m6-recovery-2026-12-27/).
+
+
+## Mixed specialist coordination and resource controls — 2026-12-27
+
+The first broad combined plan was unreliable with the small local model:
+invented IDs, duplicated base roots, invalid colors, wrong asset paths, and
+unresolved audio choices caused preflight rejection. The controller now
+extracts the explicit scene and source paths deterministically, decomposes
+the brief into per-specialist bounded contexts and derives dependency edges
+from named scene roots. The planner chooses tasks and discovered assets;
+existing assembly, M5 audio, VFX, material, animation and UI Toolkit tools
+perform and verify each operation. Unverified dependencies block later
+stages.
+
+The first complete planning attempt reached audio after successful material,
+shader, particle and animation gates. Its short clip was audible and looped,
+but the observation window ended before the verifier's 0.4 s mute check.
+The minimum observation window is now 0.65 s. The next attempt passed the
+original gates, but source inspection discovered oscillation around the
+stopping radius. The original distance-band test did not establish
+stationary behavior. The verifier now requires a continuous 0.6 s interval
+with positional drift at most 0.02 m. A subsequent unattended correction
+of that oscillating script compiled but failed the strengthened retest.
+The programmer guidance was tightened to prohibit reversal and hysteresis
+in a one-way approach. Two fresh full workflows then passed:
+
+| Metric | Final | Final repeat |
+|---|---:|---:|
+| Verified stages | 15 | 15 |
+| Elapsed seconds | 223.134 | 241.157 |
+| Observed tokens | 29,025 | 35,110 |
+| Recorded tool calls | Not instrumented in this run | 239 |
+| Movement speed (m/s) | 2.00000048 | 1.99999762 |
+| Final distance (m) | 0.749223 | 0.748930931 |
+| Sustained positional drift (m) | 0.010654 | 0.007983 |
+| Runtime errors | 0 | 0 |
+
+The final repeat reused the existing dog prefab, used local visual review,
+authored and imported one script, created the three extra props, checked
+a material and pulsing shader, emitted 20 particles, verified looping
+vertical motion and sound routed through the packaged SFX group, checked
+the packaged HUD counter and progress update, then verified saved follower
+bindings and actual movement. The HUD displayed 1 / 3 and progress 1/3.
+No operator made project changes after a brief was submitted. These runs
+used the existing project's configured render pipeline; the M5 URP evidence
+remains a separate acceptance result.
+
+### Checkpoints and resource limits
+
+Each integrated run persists its plan, stage receipts, usage and tool
+ledgers and scoped asset hashes under the OpenCode state directory.
+Atomic checkpoints survive process exit. Explicit pause at a verified
+boundary and resume by checkpoint identifier retain completed stages and
+cumulative budgets. A live pause after saved validation and separate
+resume passed with unchanged asset fingerprints, 465 observed tokens,
+32 recorded tool calls and 13.058 s cumulative active time. A regression
+test injected an interruption in a read-only stage and verified continuation
+without replanning. Changed assets and interrupted mutations of uncertain
+completion are rejected to avoid duplicating writes.
+
+A host-wide filesystem lock serializes routed workflows; actual competing
+OpenCode input was rejected before creating its requested scene or C# file.
+The existing Ollama service has OLLAMA_MAX_LOADED_MODELS=1 and
+OLLAMA_KEEP_ALIVE=5m. The repeat receipts show at most one resident model at
+stage boundaries. The experimental mixed workflow limits are 1,800 s,
+100,000 observed tokens, 500 recorded tool calls and 20 stages; ordinary
+follow workflows use 200 tools and eight stages. The programmer child is
+monitored during execution, direct requests use remaining deadlines,
+and mandatory Editor restoration is allowed after a limit is reached.
+Exact provider-wide billing-equivalent token limits remain unavailable:
+accounting is based on returned usage records and an active model response
+can contribute tokens before its usage is reported. Other applications
+that call Ollama or Unity directly are outside the routed workflow lock.
+The project owner approved M6 on 2026-12-27 at the documented
+representative scope. [Benchmark receipts](benchmarks/m6-recovery-2026-12-27/).
