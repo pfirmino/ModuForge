@@ -46,14 +46,14 @@ def record_usage(source, envelope):
                               "output": envelope.get("eval_count")}), file=audit)
 
 
-def structured_reply(instructions, brief, context, schema, tokens):
+def structured_reply(instructions, brief, context, schema, tokens, *, timeout=90, think=False, seed=42):
     check_token_budget()
     record_tool("ollama.chat")
     request = Request(
         "http://127.0.0.1:11434/api/chat",
         data=json.dumps({
-            "model": "qwen3:latest", "stream": False, "think": False, "keep_alive": "5m",
-            "options": {"temperature": 0, "seed": 42, "num_predict": tokens},
+            "model": "qwen3:latest", "stream": False, "think": think, "keep_alive": "5m",
+            "options": {"temperature": 0, "seed": seed, "num_predict": tokens},
             "format": schema,
             "messages": [
                 {"role": "system", "content": instructions},
@@ -62,7 +62,7 @@ def structured_reply(instructions, brief, context, schema, tokens):
         }).encode(),
         headers={"Content-Type": "application/json"},
     )
-    with urlopen(request, timeout=remaining_time(90)) as response:
+    with urlopen(request, timeout=remaining_time(timeout)) as response:
         envelope = json.load(response)
     record_usage("routing", envelope)
     return json.loads(envelope["message"]["content"])

@@ -1,0 +1,273 @@
+{
+  "dimensions_m": [
+    1.2,
+    0.5,
+    0.85
+  ],
+  "parts": [
+    {
+      "name": "bench_seat",
+      "shape": "box",
+      "size": [
+        1,
+        0.5,
+        0.1
+      ],
+      "center": [
+        0,
+        0,
+        -0.4
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.05,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "bench_backrest",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.5,
+        0.3
+      ],
+      "center": [
+        0,
+        0,
+        0.2
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.05,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_post_front",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.4,
+        0.1
+      ],
+      "center": [
+        0.3,
+        0,
+        0.1
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_post_back",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.4,
+        0.1
+      ],
+      "center": [
+        -0.3,
+        0,
+        0.1
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_post_left",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.4,
+        0.1
+      ],
+      "center": [
+        0,
+        0.2,
+        0.1
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_post_right",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.4,
+        0.1
+      ],
+      "center": [
+        0,
+        -0.2,
+        0.1
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_front_left",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        0.25,
+        0.15,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_front_right",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        0.25,
+        -0.15,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_back_left",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        -0.25,
+        0.15,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_back_right",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        -0.25,
+        -0.15,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_left_front",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        0.15,
+        0.25,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support_leg_left_back",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.05
+      ],
+      "center": [
+        0.15,
+        -0.25,
+        -0.15
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    }
+  ]
+}

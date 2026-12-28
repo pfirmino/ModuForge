@@ -1,0 +1,131 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j",
+  "brief": "\"Create a Sculta environment prop named WaterTank, a stylized upright cylindrical industrial water tank of size 0.8 x 0.8 x 1.2 m (width x depth x height). Use a dominant teal cylindrical vessel body, dark charcoal stable base and contrasting silver top inspection cap. The cap is a small functional detail, not an oversized lid. Ensure believable proportions, clear silhouette and physically connected parts. Export editable source, GLB and fixed-view previews. Verify watertight geometry, scale, realistic proportions and individual visible features with local Qwen-VL. Import into the current Unity project as Assets/ModuForge/M7WaterTankURPFinal.prefab using active URP Lit materials and a grounded pivot. Verify saved mesh, materials and actual Unity renders with local Qwen-VL. Preserve existing assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          0.800000011920929,
+          0.800000011920929,
+          1.2000000476837158
+        ],
+        "triangles": 372,
+        "parts": [
+          "Base",
+          "InspectionCap",
+          "VesselBody"
+        ],
+        "materials": {
+          "Base_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ],
+          "InspectionCap_material": [
+            0.4064483344554901,
+            0.4338796138763428,
+            0.47699984908103943
+          ],
+          "VesselBody_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Base",
+            "InspectionCap",
+            "VesselBody"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized cylindrical tank with a clear, upright silhouette.",
+          "The front and side views (F, R) show a consistent teal body, a dark charcoal base, and a small silver cap on top.",
+          "The top-down view (T) correctly shows the circular base with a central silver cap, matching the side views.",
+          "The isometric view (ISO) confirms the cylindrical shape, the base, and the cap, with no detached or duplicate parts.",
+          "The proportions appear consistent with the brief: a tall cylinder with a wide base, suggesting a stable industrial tank.",
+          "The silver cap is small and centered, consistent with a functional inspection cap, not an oversized lid."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "WaterTank",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "cylindrical_vessel",
+  "elapsed_seconds": 42.622,
+  "observed_tokens": 8930,
+  "observed_tool_calls": 24,
+  "unity": {
+    "prefab": "Assets/ModuForge/M7WaterTankURPFinal.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        0.8,
+        1.2,
+        0.8
+      ],
+      "triangles": 372,
+      "partCount": 3,
+      "groundPivot": 0.0,
+      "pipeline": "M5URP3D"
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a stylized, upright cylindrical tank with a consistent teal body, dark charcoal base, and small silver cap, matching the brief's description.",
+        "The proportions are consistent across views: the height is approximately 1.2x the width/depth (0.8x0.8x1.2m), and the base is correctly sized to support the cylinder.",
+        "The silver cap is correctly rendered as a small, functional detail on top, not an oversized lid, and is physically connected to the top of the cylinder.",
+        "The geometry is clean and watertight with no visible gaps or detached parts in any view.",
+        "The silhouette is clear and recognizable as a water tank from all angles.",
+        "The color palette (teal, charcoal, silver) is appropriate and matches the brief."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "WaterTank",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h02eug8j/attempt-1/preview.png",
+  "residents": []
+}

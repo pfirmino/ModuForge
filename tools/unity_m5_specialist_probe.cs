@@ -114,7 +114,9 @@ else
     UnityEngine.ColorUtility.TryParseHtmlString(color, out var wanted);
     shaderColorMatched = renderer != null && renderer.sharedMaterial != null &&
         UnityEditor.AssetDatabase.GetAssetPath(renderer.sharedMaterial) == materialPath &&
-        UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.sharedMaterial.color) == UnityEngine.ColorUtility.ToHtmlStringRGB(wanted);
+        UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.sharedMaterial.color) == UnityEngine.ColorUtility.ToHtmlStringRGB(wanted) &&
+        (operation != "material" || !urpVisual || !(renderer is UnityEngine.MeshRenderer || renderer is UnityEngine.SkinnedMeshRenderer) ||
+         renderer.sharedMaterial.shader.name == "Universal Render Pipeline/Lit");
 }
 var sample = new float[64];
 UnityEngine.RenderTexture pixelBuffer = operation == "shader" && !urpVisual ? UnityEngine.RenderTexture.GetTemporary(8, 8, 0) : null;

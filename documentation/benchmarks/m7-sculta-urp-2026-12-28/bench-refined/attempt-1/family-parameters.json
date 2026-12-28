@@ -1,0 +1,13 @@
+{
+  "seat_height": "medium",
+  "panel_thickness": "small",
+  "leg_width": "medium",
+  "leg_depth": "medium",
+  "backrest": true,
+  "backrest_height": "medium",
+  "backrest_depth": "medium",
+  "wood": "warm_wood",
+  "frame": "charcoal",
+  "bevel": "small",
+  "leg_shape": "cylinder"
+}

@@ -1,0 +1,2 @@
+units("m")
+BlueStorageCrate = box(0.4,0.3,0.2) | bevel(all,0.01) | cut(box(0.36,0.27,0.03) | move(0,0,0.11)) | cut(box(0.36,0.27,0.01) | move(0,0,0.02)) | cut(box(0.36,0.27,0.01) | move(0,0,0.01)) | cut(box(0.36,0.27,0.01)) | mat("BlueStorageCrate_material", color=(0,0,1), roughness=0.65)

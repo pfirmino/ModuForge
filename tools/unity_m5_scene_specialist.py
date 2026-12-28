@@ -113,6 +113,7 @@ return true;
         variables += f"float amount = {amount}f;\nfloat distance = {distance}f;\n"
         result["stage"] = "assembly"
         result["saved"] = run_editor_eval(project, header + variables +
+            (ROOT / "tools/unity_urp_surface_material.cs").read_text() +
             (ROOT / "tools/unity_m5_scene_specialist.cs").read_text(), timeout=45)
         if not result["saved"]["saved"]:
             raise ValueError("Unity did not save the scene.")

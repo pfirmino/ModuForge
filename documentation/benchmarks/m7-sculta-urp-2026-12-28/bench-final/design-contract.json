@@ -1,0 +1,20 @@
+{
+  "silhouette": "horizontal rectangular form with vertical support pillars",
+  "features": [
+    "seat depth: 0.5m (width of bench), 0.4m (depth of seat)",
+    "backrest height: 0.85m (total height) minus 0.4m (seat depth) = 0.45m",
+    "two vertical support pillars: 0.1m diameter, spaced 0.4m apart (center to center)",
+    "legs: 4 total, 0.1m diameter, 0.3m length, angled outward at 15\u00b0",
+    "corner rounding: 0.05m radius on all corners",
+    "open seating space: 0.4m (depth) x 0.5m (width) with 0.05m clearance from seat to backrest",
+    "visible join details: 0.02m thick wood grain lines at seat-to-backrest connection",
+    "charcoal color: dark, matte, with visible grain texture on supports and legs"
+  ],
+  "proportions": [
+    "seat depth: 2/3 of total width",
+    "backrest height: 1/2 of total height",
+    "support pillars: 1/10th diameter of seat width",
+    "legs: 1/5th height of total bench",
+    "corner radius: 1/10th of seat depth"
+  ]
+}

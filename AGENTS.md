@@ -49,3 +49,17 @@ accessibility. Record observable acceptance criteria and verify the
 actual delivered gameplay through independent tests and human review.
 For isolated technical or asset tasks, preserve the existing game design
 and focus on the requested acceptance criteria.
+
+
+## M7 prototype modeling and 3D material policy
+
+- Adapt reusable parametric modeling, semantic assembly, geometry refinement,
+  texturing, shading, lighting, baking, post-processing and iterative visual
+  verification practices from the Blender Toolbox research reference into
+  ModuForge's local Unity/Sculta prototype skills. Keep OpenCode, Qwen3 and
+  Qwen-VL local, with no ComfyUI or paid 3D generators.
+- Every newly created ordinary 3D mesh or skinned-mesh surface material in an
+  active URP project must use the exact shader `Universal Render Pipeline/Lit`.
+  Check the shader is supported before saving and verify its saved renderer
+  binding. Preserve existing source materials. Explicit custom effects,
+  particle and 2D sprite materials have their own specialized shaders.

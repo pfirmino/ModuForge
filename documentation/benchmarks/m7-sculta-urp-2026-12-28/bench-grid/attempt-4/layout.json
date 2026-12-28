@@ -1,0 +1,257 @@
+{
+  "parts": [
+    {
+      "name": "Seat",
+      "shape": "box",
+      "width": {
+        "min": 0,
+        "max": 100
+      },
+      "depth": {
+        "min": 0,
+        "max": 40
+      },
+      "height": {
+        "min": 0,
+        "max": 20
+      },
+      "color": [
+        210,
+        105,
+        30
+      ],
+      "bevel": 2,
+      "mirror": "none"
+    },
+    {
+      "name": "Backrest",
+      "shape": "box",
+      "width": {
+        "min": 0,
+        "max": 100
+      },
+      "depth": {
+        "min": 0,
+        "max": 40
+      },
+      "height": {
+        "min": 20,
+        "max": 100
+      },
+      "color": [
+        210,
+        105,
+        30
+      ],
+      "bevel": 2,
+      "mirror": "none"
+    },
+    {
+      "name": "SupportLeft",
+      "shape": "cylinder",
+      "width": {
+        "min": 6,
+        "max": 6
+      },
+      "depth": {
+        "min": 6,
+        "max": 6
+      },
+      "height": {
+        "min": 0,
+        "max": 100
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "SupportCenterLeft",
+      "shape": "cylinder",
+      "width": {
+        "min": 6,
+        "max": 6
+      },
+      "depth": {
+        "min": 6,
+        "max": 6
+      },
+      "height": {
+        "min": 0,
+        "max": 100
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "SupportCenterRight",
+      "shape": "cylinder",
+      "width": {
+        "min": 6,
+        "max": 6
+      },
+      "depth": {
+        "min": 6,
+        "max": 6
+      },
+      "height": {
+        "min": 0,
+        "max": 100
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "SupportRight",
+      "shape": "cylinder",
+      "width": {
+        "min": 6,
+        "max": 6
+      },
+      "depth": {
+        "min": 6,
+        "max": 6
+      },
+      "height": {
+        "min": 0,
+        "max": 100
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "LegLeft",
+      "shape": "cylinder",
+      "width": {
+        "min": 4,
+        "max": 4
+      },
+      "depth": {
+        "min": 4,
+        "max": 4
+      },
+      "height": {
+        "min": 0,
+        "max": 15
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "LegCenterLeft",
+      "shape": "cylinder",
+      "width": {
+        "min": 4,
+        "max": 4
+      },
+      "depth": {
+        "min": 4,
+        "max": 4
+      },
+      "height": {
+        "min": 0,
+        "max": 15
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "LegCenterRight",
+      "shape": "cylinder",
+      "width": {
+        "min": 4,
+        "max": 4
+      },
+      "depth": {
+        "min": 4,
+        "max": 4
+      },
+      "height": {
+        "min": 0,
+        "max": 15
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "LegRight",
+      "shape": "cylinder",
+      "width": {
+        "min": 4,
+        "max": 4
+      },
+      "depth": {
+        "min": 4,
+        "max": 4
+      },
+      "height": {
+        "min": 0,
+        "max": 15
+      },
+      "color": [
+        50,
+        50,
+        50
+      ],
+      "bevel": 0,
+      "mirror": "none"
+    },
+    {
+      "name": "Base",
+      "shape": "box",
+      "width": {
+        "min": 0,
+        "max": 100
+      },
+      "depth": {
+        "min": 0,
+        "max": 40
+      },
+      "height": {
+        "min": 0,
+        "max": 8
+      },
+      "color": [
+        210,
+        105,
+        30
+      ],
+      "bevel": 2,
+      "mirror": "none"
+    }
+  ]
+}

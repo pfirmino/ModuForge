@@ -1,0 +1,374 @@
+{
+  "boolean_approximate": false,
+  "diff": "+8 parts",
+  "elapsed_ms": 1.0422879999999999,
+  "lint": {
+    "clean": true,
+    "contacts": [
+      {
+        "a": "backrest",
+        "b": "support1",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "backrest",
+        "b": "support2",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "leg1",
+        "b": "seat",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "leg2",
+        "b": "seat",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "leg3",
+        "b": "seat",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "leg4",
+        "b": "seat",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      }
+    ],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "backrest": {
+      "bbox_max": [
+        0.36,
+        0.2338709675,
+        0.4249999995
+      ],
+      "bbox_min": [
+        -0.36,
+        0.04032258050000001,
+        -0.028333333500000002
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.06218876834324225,
+      "size": [
+        0.72,
+        0.193548387,
+        0.453333333
+      ],
+      "surface_area": 1.0438751401344284,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.06218876834324225,
+      "watertight": true
+    },
+    "leg1": {
+      "bbox_max": [
+        0.39,
+        0.201612903,
+        -0.2550000005
+      ],
+      "bbox_min": [
+        0.32999999999999996,
+        0.072580645,
+        -0.3683333335
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0006847040955584822,
+      "size": [
+        0.06000000000000005,
+        0.129032258,
+        0.11333333300000004
+      ],
+      "surface_area": 0.04681102698265462,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0006847040955584822,
+      "watertight": true
+    },
+    "leg2": {
+      "bbox_max": [
+        -0.32999999999999996,
+        0.201612903,
+        -0.2550000005
+      ],
+      "bbox_min": [
+        -0.39,
+        0.072580645,
+        -0.3683333335
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0006847040955584822,
+      "size": [
+        0.06000000000000005,
+        0.129032258,
+        0.11333333300000004
+      ],
+      "surface_area": 0.04681102698265462,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0006847040955584822,
+      "watertight": true
+    },
+    "leg3": {
+      "bbox_max": [
+        0.39,
+        -0.12096774199999999,
+        -0.2550000005
+      ],
+      "bbox_min": [
+        0.32999999999999996,
+        -0.25,
+        -0.3683333335
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0006847040955584821,
+      "size": [
+        0.06000000000000005,
+        0.129032258,
+        0.11333333300000004
+      ],
+      "surface_area": 0.04681102698265463,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0006847040955584821,
+      "watertight": true
+    },
+    "leg4": {
+      "bbox_max": [
+        -0.32999999999999996,
+        -0.12096774199999999,
+        -0.2550000005
+      ],
+      "bbox_min": [
+        -0.39,
+        -0.25,
+        -0.3683333335
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0006847040955584821,
+      "size": [
+        0.06000000000000005,
+        0.129032258,
+        0.11333333300000004
+      ],
+      "surface_area": 0.04681102698265463,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0006847040955584821,
+      "watertight": true
+    },
+    "seat": {
+      "bbox_max": [
+        0.6,
+        0.13709677409999999,
+        -0.19833333350000001
+      ],
+      "bbox_min": [
+        -0.6,
+        -0.18548387090000001,
+        -0.4250000005
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.08600659679522478,
+      "size": [
+        1.2,
+        0.322580645,
+        0.22666666699999996
+      ],
+      "surface_area": 1.369977330237893,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.08600659679522478,
+      "watertight": true
+    },
+    "support1": {
+      "bbox_max": [
+        0.39,
+        0.25,
+        0.2549999995
+      ],
+      "bbox_min": [
+        0.32999999999999996,
+        0.02419354800000001,
+        0.1416666665
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0011982321698805719,
+      "size": [
+        0.06000000000000005,
+        0.225806452,
+        0.11333333300000001
+      ],
+      "surface_area": 0.07631675741536907,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0011982321698805719,
+      "watertight": true
+    },
+    "support2": {
+      "bbox_max": [
+        -0.32999999999999996,
+        0.25,
+        0.2549999995
+      ],
+      "bbox_min": [
+        -0.39,
+        0.02419354800000001,
+        0.1416666665
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.0011982321698805719,
+      "size": [
+        0.06000000000000005,
+        0.225806452,
+        0.11333333300000001
+      ],
+      "surface_area": 0.07631675741536907,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.0011982321698805719,
+      "watertight": true
+    }
+  },
+  "text": "OK [1.04ms] parts=8\n- backrest: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.062 bbox=[-0.36,0.04,-0.03]..[0.36,0.23,0.42] size=[0.72,0.19,0.45]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- leg1: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=6.85e-4 bbox=[0.33,0.07,-0.37]..[0.39,0.20,-0.26] size=[0.06,0.13,0.11]\n  tags: bottom(1) side(32) top(1)\n- leg2: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=6.85e-4 bbox=[-0.39,0.07,-0.37]..[-0.33,0.20,-0.26] size=[0.06,0.13,0.11]\n  tags: bottom(1) side(32) top(1)\n- leg3: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=6.85e-4 bbox=[0.33,-0.25,-0.37]..[0.39,-0.12,-0.26] size=[0.06,0.13,0.11]\n  tags: bottom(1) side(32) top(1)\n- leg4: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=6.85e-4 bbox=[-0.39,-0.25,-0.37]..[-0.33,-0.12,-0.26] size=[0.06,0.13,0.11]\n  tags: bottom(1) side(32) top(1)\n- seat: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.086 bbox=[-0.60,-0.19,-0.43]..[0.60,0.14,-0.20] size=[1.20,0.32,0.23]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- support1: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=0.00120 bbox=[0.33,0.02,0.14]..[0.39,0.25,0.25] size=[0.06,0.23,0.11]\n  tags: bottom(1) side(32) top(1)\n- support2: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=0.00120 bbox=[-0.39,0.02,0.14]..[-0.33,0.25,0.25] size=[0.06,0.23,0.11]\n  tags: bottom(1) side(32) top(1)\ndiff: +8 parts",
+  "warnings": []
+}

@@ -1,0 +1,15 @@
+{
+  "silhouette": "Horizontal rectangle with a vertical backrest, softened corners, and four charcoal legs at the corners. The seat extends forward with a slight curve, and the backrest curves gently upward.",
+  "features": [
+    "seat: 1.2m wide, 0.5m deep, 0.4m high (orange-brown wood with rounded edges)",
+    "backrest: 1.2m wide, 0.3m deep, 0.45m high (curved upward from seat, same wood)",
+    "supports: 4 vertical charcoal legs (2 on each side) with horizontal crossbars connecting seat to backrest",
+    "negative space: 0.1m gap between seat and ground, 0.2m overhang over legs"
+  ],
+  "proportions": [
+    "seat depth (0.5m) is 1.25x the seat height (0.4m)",
+    "backrest curves 45\u00b0 upward from seat",
+    "legs taper from 0.1m diameter at base to 0.05m at top",
+    "crossbars are 0.03m thick, spaced 0.2m apart vertically"
+  ]
+}

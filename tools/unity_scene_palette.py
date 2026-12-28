@@ -38,7 +38,7 @@ def run_scene_palette(project, brief):
         folder = Path(target).with_suffix("").as_posix() + "-Palette"
         header = "".join(f"var {name} = {json.dumps(value)};\n" for name, value in
                          (("source", source), ("target", target), ("folder", folder)))
-        script = EDITOR_SCRIPT.read_text()
+        script = EDITOR_SCRIPT.with_name("unity_urp_surface_material.cs").read_text() + EDITOR_SCRIPT.read_text()
         result["stage"] = "transfer"
         result.update(run_editor_eval(project, header + "var apply = true;\n" + script, timeout=60))
         result["stage"] = "saved_verification"

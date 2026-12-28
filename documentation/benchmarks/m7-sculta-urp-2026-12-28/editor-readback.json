@@ -1,0 +1,1 @@
+{"pipeline":"M5URP3D","defaultPipeline":"M5URP3D","qualityPipeline":"M5URP3D","prefabs":[{"path":"Assets/ModuForge/M7ParkBenchURPFinal.prefab","shaders":["Universal Render Pipeline/Lit"]},{"path":"Assets/ModuForge/M7WaterTankURPFinal.prefab","shaders":["Universal Render Pipeline/Lit"]}],"scene":"Assets/Scenes/M7GameDesignAcceptanceRepeat.unity","dirty":false}

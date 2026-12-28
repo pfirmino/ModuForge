@@ -27,6 +27,7 @@ from unity_grid_prototype import run_grid_prototype, run_grid_visual_review
 from unity_m5_scene_specialist import run_m5_scene_specialist
 from unity_audio_scene import run_audio_scene
 from unity_m6_workflow import run_m6_workflow
+from unity_sculta_workflow import run_sculta_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
 from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
@@ -1095,6 +1096,9 @@ def route_request(arguments):
     project_kickoff = None if EXPLANATION.match(brief) else kickoff(brief, context)
     if project_kickoff is not None:
         return project_kickoff
+    sculta = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_sculta_workflow(brief)
+    if sculta is not None:
+        return sculta
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")

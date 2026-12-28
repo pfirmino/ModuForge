@@ -1,0 +1,107 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "unity_import",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-vlx1oish",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBench.prefab with ground-level pivot, URP materials and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.5,
+          1.1
+        ],
+        "axis_scale": [
+          1.0,
+          2.0,
+          0.9090909090909091
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          1.2000000476837158,
+          0.5,
+          0.8500000238418579
+        ],
+        "triangles": 832,
+        "parts": [
+          "backrest",
+          "leg1",
+          "leg2",
+          "leg3",
+          "leg4",
+          "seat",
+          "support1",
+          "support2"
+        ],
+        "materials": {
+          "backrest_material": [
+            0.6920711994171143,
+            0.2632734179496765,
+            0.05087608844041824
+          ],
+          "leg1_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg2_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg3_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg4_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "seat_material": [
+            0.6920711994171143,
+            0.2632734179496765,
+            0.05087608844041824
+          ],
+          "support1_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "support2_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ]
+        },
+        "watertight": true,
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is clearly identifiable as a stylized park bench with a distinct seat and backrest, matching the requested silhouette.",
+          "All parts are physically touching and correctly assembled: the backrest sits atop the seat, and the legs are attached to the underside of the seat. No detached or duplicate shapes are present.",
+          "The geometry is coherent and watertight, with softened corners as requested, and no visible gaps or overlaps.",
+          "The color palette is appropriate: orange-brown for the wood components and dark charcoal for the supports and legs, matching the requested materials and visual style for a prototype environment prop."
+        ],
+        "passed": true
+      },
+      "status": "failed",
+      "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Active URP and Lit shader required.\n  at Script+<<Initialize>>d__0.MoveNext () [0x00109] in eval.cs:18 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 49.145,
+  "observed_tokens": 4697,
+  "observed_tool_calls": 13,
+  "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Active URP and Lit shader required.\n  at Script+<<Initialize>>d__0.MoveNext () [0x00109] in eval.cs:18 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129"
+}

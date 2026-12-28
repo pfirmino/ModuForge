@@ -1,0 +1,201 @@
+{
+  "dimensions_m": [
+    1.2,
+    0.5,
+    0.85
+  ],
+  "parts": [
+    {
+      "name": "Seat",
+      "shape": "box",
+      "size": [
+        1,
+        0.5,
+        0.1
+      ],
+      "center": [
+        0,
+        0,
+        -0.4
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "",
+      "face": "bottom"
+    },
+    {
+      "name": "Backrest",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.3,
+        0.4
+      ],
+      "center": [
+        0,
+        0.25,
+        0.2
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "",
+      "face": "top"
+    },
+    {
+      "name": "Support1",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.25,
+        0.4
+      ],
+      "center": [
+        0.3,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Backrest",
+      "face": "front"
+    },
+    {
+      "name": "Support2",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.25,
+        0.4
+      ],
+      "center": [
+        -0.3,
+        0.25,
+        0.1
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Backrest",
+      "face": "back"
+    },
+    {
+      "name": "Leg1",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.3
+      ],
+      "center": [
+        0.3,
+        0.25,
+        -0.2
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Seat",
+      "face": "bottom"
+    },
+    {
+      "name": "Leg2",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.3
+      ],
+      "center": [
+        -0.3,
+        0.25,
+        -0.2
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Seat",
+      "face": "bottom"
+    },
+    {
+      "name": "Leg3",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.3
+      ],
+      "center": [
+        0.3,
+        -0.25,
+        -0.2
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Seat",
+      "face": "bottom"
+    },
+    {
+      "name": "Leg4",
+      "shape": "cylinder",
+      "size": [
+        0.02,
+        0.1,
+        0.3
+      ],
+      "center": [
+        -0.3,
+        -0.25,
+        -0.2
+      ],
+      "color": [
+        0.15,
+        0.15,
+        0.15
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "parent": "Seat",
+      "face": "bottom"
+    }
+  ]
+}

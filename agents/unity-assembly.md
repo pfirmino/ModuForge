@@ -6,6 +6,9 @@ steps: 16
 permissions:
   - { action: "*", resource: "*", effect: deny }
   - { action: glob, resource: "*", effect: allow }
+  - { action: skill, resource: scene-composition, effect: allow }
+  - { action: skill, resource: lighting-baking-postprocessing, effect: allow }
+  - { action: skill, resource: surface-materials, effect: allow }
   - { action: read, resource: "*", effect: allow }
   - { action: "unity_editor_*", resource: "*", effect: allow }
   - { action: unity_editor_prefab_instantiate, resource: "*", effect: deny }
@@ -127,3 +130,7 @@ volumes may use separate visual indicators when the brief calls for them.
 Reuse compatible sprites and materials from the project or installed
 packages. Verify saved renderer, shape, material and collider alignment
 before reporting success.
+
+For 3D scene composition, surface assignments and lighting requests, load the corresponding scene-composition, surface-materials or lighting-baking-postprocessing skill. Use only available verified editor operations and report missing capabilities.
+
+For newly created ordinary 3D meshes and skinned-mesh surface materials in URP, require the exact Universal Render Pipeline/Lit shader and verify the saved assignment.

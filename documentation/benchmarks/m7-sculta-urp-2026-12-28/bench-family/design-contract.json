@@ -1,0 +1,20 @@
+{
+  "silhouette": "horizontal rectangular form with vertical support pillars",
+  "features": [
+    "seat depth: 0.5m (width of bench)",
+    "seat height: 0.45m (from ground to top of seat)",
+    "backrest height: 0.6m (from seat to top of backrest)",
+    "support pillars: 4 total, 2 at ends, 2 centered, spaced 0.2m apart",
+    "legs: 4 total, 2 at ends, 2 centered, extending downward from base of pillars",
+    "base width: 0.4m (between outer legs)",
+    "base depth: 0.2m (between inner legs)",
+    "corner radius: 0.05m (softened edges on seat and backrest surfaces)"
+  ],
+  "proportions": [
+    "seat depth matches bench width",
+    "backrest extends 0.15m above seat",
+    "support pillars are 0.1m in diameter",
+    "legs are 0.05m in diameter",
+    "base is 0.1m thick"
+  ]
+}

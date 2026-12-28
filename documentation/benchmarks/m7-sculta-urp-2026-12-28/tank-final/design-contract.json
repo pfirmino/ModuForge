@@ -1,0 +1,17 @@
+{
+  "silhouette": "Upright, cylindrical, with a clear vertical axis and a slightly tapered top to emphasize the inspection cap",
+  "features": [
+    "Teal cylindrical body with a 0.8m diameter and 1.2m height, giving a 1:1.5 vertical ratio",
+    "Dark charcoal base with a 0.8m width and 0.2m thickness, forming a stable, grounded platform",
+    "Silver inspection cap at the top, smaller than the body, with a 0.6m diameter and 0.1m height, placed 0.1m above the top of the body",
+    "Two vertical support legs at the base corners, each 0.1m wide and 0.2m tall, extending from the base to the body",
+    "Negative space between the base and body, with a 0.05m gap to suggest a mounting or support structure",
+    "Visible weld lines along the base and body junction, emphasizing industrial construction",
+    "No embellishments or textures, focusing on clean, functional form"
+  ],
+  "proportions": [
+    "Body height is 1.2m, base thickness is 0.2m, cap height is 0.1m",
+    "Cap diameter is 0.6m, smaller than the body's 0.8m diameter",
+    "Support legs are 0.1m wide and 0.2m tall, placed at the base corners"
+  ]
+}

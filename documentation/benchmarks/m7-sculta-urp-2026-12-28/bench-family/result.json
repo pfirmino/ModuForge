@@ -1,0 +1,166 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj",
+  "brief": "\"Create a Sculta environment prop named ParkBench, a recognizable stylized wooden park bench of size 1.2 x 0.5 x 0.85 m (width x depth x height). Use orange-brown wood for the seat and backrest, charcoal supports and legs, softened corners, believable proportions, usable open seating space and physically connected parts. Export editable source, GLB and fixed-view previews. Verify watertight geometry, scale, realistic proportions and individual visible features with local Qwen-VL. Import into the current Unity project as Assets/ModuForge/M7ParkBenchURP.prefab using active URP Lit materials and a grounded pivot. Verify saved mesh, materials and actual Unity renders with local Qwen-VL. Preserve existing assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          1.2000000476837158,
+          0.5,
+          0.8500000238418579
+        ],
+        "triangles": 672,
+        "parts": [
+          "BackSupport5",
+          "BackSupport6",
+          "Backrest",
+          "Leg1",
+          "Leg2",
+          "Leg3",
+          "Leg4",
+          "Seat"
+        ],
+        "materials": {
+          "BackSupport5_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "BackSupport6_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "Backrest_material": [
+            0.6920711994171143,
+            0.21404114365577695,
+            0.17064493894577026
+          ],
+          "Leg1_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "Leg2_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "Leg3_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "Leg4_material": [
+            0.003935939632356167,
+            0.003935939632356167,
+            0.003935939632356167
+          ],
+          "Seat_material": [
+            0.6920711994171143,
+            0.21404114365577695,
+            0.17064493894577026
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "BackSupport5",
+            "BackSupport6",
+            "Backrest",
+            "Leg1",
+            "Leg2",
+            "Leg3",
+            "Leg4",
+            "Seat"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized park bench with a clear, recognizable silhouette.",
+          "The front view (F) shows a seat with two vertical supports and a backrest, with a consistent orange-brown wood color and charcoal legs.",
+          "The right-side view (R) shows the backrest and seat connected, with the correct proportions and color scheme.",
+          "The top view (T) shows the seat and backrest as a single continuous form, with no visible gaps or detached parts.",
+          "The isometric view (ISO) confirms the bench is physically connected, with no visible gaps or overlaps, and shows the correct proportions and color scheme.",
+          "The bench has a usable open seating space, with no blocked or oversized details."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "ParkBench",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "seating",
+  "elapsed_seconds": 87.893,
+  "observed_tokens": 8735,
+  "observed_tool_calls": 24,
+  "unity": {
+    "prefab": "Assets/ModuForge/M7ParkBenchURP.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        1.2,
+        0.85,
+        0.5
+      ],
+      "triangles": 672,
+      "partCount": 8,
+      "groundPivot": 0.0,
+      "pipeline": "M5URP3D"
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a stylized park bench with a seat and backrest, supported by legs, matching the brief's description.",
+        "The color palette (orange-brown for the bench, charcoal for the legs) is consistent and appropriate.",
+        "The proportions appear reasonable for a park bench, with the seat and backrest forming a continuous, connected structure.",
+        "The geometry is clean and stylized, with softened corners as requested, and no visibly detached or duplicate parts.",
+        "The bench has a usable open seating space, with no blocked areas.",
+        "The object is physically connected in all views, with no apparent gaps or overlaps that would suggest malformed parts."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "ParkBench",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-qwhbjtuj/attempt-1/preview.png",
+  "residents": []
+}

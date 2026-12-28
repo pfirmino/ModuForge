@@ -15,7 +15,7 @@ The original 24-week schedule is provisional; the addition of M7 requires a new 
 | M4 Gameplay library | 11–14 | Minimum playable 2D and 3D template sets, shared UI, reusable modules and unattended integration tests |
 | M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX, materials, shaders and animations for the brief |
 | M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
-| M7 Sculta integration and geometry refinement | TBD | Local terminal modeling, environment prop authoring and refinement, Unity mesh import, visual review, unattended validation and repeatability |
+| M7 Sculta integration and geometry refinement | TBD | Local parametric modeling and Blender Toolbox-inspired reusable prototype skills, environment prop refinement, scene assembly, UV/texturing, URP Lit shading, lighting/baking/post-processing, Unity mesh import, visual review, unattended validation and repeatability |
 | M8 Experimental validation | TBD | Comparative benchmarks, failures and external pilot feedback |
 | M9 Public MVP | TBD | Installable release, examples, tests, docs, results and license review |
 

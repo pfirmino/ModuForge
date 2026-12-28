@@ -51,3 +51,10 @@ All ModuForge-owned Unity components belong to the single
 gameplay, UI, effects, audio, animation, materials and prototype assets
 in categorized module folders within it. New modules must never introduce
 a separate Unity package manifest.
+
+
+New ordinary 3D mesh and skinned-mesh surface materials created under
+URP must use the exact `Universal Render Pipeline/Lit` shader. Verify the
+saved asset and renderer references. Preserve existing materials and
+specialized 2D sprite, particle and explicitly requested custom effect
+shader workflows.

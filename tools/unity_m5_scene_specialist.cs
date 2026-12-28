@@ -73,7 +73,7 @@ else if (operation == "material" || operation == "shader")
     if (UnityEditor.AssetDatabase.LoadMainAssetAtPath(materialPath) != null || System.IO.File.Exists(materialPath))
         throw new System.InvalidOperationException("Choose an unused material asset path.");
     UnityEngine.ColorUtility.TryParseHtmlString(color, out var tint);
-    var material = new UnityEngine.Material(renderer.sharedMaterial);
+    var material = CloneSurfaceMaterial(renderer.sharedMaterial, operation == "material" && RequiresUrpLit(renderer));
     if (operation == "shader")
     {
         var shader = UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Shader>(resource);

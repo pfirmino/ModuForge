@@ -1,0 +1,142 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBench.prefab with ground-level pivot, materials compatible with the active rendering pipeline and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets and project settings.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.5,
+          1.3
+        ],
+        "axis_scale": [
+          1.0,
+          2.0,
+          0.7692307692307692
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          1.2000000476837158,
+          0.5,
+          0.8500000238418579
+        ],
+        "triangles": 832,
+        "parts": [
+          "backrest",
+          "leg1",
+          "leg2",
+          "leg3",
+          "leg4",
+          "seat",
+          "support1",
+          "support2"
+        ],
+        "materials": {
+          "backrest_material": [
+            0.6920711994171143,
+            0.21404114365577695,
+            0.03310476243495941
+          ],
+          "leg1_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg2_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg3_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "leg4_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "seat_material": [
+            0.6920711994171143,
+            0.21404114365577695,
+            0.03310476243495941
+          ],
+          "support1_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ],
+          "support2_material": [
+            0.03310476243495941,
+            0.03310476243495941,
+            0.03310476243495941
+          ]
+        },
+        "watertight": true,
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is clearly identifiable as a stylized park bench with a distinct seat and backrest, matching the requested silhouette.",
+          "All parts are physically touching: the backrest is connected to the seat, and the legs are attached to the underside of the seat platform. No detached or duplicate shapes are present.",
+          "The geometry is coherent and watertight, with softened corners as requested, and no visible gaps or overlaps.",
+          "The color palette is appropriate: orange-brown for the wooden surfaces and dark charcoal for the supports and legs, matching the requested materials and visual style for a prototype environment prop."
+        ],
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 84.602,
+  "observed_tokens": 8179,
+  "observed_tool_calls": 19,
+  "unity": {
+    "prefab": "Assets/ModuForge/M7ParkBench.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        1.2,
+        0.85,
+        0.5
+      ],
+      "triangles": 832,
+      "partCount": 8,
+      "groundPivot": 0.0,
+      "pipeline": "Built-in"
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/unity-2.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The bench is correctly stylized with softened corners and a recognizable seating silhouette including a backrest.",
+        "The geometry is physically touching with no disconnected or duplicate shapes. The seat and backrest are connected at the rear, and the legs are attached to the seat.",
+        "The color palette is appropriate: orange-brown for the wood components and dark charcoal for the supports and legs.",
+        "Dimensions are consistent with the requested 1.2m width, 0.5m depth, and 0.85m height (approximated by the visual scale)."
+      ],
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8a20gu0n/attempt-1/preview.png",
+  "residents": []
+}

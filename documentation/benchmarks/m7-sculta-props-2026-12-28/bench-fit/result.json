@@ -1,0 +1,65 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "strict_export",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dessrhsz",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBench.prefab with ground-level pivot, URP materials and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.5,
+          1.2
+        ],
+        "axis_scale": [
+          1.0,
+          2.0,
+          0.8333333333333334
+        ]
+      },
+      "status": "failed",
+      "reason": "Exported material color differs for seat."
+    },
+    {
+      "attempt": 2,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.7749999999999999,
+          0.75
+        ],
+        "axis_scale": [
+          1.0,
+          1.2903225806451615,
+          1.3333333333333333
+        ]
+      },
+      "status": "failed",
+      "reason": "Exported material color differs for seat."
+    },
+    {
+      "attempt": 3,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.7749999999999999,
+          0.75
+        ],
+        "axis_scale": [
+          1.0,
+          1.2903225806451615,
+          1.3333333333333333
+        ]
+      },
+      "status": "failed",
+      "reason": "Exported material color differs for seat."
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 77.374,
+  "observed_tokens": 6789,
+  "observed_tool_calls": 17,
+  "reason": "Exported material color differs for seat."
+}

@@ -67,3 +67,12 @@ For boolean operands, assign intermediate temporary names with an underscore
 or inline them as expressions and export only the intended visible parts.
 Never put export paths, YAML collections, dictionary properties or
 `type:` fields inside a .sculta program; pass export options to the CLI.
+
+## Proportions and visual review
+
+Load modeling-proportions and surface-materials when authoring props. The guarded
+route uses model-selected semantic proportion categories for supported families,
+strict geometry verification and four actual Unity views. It checks requested
+role colors before compilation. A separate local Qwen-VL review requires
+believable proportions, recognizable shape, visible details, coherent geometry,
+correct palette and an empty defect list. Keep actual mesh and visual evidence.

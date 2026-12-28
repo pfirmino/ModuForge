@@ -110,6 +110,7 @@ export default {
     });
     const verifiedBlockers = new Map();
     const specialistBriefs = new Map([
+      ["unity-sculta", /\bsculta\b/i],
       ["unity-object-prototyping", /^(?:place a prototype named|create a shared)\b/i],
       ["unity-sound-designer", /^configure prototype sound\b(?!.*\bthrough\b)/i],
       ["unity-sound-mixer", /^configure prototype sound\b.*\bthrough\b/i],
@@ -185,6 +186,15 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "sculta_workbench") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Sculta prop passed strict mesh and visual review. Model: ${result.model}. Preview: ${result.preview}. ${result.unity ? "Unity prefab: " + result.unity.prefab + ". " : ""}Evidence: ${result.evidence}`
+          : `Sculta modeling stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified Sculta result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "game_design_workflow") {
         const result = routed.result;
         const message = result.verified

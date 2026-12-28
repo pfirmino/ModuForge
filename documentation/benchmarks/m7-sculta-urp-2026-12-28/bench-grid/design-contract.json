@@ -1,0 +1,21 @@
+{
+  "silhouette": "A stylized wooden park bench with a low, wide seat and a gently sloped backrest, forming a recognizable silhouette with a soft, organic curve.",
+  "features": [
+    "Seat: 1.2m wide, 0.4m deep, 0.2m thick (wood grain visible on top and sides).",
+    "Backrest: 0.5m high, 0.4m wide, 0.15m thick, sloping gently from seat to top.",
+    "Supports: 4 charcoal-colored vertical supports, 0.06m diameter, spaced 0.3m apart (left, center-left, center-right, right).",
+    "Legs: 4 legs, 0.04m diameter, 0.15m tall, attached to base of supports, slightly tapered.",
+    "Base: 0.08m thick, 0.1m wide, 0.1m deep, with subtle rounded edges.",
+    "Corners: Softened with 0.02m radius on all corners of seat and backrest.",
+    "Negative space: 0.3m of open seating space between seat and backrest, 0.4m from front edge to backrest.",
+    "Wood texture: Orange-brown, with visible grain patterns on seat and backrest, no texture on supports or legs."
+  ],
+  "proportions": [
+    "Seat height: 0.4m from ground to top of seat.",
+    "Backrest height: 0.5m from ground to top of backrest.",
+    "Support spacing: 0.3m between left and center-left, 0.3m between center-left and center-right, 0.3m between center-right and right.",
+    "Leg height: 0.15m from base to top of leg.",
+    "Seat thickness: 0.2m from front to back.",
+    "Backrest thickness: 0.15m from front to back."
+  ]
+}

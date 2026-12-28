@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "dimensions": [
+    1.2,
+    0.85,
+    0.5
+  ],
+  "triangles": 672,
+  "partCount": 8,
+  "groundPivot": 0.0,
+  "pipeline": "M5URP3D"
+}

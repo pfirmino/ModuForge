@@ -1905,3 +1905,66 @@ suites passed and an unapproved new session was rejected before writes.
 The benchmark covers the representative supported 2D design, with
 isolated runtime scenarios rather than a continuous player playthrough.
 [Evidence and exact workflow receipts](benchmarks/game-design-end-to-end-2026-12-28/).
+
+
+### M7 Sculta typed prop authoring and Unity import — 2026-12-28
+
+| Run | Result | Observed tokens | Router elapsed | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| Blue storage crate | Strict export and visual review passed | 3,921 | 241.281 s | 16 |
+| Bench initial | Invalid cutter and unsupported bevel | 10,453 | 121.823 s | 11 |
+| Bench schema | Export dimensions incorrect | 7,486 | 52.457 s | 15 |
+| Bench envelope | Linear color mismatch in verifier | 6,789 | 77.374 s | 17 |
+| Bench color | Mesh and vision passed; active pipeline import guard stopped | 4,697 | 49.145 s | 13 |
+| Bench pipeline | Imported, but misleading visual acceptance of floating parts | 8,179 | 84.602 s | 19 |
+| Bench contact | All three plans rejected for disconnected geometry | 9,361 | 126.510 s | 17 |
+| Bench attachment | Connected 396-triangle, nine-part prefab; visual proportions weak | 11,257 | 84.719 s | 22 |
+| Water tank | Connected 148-triangle, three-part prefab; oversized cap | 9,833 | 68.501 s | 22 |
+
+All runs used the existing ModuForgeM5Specialists project, one initial
+brief per run, local Qwen3 and Qwen-VL, and no operator task solution or
+manual intervention during execution. The importer preserved the active
+Built-in rendering pipeline. Actual URP import remains pending. The
+automatic visual review overstated the quality of the bench; the
+geometric contact check catches the floating parts but does not guarantee
+semantic shape quality. Token counts are observed local harness counts,
+excluding unreported overhead.
+
+[Exact briefs, environment evidence, mesh plans, receipts and renders](benchmarks/m7-sculta-props-2026-12-28/).
+[Integration findings](M7_SCULTA.md).
+
+### M7 Sculta proportion and active URP acceptance — 2026-12-28
+
+| Run | Result | Observed tokens | Router elapsed | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| Bench named-axis grid | Invalid intervals and duplicate mirrors | 11,545 | 92.552 s | 17 |
+| Bench thinking mode | Four incomplete structured responses | 33,000 | 533.666 s | 17 |
+| Bench family | URP import passed; visual material and overlap defects | 8,735 | 87.893 s | 24 |
+| Bench refined | Readable connected bench, URP import and local review passed | 8,716 | 70.793 s | 24 |
+| Tank refined | URP import passed; wrong base color despite visual verdict | 8,647 | 57.967 s | 24 |
+| Tank final | Correct proportions, exact requested palette, URP import and review passed | 8,930 | 42.622 s | 24 |
+| Bench final repeat | Same final harness, first-attempt URP and visual pass | 8,918 | 60.100 s | 24 |
+
+Named semantic family options and bounded proportions reduced Qwen3
+spatial arithmetic, and role-specific color constraints caught a
+false-positive vision result. Both final models were generated, exported,
+imported, saved, re-read and rendered unattended through OpenCode with
+the configured local Qwen3 and Qwen-VL models. The existing project was
+prepared with its existing M5URP3D asset before the briefs. Readback
+confirmed Universal Render Pipeline/Lit materials and a clean existing
+scene. The two tests cover solid-color parametric prop families only.
+
+[Actual previews, exact briefs and receipts](benchmarks/m7-sculta-urp-2026-12-28/) ·
+[Implementation findings](M7_SCULTA.md).
+
+### M7 URP surface-material policy regression — 2026-12-28
+
+The shared material helper was exercised in the existing Unity Editor with
+active M5URP3D. An in-memory Standard material was cloned to the exact
+`Universal Render Pipeline/Lit` shader, retaining its base texture and
+smoothness of 0.37. The helper returned passed=true; no asset or scene was
+saved. All 15 framework regression tests passed. This is a targeted tool
+verification, distinct from the unattended prop tests above. The older
+scene-color assignment, palette transfer and M5 ordinary material creation
+routes use the helper; independent end-to-end scene regression evidence
+is still required for the broader M7 material audit.

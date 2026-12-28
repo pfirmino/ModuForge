@@ -1,0 +1,65 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "strict_export",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-3banwrkj",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBenchConnected.prefab with ground-level pivot, materials compatible with the active rendering pipeline and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets and project settings.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          0.5,
+          1.275
+        ],
+        "axis_scale": [
+          1.0,
+          2.0,
+          0.7843137254901962
+        ]
+      },
+      "status": "failed",
+      "reason": "Disconnected physical part groups: [[\"backrest\"], [\"leg1\"], [\"leg2\"], [\"leg3\"], [\"leg4\"], [\"seat\", \"support1\", \"support2\"]]. Resize/reposition parts so their occupied intervals overlap, including on height Z."
+    },
+    {
+      "attempt": 2,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "status": "failed",
+      "reason": "Disconnected physical part groups: [[\"backrest\"], [\"leg1\"], [\"leg2\"], [\"leg3\"], [\"leg4\"], [\"seat\", \"support1\", \"support2\"]]. Resize/reposition parts so their occupied intervals overlap, including on height Z."
+    },
+    {
+      "attempt": 3,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "status": "failed",
+      "reason": "Disconnected physical part groups: [[\"backrest\"], [\"leg1\"], [\"leg2\"], [\"leg3\"], [\"leg4\"], [\"seat\", \"support1\", \"support2\"]]. Resize/reposition parts so their occupied intervals overlap, including on height Z."
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 126.51,
+  "observed_tokens": 9361,
+  "observed_tool_calls": 17,
+  "reason": "Disconnected physical part groups: [[\"backrest\"], [\"leg1\"], [\"leg2\"], [\"leg3\"], [\"leg4\"], [\"seat\", \"support1\", \"support2\"]]. Resize/reposition parts so their occupied intervals overlap, including on height Z."
+}

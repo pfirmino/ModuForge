@@ -1,0 +1,84 @@
+{
+  "dimensions_m": [
+    0.4,
+    0.3,
+    0.2
+  ],
+  "parts": [
+    {
+      "name": "BlueStorageCrate",
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0,
+        0,
+        1
+      ],
+      "bevel": 0.05,
+      "edges": "all",
+      "cutters": [
+        {
+          "shape": "box",
+          "size": [
+            0.9,
+            0.9,
+            0.15
+          ],
+          "center": [
+            0,
+            0,
+            0.55
+          ]
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.9,
+            0.9,
+            0.05
+          ],
+          "center": [
+            0,
+            0,
+            0.1
+          ]
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.9,
+            0.9,
+            0.05
+          ],
+          "center": [
+            0,
+            0,
+            0.05
+          ]
+        },
+        {
+          "shape": "box",
+          "size": [
+            0.9,
+            0.9,
+            0.05
+          ],
+          "center": [
+            0,
+            0,
+            0.0
+          ]
+        }
+      ]
+    }
+  ]
+}

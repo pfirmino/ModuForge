@@ -1,0 +1,59 @@
+{
+  "boolean_approximate": false,
+  "diff": "+BlueStorageCrate (vol=0.020)",
+  "elapsed_ms": 2.770527,
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "BlueStorageCrate": {
+      "bbox_max": [
+        0.2,
+        0.15,
+        0.1
+      ],
+      "bbox_min": [
+        -0.2,
+        -0.15,
+        -0.1
+      ],
+      "boundary_edges": 0,
+      "components": 2,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 132,
+      "euler": 4,
+      "faces": 88,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020423333333333377,
+      "size": [
+        0.4,
+        0.3,
+        0.2
+      ],
+      "surface_area": 0.7371103960187635,
+      "tags": {
+        "back": 10,
+        "bevel": 24,
+        "bevel_corner": 8,
+        "bottom": 6,
+        "front": 10,
+        "left": 10,
+        "right": 10,
+        "top": 10
+      },
+      "tris": 88,
+      "verts": 48,
+      "volume": 0.020423333333333377,
+      "watertight": true
+    }
+  },
+  "text": "OK [2.77ms] parts=1\n- BlueStorageCrate: V=48 F=88 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-0.20,-0.15,-0.10]..[0.20,0.15,0.10] size=[0.40,0.30,0.20]\n  tags: back(10) bevel(24) bevel_corner(8) bottom(6) front(10) left(10) right(10) top(10)\ndiff: +BlueStorageCrate (vol=0.020)",
+  "warnings": []
+}

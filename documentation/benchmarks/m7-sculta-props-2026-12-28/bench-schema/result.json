@@ -1,0 +1,29 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "strict_export",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-ajzsd1wa",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBench.prefab with ground-level pivot, URP materials and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "reason": "Part support_post_front exceeds the approved model envelope."
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "reason": "Export dimensions [1.2000000476837158, 0.4000000059604645, 0.6800000071525574] differ from requested [1.2, 0.5, 0.85]."
+    },
+    {
+      "attempt": 3,
+      "status": "failed",
+      "reason": "Export dimensions [1.2000000476837158, 0.32499999552965164, 0.6800000071525574] differ from requested [1.2, 0.5, 0.85]."
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 52.457,
+  "observed_tokens": 7486,
+  "observed_tool_calls": 15,
+  "reason": "Export dimensions [1.2000000476837158, 0.32499999552965164, 0.6800000071525574] differ from requested [1.2, 0.5, 0.85]."
+}

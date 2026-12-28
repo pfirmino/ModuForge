@@ -50,7 +50,8 @@ try
         {
             var asset = UnityEditor.AssetDatabase.GetAssetPath(mesh.sharedMaterial);
             if (!asset.StartsWith(folder + "/", System.StringComparison.Ordinal) || !distinct.Add(asset) ||
-                mesh.sharedMaterial.color != colors[path])
+                mesh.sharedMaterial.color != colors[path] ||
+                (RequiresUrpLit(mesh) && mesh.sharedMaterial.shader.name != "Universal Render Pipeline/Lit"))
                 throw new System.InvalidOperationException("Saved palette does not match at " + path);
             verified.Add(path, "#" + UnityEngine.ColorUtility.ToHtmlStringRGBA(mesh.sharedMaterial.color));
         }
@@ -98,7 +99,8 @@ try
     {
         var mesh = pair.Value;
         originals.Add(mesh, mesh.sharedMaterial);
-        var material = new UnityEngine.Material(mesh.sharedMaterial) { color = expected[pair.Key] };
+        var material = CloneSurfaceMaterial(mesh.sharedMaterial, RequiresUrpLit(mesh));
+        material.color = expected[pair.Key];
         var asset = folder + "/" + (++index).ToString("D2") + ".mat";
         UnityEditor.AssetDatabase.CreateAsset(material, asset);
         mesh.sharedMaterial = material;

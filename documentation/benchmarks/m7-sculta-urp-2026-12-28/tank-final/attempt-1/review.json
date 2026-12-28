@@ -1,0 +1,18 @@
+{
+  "recognizable": true,
+  "features_visible": true,
+  "coherent_geometry": true,
+  "appropriate_palette": true,
+  "observations": [
+    "The object is a stylized cylindrical tank with a clear, upright silhouette.",
+    "The front and side views (F, R) show a consistent teal body, a dark charcoal base, and a small silver cap on top.",
+    "The top-down view (T) correctly shows the circular base with a central silver cap, matching the side views.",
+    "The isometric view (ISO) confirms the cylindrical shape, the base, and the cap, with no detached or duplicate parts.",
+    "The proportions appear consistent with the brief: a tall cylinder with a wide base, suggesting a stable industrial tank.",
+    "The silver cap is small and centered, consistent with a functional inspection cap, not an oversized lid."
+  ],
+  "proportions_correct": true,
+  "defects": [],
+  "identified_object": "WaterTank",
+  "passed": true
+}

@@ -411,7 +411,7 @@ return new { scene = scenePath, owner = objectPath, target = targetPath, script 
     field = fieldName, changed, verified = !scene.isDirty };
 """
 
-ASSIGN_COLOR = """
+ASSIGN_COLOR = Path(__file__).with_name("unity_urp_surface_material.cs").read_text() + """
 var renderers = new System.Collections.Generic.List<UnityEngine.Renderer>();
 foreach (var path in rendererPaths)
 {
@@ -421,6 +421,7 @@ foreach (var path in rendererPaths)
     renderers.Add(result[0]);
 }
 var original = renderers[0].sharedMaterials[slot];
+var requireLit = System.Linq.Enumerable.Any(renderers, RequiresUrpLit);
 if (!original.HasProperty("_BaseColor") && !original.HasProperty("_Color"))
     throw new System.InvalidOperationException("The source material has no supported base color property.");
 if (!UnityEngine.ColorUtility.TryParseHtmlString(color, out var tint))
@@ -432,6 +433,8 @@ if (asset != null)
     foreach (var renderer in renderers)
         if (renderer.sharedMaterials[slot] != asset)
             throw new System.InvalidOperationException("The requested material path already exists. Choose a new asset path.");
+    if (requireLit && asset.shader.name != "Universal Render Pipeline/Lit")
+        throw new System.InvalidOperationException("The existing output does not use URP Lit. Choose a new material path.");
     if (asset.color != tint)
         throw new System.InvalidOperationException("The existing material has a different color. Choose a new asset path.");
     if (scene.isDirty)
@@ -453,7 +456,7 @@ var undoGroup = UnityEditor.Undo.GetCurrentGroup();
 bool created = false;
 try
 {
-    asset = new UnityEngine.Material(original);
+    asset = CloneSurfaceMaterial(original, requireLit);
     asset.color = tint;
     UnityEditor.AssetDatabase.CreateAsset(asset, materialPath);
     created = UnityEditor.AssetDatabase.GetAssetPath(asset) == materialPath;
@@ -483,7 +486,7 @@ catch
     throw;
 }
 return new { scene = scenePath, material = materialPath, color, count = renderers.Count,
-    changed = true, verified = !scene.isDirty };
+    shader = asset.shader.name, changed = true, verified = !scene.isDirty };
 """
 
 

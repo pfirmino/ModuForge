@@ -1,0 +1,12 @@
+{
+  "verified": true,
+  "dimensions": [
+    1.2,
+    0.85,
+    0.5
+  ],
+  "triangles": 396,
+  "partCount": 9,
+  "groundPivot": 0.0,
+  "pipeline": "Built-in"
+}

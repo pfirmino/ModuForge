@@ -1,0 +1,185 @@
+{
+  "dimensions_m": [
+    1.2,
+    0.5,
+    0.85
+  ],
+  "parts": [
+    {
+      "name": "seat",
+      "shape": "box",
+      "size": [
+        1,
+        0.5,
+        0.15
+      ],
+      "center": [
+        0,
+        0,
+        -0.35
+      ],
+      "color": [
+        0.85,
+        0.5,
+        0.2
+      ],
+      "bevel": 0.05,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "backrest",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.5,
+        0.4
+      ],
+      "center": [
+        0,
+        0,
+        0.2
+      ],
+      "color": [
+        0.85,
+        0.5,
+        0.2
+      ],
+      "bevel": 0.05,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support1",
+      "shape": "cylinder",
+      "size": [
+        0.05,
+        0.3,
+        0.1
+      ],
+      "center": [
+        0.3,
+        0,
+        -0.4
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "support2",
+      "shape": "cylinder",
+      "size": [
+        0.05,
+        0.3,
+        0.1
+      ],
+      "center": [
+        -0.3,
+        0,
+        -0.4
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "leg1",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.1,
+        0.2
+      ],
+      "center": [
+        0.3,
+        0,
+        -0.6
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "leg2",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.1,
+        0.2
+      ],
+      "center": [
+        -0.3,
+        0,
+        -0.6
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "leg3",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.1,
+        0.2
+      ],
+      "center": [
+        0.3,
+        0,
+        -0.8
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "leg4",
+      "shape": "cylinder",
+      "size": [
+        0.03,
+        0.1,
+        0.2
+      ],
+      "center": [
+        -0.3,
+        0,
+        -0.8
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    }
+  ]
+}

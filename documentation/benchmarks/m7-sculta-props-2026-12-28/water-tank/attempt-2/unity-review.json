@@ -1,0 +1,13 @@
+{
+  "recognizable": true,
+  "features_visible": true,
+  "coherent_geometry": true,
+  "appropriate_palette": true,
+  "observations": [
+    "The object is correctly identified as a stylized industrial water tank with a cylindrical body, a rectangular base, and a rectangular top cap.",
+    "The requested visible details are present: the teal tank body, the dark charcoal base, and the silver top inspection cap are all clearly rendered.",
+    "The geometry is coherent and physically plausible: the cylindrical tank is supported by the base, and the cap sits on top of the tank. There are no detached or duplicate shapes.",
+    "The palette is appropriate: the teal (blue) tank, dark charcoal base, and silver cap match the requested color scheme. The lighting and shading are consistent with a studio render, not a real-world photo, which is acceptable for a stylized prototype."
+  ],
+  "passed": true
+}

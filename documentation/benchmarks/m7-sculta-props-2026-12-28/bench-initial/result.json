@@ -1,0 +1,29 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "geometry_plan",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-ist6zjsb",
+  "brief": "\"Create a Sculta environment prop named ParkBench in the modeling workbench. A stylized wooden park bench, 1.2 x 0.5 x 0.85 m (width x depth x height), orange-brown wood seat and backrest with dark charcoal supports and legs, softened corners, recognizable seating silhouette with a backrest, physically touching parts, no disconnected or duplicate details. Produce editable Sculta source, GLB and previews. Verify watertight geometry, dimensions, distinct materials and visible details with local visual review. Import the verified geometry into the current Unity project as Assets/ModuForge/M7ParkBench.prefab with ground-level pivot, URP materials and visible mesh parts. Verify the saved prefab and its actual Unity renders using local visual review. Preserve existing Unity assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "failed",
+      "reason": "Invalid vector: [0.05, 0, 0.05]"
+    },
+    {
+      "attempt": 2,
+      "status": "failed",
+      "reason": "Invalid bevel for support1."
+    },
+    {
+      "attempt": 3,
+      "status": "failed",
+      "reason": "Invalid bevel for support1."
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "elapsed_seconds": 121.823,
+  "observed_tokens": 10453,
+  "observed_tool_calls": 11,
+  "reason": "Invalid bevel for support1."
+}

@@ -1,0 +1,225 @@
+{
+  "dimensions_m": [
+    1.2,
+    0.5,
+    0.85
+  ],
+  "parts": [
+    {
+      "name": "root",
+      "shape": "box",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0,
+        0,
+        0
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "",
+      "face": "root"
+    },
+    {
+      "name": "seat",
+      "shape": "box",
+      "size": [
+        0.9,
+        0.4,
+        0.05
+      ],
+      "center": [
+        0,
+        0,
+        -0.4
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "bottom"
+    },
+    {
+      "name": "backrest",
+      "shape": "box",
+      "size": [
+        0.9,
+        0.3,
+        0.3
+      ],
+      "center": [
+        0,
+        0.2,
+        0.15
+      ],
+      "color": [
+        0.85,
+        0.55,
+        0.25
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "front"
+    },
+    {
+      "name": "support1",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.1,
+        0.4
+      ],
+      "center": [
+        0.4,
+        0.1,
+        0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "left"
+    },
+    {
+      "name": "support2",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.1,
+        0.4
+      ],
+      "center": [
+        -0.4,
+        0.1,
+        0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "right"
+    },
+    {
+      "name": "leg1",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.4
+      ],
+      "center": [
+        0.4,
+        0.1,
+        -0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "bottom"
+    },
+    {
+      "name": "leg2",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.4
+      ],
+      "center": [
+        -0.4,
+        0.1,
+        -0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "bottom"
+    },
+    {
+      "name": "leg3",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.4
+      ],
+      "center": [
+        0.4,
+        -0.1,
+        -0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "bottom"
+    },
+    {
+      "name": "leg4",
+      "shape": "box",
+      "size": [
+        0.05,
+        0.05,
+        0.4
+      ],
+      "center": [
+        -0.4,
+        -0.1,
+        -0.2
+      ],
+      "color": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "bevel": 0.1,
+      "edges": "all",
+      "cutters": [],
+      "parent": "root",
+      "face": "bottom"
+    }
+  ]
+}
