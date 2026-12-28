@@ -1,0 +1,32 @@
+units("m")
+
+// Main crate body with softened vertical corners
+crate_body = box(0.4, 0.3, 0.2) | round(0.02) | mat("mat_blue", color=(0.1, 0.5, 0.9))
+
+// Recessed lid with 5mm indentation
+lid = box(0.4, 0.3, 0.05) | round(0.01) | mat("mat_blue", color=(0.15, 0.6, 1.0))
+
+// Position lid 5mm below top edge to create recess
+lid.position = (0, 0.15, 0)
+
+// Final assembly
+final_crate = crate_body | union(lid)
+
+// Export configuration
+export {
+  name: "crate",
+  format: "glb",
+  path: "crate.glb",
+  render: {
+    format: "png",
+    path: "crate.png",
+    resolution: [1024, 1024]
+  }
+}
+
+// Strict validation settings
+validate {
+  strict: true,
+  no_fs: true,
+  critique: true
+}

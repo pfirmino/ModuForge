@@ -1,0 +1,70 @@
+{
+  "release": "v0.5.1",
+  "archive_sha256": "21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d",
+  "doctor": {
+    "cli": {
+      "arch": "x86_64",
+      "exe": "/home/pfirmino/.local/bin/sculta",
+      "os": "linux",
+      "version": "0.5.1"
+    },
+    "mcp_root": {
+      "error": null,
+      "roots": [],
+      "status": "unrestricted"
+    },
+    "node": {
+      "present": true,
+      "version": "v22.23.3"
+    },
+    "npm": {
+      "present": true,
+      "version": "10.9.9"
+    },
+    "ok": true,
+    "wasm": {
+      "path": null,
+      "present": false,
+      "size_bytes": null
+    }
+  },
+  "probe": {
+    "bbox_max": [
+      0.5,
+      0.3499999940395355,
+      0.25
+    ],
+    "bbox_min": [
+      -0.5,
+      -0.3499999940395355,
+      -0.25
+    ],
+    "boundary_edges": 0,
+    "components": 1,
+    "consistent_winding": true,
+    "degenerate_faces": 0,
+    "edges": 34,
+    "euler": 2,
+    "faces": 20,
+    "genus": 0,
+    "nan_verts": 0,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0,
+    "signed_volume": 0.3463999937534332,
+    "size": [
+      1.0,
+      0.699999988079071,
+      0.5
+    ],
+    "surface_area": 3.015305587784328,
+    "tags": {
+      "imported": 20
+    },
+    "tris": 28,
+    "verts": 16,
+    "volume": 0.3463999937534332,
+    "watertight": true
+  },
+  "unit": "m",
+  "kind": "operator tool-only smoke, not a model-led benchmark"
+}

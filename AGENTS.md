@@ -37,3 +37,15 @@ harness and its test fixtures.
 For character player recipes, use capsule-shaped collision. Use a
 CapsuleCollider2D for 2D and the built-in capsule of CharacterController
 for 3D, or a CapsuleCollider for a 3D Rigidbody-based player.
+
+## Mandatory game design foundation
+
+For every complete game or playable game prototype, apply
+[GAME_DESIGN_REQUIREMENTS.md](documentation/GAME_DESIGN_REQUIREMENTS.md)
+before implementation. Use the local Qwen3 game-design specialist to
+resolve the player, goal, objectives, actions and feedback for each action,
+rules, outcomes, progression, applicable buffs and debuffs, juice and
+accessibility. Record observable acceptance criteria and verify the
+actual delivered gameplay through independent tests and human review.
+For isolated technical or asset tasks, preserve the existing game design
+and focus on the requested acceptance criteria.

@@ -1,0 +1,16 @@
+{
+  "route": "m4_prototype",
+  "stage": "complete",
+  "target": "Assets/Scenes/M7BaseRegression3D.unity",
+  "executed": true,
+  "verified": true,
+  "replay": false,
+  "evidence": "/tmp/moduforge-m4-workflow-_p0z1zjh",
+  "savedChecks": 38,
+  "outputPresent": [
+    "Assets/Scenes/M7BaseRegression3D.unity",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset",
+    "Assets/Scenes/M7BaseRegression3D.unity.meta",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset.meta"
+  ]
+}

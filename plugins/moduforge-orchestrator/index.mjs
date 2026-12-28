@@ -13,7 +13,7 @@ function promptText(content) {
   return (content ?? []).filter((part) => part.type === "text").map((part) => part.text).join("\n");
 }
 
-function callRouter(directory, brief, context) {
+function callRouter(directory, brief, context, approvedDesign) {
   const env = { ...process.env, PWD: directory, MODUFORGE_OPENCODE_BIN: process.execPath };
   delete env.MODUFORGE_WORKFLOW_BRIEF;
   delete env.MODUFORGE_REUSE_SCRIPTS;
@@ -50,12 +50,12 @@ function callRouter(directory, brief, context) {
     });
     child.stdin.end(JSON.stringify({
       jsonrpc: "2.0", id: 1, method: "tools/call",
-      params: { name: "route", arguments: { brief, context } },
+      params: { name: "route", arguments: { brief, context, ...(approvedDesign ? { approved_design: approvedDesign } : {}) } },
     }) + "\n");
   });
 }
 
-async function routeOnce(key, directory, brief, context) {
+async function routeOnce(key, directory, brief, context, approvedDesign) {
   await mkdir(stateDirectory, { recursive: true, mode: 0o700 });
   const claim = join(stateDirectory, `${key}.started`);
   const receipt = join(stateDirectory, `${key}.json`);
@@ -73,7 +73,7 @@ async function routeOnce(key, directory, brief, context) {
 
   let result;
   try {
-    result = await callRouter(directory, brief, context);
+    result = await callRouter(directory, brief, context, approvedDesign);
   } catch (error) {
     result = { error: error.message };
   }
@@ -158,18 +158,42 @@ export default {
       }
       const directory = ctx.location.directory;
       const key = createHash("sha256").update(JSON.stringify([directory, event.sessionID, latest.id])).digest("hex");
-      const context = users.slice(-4, -1).map((message) => promptText(message.content)).join("\n").slice(-3500);
+      let approvedDesign;
+      let context = users.slice(-4, -1).map((message) => promptText(message.content)).join("\n").slice(-3500);
+      // Carry forward actual kickoff receipts rather than asking the model to reconstruct earlier decisions.
+      for (const user of users.slice(0, -1).reverse()) {
+        const previousKey = createHash("sha256").update(JSON.stringify([directory, event.sessionID, user.id])).digest("hex");
+        try {
+          const previous = JSON.parse(await readFile(join(stateDirectory, `${previousKey}.json`), "utf8"));
+          if (previous.route !== "kickoff") continue;
+          if (previous.ready === true) approvedDesign = { answers: previous.answers, receipt: previousKey };
+          const answers = Object.entries(previous.answers ?? {}).map(([name, value]) => `${name.replaceAll("_", " ")}: ${value}`);
+          context = [previous.ready ? "Project kickoff confirmed" : "Project kickoff pending", ...answers, context].join("\n");
+          break;
+        } catch (error) {
+          if (error.code !== "ENOENT") break;
+        }
+      }
       let routed;
       try {
         await ctx.permission.assert?.({
           sessionID: event.sessionID, agent: event.agent,
           action: "unity_router_route", resources: [directory],
         });
-        routed = await routeOnce(key, directory, brief, context);
+        routed = await routeOnce(key, directory, brief, context, approvedDesign);
       } catch (error) {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "game_design_workflow") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Game-design workflow completed in ${result.scene}. Verified ${result.requirements_passed} requirements. Evidence: ${result.evidence}`
+          : `Game-design workflow stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified game-design result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "m6_workflow") {
         const result = routed.result;
         const completed = result.stages.filter(stage => stage.status === "passed").map(stage => stage.stage).join(", ");
@@ -300,6 +324,19 @@ export default {
         event.system.push({ type: "text", text: `Return this host preflight result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "game_design") {
+        const result = routed.result.result;
+        const decisions = Object.entries(result.proposed_answers ?? {}).map(([field, value]) =>
+          `- ${field.replaceAll("_", " ")}: ${value}`).join("\n");
+        const missing = Object.values(result.missing_design ?? {}).map(value => `- ${value}`).join("\n");
+        const status = result.design_complete
+          ? "Draft foundation covers every mandatory decision. Owner approval and measurable acceptance contract remain required."
+          : `Draft foundation has missing or inconsistent decisions:\n${missing}`;
+        const message = `${result.report}\n\nProposed design decisions\n${decisions}\n\n${status}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return the game design specialist report: ${message}` });
+        return;
+      }
       if (routed.result.route === "kickoff") {
         const questions = Object.values(routed.result.questions);
         const kickoffMessage = questions.length
@@ -312,18 +349,11 @@ export default {
         return;
       }
       const error = routed.result.error ?? "";
-      if (error.includes("owns the local execution lock")) {
-        const message = "Stopped before any changes. " + error;
+      if (error) {
+        const message = "Workflow stopped: " + error;
         verifiedBlockers.set(event.sessionID, message);
-        event.system.push({ type: "text", text: `Report exactly this verified blocker without additions: ${message}` });
+        event.system.push({ type: "text", text: `Return this verified blocker exactly: ${message}` });
         return;
-      }
-      const reason = error.match(/^Asset not found under Assets\/: [^\n]+/) ??
-        (error.startsWith("Scene wiring stopped:") ? error.match(/(?:Missing|Ambiguous) hierarchy path [^\n]+/) : null);
-      if (reason) {
-        const message = `Stopped before making changes. ${reason[0]}`;
-        verifiedBlockers.set(event.sessionID, message);
-        event.system.push({ type: "text", text: `Report exactly this verified blocker without additions: ${message}` });
       }
       event.system.push({ type: "text", text: [
         "ModuForge executed guarded routing for the latest user message. Use the result below as evidence.",

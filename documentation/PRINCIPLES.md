@@ -14,6 +14,7 @@ Version: 0.1 | 2026-12-08 | Living specification
 9. Prototype-first: prioritize playable mechanics, readable colored primitives, correct scale and performance over final art.
 10. Model-led evaluation: give the local agent the brief and access to general harness tools. The local agent owns discovery and execution choices. Keep operator-authored task solutions out of the agent session.
 11. Open collaboration: free framework, reproducible evidence, optional donations and sponsorship; no paid feature requirement.
+12. Game design foundation: before complete-game implementation, explicitly define the player, goals, objectives, interactions, per-action feedback, rules, outcomes, progression, buffs and debuffs or their applicability, juice and accessibility. Derive observable acceptance requirements from the approved design. See [mandatory game design requirements](GAME_DESIGN_REQUIREMENTS.md).
 
 ## Reference projects and test fixtures
 
@@ -27,7 +28,11 @@ harness behavior. Check each package's license before incorporating
 or redistributing its content.
 
 ## Non-goals for MVP
-Finished commercial games, unrestricted autonomous coding, generative meshes/textures, ComfyUI, model fine-tuning, multi-engine support and guaranteed investor readiness.
+Finished commercial games, unrestricted autonomous coding, neural mesh, image and texture generation, ComfyUI, model fine-tuning, multi-engine support and guaranteed investor readiness.
+
+Local deterministic procedural mesh modeling and geometry refinement using Sculta
+are explicitly included from M7. Preserve the primitive-first workflow and
+reuse existing assets when they meet the brief.
 
 ## Change control
 Record decision, rationale, date, affected specs and evidence. User decisions override proposed defaults; changes to hard constraints require explicit approval.

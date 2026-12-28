@@ -1,0 +1,20 @@
+{
+  "route": "game_design_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-zq3onp4s",
+  "stages": [
+    "approved design and typed specialist plan",
+    "reusable side-view assembly",
+    "objective, input, status and feedback assembly",
+    "saved-scene checks",
+    "runtime design coverage"
+  ],
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "scene": "Assets/Scenes/M7GameDesignAcceptanceRepeat.unity",
+  "elapsed_seconds": 40.396,
+  "observed_tokens": 872,
+  "observed_tool_calls": 36,
+  "requirements_passed": 22,
+  "requirements_total": 22
+}

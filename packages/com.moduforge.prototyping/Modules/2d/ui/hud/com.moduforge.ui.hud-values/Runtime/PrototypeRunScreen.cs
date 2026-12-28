@@ -14,6 +14,9 @@ namespace ModuForge.UI.HudValues
         private VisualElement overlay;
         private Label title;
         private Label counter;
+        private Label objective;
+        private Label feedback;
+        private Label status;
         private ProgressBar progress;
         private Button play;
         private Button resume;
@@ -58,6 +61,16 @@ namespace ModuForge.UI.HudValues
             progress = new ProgressBar { lowValue = 0f, highValue = 1f, pickingMode = PickingMode.Ignore };
             hud.Add(counter);
             hud.Add(progress);
+            objective = new Label { name = "objective-status", pickingMode = PickingMode.Ignore };
+            feedback = new Label { name = "action-feedback", pickingMode = PickingMode.Ignore };
+            status = new Label { name = "modifier-status", pickingMode = PickingMode.Ignore };
+            hud.style.width = 360f;
+            foreach (var label in new[] { objective, feedback, status })
+            {
+                label.style.color = Color.white;
+                label.style.whiteSpace = WhiteSpace.Normal;
+                hud.Add(label);
+            }
             screen.Add(hud);
 
             overlay = new VisualElement();
@@ -88,6 +101,9 @@ namespace ModuForge.UI.HudValues
         {
             if (screen == null) return;
             counter.text = $"Collectibles  {run.Pickups} / {run.RequiredPickups}";
+            objective.text = run.RequiredActivations > 0 ? $"Objectives  {run.Activations} / {run.RequiredActivations}" : "";
+            feedback.text = run.Feedback;
+            status.text = run.Status;
             progress.value = run.RequiredPickups == 0 ? 1f : Mathf.Clamp01((float)run.Pickups / run.RequiredPickups);
             overlay.style.display = run.Phase == RunPhase.Playing ? DisplayStyle.None : DisplayStyle.Flex;
             title.text = run.Phase switch

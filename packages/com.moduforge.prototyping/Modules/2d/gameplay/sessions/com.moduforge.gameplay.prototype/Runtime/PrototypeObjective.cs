@@ -3,7 +3,7 @@ using UnityEngine.Events;
 
 namespace ModuForge.Gameplay.Prototype
 {
-    public enum ObjectiveKind { Pickup, Hazard, Exit }
+    public enum ObjectiveKind { Pickup, Hazard, Exit, Activation }
 
     [DisallowMultipleComponent]
     public sealed class PrototypeObjective : MonoBehaviour
@@ -14,6 +14,8 @@ namespace ModuForge.Gameplay.Prototype
         [SerializeField] private UnityEvent accepted = new UnityEvent();
 
         private bool collected;
+        public ObjectiveKind Kind => kind;
+        public bool Completed => collected;
 
         public bool TryInteract(PrototypeActor actor)
         {
@@ -25,9 +27,11 @@ namespace ModuForge.Gameplay.Prototype
                 ObjectiveKind.Pickup => !collected && run.Collect(),
                 ObjectiveKind.Hazard => run.Fail(),
                 ObjectiveKind.Exit => run.TryExit(),
+                ObjectiveKind.Activation => !collected && run.TryActivate(),
                 _ => false
             };
             if (!applied) return false;
+            if (kind == ObjectiveKind.Activation) collected = true;
             if (kind == ObjectiveKind.Pickup)
             {
                 collected = true;

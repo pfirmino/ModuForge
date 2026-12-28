@@ -9,10 +9,15 @@ namespace ModuForge.Gameplay.Prototype
     public sealed class PrototypeRun : MonoBehaviour
     {
         [SerializeField, Min(0)] private int requiredPickups = 1;
+        [SerializeField, Min(0)] private int requiredActivations;
 
         public RunPhase Phase { get; private set; }
         public int Pickups { get; private set; }
         public int RequiredPickups => Mathf.Max(0, requiredPickups);
+        public int Activations { get; private set; }
+        public int RequiredActivations => Mathf.Max(0, requiredActivations);
+        public string Feedback { get; private set; } = "";
+        public string Status { get; private set; } = "";
         public event Action Changed;
         public event Action ResetRequested;
 
@@ -29,6 +34,9 @@ namespace ModuForge.Gameplay.Prototype
         {
             ReleasePause();
             Pickups = 0;
+            Activations = 0;
+            Feedback = "Restarted";
+            Status = "";
             Phase = RunPhase.Playing;
             ResetRequested?.Invoke();
             Changed?.Invoke();
@@ -54,20 +62,56 @@ namespace ModuForge.Gameplay.Prototype
         {
             if (Phase != RunPhase.Playing) return false;
             if (Pickups < int.MaxValue) Pickups++;
+            Feedback = "Collected";
             Changed?.Invoke();
             return true;
         }
 
         public bool TryExit()
         {
-            if (Phase != RunPhase.Playing || Pickups < RequiredPickups) return false;
+            if (Phase != RunPhase.Playing) return false;
+            if (Pickups < RequiredPickups || Activations < RequiredActivations)
+            {
+                ReportFeedback("Exit locked: complete objectives");
+                return false;
+            }
+            Feedback = "Victory";
             Change(RunPhase.Victory);
             return true;
+        }
+
+        public bool TryActivate()
+        {
+            if (Phase != RunPhase.Playing || Activations >= RequiredActivations) return false;
+            if (Pickups < RequiredPickups)
+            {
+                ReportFeedback("Activation locked: collect objectives");
+                return false;
+            }
+            Activations++;
+            Feedback = "Activated";
+            Changed?.Invoke();
+            return true;
+        }
+
+        public void ReportFeedback(string message)
+        {
+            if (Feedback == message) return;
+            Feedback = message ?? "";
+            Changed?.Invoke();
+        }
+
+        public void ReportStatus(string message)
+        {
+            if (Status == message) return;
+            Status = message ?? "";
+            Changed?.Invoke();
         }
 
         public bool Fail()
         {
             if (Phase != RunPhase.Playing) return false;
+            Feedback = "Failed: restart";
             Change(RunPhase.Failure);
             return true;
         }

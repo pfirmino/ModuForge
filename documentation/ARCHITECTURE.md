@@ -34,7 +34,7 @@ flowchart TD
 GDD and milestones are generated once, revised only for approved changes. Each requirement has an ID and acceptance criteria. A milestone is preflighted before edits; approved partial execution is explicitly marked incomplete.
 
 ## Roles
-Qwen3 handles orchestration, discovery, and assembly. The planned briefing
+Qwen3 handles orchestration, discovery, and assembly. The game-design specialist uses Qwen3 and the mandatory [game design foundation](GAME_DESIGN_REQUIREMENTS.md). The broader briefing
 and review roles also use Qwen3. The briefing specialist turns the brief
 and discovery evidence into the GDD and milestones. The review specialist
 checks observed results against acceptance criteria. Qwen3-Coder is
@@ -44,15 +44,14 @@ visual consistency. Tools verify numeric dimensions and performance.
 
 ## OpenCode routing in the current harness
 
-The optional `unity-orchestrator` uses Qwen3 and may delegate only to
-`unity-discovery`, `unity-assembly`, and `unity-programmer`. Those specialists
+The `unity-orchestrator` uses Qwen3 and supports the dedicated
+`unity-game-designer`, `unity-discovery`, `unity-assembly`, and `unity-programmer` dispatch roles, alongside the integrated specialist workflows. Those specialists
 can also run directly. Discovery and native Editor assembly use Qwen3.
 Explicit C# changes use Qwen3-Coder and are scoped to C# files under Assets.
 The orchestrator passes the user brief and acceptance criteria to one
 specialist at a time and uses each completed report to decide whether to
 start a dependent stage. Source compilation and import evidence are required
-before scene operations that depend on a new script. The broader briefing,
-visual, and review roles remain planned.
+before scene operations that depend on a new script. The general game-design contract is now checked by the design tool; full per-mechanic implementation review remains an integration increment.
 
 The orchestrator's dispatcher owns the specialist-to-model mapping.
 Its input contains the specialist and brief. It passes the mapped model
@@ -65,7 +64,7 @@ was omitted, and it accepted a Coder override for an assembly task.
 Use sequential model execution. Run all harness models through one local Ollama server configured with `OLLAMA_MAX_LOADED_MODELS=1` and `OLLAMA_KEEP_ALIVE=5m`. The five-minute idle window keeps the current model warm between requests. A request for a different model can evict the idle model earlier so residency never overlaps on that server. Keep the harness on the server default rather than overriding keep-alive per request. Verify the configured service settings and observed residents with `ollama ps` before comparing runs. Model tags, quantization, tool calling, image input and routing are M1 experiments. Use compact task/result JSON rather than transferring chat histories. Controller owns budgets, permissions, state and stop decisions; OpenCode configuration alone is not assumed sufficient.
 
 ## Data flow
-Brief -> discovery evidence -> GDD -> milestone requirements -> assembly plan -> compatibility report -> scene/config changes -> validation report -> human decision. Store paths and hashes rather than full source/logs in state. Use a clean Git checkpoint per milestone.
+Brief -> mandatory game design foundation -> discovery evidence -> approved GDD -> milestone requirements -> assembly plan -> compatibility report -> scene/config changes -> validation report -> human decision. Store paths and hashes rather than full source/logs in state. Use a clean Git checkpoint per milestone.
 
 ## Greybox
 Generate boxes, spheres, capsules, cylinders, cones and ramps, including compound objects. Typed specs include dimensions in meters, transforms, hierarchy, colors, collider intent and semantic role. Reuse materials, keep mesh complexity low and verify playability. No image-to-3D or texture generation.

@@ -17,7 +17,10 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | M4 | Reusable 2D/3D gameplay modules and unattended integration evidence are ready for owner acceptance. |
 | M5 | Passed and approved on 2026-12-22. Representative graybox, audio, VFX, material, shader and animation tests passed locally, including URP and independent Music/SFX bus verification. See the [final benchmark](documentation/BENCHMARKS.md#m5-independent-audio-buses--acceptance). |
 | M6 | Passed and approved on 2026-12-27. Two unattended mixed-specialist acceptance runs passed all 15 stages. [Integration evidence](documentation/M6_INTEGRATION.md) includes local recovery, checkpoints and resource limits. |
-| M7–M8 | Comparative benchmarks and a public MVP are planned. |
+| M7 | In development. [Sculta integration](documentation/M7_SCULTA.md) for local procedural geometry and visual refinement. |
+| M8–M9 | Comparative benchmarks and a public MVP are planned. |
+
+Every complete game developed through ModuForge requires an explicit [game design foundation](documentation/GAME_DESIGN_REQUIREMENTS.md), supported by the local Qwen3 game-design specialist.
 
 The current implementation includes the OpenCode orchestrator, local specialist agents, and guarded Unity Editor tools. The reviewed 2D slice has Play Mode evidence. Broader gameplay, builds, Unity skill coverage, and production speedups remain unverified. See the [roadmap](documentation/ROADMAP.md), [benchmark protocol](documentation/BENCHMARKS.md), and [skill compatibility report](documentation/UNITY_SKILL_COMPATIBILITY.md) for the evidence and open checks.
 

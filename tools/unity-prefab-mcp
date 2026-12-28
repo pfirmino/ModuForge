@@ -13,8 +13,10 @@ import time
 
 sys.dont_write_bytecode = True
 
-from unity_request_route import EXPLANATION, NO_CHANGES, PHASES, classify_request
+from unity_request_route import EXPLANATION, NO_CHANGES, PHASES, classify_request, object_schema, structured_reply
 from unity_project_kickoff import kickoff
+from unity_game_design import check_design, DESIGN_QUESTIONS, missing_design, read_design_answers
+from unity_design_workflow import run_design_workflow
 from unity_module_contract import ROUTE as MODULE_ASSEMBLY, assemble_contract
 from unity_slice_preflight import ROUTE as SLICE_PREFLIGHT, preflight as preflight_slice
 from unity_slice_workflow import run_slice
@@ -156,6 +158,7 @@ WIRE = {
 
 SPECIALIST_MODELS = {
     "unity-discovery": "ollama/qwen3:latest",
+    "unity-game-designer": "ollama/qwen3:latest",
     "unity-assembly": "ollama/qwen3:latest",
     "unity-programmer": "ollama/qwen3-coder:latest",
 }
@@ -176,12 +179,26 @@ DISPATCH = {
     },
 }
 
+GAME_DESIGN_CHECK = {
+    "name": "game_design_check",
+    "description": "Validate the mandatory game design contract and optionally check actual saved or runtime verifier receipts against its predefined acceptance requirements. Human review is reported separately.",
+    "inputSchema": {
+        "type": "object",
+        "properties": {
+            "design": {"type": "object", "description": "Design contract with answers, requirements, and target scene."},
+            "evidence": {"type": "object", "description": "Optional requirement ID to actual JSON receipt path mapping."},
+        },
+        "required": ["design"],
+        "additionalProperties": False,
+    },
+}
+
 ROUTE = {
     "name": "route",
     "description": "Route the original interactive Unity request through the local classifier and guarded specialists.",
     "inputSchema": {
         "type": "object",
-        "properties": {"brief": {"type": "string"}, "context": {"type": "string"}},
+        "properties": {"brief": {"type": "string"}, "context": {"type": "string"}, "approved_design": {"type": "object"}},
         "required": ["brief", "context"],
         "additionalProperties": False,
     },
@@ -435,6 +452,9 @@ def dispatch(arguments, phase_tools=(), cube_required=False):
     brief = arguments["brief"].strip()
     if agent not in SPECIALIST_MODELS or not brief:
         raise ValueError("Choose a listed specialist and provide a nonempty brief")
+    actionable = brief.split("\n\nEarlier user context for reference only;", 1)[0]
+    if agent != "unity-game-designer" and kickoff(actionable, ""):
+        raise ValueError("Complete the new-game design kickoff through the orchestrator before specialist implementation.")
     model = SPECIALIST_MODELS[agent]
     evidence = Path(tempfile.mkdtemp(prefix="moduforge-specialist-"))
     if agent == "unity-programmer":
@@ -803,6 +823,8 @@ def run_workflow(arguments, classified_sections=None):
     original = os.environ.get("MODUFORGE_WORKFLOW_BRIEF") or arguments["brief"]
     if not original.strip():
         raise ValueError("The workflow brief is empty.")
+    if kickoff(original, ""):
+        raise ValueError("Complete the new-game design kickoff through the orchestrator before workflow implementation.")
 
     sections = {}
     for match in re.finditer(r"(?ms)^## (Programming|Scene|Placement|Materials|Wiring)\s*\n(.*?)(?=^## |\Z)", original):
@@ -1032,12 +1054,57 @@ def route_request(arguments):
     context = arguments["context"]
     if not isinstance(brief, str) or not brief.strip() or not isinstance(context, str):
         raise ValueError("Provide the current interactive brief and its preceding context.")
+    if re.match(r'^\s*["\']?(?:draft|propose|review|refine)\s+(?:a |the )?(?:game design|GDD|game design document)\b', brief, re.I):
+        report = dispatch({"agent": "unity-game-designer", "brief": brief})
+        answers = read_design_answers(report["report"])
+        if missing_design(answers):
+            answers = structured_reply(
+                "Convert the proposed game design into the required fields. All fields are nonempty plain strings. "
+                "For interactions and feedback use precisely the same semicolon-separated action labels: "
+                "Action -> input and target; OtherAction -> input and target, and Action -> response; "
+                "OtherAction -> response. Include blocked-action responses. For optional mechanics explicitly "
+                "explain inapplicability or state proposed trigger, effect, duration and feedback. "
+                "Preserve the user's stated scope; any inferred choices remain proposals awaiting approval.",
+                brief, report["report"][:10000], object_schema({
+                    key: {"type": "string"} for key in DESIGN_QUESTIONS
+                }), 2600)
+        if {"interactions", "feedback"} & missing_design(answers).keys():
+            actions = structured_reply(
+                "Extract the player actions from the proposed game design. For every action give its name, "
+                "actual input, target, feedback on success and response when blocked or failed. "
+                "Use concise but concrete phrases and preserve the proposed mechanics. Do not add a new mechanic.",
+                brief, report["report"][:10000], object_schema({"actions": {
+                    "type": "array", "minItems": 1, "maxItems": 12, "items": object_schema({
+                        key: {"type": "string"} for key in ("name", "input", "target", "success_feedback", "blocked_feedback")
+                    })
+                }}), 1800)["actions"]
+            names = [item["name"].strip().replace(";", ",").replace("->", "-") for item in actions]
+            if names and len(set(name.casefold() for name in names)) == len(names) and all(
+                    name and all(str(item[key]).strip() for key in ("input", "target", "success_feedback", "blocked_feedback"))
+                    for name, item in zip(names, actions)):
+                clean = lambda value: value.strip().replace(";", ",")
+                answers["interactions"] = "; ".join(
+                    f"{name} -> {clean(item['input'])}, target: {clean(item['target'])}" for name, item in zip(names, actions))
+                answers["feedback"] = "; ".join(
+                    f"{name} -> success: {clean(item['success_feedback'])}, blocked: {clean(item['blocked_feedback'])}"
+                    for name, item in zip(names, actions))
+        report["proposed_answers"] = answers
+        report["missing_design"] = missing_design(answers)
+        report["design_complete"] = not report["missing_design"]
+        return {"route": "game_design", "result": report}
     project_kickoff = None if EXPLANATION.match(brief) else kickoff(brief, context)
     if project_kickoff is not None:
         return project_kickoff
     project = Path.cwd().resolve()
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start the Unity orchestrator from the intended Unity project.")
+    design_implementation = (re.search(r"\b(?:proceed|implement|build|assemble)\b", brief, re.I)
+                             and re.search(r"\b(?:approved design|approved game design|game.design|playable acceptance fixture)\b", brief, re.I)
+                             and not NO_CHANGES.search(brief) and not EXPLANATION.match(brief))
+    if design_implementation:
+        if not arguments.get("approved_design"):
+            raise ValueError("Complete and confirm the game-design kickoff in this OpenCode session before implementation.")
+        return run_design_workflow(project, brief, arguments["approved_design"])
     integrated = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_m6_workflow(
         project, brief, context, asset_path=asset_path, create_scene=create_scene,
         require_ready=require_editor_ready, program=program_m6_script)
@@ -1343,7 +1410,7 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
 
 router = sys.argv[1:] == ["--router"]
 scene_server = sys.argv[1:] == ["--scene"]
-tools = [DISPATCH, WORKFLOW, ROUTE] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT, FIND_PREFABS, HOST_PREFLIGHT]
+tools = [DISPATCH, WORKFLOW, ROUTE, GAME_DESIGN_CHECK] if router else SCENE_TOOLS if scene_server else [TOOL, WIRE, ENSURE_COMPONENT, INSPECT, FIND_PREFABS, HOST_PREFLIGHT]
 phase_tools = set(filter(None, os.environ.get("MODUFORGE_PHASE_TOOLS", "").split(",")))
 if phase_tools and not router:
     tool_prefix = "unity_scene_" if scene_server else "unity_prefab_"
@@ -1378,7 +1445,11 @@ def respond(request):
                     raise ValueError("The scoped programming brief has already been dispatched.")
                 programming_attempted = True
                 arguments = {**arguments, "brief": programming_brief}
-            if router and name == "route":
+            if router and name == "game_design_check":
+                evidence_root = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "opencode/moduforge/workflows"
+                result = check_design(Path.cwd().resolve(), arguments["design"], arguments.get("evidence"),
+                                      evidence_roots=[evidence_root])
+            elif router and name == "route":
                 with workflow_lock():
                     result = route_request(arguments)
             elif router and name == "workflow":

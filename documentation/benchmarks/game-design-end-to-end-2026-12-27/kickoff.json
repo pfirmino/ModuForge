@@ -1,0 +1,26 @@
+{
+  "route": "kickoff",
+  "executed": false,
+  "answers": {
+    "dimension": "2D",
+    "perspective": "side-view",
+    "core_loop": "Navigate platforms, collect an energy cell, activate a terminal and reach the exit.",
+    "variants": "Single-player keyboard, one fixed level.",
+    "player": "A courier controlled with keyboard movement and jumping.",
+    "goal": "Restore power and reach the exit.",
+    "objectives": "Collect an energy cell, activate a power terminal, and reach the exit; include platforms, a hazard, a power-up, and a slow zone.",
+    "interactions": "Move -> arrow keys and floor; Jump -> space and platforms; Collect -> touch energy cell; Activate -> E near terminal; Exit -> touch exit after terminal; Restart -> R after failure or victory",
+    "feedback": "Move -> visible movement; Jump -> visible airborne motion and landing cue; Collect -> visible pickup effect and HUD counter change; Activate -> terminal color changes and HUD objective confirmation, blocked activation shows a readable prompt; Exit -> victory display or locked-exit prompt; Restart -> reset state and readable HUD confirmation",
+    "rules": "Require one cell before terminal activation, require active terminal before exit, hazards cause failure.",
+    "outcomes": "Activation then exit wins; touching hazard loses; restart resets level and player state.",
+    "progression": "Objective HUD shows zero then one cell and terminal completion; reaching exit completes the playable milestone.",
+    "buffs": "A visibly identified temporary speed boost increases movement speed for three seconds, displays its active state, then returns to baseline, without stacking.",
+    "debuffs": "A visibly identified slow zone reduces movement speed while inside and restores baseline on exit; indicate the slow state.",
+    "juice": "Readable pickup pulse, landing cue, terminal activation flash and clear victory/failure transitions.",
+    "accessibility": "Keyboard control, text and shape alongside colors for objective and status indicators; readable HUD."
+  },
+  "questions": {},
+  "required_render_pipeline": "URP",
+  "ready": true,
+  "game_design_required": true
+}

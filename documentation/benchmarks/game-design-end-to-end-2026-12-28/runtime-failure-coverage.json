@@ -1,0 +1,140 @@
+{
+  "design_complete": true,
+  "missing": {},
+  "errors": [],
+  "implementation_verified": false,
+  "requirements": [
+    {
+      "id": "player",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "goal",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "objectives",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "rules",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "outcomes",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "progression",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "buffs",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "debuffs",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "juice",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "accessibility",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-move",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-move",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-jump",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-jump",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-collect",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-collect",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-activate",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-activate",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-exit",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-exit",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "interactions-restart",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    },
+    {
+      "id": "feedback-restart",
+      "method": "runtime",
+      "status": "failed",
+      "reason": "Receipt does not report a successful independent verification."
+    }
+  ]
+}

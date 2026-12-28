@@ -1,0 +1,27 @@
+{
+  "route": "kickoff",
+  "executed": false,
+  "answers": {
+    "dimension": "2D"
+  },
+  "questions": {
+    "perspective": "What perspective and controller should it use? Examples include top-down, side-scrolling, first-person, third-person, and isometric.",
+    "core_loop": "What genre is it, and what does the player do repeatedly?",
+    "variants": "Which variants matter for the first playable version, such as single-player or multiplayer, fixed levels or procedural runs, or touch versus keyboard? Say none if no variant needs to be decided yet.",
+    "player": "Player: who or what does the player control, and what is their role?",
+    "goal": "Goal: what is the overarching purpose of the game?",
+    "objectives": "Objectives: what concrete tasks and interaction objects lead to that goal?",
+    "interactions": "Interactions: list each action and its input/target, as Action -> input and target; ...",
+    "feedback": "Feedback: for every action above, list Action -> visible, audible or other response, including blocked actions; ...",
+    "rules": "Rules: what constraints, challenges, costs and meaningful decisions govern play?",
+    "outcomes": "Outcomes: how does the player succeed, fail, restart, or end a session?",
+    "progression": "Progression: what changes, rewards, or mastery motivate play? Describe why if progression is unnecessary.",
+    "buffs": "Buffs: what positive modifiers exist, with triggers, effects, duration and feedback? Say none and explain if inapplicable.",
+    "debuffs": "Debuffs: what negative modifiers exist, with triggers, effects, duration and feedback? Say none and explain if inapplicable.",
+    "juice": "Juice: how should the important actions feel responsive, readable and satisfying through timing, animation, VFX, sound or UI?",
+    "accessibility": "Accessibility: what input, legibility, accessibility and feedback alternatives must the prototype support?"
+  },
+  "required_render_pipeline": "URP",
+  "ready": false,
+  "game_design_required": true
+}

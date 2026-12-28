@@ -1,0 +1,13 @@
+# Stylized Blue Industrial Storage Crate
+
+# Main Crate Body
+body = box(400, 300, 200) | move(0, 0, 0) | bevel(all, 20)
+
+# Recessed Lid
+lid = box(360, 240, 20) | move(0, 150, 0) | bevel(all, 15)
+
+# Handle
+handle = cylinder(15, 60) | move(0, 270, 0) | rotate(0, 90, 0)
+
+# Combine
+final = body | cut(lid) | cut(handle)

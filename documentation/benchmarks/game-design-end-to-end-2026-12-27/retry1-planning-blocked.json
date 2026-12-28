@@ -1,0 +1,13 @@
+{
+  "route": "game_design_workflow",
+  "verified": false,
+  "stage": "planning",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-btnjnt17",
+  "stages": [],
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "scene": "Assets/Scenes/M7GameDesignAcceptance.unity",
+  "elapsed_seconds": 4.975,
+  "observed_tokens": 866,
+  "observed_tool_calls": 1,
+  "reason": "The local model selected unsupported layout or modifier values."
+}

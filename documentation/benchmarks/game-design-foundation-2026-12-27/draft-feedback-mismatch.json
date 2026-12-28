@@ -1,0 +1,33 @@
+{
+  "route": "game_design",
+  "result": {
+    "agent": "unity-game-designer",
+    "model": "ollama/qwen3:latest",
+    "report": "# Game Design Brief: Power Courier\n\n## Foundation: Player & Goal\n- **Player**: A humanoid courier with a backpack, navigating 2D side-scrolling environments\n- **Goal**: Restore power to a space station by collecting 100% of power cells in each level\n- **Objectives**: \n  - Collect power cells (core resource)\n  - Solve environmental puzzles to unlock new areas\n  - Avoid hazards that drain energy\n\n## Foundation: Core Loop\n**Loop**: \n1. Move through platformer environments\n2. Solve puzzles (switches, circuit boards, timing challenges)\n3. Collect power cells (100% required to progress)\n4. Use collected power to restore station systems\n\n## Foundation: Interactions\n```\nInteractions: Action -> input and target\nCollect Power Cell -> Tap (A) on cell object\nSolve Circuit Puzzle -> Tap (X) on circuit board\nUse Grappling Hook -> Tap (Z) on anchor point\nAvoid Laser Grid -> Dodge (arrow keys) during 3-second window\nRestore Power -> Hold (A) on terminal interface\n```\n\n## Foundation: Feedback\n```\nFeedback: Action -> response\nCollect Power Cell -> Visual flash + \"Power +10%\" audio cue\nSolve Circuit Puzzle -> Screen flash + \"System Online\" chime\nUse Grappling Hook -> Haptic pulse + \"ZOOM!\" sound effect\nLaser Grid Hit -> Red screen flash + \"Energy -20%\" warning\nRestore Power -> Full-screen glow + \"Station Powered\" fanfare\n```\n\n## Foundation: Mechanics (Proposals)\n- **Grappling Hook**: Propose (unlocked via 5 cells collected)\n- **Energy Debuff**: Propose (laser grid hits reduce collection capacity)\n- **Circuit Puzzle**: Propose (sequence-based with 3 attempts)\n- **Power Surge Buff**: Propose (temporary speed boost from rare cells)\n\n## Foundation: Juice & Accessibility\n- **Visual**: Glowing power cells with particle trails\n- **Audio**: Distinct sound effects for each interaction type\n- **Haptic**: Vibration feedback for successful actions\n- **Accessibility**: \n  - Colorblind mode with pattern-based puzzles\n  - Adjustable energy debuff severity\n  - Subtitle options for audio cues\n\n## Foundation: Acceptance Criteria\n1. **Collective Progression** (REQ-001)  \n   - Criterion: Complete 3 levels with 100% cell collection  \n   - Method: Runtime verification of cell collection totals  \n\n2. **Puzzle Complexity** (REQ-002)  \n   - Criterion: Solve 5 unique puzzle types across 10 levels  \n   - Method: Saved puzzle solution state checks  \n\n3. **Feedback Clarity** (REQ-003)  \n   - Criterion: All actions have 3+ sensory feedback channels  \n   - Method: Visual inspection of feedback diversity  \n\n4. **Accessibility Compliance** (REQ-004)  \n   - Criterion: All mechanics have at least 1 accessibility variant  \n   - Method: Human review of accessibility options  \n\n5. **Core Loop Engagement** (REQ-005)  \n   - Criterion: Average playtime per level > 5 minutes  \n   - Method: Play Mode session tracking  \n\n## Foundation: Design Constraints\n- **No Combat**: Puzzle focus with environmental hazards only\n- **Single-Pass**: No respawns - energy management is critical\n- **2D Scope**: Stick to side-scrolling platformer mechanics\n\nThis design awaits approval for all proposed mechanics. The core loop satisfies the puzzle-platformer genre requirements with clear progression and feedback systems.",
+    "evidence": "/tmp/moduforge-specialist-xkvgubmy",
+    "receipts": [],
+    "inspections": [],
+    "prefab_candidates": [],
+    "completed_tools": [
+      "skill"
+    ],
+    "proposed_answers": {
+      "player": "A humanoid courier with a backpack, navigating 2D side-scrolling environments",
+      "goal": "Restore power to a space station by collecting 100% of power cells in each level",
+      "objectives": "Collect power cells (core resource); Solve environmental puzzles to unlock new areas; Avoid hazards that drain energy",
+      "interactions": "Collect Power Cell -> Tap (A) on cell object; Solve Circuit Puzzle -> Tap (X) on circuit board; Use Grappling Hook -> Tap (Z) on anchor point; Avoid Laser Grid -> Dodge (arrow keys) during 3-second window; Restore Power -> Hold (A) on terminal interface",
+      "feedback": "Collect Power Cell -> Visual flash + \"Power +10%\" audio cue; Solve Circuit Puzzle -> Screen flash + \"System Online\" chime; Use Grappling Hook -> Haptic pulse + \"ZOOM!\" sound effect; Laser Grid Hit -> Red screen flash + \"Energy -20%\" warning; Restore Power -> Full-screen glow + \"Station Powered\" fanfare",
+      "rules": "No combat; Single-pass; 2D scope",
+      "outcomes": "Complete 3 levels with 100% cell collection; Solve 5 unique puzzle types across 10 levels; All actions have 3+ sensory feedback channels; All mechanics have at least 1 accessibility variant; Average playtime per level > 5 minutes",
+      "progression": "Collect 100% of power cells to unlock new areas; Solve puzzles to restore station systems; Use collected power to restore station systems",
+      "buffs": "Power Surge Buff (temporary speed boost from rare cells)",
+      "debuffs": "Energy Debuff (laser grid hits reduce collection capacity)",
+      "juice": "Visual: Glowing power cells with particle trails; Audio: Distinct sound effects for each interaction type; Haptic: Vibration feedback for successful actions",
+      "accessibility": "Colorblind mode with pattern-based puzzles; Adjustable energy debuff severity; Subtitle options for audio cues"
+    },
+    "missing_design": {
+      "feedback": "Match feedback to every declared action. Missing: avoid laser grid; unmatched: laser grid hit."
+    },
+    "design_complete": false
+  }
+}

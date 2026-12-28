@@ -1,0 +1,34 @@
+{
+  "route": "game_design",
+  "result": {
+    "agent": "unity-game-designer",
+    "model": "ollama/qwen3:latest",
+    "report": "# Game Design Brief: Power Courier\n\n## Foundation\n**Player**: Courier with a backpack and power cell scanner  \n**Goal**: Restore power to the station by collecting 10 power cells  \n**Objectives**: Navigate 5 progressively complex levels, solve environmental puzzles, and activate the main reactor  \n\n## Core Loop\n1. **Move**: Navigate platforms using directional inputs  \n2. **Interact**: Activate switches to unlock paths (press △)  \n3. **Collect**: Pick up power cells (visual glow + sound effect)  \n4. **Solve**: Use collected cells to power circuit panels (time limit: 90s)  \n\n## Interactions\n```\nInteractions: Action -> input and target; \nMove -> WASD/Arrow Keys -> Platform  \nJump -> Spacebar -> Air gap  \nInteract -> △ -> Switch  \nCollect -> ○ -> Power Cell  \nSolve -> △ (while near panel) -> Circuit Panel  \n```\n\n## Feedback\n```\nFeedback: Action -> response; \nMove -> Visual movement + physics response  \nJump -> Animation + collision detection  \nInteract -> Panel illumination + \"Click\" sound  \nCollect -> Cell animation + +1 counter  \nSolve -> Panel activation + \"Buzz\" sound  \nFail -> Platform reappear + \"Whirr\" sound  \n```\n\n## Mechanics (Proposals)\n**Buffs**:  \n- *Speed Boost* (△ + Shift): 2x movement speed (5s duration)  \n- *Jump Boost* (○ + Space): 1.5x jump height  \n\n**Debuffs**:  \n- *Time Rush* (3 missed jumps): 20s time limit  \n- *Power Drain* (2 consecutive fails): 50% movement speed  \n\n**Juice**:  \n- *Glow Trail* (○ + Hold): Leaves light trail for 3s  \n- *Echo Collectibles* (hidden cells): Play \"ping\" sound on proximity  \n\n## Acceptance Criteria\n```\nRequirements: \n1. [REQ-001] Player must reach level 2 after completing level 1 (saved state verification)  \n2. [REQ-002] All 10 power cells collected in 3:00 min (runtime check)  \n3. [REQ-003] Circuit panel activates with 3+ cells (visual confirmation)  \n4. [REQ-004] Speed boost visible in UI (visual inspection)  \n5. [REQ-005] Time rush triggers after 2 missed jumps (saved log verification)  \n```\n\n## Design Checks\n```\nDesign-check contract: \nanswers: {\n  player: \"Courier\",\n  goal: \"Restore power\",\n  objectives: [\"Collect cells\", \"Solve puzzles\", \"Activate reactor\"],\n  interactions: [\"Move\", \"Jump\", \"Interact\", \"Collect\", \"Solve\"],\n  feedback: [\"Visual\", \"Audio\", \"Haptic\"],\n  rules: [\"Time limit\", \"Single-use items\"],\n  outcomes: [\"Success (reactor active)\", \"Failure (time out)\"],\n  progression: [\"Level 1 → Level 2\", \"Cell count → reactor activation\"],\n  buffs: [\"Speed Boost\", \"Jump Boost\"],\n  debuffs: [\"Time Rush\", \"Power Drain\"],\n  juice: [\"Glow Trail\", \"Echo Collectibles\"],\n  accessibility: [\"Adjustable time limit\", \"Visual cues\"]\n}\nrequirements: [\n  {id: \"REQ-001\", category: \"Progression\", criterion: \"Level 2 access\", method: \"saved\"},\n  {id: \"REQ-002\", category: \"Core Loop\", criterion: \"10 cells in 3:00\", method: \"runtime\"},\n  {id: \"REQ-003\", category: \"Mechanics\", criterion: \"Panel activation\", method: \"visual\"},\n  {id: \"REQ-004\", category: \"Feedback\", criterion: \"Speed boost UI\", method: \"visual\"},\n  {id: \"REQ-005\", category: \"Rules\", criterion: \"Time rush trigger\", method: \"saved\"}\n]\n```\n\n## Implementation Notes\n- **Camera**: Fixed side-view with 1.5x field of view  \n- **Controls**: 4-way movement + action buttons  \n- **Accessibility**: Colorblind mode, adjustable time limit (120s)  \n- **Buffs/Debuffs**: Implemented via status effect system  \n\nThis design requires Unity verification for movement physics, panel activation mechanics, and status effect timing. Human review is needed to assess puzzle difficulty balance and visual feedback clarity.",
+    "evidence": "/tmp/moduforge-specialist-x8lch07e",
+    "receipts": [],
+    "inspections": [],
+    "prefab_candidates": [],
+    "completed_tools": [
+      "skill"
+    ],
+    "proposed_answers": {
+      "player": "Courier",
+      "goal": "Restore power",
+      "objectives": "Collect cells",
+      "interactions": "Move",
+      "feedback": "Visual",
+      "rules": "Time limit",
+      "outcomes": "Success (reactor active)",
+      "progression": "Level 1 → Level 2",
+      "buffs": "Speed Boost",
+      "debuffs": "Time Rush",
+      "juice": "Glow Trail",
+      "accessibility": "Adjustable time limit"
+    },
+    "missing_design": {
+      "interactions": "Interactions: list each action and its input/target, as Action -> input and target; ...",
+      "feedback": "Feedback: for every action above, list Action -> visible, audible or other response, including blocked actions; ..."
+    },
+    "design_complete": false
+  }
+}

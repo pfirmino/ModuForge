@@ -1,0 +1,49 @@
+# Stylized Blue Industrial Storage Crate
+
+# Define unit scale (metres)
+unit: metre
+
+# Main crate body
+crate:
+  type: box
+  width: 0.4
+  depth: 0.3
+  height: 0.2
+  material: steel_blue
+  bevel: 0.02
+  pivot: [0.2, 0.15, 0.1]
+
+# Recessed lid
+lid:
+  type: box
+  width: 0.4
+  depth: 0.3
+  height: 0.02
+  material: steel_blue
+  pivot: [0.2, 0.17, 0.1]
+  transform: [0, -0.01, 0]
+
+# Softened vertical corners
+corner:
+  type: bevel
+  depth: 0.015
+  segments: 4
+  target: crate
+  material: steel_blue
+
+# Final assembly
+assembly:
+  parts: [crate, lid, corner]
+  material: steel_blue
+  export:
+    glb: crate.glb
+    png: crate.png
+    format: glTF
+    quality: high
+    scale: 1
+    units: metre
+    validate: true
+    preview: true
+    output:
+      path: /tmp/moduforge-sculta-v0.5.1/agent-repeat/
+      files: [crate.glb, crate.png]

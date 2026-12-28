@@ -1887,4 +1887,21 @@ usage timing and unreported overhead limit exact accounting.
 [Exact briefs and historical receipts](benchmarks/m6-recovery-2026-12-27/) ·
 [Implementation findings and acceptance scope](M6_INTEGRATION.md).
 
-The project owner approved M6 closure on 2026-12-27 at the documented representative acceptance scope. M7 experimental validation is next.
+The project owner approved M6 closure on 2026-12-27 at the documented representative acceptance scope. Sculta integration is now M7; experimental validation moves to M8 and the public MVP to M9.
+
+### Game-design end-to-end acceptance — 2026-12-28
+
+The new-game kickoff contract was propagated through the local
+orchestrator; a false-success reporting path and the dispatcher guard
+were repaired. The reusable side-view template gained objective
+activation, timed and zone speed modifiers, action/status feedback and
+shape cues. A failed interaction probe identified the default raycast
+layer exclusion; an explicit interaction mask resolved it.
+
+The corrected and final fresh runs passed all 22 design requirements.
+The final run passed 59 saved-state checks, no runtime errors, 29.796 s,
+870 observed tokens and 35 tool calls. The existing 2D and 3D baseline
+suites passed and an unapproved new session was rejected before writes.
+The benchmark covers the representative supported 2D design, with
+isolated runtime scenarios rather than a continuous player playthrough.
+[Evidence and exact workflow receipts](benchmarks/game-design-end-to-end-2026-12-28/).

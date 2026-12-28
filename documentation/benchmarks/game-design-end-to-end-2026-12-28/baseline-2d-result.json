@@ -1,0 +1,16 @@
+{
+  "route": "m4_prototype",
+  "stage": "complete",
+  "target": "Assets/Scenes/M7BaseRegression2D.unity",
+  "executed": true,
+  "verified": true,
+  "replay": false,
+  "evidence": "/tmp/moduforge-m4-workflow-880gapfz",
+  "savedChecks": 44,
+  "outputPresent": [
+    "Assets/Scenes/M7BaseRegression2D.unity",
+    "Assets/Scenes/M7BaseRegression2D-Panel.asset",
+    "Assets/Scenes/M7BaseRegression2D.unity.meta",
+    "Assets/Scenes/M7BaseRegression2D-Panel.asset.meta"
+  ]
+}

@@ -338,3 +338,35 @@ The normal workflow installs the shared package when necessary.
 Use the existing audio mixer API to read and set the two exposed
 decibel levels. Independent routing and actual listener attenuation
 were validated in the [M5 benchmark](BENCHMARKS.md#m5-independent-audio-buses--acceptance).
+
+## Optional Sculta tooling (M7)
+
+Sculta is required for the M7 procedural geometry and refinement specialist.
+Install the native executable separately from ModuForge. The tested release
+is [Sculta v0.5.1](https://github.com/wrong-nebula/sculta/releases/tag/v0.5.1).
+For Linux x86-64, download the corresponding official archive, verify its
+published SHA-256 digest, and install both executables in a directory on PATH.
+
+```sh
+(
+set -eu
+sculta_dir="$(mktemp -d)"
+curl -fL -o "$sculta_dir/sculta.tar.gz" \
+  https://github.com/wrong-nebula/sculta/releases/download/v0.5.1/sculta-linux-x86_64-musl.tar.gz
+printf '%s  %s\n' \
+  '21dab1a66b001a521b266c1b82877d50501f5e684f0ff15185d5ae989104d10d' \
+  "$sculta_dir/sculta.tar.gz" | sha256sum -c -
+tar -xzf "$sculta_dir/sculta.tar.gz" -C "$sculta_dir"
+mkdir -p "$HOME/.local/bin"
+install -m 0755 "$sculta_dir/sculta" "$sculta_dir/sculta-mcp" "$HOME/.local/bin/"
+)
+export PATH="$HOME/.local/bin:$PATH"
+sculta --version
+sculta doctor --json
+sculta spec
+```
+
+Choose the architecture-specific release archive and checksum on other
+platforms. OpenCode can use the native CLI through the `unity-sculta`
+specialist and `using-sculta` skill in a scoped workbench. Unity import and
+orchestrator integration are planned M7 work. See [M7 Sculta integration](M7_SCULTA.md).

@@ -3,7 +3,7 @@
 Version: 0.1 | 2026-12-08 | Living specification
 
 ## Planning baseline
-24 weeks is a provisional estimate, not a commitment. Reassess after M1 and inspect the previous harness before estimating reuse. Scope: 2.5D Unity prototypes using 3D colored primitives; confirm with user before implementation.
+The original 24-week schedule is provisional; the addition of M7 requires a new estimate. Reassess after M1 and inspect the previous harness before estimating reuse. Scope: 2.5D Unity prototypes using 3D colored primitives; confirm with user before implementation.
 
 | Milestone | Weeks | Deliverable and exit gate |
 |---|---|---|
@@ -15,8 +15,9 @@ Version: 0.1 | 2026-12-08 | Living specification
 | M4 Gameplay library | 11–14 | Minimum playable 2D and 3D template sets, shared UI, reusable modules and unattended integration tests |
 | M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX, materials, shaders and animations for the brief |
 | M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
-| M7 Experimental validation | 19–22 | Comparative benchmarks, failures and external pilot feedback |
-| M8 Public MVP | 23–24 | Installable release, examples, tests, docs, results and license review |
+| M7 Sculta integration and geometry refinement | TBD | Local terminal modeling, environment prop authoring and refinement, Unity mesh import, visual review, unattended validation and repeatability |
+| M8 Experimental validation | TBD | Comparative benchmarks, failures and external pilot feedback |
+| M9 Public MVP | TBD | Installable release, examples, tests, docs, results and license review |
 
 ## Milestone accepted
 
@@ -132,7 +133,7 @@ dimensions, camera perspective or controller, genre and core loop, and
 variants that affect implementation. Examples include multiplayer, input
 methods, and procedural versus fixed levels. Reuse decisions already in
 the brief or recent kickoff replies, and ask only about missing decisions.
-The kickoff receipt confirms scope without dispatching Unity work.
+The kickoff receipt confirms scope without dispatching Unity work. As of 2026-12-27 every new game also requires the [mandatory game design foundation](GAME_DESIGN_REQUIREMENTS.md). A local Qwen3 game-design specialist assists with the GDD and acceptance criteria. The game-design evidence gate must cover each approved mechanic and player-action feedback before acceptance. On 2026-12-28 the representative approved 2D game-design workflow passed 22 runtime requirements and 59 saved checks, with both earlier 2D and 3D regressions passing. See [end-to-end evidence](benchmarks/game-design-end-to-end-2026-12-28/). Broader design recipes remain an M7 integration increment; include comparative design completeness and behavior results in M8.
 Maintaining an existing project or running a discovery benchmark does not
 invoke kickoff. Verify unanswered, partly answered, and complete briefs,
 plus an existing-project control through the normal OpenCode entry point.
@@ -337,10 +338,10 @@ transition blending in a separate fixture. Use playback inspection and human
 review for the polish assessment.
 
 ## MVP deliverables
-OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. No generative art or fine-tuning. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
+OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. Include the verified procedural Sculta geometry workflow. Image-model-generated art and fine-tuning remain outside the MVP. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 experimental validation is next; M8 remains planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 Sculta integration is in development; M8 experimental validation and M9 public MVP remain planned.
 
 ## OpenCode installation evidence
 

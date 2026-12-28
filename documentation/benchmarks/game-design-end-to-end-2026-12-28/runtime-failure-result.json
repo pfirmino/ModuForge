@@ -1,0 +1,20 @@
+{
+  "route": "game_design_workflow",
+  "verified": false,
+  "stage": "play_mode",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-4tfvoyn1",
+  "stages": [
+    "approved design and typed specialist plan",
+    "reusable side-view assembly",
+    "objective, input, status and feedback assembly",
+    "saved-scene checks"
+  ],
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "scene": "Assets/Scenes/M7GameDesignAcceptance.unity",
+  "elapsed_seconds": 129.972,
+  "observed_tokens": 869,
+  "observed_tool_calls": 86,
+  "requirements_passed": 0,
+  "requirements_total": 22,
+  "reason": "Runtime acceptance failed: {\"passed\": false, \"error\": \"Timed out in activation locked\", \"phase\": \"activation locked\", \"movement\": true, \"jump\": true, \"collected\": false, \"activated\": false, \"exitLocked\": false, \"activationLocked\": false, \"lockedFeedback\": false, \"victory\": false, \"failure\": false, \"restartVictory\": false, \"restartFailure\": false, \"pickupHud\": false, \"activationHud\": false, \"resetHud\": false, \"boostApplied\": false, \"boostSpeed\": false, \"boostExpired\": false, \"boostConsumed\": false, \"slowApplied\": false, \"slowSpeed\": false, \"slowExited\": false, \"pickupEffect\": false, \"landingCue\": true, \"activationVisual\": false, \"keyboard\": true, \"statusText\": false, \"baseSpeed\": 4.92152, \"peakBoost\": 0.0, \"measuredSlow\": 0.0, \"errors\": [], \"playerPosition\": \"(3.80, 0.76)\", \"pickups\": 0, \"activations\": 0, \"feedback\": \"No interaction target\", \"status\": \"\", \"scene\": \"Assets/Scenes/M7GameDesignAcceptance.unity\"}"
+}

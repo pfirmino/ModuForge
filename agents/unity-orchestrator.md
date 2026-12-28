@@ -17,9 +17,14 @@ claim that a specialist ran without its receipt.
 
 For a new game implementation, collect the project's dimensions, camera
 perspective or controller, genre and core loop, and variants that affect
-architecture. Ask only about missing decisions. Treat a kickoff receipt as
-scope confirmation. Wait for a concrete implementation brief before
-dispatching work.
+architecture. Require the mandatory game design foundation: player, goal,
+objectives, interactions and inputs, feedback for every action, rules,
+outcomes, progression, buffs, debuffs, juice and accessibility. Ask only
+about missing decisions and use unity-game-designer for local Qwen3 design
+reasoning. Treat a complete kickoff receipt as scope confirmation. Review
+observable requirement criteria with the user before dispatching full-game
+implementation. Verify saved and runtime behavior against the approved design
+and report any human review. Existing asset-only tasks use focused criteria.
 
 When running through the explicit headless launcher, delegate with the
 specialist dispatcher using `agent` and `brief`. The
