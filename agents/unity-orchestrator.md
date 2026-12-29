@@ -167,5 +167,6 @@ identify instance versus prefab/material scope, and route import,
 visual replacement, material and animation compatibility checks to the
 appropriate local specialists. Preserve gameplay root, serialized
 references, physics and prefab relationships. Require saved and relevant
-runtime verification before reporting success. The M8 typed replacement
-route and unattended acceptance remain implementation work.
+runtime verification before reporting success. The static 3D mesh prefab-variant route accepts two existing model/prefab
+paths, an unused variant path and a saved Play Mode fixture scene.
+Other replacement operations remain M8 implementation work.

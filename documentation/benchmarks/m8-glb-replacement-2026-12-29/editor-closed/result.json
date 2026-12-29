@@ -1,0 +1,12 @@
+{
+  "route": "asset_replacement",
+  "verified": false,
+  "stage": "preflight",
+  "brief": "\"Find the supplied local GLB model named car_high3D (car high 3D) in the project. Replace the visual model of the wired physics-bearing compact car prototype Assets/ModuForge/M7CompactCar.prefab with that GLB. Save a new linked prefab variant Assets/ModuForge/M8HighCar.prefab. Fit the imported model inside the original bounding size with uniform scaling, keeping its original proportions, correct forward orientation, pivot and ground contact. Preserve its textures using Universal Render Pipeline/Lit, original gameplay scripts, Rigidbody, collider, and serialized body reference. Verify the saved visual replacement, rendered previews and actual Play Mode physics using Assets/Scenes/M7BaseRegression3D.unity. Preserve existing assets and scenes.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-79wskem6",
+  "reason": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}",
+  "elapsed_seconds": 0.23,
+  "observed_tokens": 0,
+  "observed_tool_calls": 1
+}

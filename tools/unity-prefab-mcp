@@ -30,6 +30,7 @@ from unity_m6_workflow import run_m6_workflow
 from unity_sculta_workflow import run_sculta_workflow
 from unity_environment_scene import run_environment_scene
 from unity_sculta_refine import run_sculta_refinement, verify_refinement_physics
+from unity_asset_replace import run_asset_replacement
 from unity_sculta_composite import run_sculta_composite
 from unity_m7_workflow import run_m7_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
@@ -1139,6 +1140,9 @@ def route_request(arguments):
         report["missing_design"] = missing_design(answers)
         report["design_complete"] = not report["missing_design"]
         return {"route": "game_design", "result": report}
+    replacement = None if EXPLANATION.match(brief) or NO_CHANGES.search(brief) else run_asset_replacement(Path.cwd().resolve(), brief, require_editor_ready)
+    if replacement is not None:
+        return replacement
     m7 = None if EXPLANATION.match(brief) else run_m7_workflow(Path.cwd().resolve(),brief,context,approval=arguments.get("approved_design"),asset_path=asset_path,require_ready=require_editor_ready,program=program_m6_script)
     if m7 is not None:
         return m7

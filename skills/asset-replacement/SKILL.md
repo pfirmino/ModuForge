@@ -49,3 +49,17 @@ Play Mode checks for affected gameplay, physics and animation.
 Record before/after asset paths and receipts; restore the prior state
 on failed verification when safe. Stop and report incompatible or
 unavailable operations rather than guessing a destructive change.
+
+
+For a local GLB replacement, discover the actual file by bounded path
+search. Use Unity's registered glTF importer; if required, install
+the official glTFast package through Unity Package Manager and
+verify registration before importing. Ordinary 3D URP surfaces
+require URP Lit; map glTF metallic/roughness channels to metallic/
+smoothness and preserve compatible base-color and normal maps.
+When proportions must be preserved, use a uniform largest-fitting
+scale, center horizontally and align ground contact. Exact bounds
+on all axes may be incompatible with original aspect ratio.
+Compare before/after heading using independent reference-aligned
+views; route any measured orientation discrepancy through a bounded
+correction, then verify the saved variant and runtime again.

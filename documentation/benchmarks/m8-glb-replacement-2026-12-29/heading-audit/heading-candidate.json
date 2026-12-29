@@ -1,0 +1,6 @@
+{
+  "source_front": "negative_z",
+  "candidate_front": "negative_z",
+  "observations": "The original gameplay model (first four images) and the candidate model (next four images) are both consistently oriented with their front facing the negative Z-axis. This is evident from the placement of the headlights (front) and taillights (rear) in each view. In the frontal view (negative Z), both models show headlights and a grille. In the rear view (positive Z), both models show taillights. The camera angles are consistent across both sets, so the front direction is unambiguously identified as negative Z for both.",
+  "yaw": 0
+}

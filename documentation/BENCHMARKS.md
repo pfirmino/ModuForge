@@ -2051,3 +2051,43 @@ larger unfamiliar workloads are deferred to M8. The representative
 technical acceptance passed on 2026-12-28 and received owner approval on 2026-12-29.
 
 [Implementation, fixes and acceptance scope](M7_SCULTA.md#m7-orchestration-status-and-m8-boundary).
+
+
+### M8.1 initial static 3D asset replacement — 2026-12-29
+
+| Run | Result | Active elapsed (s) | Observed tokens | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| Initial | Variant saved; vector receipt serialization failure | 51.380 (last checkpoint) | 303 | 4 |
+| First pass | Verified variant, Qwen-VL and Play Mode physics | 154.303 | 4,986 | 48 |
+| Dependency receipt | Rejected multiline CLI array before mutation | 20.008 | 305 | 5 |
+| Strengthened repeat | Verified root, 64 source/dependency fingerprints, render and physics | 49.401 | 4,983 | 32 |
+| Occupied output | Safely rejected before any tool calls | — | 0 | 0 |
+
+Both successful briefs used the existing Unity project, Qwen3 and
+Qwen-VL through OpenCode, with no operator intervention after launch.
+The final variant preserved all ten replacement meshes, source bounds
+and three inherited gameplay components. The 180-step Play Mode physics
+comparison recorded zero trajectory difference and one Rigidbody
+reference in each instance. The first failed run did not record the
+final receipt because of the serialization exception; its figures are
+the last durable checkpoint. The test used existing local Sculta
+assets; external import, sprite/texture and rig replacement are pending.
+[Evidence](benchmarks/m8-asset-replacement-2026-12-29/).
+
+
+### M8.1 user-supplied GLB discovery and replacement — 2026-12-29
+
+The unattended final run found the supplied car model by filename,
+imported it with glTFast, converted the textured surface to URP Lit,
+uniformly fit the original bounds, and autonomously corrected a
+180-degree heading mismatch based on independent local Qwen-VL
+review. The final linked variant passed saved verification and
+180 actual physics steps with zero trajectory difference. Three
+texture maps, three inherited gameplay components, one Rigidbody
+reference per instance and 52 unchanged input/dependency fingerprints
+were verified. Active elapsed 81.013 s; observed tokens 9,847; tool
+calls 52. Earlier attempts exposed a closed Editor, incompatible
+shader, ambiguous multi-image heading judgment and model-unload
+timing, all recorded in the
+[historical benchmark](benchmarks/m8-glb-replacement-2026-12-29/).
+No operator modified the task assets during a run.

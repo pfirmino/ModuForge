@@ -1,8 +1,10 @@
 # M8 — Asset replacement and visual upgrades
 
 Status: added to M8 on 2026-12-29. Initial harness skill guidance is
-available; typed replacement operations, orchestrator routing and
-unattended acceptance remain implementation work.
+available. The first independent static 3D prefab-variant replacement
+route passed two unattended runs on 2026-12-29. The user-supplied
+textured GLB replacement, uniform fit, URP Lit conversion and automatic
+heading correction also passed. Other M8.1 operations remain open.
 
 ## Objective
 
@@ -77,3 +79,105 @@ cost. Include failure receipts and the actual scope of any intervention.
 
 The initial [asset-replacement skill](../skills/asset-replacement/SKILL.md)
 defines reusable guidance for the planned implementation.
+
+
+## Initial static 3D acceptance — 2026-12-29
+
+The guarded OpenCode route uses local Qwen3 to resolve the original
+gameplay prefab and replacement visual, builds a new linked variant
+with Unity Editor tooling, and delegates visual acceptance to Qwen-VL.
+It copies the replacement's visible static mesh hierarchy and material
+bindings, fits its bounds to the original, and disables the original
+mesh renderers. Gameplay components, original child objects and
+serialized references remain inherited from the source prefab.
+
+The test used the existing ModuForgeM5Specialists project,
+`Assets/ModuForge/M7CompactCar.prefab` with its Rigidbody, BoxCollider
+and existing wired PhysicsReferenceProbe. The replacement was the
+already imported, previously polished `M7CompactCarRefinedWired.prefab`.
+The tested model is a local Sculta asset; a separately imported external
+FBX/GLB and different rig remain to be tested.
+
+The final output is `Assets/ModuForge/M8ReplacementCarFinal.prefab`.
+The source and replacement both had ten visible mesh parts;
+the saved variant preserved the root transform and source bounds
+(1.8 × 1.5 × 3.6 m), three inherited gameplay components, and all 64
+source/dependency fingerprints. Qwen-VL accepted the actual rendered
+appearance. In actual Play Mode the source and variant reached the
+same resting position with zero maximum trajectory difference over 180
+physics steps. Both retained one Rigidbody reference and no runtime
+errors were recorded. The occupied-output test rejected the request
+before any tool calls.
+
+The first attempt saved a variant but failed to parse Unity's vector
+response; returning numeric arrays corrected that. The first successful
+run passed visual, saved and physics verification. Strengthening the
+dependency fingerprint check exposed a separate CLI multiline array
+response; wrapping the array in a typed object corrected the receipt.
+The final run passed the strengthened checks. No operator intervention
+occurred after launching any brief.
+
+Remaining M8.1 scope includes general external file import, scene
+instance and authorized shared-prefab updates, sprites, textures,
+rig mapping and compatible animation, and their repeatability tests.
+The initial route supports static mesh prefab variants and a dedicated
+physics-bearing acceptance fixture. A failed newly created variant
+is retained as historical evidence, and its existing source is preserved.
+Broader transactional rollback is still pending.
+
+[Historical benchmark and rendered evidence](benchmarks/m8-asset-replacement-2026-12-29/).
+
+
+## User-supplied GLB replacement — 2026-12-29
+
+OpenCode discovered `Assets/Car_Hi3D/car_hi3d.glb` from the model
+name in the brief. The Unity package manager installed the official
+glTFast importer (6.22.0), then imported the supplied asset. The
+initial run had stopped because the Editor was closed. The subsequent
+import reached the shader gate; the source glTF shader graph required
+conversion to ordinary URP Lit. The shared conversion copies base
+color, normal and applicable texture properties, and repacks the
+glTF metallic (blue) and roughness (green) channels to the URP
+metallic (red) and smoothness (alpha) texture. Existing input materials
+and model files are preserved.
+
+The original geometry measured 1.8 × 1.5 × 3.6 m (X/Y/Z).
+The received model measured 0.549454 × 0.440565 × 0.9607704 m.
+The uniform scale factor of 3.275979 fits the new model inside the
+prototype bounds, ground-aligns it, and preserves original proportions.
+Final size: 1.8 × 1.443282 × 3.147464 m. The first visual audit exposed
+an opposite heading despite a positive multi-image visual judgment.
+Independent single-view Qwen-VL classification of the original and
+converted candidate reliably recognized front and rear, and the final
+run autonomously applied a 180-degree correction and reverified the
+matching heading. A transient residency check also required a bounded
+wait for model unloading.
+
+Final prefab: `Assets/ModuForge/M8HighCarOriented.prefab`. The saved
+variant preserved its source link, root transform, three inherited
+gameplay components, and all 52 source/dependency fingerprints. All
+three texture maps were assigned to the URP Lit material. Qwen-VL
+accepted the rendered appearance, and actual Play Mode comparison
+passed 180 physics steps with zero trajectory difference, one
+Rigidbody reference per instance, and no runtime errors. Final
+unattended run: 81.013 s, 9,847 observed tokens, 52 tool calls.
+The user-provided model and rendered previews remain local; benchmark
+records contain metadata and receipts only.
+
+[Historical GLB replacement evidence](benchmarks/m8-glb-replacement-2026-12-29/).
+
+
+## Next M8.1 increments
+
+1. Sprite and sprite-sheet replacement with preserved pixels-per-unit,
+   pivot, sorting, animation bindings and collider behavior.
+2. Texture and material-map replacement, including correct color
+   space, normal-map settings, channel packing and scoped material
+   variants.
+3. Existing scene-instance and explicitly authorized shared-prefab
+   replacement, including impact inspection and reference preservation.
+4. Compatible skinned meshes, rig and animation binding validation,
+   and safe rejection of incompatible assets.
+5. Independent fresh repeats and negative cases across the supported
+   replacement operations, including transactional recovery and
+   gameplay regression verification.

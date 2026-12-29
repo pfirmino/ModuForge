@@ -1,0 +1,164 @@
+{
+  "route": "asset_replacement",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Find the supplied local GLB model named car_high3D (car high 3D) in the project. Replace the visual model of the wired physics-bearing compact car prototype Assets/ModuForge/M7CompactCar.prefab with that GLB. Save a new linked prefab variant Assets/ModuForge/M8HighCar.prefab. Fit the imported model inside the original bounding size with uniform scaling, keeping its original proportions, correct forward orientation, pivot and ground contact. Preserve its textures using Universal Render Pipeline/Lit, original gameplay scripts, Rigidbody, collider, and serialized body reference. Verify the saved visual replacement, rendered previews and actual Play Mode physics using Assets/Scenes/M7BaseRegression3D.unity. Preserve existing assets and scenes.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-j1o_13hb",
+  "elapsed_seconds": 85.206,
+  "observed_tokens": 5046,
+  "observed_tool_calls": 31,
+  "discovered_models": [
+    "Assets/Car_Hi3D/car_hi3d.glb"
+  ],
+  "plan": {
+    "source": "Assets/ModuForge/M7CompactCar.prefab",
+    "replacement": "Assets/Car_Hi3D/car_hi3d.glb"
+  },
+  "prefab": "Assets/ModuForge/M8HighCar.prefab",
+  "scene": "Assets/Scenes/M7BaseRegression3D.unity",
+  "source_fingerprints": {
+    "Assets/Car_Hi3D/car_hi3d.glb": "6b897f9c4d257c415a259536f1f8ef3c07bf1284051783b499bdacac7f445e92",
+    "Assets/Car_Hi3D/car_hi3d.glb.meta": "c4ddb39a4e48951fda2e8a7fa419f4c6c91bf0da207c9b895d07db0e91e7d367",
+    "Assets/ModuForge/M7CompactCar-Geometry/Body.asset": "c8297978675e9ecb339681eac5e257d40a4a457d6b641969fefae0b28fa7d269",
+    "Assets/ModuForge/M7CompactCar-Geometry/Body.asset.meta": "c2f1cb935e5fd6227f09930a488da45172d9025364f4f307ed48a9843fa59503",
+    "Assets/ModuForge/M7CompactCar-Geometry/Body.mat": "a4fffdf618e981106477e888d8a620503286e8d0ba99a16ba31c0fd6d1170e1a",
+    "Assets/ModuForge/M7CompactCar-Geometry/Body.mat.meta": "b9f8fcf4ec58bf87fb78a657be1263197536ad7e82248518cf05d09d30b2fa43",
+    "Assets/ModuForge/M7CompactCar-Geometry/Cabin.asset": "a17385be2241cfc2905f090088f211962010f529222c0439bcac95a54884e426",
+    "Assets/ModuForge/M7CompactCar-Geometry/Cabin.asset.meta": "705077d9f5dc33d97c07dffea9a664ca8d916f6dc5f45459a3f0126626d07a93",
+    "Assets/ModuForge/M7CompactCar-Geometry/Cabin.mat": "38597b17f90317d1981925d77c332f5133116794485c63b4c262eff0ea2ac22a",
+    "Assets/ModuForge/M7CompactCar-Geometry/Cabin.mat.meta": "e32546e217089063521374d0a263a4df59935bfb10bd82c548c3b17d7f96c55e",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight6.asset": "87cf37d1820d37196c3973a64ce07d877b6ea05db5aadd6ebda82ed2d0c94d50",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight6.asset.meta": "a581f0d0b08aecc3e0a95eb97c1ed18eb862dd82cfdba32290aa0858030a8bb1",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight6.mat": "f662148cd1a88f22598462907d5a4db3b50ae1152540c7aaab1400b80debaeb2",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight6.mat.meta": "ee2221fad8ba4fbc82d67679771041f1b472b6e868fbb52cc7f9176570e17ca0",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight8.asset": "4955826b8fdb8d46658583e39c540c4073076f6d98ee3c97697340823c78c47e",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight8.asset.meta": "e6acf6a1341297a4cfba4867a56e28d4064e57a3c98302209528976ccfe16fcd",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight8.mat": "8e7ff8f2f5dadb959b40cab5f2021ab57f45ecccce2a86eb945c2612d8663f7f",
+    "Assets/ModuForge/M7CompactCar-Geometry/Headlight8.mat.meta": "926601e7ea82dff891802fe924236de23778fd1674924c4d2d2ed31a4d0ea846",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight7.asset": "ffe5e738ff5db254bfac0afa78cc3d51f7a3e35abc7d534503f35fea4f45d476",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight7.asset.meta": "1b9e2d51c853d89a3efbcedca0ea1f9dc09f07b0b59ed19e925c723becd592b9",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight7.mat": "b3850129b5e18942e6a1f2f97d233e5ad89651d2155ea7e8acf8d6d994088017",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight7.mat.meta": "2e6bf6c824bb3934eb4d2f7f99a99cd8d046bb01ea9d0b7814f8c3214c242e3e",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight9.asset": "ff6cf7cda2da76724e79967db738c6c5ee1a3a339158a257a75a5729356ade88",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight9.asset.meta": "d2476f13cb44e2fe2f117c4a14d61e26e98745f12d1218aba01d79e8d3227e0c",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight9.mat": "e03b6897bc2fe2d74ba2130735e76d052d3aeae6d8cecacea1dd8d8cf79d9fd4",
+    "Assets/ModuForge/M7CompactCar-Geometry/Taillight9.mat.meta": "8d46c8ee33e3e0e70fd819b0886bf5ab7ce0a22f85d4b6804d9fb366f09a2bb0",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel1.asset": "3e8b1a465b36c58720831e6c73d1dcfcc9b1930fa79c6e958626c58501a1834a",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel1.asset.meta": "e6db739d76815adb368c9947eeea7a87814cd9b347bab5923ad36db58c3bc628",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel1.mat": "6acde4bc5fe324f93085173c2083b4c8bb8e716e48396113f6a2bb7ed8d4d9ca",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel1.mat.meta": "efd7978a5a561727042b71a0464ed4faf4a08ee4a63f76003fef04912e81486d",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel2.asset": "be3418dd10a9adc3bb5c02ac007531bbbbe219da9b668bb88a7ce77bc8e4774e",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel2.asset.meta": "1353e6469fbefcf7dbac0fe2a2d0ccbfc073078e371f35bfd5a6ed6162e40ac4",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel2.mat": "1f62c9fbe4b8e76b4b6b3719213ae11a920200b02d25532d8f3fac58170fab33",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel2.mat.meta": "d2443c9949a3c21c7dd8686452019d6f572d2711b1a58968fad34f60382cf568",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel3.asset": "1224a236abf71be5e1d137eea4b92f53d756e3f6385b840acec3bbfd0beb19f9",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel3.asset.meta": "3fde5837abcfbdc9d096109d724fa8c28e855f42dae00365b5cd424c9f00dc52",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel3.mat": "50607b8616404b301560d2adbdbbc3efbb4f3681fedde05c57d382d0f51faff7",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel3.mat.meta": "0e2bc42ab888dfddfb96daa97c70edf864253fa7f5f55a644846ffa1631034d7",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel4.asset": "6d473ac3260781b928ccbd8da6f8b5ab564d4b48aa41b7aec87ae2ac111e3e1d",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel4.asset.meta": "5a0f20e1c97af1fafd7ded6ef0a247b6c26fe5424b7764d19f6afbdb9456eac7",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel4.mat": "4afdfbe799099f9ee652f034ce612a6469a63da27dd566bbb71af4801ca3627c",
+    "Assets/ModuForge/M7CompactCar-Geometry/Wheel4.mat.meta": "b54c8bd942aca09f54147c43ebe38a240f82a7bd3dc948efd99c5a9625c5352f",
+    "Assets/ModuForge/M7CompactCar.prefab": "f7b790cec016a1303b461c3f86a67a71505de45085cee4c04b69a7d6344a65fb",
+    "Assets/ModuForge/M7CompactCar.prefab.meta": "9f6ac0d409c5c8186cad775baec60e73dcc926b48698cebc07b22fc5f38f388d",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset": "2951a0f833c8076d4605be6f1e62cd6561b75a3ea63e69e9664e67a53e10985b",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset.meta": "5b589aed512e061c9c239c6fcb3260099b87eaff24c6667c3367531931342b6b",
+    "Assets/Scenes/M7BaseRegression3D.unity": "c0320084195f46c642b9cde675122c0a3d3d27c95d73470a35bd23b9e3772d85",
+    "Assets/Scenes/M7BaseRegression3D.unity.meta": "616a9d18bf9d50bdfb58d13eb25ca07631a5915622ee43501e7ee9d724884d0e",
+    "Assets/Scripts/M7/PhysicsReferenceProbe.cs": "04d3accdb0eef277f8735a83855a9245294f0cd908c9c7f736a219ef4c32d8ba",
+    "Assets/Scripts/M7/PhysicsReferenceProbe.cs.meta": "b614f73bec9a280d99f6c7b30d15ac8bb4768a08c6a21397c47e991de55100a2",
+    "Assets/UI Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss": "341561a31fcbb6f0c53c2ca99c2c311e2904369efb470004dd3ae9701b8cb433",
+    "Assets/UI Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss.meta": "a60aea952cca59fab374f0caa878a1599e40214ec0a34c1fab484015f929cee5"
+  },
+  "replacement": {
+    "verified": true,
+    "source": "Assets/ModuForge/M7CompactCar.prefab",
+    "replacement": "Assets/Car_Hi3D/car_hi3d.glb",
+    "variant": "Assets/ModuForge/M8HighCar.prefab",
+    "uniformFit": true,
+    "yaw": 0,
+    "convertedMaterials": 1,
+    "scaleFactor": [
+      3.27597952,
+      3.27597952,
+      3.27597952
+    ],
+    "inputSize": [
+      0.549454,
+      0.440565,
+      0.9607704
+    ],
+    "originalRenderers": 10,
+    "replacementRenderers": 1,
+    "preservedComponents": 14,
+    "sourceSize": [
+      1.8,
+      1.5,
+      3.6
+    ],
+    "replacementSize": [
+      1.8,
+      1.44328177,
+      3.14746428
+    ],
+    "sourceCenter": [
+      0.0,
+      0.75,
+      0.0
+    ],
+    "replacementCenter": [
+      0.0,
+      0.7216409,
+      0.0
+    ]
+  },
+  "saved": {
+    "verified": true,
+    "materials": true,
+    "textures": 3,
+    "linked": true,
+    "meshes": true,
+    "originalsHidden": true,
+    "allGameplayInherited": true,
+    "rootTransformPreserved": true,
+    "gameplayComponents": 3,
+    "visibleMeshes": 1
+  },
+  "visual_review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The car's silhouette is consistent across all views: rear, three-quarter, front, and side. The proportions are uniform and the overall shape is coherent.",
+      "All requested visible details are present: headlights, taillights, grille, side mirrors, doors, windows, wheels, bumper, and license plate area.",
+      "The color palette is appropriate: a solid blue body with orange taillights, white headlights, and gray bumpers and wheels.",
+      "The geometry is clean and stylized, matching the prototype description. There are no visible detached parts or malformed shapes.",
+      "The front and side views show clear functional negative space for wheels and undercarriage, with no blocked spaces.",
+      "The car's orientation is correct in all views, with the front facing forward in the front and three-quarter views, and the side view showing the car's profile correctly."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "A compact car prototype with a blue body, orange taillights, white headlights, gray bumpers, and silver wheels.",
+    "passed": true
+  },
+  "physics": {
+    "passed": true,
+    "steps": 180,
+    "step": 0.02,
+    "initial": 1.5,
+    "sourceRest": 5.96046448e-08,
+    "variantRest": 5.96046448e-08,
+    "sourceSpeed": 0.0,
+    "variantSpeed": 0.0,
+    "maximumError": 0.0,
+    "referenceCounts": [
+      1,
+      1
+    ],
+    "errors": []
+  },
+  "sourcePreserved": true,
+  "residents": []
+}

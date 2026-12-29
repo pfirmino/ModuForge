@@ -1,0 +1,12 @@
+{
+  "route": "asset_replacement",
+  "verified": false,
+  "stage": "preflight",
+  "brief": "\"Replace the visual model of the wired physics-bearing compact car prefab Assets/ModuForge/M7CompactCar.prefab with the polished car model Assets/ModuForge/M7CompactCarRefinedWired.prefab. Save a new linked prefab variant Assets/ModuForge/M8ReplacementCarFinal.prefab. Preserve the original prefab, all gameplay components, Rigidbody, collider, serialized body reference, scale, pivot and bounds. Keep URP Lit materials. Verify the saved visual replacement, rendered before and after views, and compare actual Play Mode physics and reference wiring using the existing Assets/Scenes/M7BaseRegression3D.unity scene. Preserve all existing assets and scenes.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w7g3uu53",
+  "reason": "Provide two existing model/prefab assets, an existing Play Mode fixture scene, and one unused variant prefab path.",
+  "elapsed_seconds": 0.0,
+  "observed_tokens": 0,
+  "observed_tool_calls": 0
+}

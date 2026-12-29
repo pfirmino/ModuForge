@@ -1,0 +1,6 @@
+{
+  "source_front": "negative_z",
+  "candidate_front": "negative_z",
+  "observations": "The original model's front is clearly defined by its white headlights and grille, facing the -Z direction. The candidate model's front is also clearly defined by its white headlights and grille, facing the -Z direction. Both models are consistent in their front-facing orientation relative to the world coordinate system.",
+  "yaw": 0
+}

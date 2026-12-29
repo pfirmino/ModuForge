@@ -111,10 +111,14 @@ def switch_model(model):
     for row in residency():
         if row["name"] != model:
             ollama("generate", {"model": row["name"], "keep_alive": 0})
-    remaining = residency()
-    if len(remaining) > 1 or any(row["name"] != model for row in remaining):
-        raise ValueError("Could not establish serial local model residency.")
-    return remaining
+    deadline = time.monotonic() + min(20, remaining_time(20))
+    while True:
+        remaining = residency()
+        if len(remaining) <= 1 and all(row["name"] == model for row in remaining):
+            return remaining
+        if time.monotonic() >= deadline:
+            raise ValueError("Could not establish serial local model residency.")
+        time.sleep(1)
 
 
 RESUME = re.compile(r'^\s*["\']?resume integrated workflow (m6-[a-z0-9_]{8})[.!]?["\']?\s*$', re.I)

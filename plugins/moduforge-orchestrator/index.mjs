@@ -204,6 +204,15 @@ export default {
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "asset_replacement") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Asset replacement verified: ${result.prefab}. Evidence: ${result.evidence}`
+          : `Asset replacement stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified asset replacement result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "m7_workflow") {
         const result = routed.result;
         const message = result.verified
