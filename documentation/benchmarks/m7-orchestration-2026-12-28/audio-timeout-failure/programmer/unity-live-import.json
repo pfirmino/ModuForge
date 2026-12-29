@@ -1,0 +1,78 @@
+{
+  "success": true,
+  "command": "live_import",
+  "attempts": [
+    {
+      "elapsed_seconds": 1.06,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 3.09,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 5.1,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 7.14,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 9.17,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": [],\n  \"notifications\": [\n    {\n      \"code\": \"CLI_UPDATE_AVAILABLE\",\n      \"message\": \"A new version of the Unity CLI is available: 1.0.1 \u2192 1.4.0\",\n      \"data\": {\n        \"current\": \"1.0.1\",\n        \"latest\": \"1.4.0\"\n      },\n      \"remediation\": {\n        \"command\": \"unity self-update\",\n        \"requiresUserApproval\": true\n      }\n    }\n  ]\n}"
+    },
+    {
+      "elapsed_seconds": 11.19,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 13.22,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 15.24,
+      "pipeline": {
+        "status": "completed",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      },
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "sources": {
+        "Assets/Scripts/M7/M7MixedCourierFollowFinal.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": "M7.M7MixedCourierFollowFinal",
+          "assembly_reloaded": true
+        }
+      }
+    }
+  ],
+  "recompile": {
+    "status": "compiling"
+  }
+}

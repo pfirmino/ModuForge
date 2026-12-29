@@ -1,0 +1,12 @@
+{
+  "wheel_diameter": "medium",
+  "wheel_width": "small",
+  "cabin_length": "medium",
+  "body_height": "medium",
+  "body_color": "blue",
+  "cabin_color": "charcoal",
+  "wheel_color": "black",
+  "headlight_color": "white",
+  "taillight_color": "red",
+  "bevel": "medium"
+}

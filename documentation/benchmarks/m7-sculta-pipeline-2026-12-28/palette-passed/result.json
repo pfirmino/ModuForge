@@ -1,0 +1,25 @@
+{
+  "route": "scene_palette",
+  "source": "Assets/M5BirdColor2D.unity",
+  "target": "Assets/Scenes/M7PaletteAudit.unity",
+  "stage": "complete",
+  "verified": true,
+  "evidence": "/tmp/moduforge-scene-palette-i7p_wcc9",
+  "opened": true,
+  "assigned": 12,
+  "colors": {
+    "Grid Bird Corrected 3D/Body": "#8B4513FF",
+    "Grid Bird Corrected 3D/Head": "#8B4513FF",
+    "Grid Bird Corrected 3D/Beak": "#FFD700FF",
+    "Grid Bird Corrected 3D/Eyes Right": "#000000FF",
+    "Grid Bird Corrected 3D/Eyes Left": "#000000FF",
+    "Grid Bird Corrected 3D/Wings Right": "#A0522DFF",
+    "Grid Bird Corrected 3D/Wings Left": "#A0522DFF",
+    "Grid Bird Corrected 3D/Legs Right": "#BD6135FF",
+    "Grid Bird Corrected 3D/Legs Left": "#7A3E22FF",
+    "Grid Bird Corrected 3D/Feet Right": "#A0522DFF",
+    "Grid Bird Corrected 3D/Feet Left": "#A0522DFF",
+    "Grid Bird Corrected 3D/Tail": "#A0522DFF"
+  },
+  "materials": "Assets/Scenes/M7PaletteAudit-Palette"
+}

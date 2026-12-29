@@ -186,6 +186,69 @@ export default {
         routed = { result: { error: error.message } };
       }
       verifiedBlockers.delete(event.sessionID);
+      if (routed.result.route === "prefab_reference_wiring") {
+        const result = routed.result.result;
+        const message = result.verified
+          ? `Verified prefab component reference on ${result.prefab}, field ${result.field}.`
+          : "Prefab reference wiring failed.";
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified wiring result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "live_programming") {
+        const result = routed.result.result;
+        const message = result.verified
+          ? `Local programmer authored and compiled ${result.published_script} in the designated Unity Editor. Evidence: ${result.evidence}`
+          : `Live programming stopped: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "m7_workflow") {
+        const result = routed.result;
+        const message = result.verified
+          ? `M7 mixed game verified: ${result.scene}; ${result.requirements_passed} game design requirements. Evidence: ${result.evidence}`
+          : `M7 workflow stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified M7 result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "sculta_refinement_physics") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Source and refined variant passed actual Play Mode physics comparison. Evidence: ${result.evidence}`
+          : `Sculta refinement physics stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified physics result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "sculta_composite") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Sculta prop and URP environment completed: ${result.prefab}, ${result.scene}. Evidence: ${result.evidence}`
+          : `Sculta environment workflow stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified integrated result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "sculta_refinement") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Sculta geometry refinement passed: ${result.prefab}. Source preserved: ${result.sourcePreserved}. Evidence: ${result.evidence}`
+          : `Sculta refinement stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified refinement result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "environment_scene") {
+        const result = routed.result;
+        const message = result.verified
+          ? `URP environment passed saved scene, bake, postprocessing and local visual verification: ${result.scene}. Evidence: ${result.evidence}`
+          : `URP environment stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified environment result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "sculta_workbench") {
         const result = routed.result;
         const message = result.verified

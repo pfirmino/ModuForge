@@ -1,0 +1,64 @@
+{
+  "route": "environment_scene",
+  "verified": true,
+  "stage": "complete",
+  "scene": "Assets/Scenes/M7IntegratedCourtyard.unity",
+  "brief": "create a 3D URP environment courtyard scene at Assets/Scenes/M7IntegratedCourtyard.unity using the newly verified M7RainBarrel prefab and the existing M7Cottage prefab. Place both grounded and separated, use neutral courtyard floor, readable three-quarter camera, warm daylight, subtle color grading and vignette. Bake static lighting, verify saved prefab links, lightmaps, saved Volume and actual before/after camera renders using Qwen-VL. Preserve all existing source assets and scenes.",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-srfz2q6l",
+  "elapsed_seconds": 40.616,
+  "observed_tokens": 3116,
+  "observed_tool_calls": 16,
+  "urp_setup": {
+    "repaired": false,
+    "pipeline": "EnvironmentURP",
+    "renderer": "Assets/Scenes/M7EnvironmentDisplayFinal-Visuals/EnvironmentRenderer.asset",
+    "resource": "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset"
+  },
+  "assembly": {
+    "scene": "Assets/Scenes/M7IntegratedCourtyard.unity",
+    "instances": 3,
+    "generatedLightmapMeshes": 8,
+    "bakeStarted": true,
+    "pipeline": "EnvironmentURP"
+  },
+  "bake": {
+    "running": false,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M7IntegratedCourtyard/LightingData.asset"
+  },
+  "verification": {
+    "verified": true,
+    "linkedPrefabs": 2,
+    "lightmappedRenderers": 9,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M7IntegratedCourtyard/LightingData.asset",
+    "volumeProfile": "Assets/Scenes/M7IntegratedCourtyard-Visuals/Volume.asset",
+    "postProcessChangedPixels": 368062,
+    "groundedNonOverlapping": true,
+    "cameraCoverage": [
+      0.483602524,
+      0.590543866
+    ],
+    "shader": "Universal Render Pipeline/Lit"
+  },
+  "sourcePrefabsPreserved": true,
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The house has a clean, stylized prototype geometry with no malformed or detached parts.",
+      "The red roof, beige walls, brown door, and blue windows are clearly defined and correctly proportioned.",
+      "The green rain barrel is correctly grounded and positioned to the left of the house.",
+      "The courtyard floor is a neutral brown color, consistent with the brief's request.",
+      "The lighting is warm daylight with subtle color grading and vignette, as requested.",
+      "The camera angle is a readable three-quarter view, as requested."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "M7Cottage prefab with M7RainBarrel prefab placed in a courtyard scene.",
+    "passed": true
+  },
+  "residents": []
+}

@@ -1,0 +1,11 @@
+{
+  "base_height": "medium",
+  "body_diameter": "medium",
+  "cap_height": "small",
+  "cap_diameter": "medium",
+  "body_color": "teal",
+  "base_color": "charcoal",
+  "cap_color": "silver",
+  "base_shape": "cylinder",
+  "cap_shape": "cylinder"
+}

@@ -1,0 +1,140 @@
+{
+  "design_complete": true,
+  "missing": {},
+  "errors": [],
+  "implementation_verified": true,
+  "requirements": [
+    {
+      "id": "player",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "goal",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "objectives",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "rules",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "outcomes",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "progression",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "buffs",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "debuffs",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "juice",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "accessibility",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-move",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-move",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-jump",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-jump",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-collect",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-collect",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-activate",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-activate",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-exit",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-exit",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "interactions-restart",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    },
+    {
+      "id": "feedback-restart",
+      "method": "runtime",
+      "status": "passed",
+      "receipt": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sk8bas1r/game-runtime/runtime.json"
+    }
+  ]
+}

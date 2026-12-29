@@ -1,0 +1,9 @@
+{
+  "route": "scene_palette",
+  "source": "Assets/M5BirdColor2D.unity",
+  "target": "Assets/Scenes/M7PaletteAudit.unity",
+  "stage": "transfer",
+  "verified": false,
+  "evidence": "/tmp/moduforge-scene-palette-rvhsrsf8",
+  "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Expected one matching source sprite for mesh: Prop\n  at Script+<<Initialize>>d__0.MoveNext () [0x003a3] in eval.cs:93 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129"
+}

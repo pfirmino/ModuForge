@@ -117,3 +117,31 @@ Use "mixed-specialist workflow" for integrated follower briefs that
 also request supported material, shader pulse, particle burst, vertical
 animation, existing audio and mixer routing, or packaged run HUD tasks.
 The controller resolves the local specialist plans in dependency order.
+
+
+For M7 Sculta environment work use the guarded local routes: create a new
+Sculta prop and verified URP prefab, refine an existing Sculta prefab into
+a distinct linked variant, or assemble a new URP environment scene from
+discovered prefabs with lighting bake and postprocessing. An explicit
+ordered modeling brief followed by an environment scene brief runs both
+phases sequentially with the verified prefab handoff. A requested source
+and variant physics comparison uses actual Play Mode. Report receipts and
+stop on a failed prerequisite. For a single explicit new C# source-only
+request use local programmer source-only staging and the designated live
+Editor compilation guard, avoiding a separate Unity project.
+
+
+For a supported M7 integrated playable-game brief, retain the approved
+side-view game-design foundation and the original technical requirements.
+The guarded route accepts an unused scene path, new Sculta prefab path
+and new C# script path, a named Sculta background follower and stationary
+target, explicit positions and motion parameters, and applicable scene
+specialist tasks. The controller resolves the local capability plan and
+dependency graph, reuses the approved game recipe and discovered assets,
+and enforces one cumulative workflow budget. It verifies local Sculta
+and Unity visual review, live compilation, scene assembly, requested
+materials and effects, and actual final gameplay. Preserve all requested
+surface colors and perform lighting setup before visual verification.
+If requested, pause after Sculta or planning; continue through
+`Resume M7 integrated workflow <checkpoint-id>` using verified saved
+fingerprints. Report the first failed dependency with its receipt.

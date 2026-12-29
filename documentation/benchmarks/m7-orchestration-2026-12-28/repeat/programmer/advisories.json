@@ -1,0 +1,10 @@
+[
+  {
+    "tool": "edit",
+    "error": "No changes to apply: oldString and newString are identical."
+  },
+  {
+    "tool": "edit",
+    "error": "No changes to apply: oldString and newString are identical."
+  }
+]

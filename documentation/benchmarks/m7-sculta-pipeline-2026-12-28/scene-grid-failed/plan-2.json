@@ -1,0 +1,57 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/ModuForge/M7TexturedParkBench.prefab",
+      "name": "Park Bench",
+      "position": [
+        10,
+        0,
+        10
+      ],
+      "yaw": 0
+    },
+    {
+      "prefab": "Assets/ModuForge/M7WaterTankURPFinal.prefab",
+      "name": "Water Tank",
+      "position": [
+        -10,
+        0,
+        -10
+      ],
+      "yaw": 180
+    }
+  ],
+  "floor_size": [
+    40,
+    40
+  ],
+  "floor_color": [
+    0.8,
+    0.8,
+    0.8
+  ],
+  "light_color": [
+    1,
+    0.95,
+    0.9
+  ],
+  "light_intensity": 1.2,
+  "light_euler": [
+    45,
+    0,
+    0
+  ],
+  "camera_offset": [
+    0,
+    5,
+    10
+  ],
+  "camera_target": [
+    0,
+    0,
+    0
+  ],
+  "exposure": 1.2,
+  "saturation": 0.8,
+  "vignette": 0.35
+}

@@ -1,0 +1,10 @@
+{
+  "rejected": true,
+  "reason": "Another integrated workflow owns the local execution lock.",
+  "outputs_absent": {
+    "unity": "Assets/Scenes/M7MixedCourierLock.unity",
+    "prefab": "Assets/ModuForge/M7MixedCourierPodLock.prefab",
+    "cs": "Assets/Scripts/M7/M7MixedCourierFollowLock.cs"
+  },
+  "test": "Controlled lock holder; competing OpenCode entry point"
+}

@@ -28,6 +28,10 @@ from unity_m5_scene_specialist import run_m5_scene_specialist
 from unity_audio_scene import run_audio_scene
 from unity_m6_workflow import run_m6_workflow
 from unity_sculta_workflow import run_sculta_workflow
+from unity_environment_scene import run_environment_scene
+from unity_sculta_refine import run_sculta_refinement, verify_refinement_physics
+from unity_sculta_composite import run_sculta_composite
+from unity_m7_workflow import run_m7_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
 from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
@@ -205,13 +209,15 @@ ROUTE = {
     },
 }
 
+ENSURE_COMPONENT_TYPES = ("Rigidbody", "BoxCollider")
+
 ENSURE_COMPONENT = {
     "name": "ensure_component",
     "description": "Add or reuse exactly one supported built-in component on the regular prefab root and verify the saved asset.",
     "inputSchema": {
         "type": "object",
         "properties": { "prefab": TOOL["inputSchema"]["properties"]["prefab"],
-                        "component": {"type": "string", "enum": ["Rigidbody"]}},
+                        "component": {"type": "string", "enum": list(ENSURE_COMPONENT_TYPES)}},
         "required": ["prefab", "component"],
         "additionalProperties": False,
     },
@@ -253,6 +259,28 @@ try
         var component = root.AddComponent(type);
         if (component == null || root.GetComponents<UnityEngine.Component>().Length != originalCount + 1)
             throw new System.InvalidOperationException("Attachment failed or requires additional components.");
+        if (component is UnityEngine.BoxCollider box)
+        {
+            UnityEngine.Bounds? local = null;
+            foreach (var renderer in root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true))
+            {
+                var bounds = renderer.bounds;
+                for (int corner=0;corner<8;corner++)
+                {
+                    var world=new UnityEngine.Vector3((corner&1)==0?bounds.min.x:bounds.max.x,
+                        (corner&2)==0?bounds.min.y:bounds.max.y,(corner&4)==0?bounds.min.z:bounds.max.z);
+                    var point=root.transform.InverseTransformPoint(world);
+                    var combined=local??new UnityEngine.Bounds(point,UnityEngine.Vector3.zero);
+                    combined.Encapsulate(point);
+                    local=combined;
+                }
+            }
+            if (local.HasValue)
+            {
+                box.center=local.Value.center;
+                box.size=local.Value.size;
+            }
+        }
         UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, prefabPath, out bool saved);
         if (!saved)
             throw new System.InvalidOperationException("Unity failed to save the prefab.");
@@ -299,7 +327,17 @@ bool changed = false;
 var root = UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
 try
 {
-    using var owner = new UnityEditor.SerializedObject(SingleComponent(root, type, true));
+    var ownerComponent = SingleComponent(root, type, false);
+    if (ownerComponent == null && allowAttach)
+    {
+        int originalCount = root.GetComponents<UnityEngine.Component>().Length;
+        ownerComponent = root.AddComponent(type);
+        if (ownerComponent == null || root.GetComponents<UnityEngine.Component>().Length != originalCount + 1)
+            throw new System.InvalidOperationException("Requested script attachment failed or requires additional components.");
+        changed = true;
+    }
+    if (ownerComponent == null) throw new System.InvalidOperationException("Expected existing script attachment.");
+    using var owner = new UnityEditor.SerializedObject(ownerComponent);
     var reference = Reference(owner);
     var component = SingleComponent(root, componentType, false);
     if (reference.objectReferenceValue != null && reference.objectReferenceValue != component)
@@ -316,10 +354,13 @@ try
         reference.objectReferenceValue = component;
         if (!owner.ApplyModifiedPropertiesWithoutUndo())
             throw new System.InvalidOperationException("Unity did not apply the reference.");
+        changed = true;
+    }
+    if (changed)
+    {
         UnityEditor.PrefabUtility.SaveAsPrefabAsset(root, prefabPath, out bool saved);
         if (!saved)
             throw new System.InvalidOperationException("Unity failed to save the prefab.");
-        changed = true;
     }
 }
 finally
@@ -351,7 +392,7 @@ def asset_path(project, value, suffix):
     return resolved.relative_to(project).as_posix()
 
 
-def edit_prefab(name, arguments):
+def edit_prefab(name, arguments, *, allow_attach=False):
     schema = next(tool for tool in (TOOL, WIRE, ENSURE_COMPONENT) if tool["name"] == name)
     if set(arguments) != set(schema["inputSchema"]["required"]):
         raise ValueError("Provide exactly the fields listed in the tool schema")
@@ -363,17 +404,17 @@ def edit_prefab(name, arguments):
         prefab_path = prefab_path.resolve().relative_to(project)
     prefab = asset_path(project, prefab_path.as_posix(), ".prefab")
     if schema is ENSURE_COMPONENT:
-        if arguments["component"] != "Rigidbody":
+        if arguments["component"] not in ENSURE_COMPONENT_TYPES:
             raise ValueError("Choose the supported component type.")
         code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = \"\";\n{PREFAB_SETUP}"
-        return evaluate(project, code + "var type = typeof(UnityEngine.Rigidbody);\n" + ATTACH)
+        return evaluate(project, code + f"var type = typeof(UnityEngine.{arguments['component']});\n" + ATTACH)
     script = asset_path(project, arguments["script"], ".cs")
     code = f"var prefabPath = {json.dumps(prefab)}; var scriptPath = {json.dumps(script)};\n{PREFAB_SETUP}{SCRIPT_SETUP}"
     if schema is WIRE:
         field = arguments["field"]
         if arguments["component"] != "Rigidbody" or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", field):
             raise ValueError("Expected a serialized field identifier and a supported component type")
-        code += f"var fieldName = {json.dumps(field)};\n{WIRE_REFERENCE}"
+        code += f"var fieldName = {json.dumps(field)}; var allowAttach = {str(allow_attach).lower()};\n{WIRE_REFERENCE}"
     else:
         code += ATTACH
     return evaluate(project, code)
@@ -951,7 +992,7 @@ def require_assembly_receipt(result):
     )
 
 
-def program_m6_script(project, plan, evidence, timeout, failure=None):
+def program_m6_script(project, plan, evidence, timeout, failure=None, source_brief=None):
     """Stage one new source file, then compile only in the designated live project."""
     relative = Path(plan["script"])
     target = project / relative
@@ -974,7 +1015,12 @@ def program_m6_script(project, plan, evidence, timeout, failure=None):
         (staging / relative.parent).mkdir(parents=True, exist_ok=True)
         prefix = [sandbox, "--die-with-parent", "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc",
                   "--ro-bind", str(project), str(project), "--chdir", str(staging), "--"]
-        brief = (
+        if source_brief is not None:
+            brief = ("Author exactly the requested standalone C# component in the source-only candidate workspace. "
+                     "Use relative paths, read ProjectSettings/ProjectVersion.txt and preserve the explicit user requirements. "
+                     "Do not create any other files or run Editor operations. Read back the completed script once and finish.\n\n" + source_brief)
+        else:
+            brief = (
             f"Author only the new project-specific script {relative.as_posix()} in this source-only "
             f"candidate directory. Asset discovery and prefab reuse were already completed by the previous stage. "
             "This standalone component requires only UnityEngine; read ProjectSettings/ProjectVersion.txt in the candidate workspace. "
@@ -1093,9 +1139,24 @@ def route_request(arguments):
         report["missing_design"] = missing_design(answers)
         report["design_complete"] = not report["missing_design"]
         return {"route": "game_design", "result": report}
+    m7 = None if EXPLANATION.match(brief) else run_m7_workflow(Path.cwd().resolve(),brief,context,approval=arguments.get("approved_design"),asset_path=asset_path,require_ready=require_editor_ready,program=program_m6_script)
+    if m7 is not None:
+        return m7
     project_kickoff = None if EXPLANATION.match(brief) else kickoff(brief, context)
     if project_kickoff is not None:
         return project_kickoff
+    physics_refinement = None if EXPLANATION.match(brief) else verify_refinement_physics(Path.cwd().resolve(), brief)
+    if physics_refinement is not None:
+        return physics_refinement
+    composite = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_sculta_composite(Path.cwd().resolve(), brief)
+    if composite is not None:
+        return composite
+    refinement = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_sculta_refinement(Path.cwd().resolve(), brief)
+    if refinement is not None:
+        return refinement
+    environment = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_environment_scene(Path.cwd().resolve(), brief)
+    if environment is not None:
+        return environment
     sculta = None if NO_CHANGES.search(brief) or EXPLANATION.match(brief) else run_sculta_workflow(brief)
     if sculta is not None:
         return sculta
@@ -1226,12 +1287,31 @@ def route_request(arguments):
             result = structured_local_offset(project, brief, next(iter(scenes)), offset[1])
             return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
         prefab_paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.prefab\b", current))
+        if (len(prefab_paths) == 1 and len(script_paths) == 1 and not scenes and
+                re.search(r"\b(?:wire|assign)\b",current,re.I) and re.search(r"\bRigidbody\b",current,re.I)):
+            field = re.search(r"\b(?:serialized|inspector)\s+(?:field\s+(?:named\s+)?)?([A-Za-z_][A-Za-z0-9_]*)\s+field\b",current,re.I)
+            if field is None:
+                field = re.search(r"\bfield\s+(?:named\s+)?([A-Za-z_][A-Za-z0-9_]*)\b",current,re.I)
+            if field:
+                receipt = edit_prefab("wire_component",{"prefab":next(iter(prefab_paths)),
+                    "script":next(iter(script_paths)),"component":"Rigidbody","field":field[1]}, allow_attach=bool(re.search(r"\battach\b",current,re.I)))
+                return {"route":"prefab_reference_wiring","result":receipt}
         instance = re.search(r"\bnamed\s+([A-Za-z0-9_-]+)\b", current, re.I)
         if (len(scenes) == 1 and len(prefab_paths) == 1 and instance is not None
                 and re.search(r"\b(?:place|instantiate)\s+(?:exactly\s+)?one\b", current, re.I)
                 and not re.search(r"\b(?:wire|attach|assign|create|move|rename|recolor|material|floor|stack|overlap)\b", current, re.I)):
             result = structured_single_placement(project, brief, next(iter(scenes)), next(iter(prefab_paths)), instance[1])
             return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
+    if route == "programming":
+        current = arguments["brief"]
+        scripts = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.cs\b", current))
+        if len(scripts) == 1 and re.search(r"\bonly\s+(?:create|write|generate)\b", current,re.I):
+            script = scripts.pop()
+            target = project / script
+            if (not target.exists() and target.resolve().is_relative_to(project / "Assets") and ".." not in Path(script).parts):
+                evidence = Path(tempfile.mkdtemp(prefix="moduforge-live-source-"))
+                report = program_m6_script(project, {"script":script}, evidence, 240, source_brief=current)
+                return {"route":"live_programming", "result":report}
     agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
     if route == "discovery" and host_request:
         brief = ("Discover and inspect the requested prefab through Unity. The router owns the read-only "

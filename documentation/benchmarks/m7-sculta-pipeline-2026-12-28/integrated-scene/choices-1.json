@@ -1,0 +1,22 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/ModuForge/M7RainBarrel.prefab",
+      "name": "M7RainBarrel_01",
+      "slot": "left",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/ModuForge/M7Cottage.prefab",
+      "name": "M7Cottage_01",
+      "slot": "right",
+      "orientation": "front"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "neutral_gray",
+  "daylight": "warm",
+  "camera": "front_right",
+  "grading": "muted",
+  "vignette": "subtle"
+}

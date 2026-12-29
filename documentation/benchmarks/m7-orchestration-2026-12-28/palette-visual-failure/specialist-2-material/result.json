@@ -1,0 +1,41 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "material",
+  "stage": "play_mode",
+  "verified": false,
+  "scene": "Assets/Scenes/M7MixedCourierPalette.unity",
+  "evidence": "/tmp/moduforge-m5-scene-b9vgw2mu",
+  "specialist": "VFX and materials",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/M7MixedCourierPalette-DeliveryBeacon-material.mat"
+  },
+  "runtime": {
+    "passed": false,
+    "operation": "material",
+    "clipLinked": false,
+    "loopMatches": false,
+    "groupMatches": false,
+    "played": false,
+    "peakSamples": 0,
+    "wraps": 0,
+    "audioPeak": 0.0,
+    "muteRestored": false,
+    "listenerReady": false,
+    "audioSeeked": false,
+    "peakParticles": 0,
+    "peakY": 1.0,
+    "startY": 1.0,
+    "loopReturned": false,
+    "loopRoseAgain": false,
+    "shaderColorMatched": true,
+    "low": 1.0,
+    "high": 0.0,
+    "urpVisual": true,
+    "visiblePixels": 0,
+    "visualLow": 1.0,
+    "visualHigh": 0.0,
+    "errors": []
+  },
+  "reason": "The focused runtime verification did not pass."
+}

@@ -1,0 +1,229 @@
+{
+  "asset": "Assets/Scenes/M7MixedCourierPalette.unity",
+  "roots": [
+    "Spawn",
+    "Player",
+    "Main Camera",
+    "Run",
+    "HUD",
+    "Ground",
+    "Obstacle",
+    "Pickup",
+    "Exit",
+    "Hazard",
+    "Activation",
+    "Timed Modifier",
+    "Zone Modifier"
+  ],
+  "objects": [
+    {
+      "path": "/Player",
+      "components": [
+        {
+          "type": "UnityEngine.Rigidbody2D"
+        },
+        {
+          "type": "UnityEngine.CapsuleCollider2D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Character.SideViewActor",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            },
+            "spawnPoint": {
+              "path": "/Spawn",
+              "type": "UnityEngine.Transform"
+            }
+          }
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeInput",
+          "fields": {
+            "actor": {
+              "path": "/Player",
+              "type": "ModuForge.Gameplay.Character.SideViewActor"
+            }
+          }
+        },
+        {
+          "type": "ModuForge.Gameplay.Character.PrototypeActionInput2D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Character.PrototypeSpeedStatus2D"
+        }
+      ]
+    },
+    {
+      "path": "/Main Camera",
+      "components": [
+        {
+          "type": "UnityEngine.Camera"
+        },
+        {
+          "type": "ModuForge.Gameplay.Character.SideViewCamera",
+          "fields": {
+            "target": {
+              "path": "/Player",
+              "type": "UnityEngine.Transform"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Run",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+        }
+      ]
+    },
+    {
+      "path": "/Player/Player Visual",
+      "components": [
+        {
+          "type": "ModuForge.Effects.SpriteFlash.SpriteFlash2D"
+        }
+      ]
+    },
+    {
+      "path": "/HUD",
+      "components": [
+        {
+          "type": "UnityEngine.UIElements.UIDocument"
+        },
+        {
+          "type": "ModuForge.UI.HudValues.PrototypeRunScreen",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Ground",
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider2D"
+        }
+      ],
+      "visibleBox2D": true
+    },
+    {
+      "path": "/Obstacle",
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider2D"
+        }
+      ],
+      "visibleBox2D": true
+    },
+    {
+      "path": "/Pickup",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character.ObjectiveTrigger2D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ],
+      "hasTriggerCollider2D": true
+    },
+    {
+      "path": "/Exit",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character.ObjectiveTrigger2D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ],
+      "hasTriggerCollider2D": true
+    },
+    {
+      "path": "/Hazard",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character.ObjectiveTrigger2D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ],
+      "hasTriggerCollider2D": true
+    },
+    {
+      "path": "/Activation",
+      "hasTriggerCollider2D": true,
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        },
+        {
+          "type": "ModuForge.Gameplay.Character.PrototypeActivationVisual2D"
+        }
+      ]
+    },
+    {
+      "path": "/Timed Modifier",
+      "hasTriggerCollider2D": true,
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character.PrototypeSpeedZone2D",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Zone Modifier",
+      "hasTriggerCollider2D": true,
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character.PrototypeSpeedZone2D",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

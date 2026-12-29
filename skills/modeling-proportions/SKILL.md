@@ -12,7 +12,7 @@ surface unless a moving mechanism requires another pivot.
 
 For common supported families, the guarded Sculta route selects a reusable
 parameterized geometry family with model-chosen proportions and palette:
-seating furniture or a cylindrical vessel. The family compiler resolves
+seating furniture, cylindrical vessels, small single-story buildings and four-wheel vehicles. The family compiler resolves
 physical part placement, component size, and joint geometry. Use a freeform
 grid or native Sculta source when the family does not match the brief.
 Do not reinterpret an unrelated object as a supported family.
@@ -21,7 +21,7 @@ Use proportion categories to keep small details subordinate to primary geometry.
 A seat needs a usable open area, thin back panel and stable supports. Vertical
 supports should extend from ground to the structural panel they carry.
 Vessels need a dominant body, a stable base and visibly smaller fittings.
-For symmetric structures, mirror a component only when its center is away
+Architectural roof profiles and horizontal vehicle wheel axes have dedicated Sculta operations. For symmetric structures, mirror a component only when its center is away
 from the symmetry plane. Avoid coplanar overlapping faces and duplicate parts.
 Keep all intended supports connected. Treat a bounds contact graph as a
 conservative screen, not proof of mesh intersection.
@@ -43,3 +43,12 @@ Blender Toolbox reference workflow: plan parts and geometry, validate each
 stage, render fixed views, critique actual defects, revise bounded
 parameters or the geometry structure, and keep the verified editable result.
 Use existing Unity/Sculta commands and local Qwen models only.
+
+
+For refinement of known procedural prefabs, request the existing source
+prefab and a distinct output variant path. Locate the saved authoring
+manifest or verified prior source receipt. Identify explicitly targeted
+parts and preserve all other mesh references. Compare the saved variant
+link, dimensions, materials, local transforms, serialized object
+references, and applicable collider/Rigidbody settings. Use the actual
+Play Mode physics comparison for a physics-bearing source and variant.

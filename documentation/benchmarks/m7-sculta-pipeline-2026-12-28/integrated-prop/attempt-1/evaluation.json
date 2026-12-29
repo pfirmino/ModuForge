@@ -1,0 +1,145 @@
+{
+  "boolean_approximate": false,
+  "diff": "+Base (vol=0.031); +InspectionCap (vol=0.00157); +VesselBody (vol=0.279)",
+  "elapsed_ms": 5.688668,
+  "lint": {
+    "clean": true,
+    "contacts": [
+      {
+        "a": "Base",
+        "b": "VesselBody",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "InspectionCap",
+        "b": "VesselBody",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      }
+    ],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "Base": {
+      "bbox_max": [
+        0.35,
+        0.35,
+        -0.42000000000000004
+      ],
+      "bbox_min": [
+        -0.35,
+        -0.35,
+        -0.5
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.030590162492128894,
+      "size": [
+        0.7,
+        0.7,
+        0.07999999999999996
+      ],
+      "surface_area": 0.9404007777737953,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.030590162492128894,
+      "watertight": true
+    },
+    "InspectionCap": {
+      "bbox_max": [
+        0.112,
+        0.112,
+        0.5
+      ],
+      "bbox_min": [
+        -0.112,
+        -0.112,
+        0.45999999999999996
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.001566216319597002,
+      "size": [
+        0.224,
+        0.224,
+        0.040000000000000036
+      ],
+      "surface_area": 0.10641429045514168,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.001566216319597002,
+      "watertight": true
+    },
+    "VesselBody": {
+      "bbox_max": [
+        0.315,
+        0.315,
+        0.47000000000000003
+      ],
+      "bbox_min": [
+        -0.315,
+        -0.315,
+        -0.43
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 96,
+      "euler": 2,
+      "faces": 34,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.27875285570952474,
+      "size": [
+        0.63,
+        0.63,
+        0.9
+      ],
+      "surface_area": 2.397873784605158,
+      "tags": {
+        "bottom": 1,
+        "side": 32,
+        "top": 1
+      },
+      "tris": 124,
+      "verts": 64,
+      "volume": 0.27875285570952474,
+      "watertight": true
+    }
+  },
+  "text": "OK [5.69ms] parts=3\n- Base: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=0.031 bbox=[-0.35,-0.35,-0.50]..[0.35,0.35,-0.42] size=[0.70,0.70,0.08]\n  tags: bottom(1) side(32) top(1)\n- InspectionCap: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=0.00157 bbox=[-0.11,-0.11,0.46]..[0.11,0.11,0.50] size=[0.22,0.22,0.04]\n  tags: bottom(1) side(32) top(1)\n- VesselBody: V=64 F=34 WT=ok NM=0 B=0 g=0 vol=0.279 bbox=[-0.32,-0.32,-0.43]..[0.32,0.32,0.47] size=[0.63,0.63,0.90]\n  tags: bottom(1) side(32) top(1)\ndiff: +Base (vol=0.031); +InspectionCap (vol=0.00157); +VesselBody (vol=0.279)\nquery: uv: charts=4 util=47.5% stretch=1.000 inv=0\nquery: uv: charts=3 util=61.3% stretch=1.001 inv=0\nquery: uv: charts=4 util=52.5% stretch=1.000 inv=0",
+  "warnings": []
+}

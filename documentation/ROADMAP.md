@@ -15,8 +15,8 @@ The original 24-week schedule is provisional; the addition of M7 requires a new 
 | M4 Gameplay library | 11–14 | Minimum playable 2D and 3D template sets, shared UI, reusable modules and unattended integration tests |
 | M5 Scene prototyping | 15–16 | Specialists build primitive prefabs when needed, set up scene audio playback and mixing, and prototype simple VFX, materials, shaders and animations for the brief |
 | M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
-| M7 Sculta integration and geometry refinement | TBD | Local parametric modeling and Blender Toolbox-inspired reusable prototype skills, environment prop refinement, scene assembly, UV/texturing, URP Lit shading, lighting/baking/post-processing, Unity mesh import, visual review, unattended validation and repeatability |
-| M8 Experimental validation | TBD | Comparative benchmarks, failures and external pilot feedback |
+| M7 Sculta integration, geometry refinement and orchestration | TBD | Local prototype authoring and refinement, Unity import, scene composition, UV/texturing, URP Lit, lighting/baking/post-processing and visual review; integrate these capabilities with the general game-design and specialist orchestrator, verify dependency-aware routing, checkpoint recovery, cumulative resource limits and unattended mixed acceptance |
+| M8 Experimental validation | TBD | Controlled comparative benchmarks across full local workflows, larger unfamiliar briefs, broader geometry and visual quality, repeatability, failure and resource measurements, and external pilot feedback |
 | M9 Public MVP | TBD | Installable release, examples, tests, docs, results and license review |
 
 ## Milestone accepted
@@ -337,11 +337,62 @@ gate passes, evaluate optional polish such as easing, timing, poses, or
 transition blending in a separate fixture. Use playback inspection and human
 review for the polish assessment.
 
+## M7 remaining orchestration acceptance
+
+The Sculta milestone was inserted on 2026-12-27. In the roadmap immediately
+before the insertion (commit `1ce9ff7`), M6 covered multi-agent integration,
+M7 covered experimental validation and M8 covered public MVP. The original
+experimental validation and public MVP become M8 and M9 respectively.
+The inserted M7 also has its own cross-specialist orchestration gate
+in [M7.6](M7_SCULTA.md#development-and-acceptance-plan); it must preserve
+the M6 orchestration guarantees.
+
+Representative M7 asset, refinement, visual, physics and URP environment
+tests have passed. The integrated courtyard brief verified an explicitly
+ordered geometry-to-environment handoff. The general orchestration gate has now passed the following focused checks.
+M7 passed and was approved by the project owner on 2026-12-29. See the [orchestration benchmark](benchmarks/m7-orchestration-2026-12-28/).
+
+| Requirement | Passed representative acceptance |
+| --- | --- |
+| Intent and dependency planning | Derive a dependency graph from one natural game brief without an operator-provided sequence. Identify needed design, discovery, reuse, programming, assembly, Sculta, visual, audio/VFX/animation and verification stages according to the requested scope. Reuse validated assets before creating new ones. |
+| Cross-specialist execution | Run a supported playable prototype combining the prior M6 specialist workflow and the new M7 Sculta, material and environment capabilities. Complete the applicable mandatory game-design foundation and actual gameplay requirements. Prove the appropriate local models are selected and downstream stages wait for verified dependencies. |
+| Checkpoint and failure recovery | Pause or interrupt a mixed run after a verified Sculta/import boundary, resume through the actual OpenCode entry point, verify existing asset fingerprints and avoid duplicate generation. Reject unsupported or failed dependencies and prevent dependent mutations. |
+| Cumulative resource control | Verify a parent-level elapsed-time, token and tool budget across both existing and new specialist phases, including local model swaps and verification. Enforce one resident model and the shared execution lock during the integrated run; demonstrate safe contention and budget-exhaustion behavior. |
+| Unattended acceptance | Obtain evidence from one fresh mixed brief and a separate repeat, with no operator intervention after launch. Record model routing, handoffs, runtime checks, checkpoints, failures and the actual observed cost. |
+
+The final fresh and repeat runs passed 15/15 stages, 59 saved checks and
+22/22 game-design requirements each. A separate verified Sculta checkpoint
+resumed successfully; resource-exhaustion and shared-lock rejection passed.
+The project owner approved closure on 2026-12-29. Broader stress testing belongs in M8.
+
+## M8 experimental validation
+
+M8 preserves the original experimental-validation milestone. Its objective
+is to determine whether the complete local ModuForge orchestration and
+assembly workflow improves prototype production at equivalent quality,
+including cases requiring human guidance. Follow the [research
+questions](RESEARCH.md) and [benchmark protocol](BENCHMARKS.md).
+
+| Workstream | Required evidence |
+| --- | --- |
+| Orchestration and comparison | Compare the four existing experimental arms: conventional local Qwen coding, local models with skills only, deterministic modular assembly without AI, and ModuForge. Compare specialist routing accuracy, dependency failures, reuse rates, full-brief completion, handoff overhead and human effort at equivalent acceptance. |
+| Unfamiliar modeling and refinement | Expand supported parametric families, complex geometry, Boolean and organic details, UV mapping, texture maps, material quality and refinement of unfamiliar assets. Benchmark 2D/3D compatibility when applicable. |
+| Visual and scene quality | Evaluate lighting setups, baking, postprocessing, texture and material variety. Measure false-positive and false-negative Qwen-VL judgments against observable geometry and human evaluation. Preserve prototype-quality acceptance tolerances. |
+| Repeatability and resilience | Use repeated fresh and out-of-distribution briefs, incompatible and missing dependencies, interruption/recovery, or resource contention. Measure success and failure rates, correction loops, checkpoint reuse, and cold/warm model switching. |
+| Cost and performance | Record total tokens, elapsed time, peak VRAM/RAM, estimated energy, build/runtime results, module authoring and maintenance effort, and actual human effort. Report unavailable measurements; compare equivalent outputs. |
+| External pilot | Collect independent developer feedback where available on usability and development outcomes. Record evidence and limitations, sample sizes and uncertainty; obtain owner approval before public MVP. |
+
+The same designated Unity project is used for development and acceptance
+unless the owner explicitly requests another project. Isolate comparable
+trials in saved scenes or approved fixtures. Use OpenCode, local Qwen3,
+Qwen3-Coder and Qwen3-VL and the existing authorized tools; no paid inference
+or external generative asset service is required.
+
 ## MVP deliverables
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. Include the verified procedural Sculta geometry workflow. Image-model-generated art and fine-tuning remain outside the MVP. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 Sculta integration is in development; M8 experimental validation and M9 public MVP remain planned.
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 Sculta integration and the original orchestration acceptance have passing representative evidence, including independent fresh/repeat runs, checkpoint recovery and resource-control checks, and were approved by the project owner on 2026-12-29. M8 experimental validation is the next milestone; M9 public MVP remains planned. See [M7 evidence and scope](M7_SCULTA.md).
 
 ## OpenCode installation evidence
 

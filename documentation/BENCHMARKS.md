@@ -1968,3 +1968,86 @@ verification, distinct from the unattended prop tests above. The older
 scene-color assignment, palette transfer and M5 ordinary material creation
 routes use the helper; independent end-to-end scene regression evidence
 is still required for the broader M7 material audit.
+
+### M7 extended local prototype pipeline and acceptance — 2026-12-28
+
+| Run | Result | Observed tokens | Router elapsed | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| Textured bench | UVs/tangents on eight parts, two persistent textures, URP and local review passed | 9,518 | 65.172 s | 25 |
+| Scene numeric layout | Rejected out-of-scale layout | 1,718 | 18.848 s | 5 |
+| Scene semantic grid | Bake passed; renderer lacked PostProcessData and before/after pixels were identical | 459 | 30.373 s | 10 |
+| Scene final | Saved lighting bake and postprocessing passed after renderer repair | 3,153 | 41.368 s | 16 |
+| Cottage | Five parts, 184 triangles, exact dimensions, URP and local vision passed | 8,629 | 65.380 s | 24 |
+| Compact car | Ten parts, 760 triangles, exact dimensions, URP and local vision passed | 8,879 | 48.966 s | 24 |
+| Refinement initial | Linked variant saved but changed preserved lights and did not increase the body bevel | 8,027 | 56.416 s | 18 |
+| Refinement scoped | Exactly six mesh overrides, unchanged source and physics settings | 7,780 | 55.582 s | 18 |
+| Textured bench repeat | Discovered and reused both existing textures; saved UVs/tangents and manifest | 9,525 | 62.805 s | 27 |
+| Environment repeat | Two linked prefabs, twelve lightmapped renderers, grounded/non-overlapping and camera coverage, 383,173 changed pixels | 3,163 | 45.455 s | 16 |
+| Occupied output | Rejected before model or tool calls | 0 | 0.000 s | 0 |
+| Integrated courtyard | One brief: textured barrel, verified import, cottage reuse, scene assembly, bake and actual postprocessing | 12,112 | 99.901 s | 43 |
+| Refinement physics | Actual Play Mode, 180 steps, zero trajectory difference, no runtime errors | — | 6.721 s | — |
+| Refinement wired | Linked variant with six changed meshes and one verified inherited reference | 7,777 | 102.637 s | 19 |
+| Wired refinement physics | Actual Play Mode, zero trajectory difference, one runtime Rigidbody reference in each instance | — | 13.393 s | — |
+
+Additional independent material audits passed: existing M5 ordinary
+material route reached Play Mode with 36,864 visible pixels and no errors;
+typed scene color assignment saved an orange URP Lit material; palette
+transfer saved twelve matched URP Lit materials after correction of the
+dimensional hierarchy matching. Two test scene copies were made before
+the material briefs. The BoxCollider/Rigidbody and serialized reference
+fixture preparation through OpenCode exposed additional schema and
+classification failures. The successful local Qwen3-Coder authoring
+receipt verifies live compilation in the existing Editor, and the
+final typed wiring receipt confirms the serialized body field. The
+wired variant and Play Mode comparison verify actual preservation.
+
+The environment pipeline uses locally generated prototype textures and
+readable stylized geometry; visual scores remain bounded and are backed
+by measurable checks. Observed token counts exclude unreported provider
+overhead. Dashes indicate no token ledger was available for the
+deterministic runtime comparison. Historical traces, exact briefs,
+model-selected parameters, exports and visual receipts are retained.
+
+[Historical evidence](benchmarks/m7-sculta-pipeline-2026-12-28/) ·
+[Implementation and representative acceptance scope](M7_SCULTA.md).
+
+
+### M7 original orchestration acceptance and repeatability — 2026-12-28
+
+All mixed acceptance briefs ran through OpenCode in the existing
+ModuForgeM5Specialists Unity project with Qwen3, Qwen3-Coder and Qwen-VL
+and no operator intervention after launch. The operator corrected general
+harness code between runs. Exact briefs, model-selected plans, ledgers,
+saved contracts and runtime receipts are in the
+[historical benchmark](benchmarks/m7-orchestration-2026-12-28/).
+
+| Run | Result | Active router elapsed (s) | Observed tokens | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| Planning rejected | Changed follower/reference requirements | 42.244 | 3,898 | 9 |
+| Coverage rejected | Missing supplemental specialist tasks | 39.157 | 7,240 | 18 |
+| Scene readiness | Placement stopped at unloaded scene | 108.589 | 12,433 | 78 |
+| Audio timeout | Saved audio but exceeded probe timeout; no listener | 399.499 | 37,920 | 245 |
+| Initial fresh | 14 stages; 22 gameplay checks | 508.174 | 56,908 | 286 |
+| Initial repeat | 14 stages; 22 gameplay checks | 518.547 | 38,727 | 299 |
+| Pause and resume | 14 stages; 22 gameplay checks; 16 existing fingerprints unchanged | 425.918 | 46,230 | 285 |
+| One-tool budget | Safely rejected before output creation | 0.268 | 0 | 1 |
+| Shared execution lock | Competing OpenCode request safely rejected | — | — | — |
+| Palette audit | Correctly saved yellow material; render verification failed | 352.857 | 33,349 | 149 |
+| Final fresh | 15 stages, 59 saved checks, 22/22 gameplay requirements | 451.664 | 38,397 | 309 |
+| Final independent repeat | 15 stages, 59 saved checks, 22/22 gameplay requirements | 650.985 | 32,688 | 328 |
+
+The initial successful runs and checkpoint precede the audit correction
+for a second explicit material color in the brief. The final fresh and
+repeat runs verify the two requested colors independently and configure
+lighting before visual verification. The checkpoint controller and
+cumulative resource-accounting mechanisms were unchanged by that
+correction. The controlled lock holder is a tool-test fixture; the
+competing request is an actual OpenCode brief, rejected before routing.
+Provider-reported tokens and active router wall time are measured;
+the elapsed time spent paused and unreported inference overhead are
+excluded. Both final runs stayed within the parent workflow limits and
+passed the dependency and single-residency checks. Broad comparisons and
+larger unfamiliar workloads are deferred to M8. The representative
+technical acceptance passed on 2026-12-28 and received owner approval on 2026-12-29.
+
+[Implementation, fixes and acceptance scope](M7_SCULTA.md#m7-orchestration-status-and-m8-boundary).

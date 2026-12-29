@@ -1,0 +1,20 @@
+{
+  "route": "game_design_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-cuvwzulp",
+  "stages": [
+    "approved design and typed specialist plan",
+    "reusable side-view assembly",
+    "objective, input, status and feedback assembly",
+    "saved-scene checks",
+    "runtime design coverage"
+  ],
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "scene": "Assets/Scenes/M7MixedCourierAudio.unity",
+  "elapsed_seconds": 38.197,
+  "observed_tokens": 780,
+  "observed_tool_calls": 38,
+  "requirements_passed": 22,
+  "requirements_total": 22
+}

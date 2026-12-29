@@ -1,0 +1,18 @@
+{
+  "silhouette": "Upright cylinder with a slightly tapered top, visible base, and a small cap",
+  "features": [
+    "Green cylindrical body with subtle painted panel texture, 0.7m wide and 1.0m tall",
+    "Charcoal-colored base with a flat, grounded surface",
+    "Silver cap with a small, rounded top and a narrow rim",
+    "Two vertical support ribs on the body, evenly spaced and aligned with the center axis",
+    "Negative space at the top of the body where the cap sits, with a slight inward curve",
+    "Small, physically connected cap with a visible seam line along its base",
+    "No embellishments or textures beyond the specified colors and panel pattern"
+  ],
+  "proportions": [
+    "Body height: 1.0m, width: 0.7m, diameter: 0.7m",
+    "Cap height: ~0.1m, diameter: ~0.65m",
+    "Base thickness: ~0.05m",
+    "Support ribs: two, evenly spaced along the body's length"
+  ]
+}

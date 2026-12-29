@@ -1,0 +1,249 @@
+{
+  "dimensions_m": [
+    1.2,
+    0.5,
+    0.85
+  ],
+  "parts": [
+    {
+      "name": "Seat",
+      "shape": "box",
+      "size": [
+        1.0,
+        1.0,
+        0.055
+      ],
+      "center": [
+        0.0,
+        0.0,
+        -0.017500000000000016
+      ],
+      "color": [
+        0.72,
+        0.36,
+        0.12
+      ],
+      "bevel": 0.06,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "wood_grain",
+        "finish": "matte",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.85
+    },
+    {
+      "name": "Leg1",
+      "shape": "cylinder",
+      "size": [
+        0.035,
+        0.075,
+        0.477
+      ],
+      "center": [
+        -0.4225,
+        -0.40249999999999997,
+        -0.2615
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Leg2",
+      "shape": "cylinder",
+      "size": [
+        0.035,
+        0.075,
+        0.477
+      ],
+      "center": [
+        -0.4225,
+        0.4025000000000001,
+        -0.2615
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Leg3",
+      "shape": "cylinder",
+      "size": [
+        0.035,
+        0.075,
+        0.477
+      ],
+      "center": [
+        0.4225000000000001,
+        -0.40249999999999997,
+        -0.2615
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Leg4",
+      "shape": "cylinder",
+      "size": [
+        0.035,
+        0.075,
+        0.477
+      ],
+      "center": [
+        0.4225000000000001,
+        0.4025000000000001,
+        -0.2615
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "BackSupport5",
+      "shape": "box",
+      "size": [
+        0.035,
+        0.04225,
+        0.48
+      ],
+      "center": [
+        -0.4225,
+        0.47887500000000005,
+        0.22799999999999998
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0.06,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "BackSupport6",
+      "shape": "box",
+      "size": [
+        0.035,
+        0.04225,
+        0.48
+      ],
+      "center": [
+        0.4225000000000001,
+        0.47887500000000005,
+        0.22799999999999998
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0.06,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "satin",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Backrest",
+      "shape": "box",
+      "size": [
+        1.0,
+        0.065,
+        0.32
+      ],
+      "center": [
+        0.0,
+        0.43825000000000003,
+        0.33999999999999997
+      ],
+      "color": [
+        0.72,
+        0.36,
+        0.12
+      ],
+      "bevel": 0.06,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "wood_grain",
+        "finish": "matte",
+        "tiling": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.85
+    }
+  ]
+}

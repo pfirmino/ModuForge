@@ -1,0 +1,147 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8",
+  "brief": "\"Create a Sculta architectural environment prop named Cottage, a recognizable stylized single-story small house 4 x 3 x 3.2 m (width x depth x height), with white walls, a red gable roof with a triangular silhouette, a brown door and blue windows. Use visible connected architectural parts, a grounded entrance and believable proportions. Export editable Sculta source and GLB, verify geometry, dimensions, colors and local visual review. Import the verified model into Assets/ModuForge/M7Cottage.prefab with active URP Lit materials and grounded pivot. Verify saved mesh and actual Unity renders using local Qwen-VL. Preserve existing assets.\"",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          4.0,
+          3.0,
+          3.200000047683716
+        ],
+        "triangles": 184,
+        "parts": [
+          "Door",
+          "FrontWindow3",
+          "FrontWindow4",
+          "Roof",
+          "Walls"
+        ],
+        "materials": {
+          "Door_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "FrontWindow3_material": [
+            0.0071944077499210835,
+            0.10048151761293413,
+            0.5225216150283813
+          ],
+          "FrontWindow4_material": [
+            0.0071944077499210835,
+            0.10048151761293413,
+            0.5225216150283813
+          ],
+          "Roof_material": [
+            0.5225216150283813,
+            0.011645428836345673,
+            0.0071944077499210835
+          ],
+          "Walls_material": [
+            0.7105666399002075,
+            0.7105666399002075,
+            0.6382832527160645
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Door",
+            "FrontWindow3",
+            "FrontWindow4",
+            "Roof",
+            "Walls"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The front view (F) correctly shows the white walls, red roof, brown door, and two blue windows. The door is centered and the windows are symmetrically placed, matching the brief.",
+          "The side view (R) correctly shows the gable roof and the side of the house. The door and window are visible as expected, though the side view is partially obscured by the front view in the composite image, which is not a defect.",
+          "The top view (T) correctly shows the roof as a single red rectangle, which is appropriate for a gable roof viewed from above. The lower red section is the roof's shadow or a rendering artifact, not a physical feature.",
+          "The isometric view (ISO) correctly shows the 3D form with the gable roof, door, and windows. The proportions appear consistent with the brief's 4x3x3.2m dimensions.",
+          "All parts are visibly connected and grounded. There are no detached or duplicate shapes.",
+          "The silhouette is recognizable as a small house with a gable roof. The proportions are believable for a single-story cottage."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "Cottage",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "small_building",
+  "elapsed_seconds": 65.38,
+  "observed_tokens": 8629,
+  "observed_tool_calls": 24,
+  "unity": {
+    "prefab": "Assets/ModuForge/M7Cottage.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        4.0,
+        3.2,
+        3.0
+      ],
+      "triangles": 184,
+      "partCount": 5,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 0,
+      "texturedParts": {}
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a stylized single-story house with a red gable roof, white walls, a brown door, and blue windows, matching the brief.",
+        "The silhouette is recognizable as a cottage with a triangular roof and rectangular body.",
+        "The geometry is coherent and clean, with no detached or malformed parts.",
+        "The proportions are consistent across views: the house is wider than it is deep, and the roof is appropriately pitched.",
+        "The door and windows are visible and correctly positioned on the front facade in the front view.",
+        "The side view shows the correct side profile with the roof and walls connected, and the door and window are visible as thin vertical slivers, which is acceptable for a side view of a stylized object."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "Cottage",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dn3p2ae8/attempt-1/preview.png",
+  "residents": []
+}

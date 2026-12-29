@@ -1,0 +1,20 @@
+{
+  "capabilities": [
+    "animation",
+    "assembly",
+    "design",
+    "discovery",
+    "material",
+    "particles",
+    "presentation",
+    "programming",
+    "runtime",
+    "sculta",
+    "sound"
+  ],
+  "geometry_description": "CourierPod: upright teal cylindrical delivery container with charcoal base and silver cap, physically connected, dimensions 0.6 x 0.6 x 0.9 m (width x depth x height), imported as Assets/ModuForge/M7MixedCourierPodVisual.prefab with active URP Lit. DeliveryBeacon: stationary yellow sphere at (1, 1, 2). SignalMarker: cube at (3, 1, 2) with material #DD8833. Background plane: warm directional lighting and subtle global vignette.",
+  "follow_brief": "CourierPod starts at (-3, 1, 2) and automatically follows DeliveryBeacon at (1, 1, 2) using M7MixedCourierFollowVisual.cs with serialized GameObject field target, speed 2 m/s, stopping distance 0.75 m.",
+  "specialist_brief": "DeliveryBeacon has cyan particle burst of 16 particles. Plays background music looping at volume 0.1 through Music mixer group using existing clip from Adventure RPG Essentials Music Pack v1.1. SignalMarker has looping vertical animation by 0.5 meters in 1 second.",
+  "lighting": "warm",
+  "postprocessing": true
+}

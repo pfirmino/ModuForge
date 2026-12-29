@@ -1,0 +1,57 @@
+{
+  "placements": [
+    {
+      "name": "M7RainBarrel_01",
+      "prefab": "Assets/ModuForge/M7RainBarrel.prefab",
+      "position": [
+        -2.4,
+        0,
+        0.0
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "M7Cottage_01",
+      "prefab": "Assets/ModuForge/M7Cottage.prefab",
+      "position": [
+        2.4,
+        0,
+        0.0
+      ],
+      "yaw": 0
+    }
+  ],
+  "floor_size": [
+    9.8,
+    5.0
+  ],
+  "floor_color": [
+    0.5,
+    0.51,
+    0.52
+  ],
+  "light_color": [
+    1,
+    0.88,
+    0.71
+  ],
+  "light_intensity": 2.0,
+  "light_euler": [
+    48,
+    -35,
+    0
+  ],
+  "camera_offset": [
+    6.1739999999999995,
+    6.615,
+    -8.82
+  ],
+  "camera_target": [
+    0,
+    1.4400000000000002,
+    0
+  ],
+  "exposure": 0.15,
+  "saturation": -12,
+  "vignette": 0.15
+}

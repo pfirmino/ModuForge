@@ -1,0 +1,18 @@
+{
+  "Base": {
+    "pattern": "solid",
+    "finish": "matte",
+    "tiling": "single"
+  },
+  "VesselBody": {
+    "pattern": "painted_panels",
+    "finish": "satin",
+    "tiling": "single"
+  },
+  "InspectionCap": {
+    "pattern": "brushed_metal",
+    "finish": "matte",
+    "tiling": "single",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  }
+}

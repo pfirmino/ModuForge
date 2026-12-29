@@ -1,0 +1,21 @@
+{
+  "scene": "Assets/Scenes/M7MixedCourierFinal.unity",
+  "prototype": "CourierPod",
+  "description": "Upright teal cylindrical delivery container with charcoal base and silver cap, physically connected, 0.6 x 0.6 x 0.9 m (width x depth x height), imported as Assets/ModuForge/M7MixedCourierPodFinal.prefab with active URP Lit.",
+  "position": [
+    -3,
+    1,
+    2
+  ],
+  "target": "DeliveryBeacon",
+  "target_position": [
+    1,
+    1,
+    2
+  ],
+  "target_shape": "Sphere",
+  "script": "Assets/Scripts/M7/M7MixedCourierFollowFinal.cs",
+  "reference_field": "target",
+  "speed": 2,
+  "stop_distance": 0.75
+}

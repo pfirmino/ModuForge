@@ -1,0 +1,118 @@
+{
+  "success": true,
+  "command": "live_import",
+  "attempts": [
+    {
+      "elapsed_seconds": 12.6,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 14.78,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 16.81,
+      "pipeline": {
+        "status": "triggered",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 18.88,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 20.91,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 22.95,
+      "pipeline": {
+        "status": "compiling",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      }
+    },
+    {
+      "elapsed_seconds": 24.99,
+      "pipeline": {
+        "status": "completed",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      },
+      "probe_error": "{\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"COMMAND_FAILED\",\n      \"message\": \"Failed to execute command 'script': the Editor closed the connection before the command finished; it may not have run\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 27.74,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 29.77,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 31.81,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 33.83,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 35.87,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 37.9,
+      "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+    },
+    {
+      "elapsed_seconds": 39.92,
+      "pipeline": {
+        "status": "completed",
+        "failed": false,
+        "errors": [],
+        "compilationFailed": false
+      },
+      "verified": true,
+      "busy": false,
+      "playing": false,
+      "failed": false,
+      "sources": {
+        "Assets/Scripts/M7/M7MixedCourierFollowRepeat.cs": {
+          "imported": true,
+          "assembly": "Assembly-CSharp",
+          "type": "M7.M7MixedCourierFollowRepeat",
+          "assembly_reloaded": true
+        }
+      }
+    }
+  ],
+  "recompile": {
+    "status": "compiling"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "sound",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/Scenes/M7MixedCourierVisual.unity",
+  "evidence": "/tmp/moduforge-m5-scene-c6vqtaxu",
+  "specialist": "sound mixing",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/Adventure RPG Essentials Music Pack v1.1/WAV/03a World Map.wav"
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "sound",
+    "clipLinked": true,
+    "loopMatches": true,
+    "groupMatches": true,
+    "played": true,
+    "peakSamples": 1538531,
+    "wraps": 1,
+    "audioPeak": 0.05100268,
+    "muteRestored": true,
+    "listenerReady": true,
+    "audioSeeked": true,
+    "peakParticles": 0,
+    "peakY": 1.0,
+    "startY": 1.0,
+    "loopReturned": false,
+    "loopRoseAgain": false,
+    "shaderColorMatched": false,
+    "low": 1.0,
+    "high": 0.0,
+    "urpVisual": false,
+    "visiblePixels": 0,
+    "visualWidth": 192,
+    "visualHeight": 192,
+    "visualLow": 1.0,
+    "visualHigh": 0.0,
+    "errors": []
+  }
+}

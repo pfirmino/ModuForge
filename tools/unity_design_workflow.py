@@ -13,7 +13,7 @@ from unity_m4_workflow import recipe_preflight, saved_spec
 from unity_module_contract import verify_contract
 from unity_request_route import object_schema, structured_reply
 from unity_slice_workflow import play_probe
-from unity_workflow_state import atomic_json, new_evidence, state_root, usage_total, tool_total
+from unity_workflow_state import atomic_json, new_evidence, state_root, usage_total, tool_total, enter_child_budget, child_budget_usage
 
 TOOLS = Path(__file__).resolve().parent
 ACTIONS = ("move", "jump", "collect", "activate", "exit", "restart")
@@ -136,15 +136,14 @@ def design_contract(scene, answers, plan):
     return {"scene": scene, "answers": answers, "requirements": requirements}
 
 
-def run_design_workflow(project, brief, approval):
+def run_design_workflow(project, brief, approval, *, inline_answers=None):
     evidence = new_evidence()
     started = time.monotonic()
     variables = {"MODUFORGE_USAGE_JSONL": str(evidence / "usage.jsonl"),
                  "MODUFORGE_TOOL_LEDGER": str(evidence / "tools.jsonl"),
                  "MODUFORGE_WORKFLOW_TOOLS": "350", "MODUFORGE_WORKFLOW_TOKENS": "60000",
                  "MODUFORGE_WORKFLOW_DEADLINE": str(started + 1200)}
-    previous = {key: os.environ.get(key) for key in variables}
-    os.environ.update(variables)
+    previous, initial_tokens, initial_tools = enter_child_budget(variables)
     result = {"route": "game_design_workflow", "verified": False, "stage": "preflight",
               "evidence": str(evidence), "stages": [], "project": str(project)}
 
@@ -154,12 +153,13 @@ def run_design_workflow(project, brief, approval):
     def checkpoint(name):
         result["stage"] = name
         result["elapsed_seconds"] = round(time.monotonic() - started, 3)
-        result["observed_tokens"], _ = usage_total(evidence / "usage.jsonl")
-        result["observed_tool_calls"] = tool_total()
+        result["observed_tokens"], result["observed_tool_calls"] = child_budget_usage(initial_tokens, initial_tools)
         save("result", result)
 
     try:
-        answers = approved_answers(approval)
+        answers = approved_answers(approval) if inline_answers is None else inline_answers
+        if missing_design(answers):
+            raise ValueError("Approved design is incomplete.")
         require_supported_design(answers)
         scenes = set(re.findall(r"Assets/[\w ./-]+?\.unity\b", brief))
         if len(scenes) != 1:

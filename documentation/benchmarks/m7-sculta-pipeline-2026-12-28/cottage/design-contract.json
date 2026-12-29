@@ -1,0 +1,19 @@
+{
+  "silhouette": "Triangular gable roof with a slight curve at the ridge, forming a sharp upper edge",
+  "features": [
+    "Single-story, rectangular base with 4:3 width-to-depth ratio",
+    "White walls with subtle vertical texture for realism",
+    "Red roof with visible roof deck and ridge line",
+    "Brown door centered on the front wall, slightly recessed",
+    "Blue windows with visible frames and glass panes",
+    "Grounded entrance with a small stoop or step",
+    "Minimalist roof overhangs with visible eaves",
+    "No additional embellishments or textures beyond specified colors"
+  ],
+  "proportions": [
+    "Roof height is 1/3 of total height",
+    "Door height is 1/4 of wall height",
+    "Windows are slightly smaller than door",
+    "Roof overhangs are 1/5 of wall width"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "route": "game_design_workflow",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-01umzgi_",
+  "stages": [
+    "approved design and typed specialist plan",
+    "reusable side-view assembly",
+    "objective, input, status and feedback assembly",
+    "saved-scene checks",
+    "runtime design coverage"
+  ],
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "scene": "Assets/Scenes/M7MixedCourierVisualRepeat.unity",
+  "elapsed_seconds": 56.663,
+  "observed_tokens": 789,
+  "observed_tool_calls": 47,
+  "requirements_passed": 22,
+  "requirements_total": 22
+}

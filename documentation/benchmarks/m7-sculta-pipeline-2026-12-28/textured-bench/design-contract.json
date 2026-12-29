@@ -1,0 +1,20 @@
+{
+  "silhouette": "horizontal rectangular form with vertical support pillars",
+  "features": [
+    "three main horizontal slats forming the seat, with the middle slat longest and slightly raised for comfort",
+    "two vertical support pillars at the ends of the seat, tapering inward toward the top",
+    "a single backrest slat angled upward from the seat, meeting the top of the pillars",
+    "four legs at the corners, each with a slight inward curve for stability",
+    "softened corners on all edges, avoiding sharp angles",
+    "visible procedural wood grain on seat and backrest, with subtle variation in grain direction",
+    "charcoal metal supports with a satin finish, visible at the junctions between wood and metal",
+    "negative space between the seat slats for airflow and visual balance"
+  ],
+  "proportions": [
+    "seat slats are 1.2m wide, with the middle slat 10% longer than the side slats",
+    "support pillars are 0.2m in diameter, tapering from 0.25m at the base to 0.15m at the top",
+    "backrest slat is 0.6m long, rising 0.4m from the seat",
+    "legs are 0.3m in length, with a 0.05m diameter at the base",
+    "overall height from ground to top of backrest is 0.85m"
+  ]
+}

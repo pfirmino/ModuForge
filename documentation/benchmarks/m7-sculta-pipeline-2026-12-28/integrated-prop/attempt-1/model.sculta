@@ -1,0 +1,4 @@
+units("m")
+Base = cyl(0.5,1) | scale(0.7,0.7,0.08) | move(0,0,-0.46) | unwrap(angle=45,margin=0.01) | mat("Base_material", color=(0.12,0.14,0.16), metallic=0, roughness=0.85)
+VesselBody = cyl(0.5,1) | scale(0.63,0.63,0.9) | move(0,0,0.02) | unwrap(angle=45,margin=0.01) | mat("VesselBody_material", color=(0.19,0.53,0.24), metallic=0, roughness=0.5)
+InspectionCap = cyl(0.5,1) | scale(0.224,0.224,0.04) | move(0,0,0.48) | unwrap(angle=45,margin=0.01) | mat("InspectionCap_material", color=(0.67,0.69,0.72), metallic=0, roughness=0.85)

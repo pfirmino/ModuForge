@@ -1,0 +1,1 @@
+"Create a Sculta environment prop named DuplicateCottage, 4 x 3 x 3.2 m, and import it as Assets/ModuForge/M7Cottage.prefab using active URP. Preserve existing assets and stop if the output path is occupied."

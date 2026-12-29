@@ -1,0 +1,17 @@
+"\"\\"Build a playable M7 integrated game prototype in Assets/Scenes/M7MixedCourierPalette.unity, using the approved design below and the existing project assets. A new Sculta prop named CourierPod is an upright teal cylindrical delivery container with charcoal base and silver cap, physically connected, 0.6 x 0.6 x 0.9 m (width x depth x height), imported as Assets/ModuForge/M7MixedCourierPodPalette.prefab with active URP Lit. In the visible background plane, CourierPod starts at (-3, 1, 2) and automatically follows the stationary yellow sphere DeliveryBeacon at (1, 1, 2) using a new C# script Assets/Scripts/M7/M7MixedCourierFollowPalette.cs with serialized GameObject field target, speed 2 meters per second and stopping distance 0.75 meters. The DeliveryBeacon has a cyan particle burst of 16 particles. DeliveryBeacon also plays background music looping at volume 0.1 through the Music mixer group using a suitable existing clip in Adventure RPG Essentials Music Pack v1.1. A cube named SignalMarker at (3, 1, 2) has a material colored #DD8833 and looping vertical animation by 0.5 meters in 1 second. The background props should be lit by warm directional lighting and a subtle global vignette. The main gameplay must remain independently playable and its HUD and feedback must function. Preserve existing assets and scenes.
+Dimension: 2D
+Perspective: side-view
+Genre and core loop: Navigate platforms, collect an energy cell, activate a terminal and reach the exit.
+Variants: Single-player keyboard, one fixed level.
+Player: A courier controlled using keyboard movement and jumping.
+Goal: Restore power and reach the exit.
+Objectives: Collect an energy cell, activate a power terminal, and reach the exit; include platforms, a hazard, a power-up, and a slow zone.
+Interactions: Move -> arrow keys and floor; Jump -> space and platforms; Collect -> touch energy cell; Activate -> E near terminal; Exit -> touch exit after terminal; Restart -> R after failure or victory
+Feedback: Move -> visible movement; Jump -> visible airborne motion and landing cue; Collect -> visible pickup effect and HUD counter change; Activate -> terminal color changes and HUD objective confirmation, blocked activation shows a readable prompt; Exit -> victory display or locked-exit prompt; Restart -> reset state and readable HUD confirmation
+Rules: Require one cell before terminal activation, require active terminal before exit, hazards cause failure.
+Outcomes: Activation then exit wins; touching hazard loses; restart resets level and player state.
+Progression: Objective HUD shows zero then one cell and terminal completion; reaching exit completes the playable milestone.
+Buffs: A visibly identified temporary speed boost increases movement speed for three seconds, displays its active state, then returns to baseline, without stacking.
+Debuffs: A visibly identified slow zone reduces movement speed while inside and restores baseline on exit; indicate the slow state.
+Juice: Readable pickup pulse, landing cue, terminal activation flash and clear victory/failure transitions.
+Accessibility: Keyboard control, text and shape alongside colors for objective and status indicators; readable HUD.\\"\""

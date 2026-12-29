@@ -1,0 +1,13 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "preflight",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-hvdb6x2i",
+  "brief": "\"Create a Sculta environment prop named DuplicateCottage, 4 x 3 x 3.2 m, and import it as Assets/ModuForge/M7Cottage.prefab using active URP. Preserve existing assets and stop if the output path is occupied.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [],
+  "reason": "Choose a new unoccupied prefab and geometry output folder beneath Assets.",
+  "elapsed_seconds": 0.0,
+  "observed_tokens": 0,
+  "observed_tool_calls": 0
+}

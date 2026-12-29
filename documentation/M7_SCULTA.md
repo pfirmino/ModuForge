@@ -1,6 +1,6 @@
 # M7 — Sculta integration and geometry refinement
 
-Status: in development, 2026-12-28. The representative mandatory game-design integration passed its unattended acceptance; Sculta workbench authoring and initial multi-part Unity import are demonstrated; visual quality and broader acceptance remain open.
+Status: representative M7 acceptance passed on 2026-12-28 and the project owner approved closure on 2026-12-29. Modeling, refinement, URP environment, mixed-specialist orchestration, repeatability, checkpoint recovery and cumulative resource-control evidence passed.
 
 ## Research objective
 
@@ -213,7 +213,7 @@ rendering in URP. UV texture import, full scene composition, light baking,
 post-processing and refinement of an existing prefab require dedicated
 implementation/acceptance tests. M7.3 now has successful representative
 URP import evidence; M7.2 and M7.5 have stronger but family-bounded visual
-evidence. M7 remains open for broader acceptance and owner approval.
+evidence. At that stage, broader representative acceptance and owner approval were pending.
 
 [Historical evidence and exact briefs](benchmarks/m7-sculta-urp-2026-12-28/).
 
@@ -255,3 +255,215 @@ material clone resolved to URP Lit and retained its base texture and
 smoothness value (0.37). The regression suite passed all 15 checks.
 End-to-end scene-specific regression acceptance for these older routes
 remains part of M7's material audit.
+
+
+## Complete representative environment pipeline and refinement — 2026-12-28
+
+### UVs, surface textures and reuse
+
+Sculta's native `unwrap` operation exports UVs and tangents. The restricted
+GLB importer now validates UV range, nondegenerate UV triangles, finite
+normal/tangent data and channel lengths; it converts handedness and texture
+V, persists the channels in Unity and verifies their saved values.
+Local Qwen3 selects per-part surface pattern, finish and tiling. Native
+Unity texture assets provide bounded local wood grain, brushed metal,
+concrete, painted panel and brick patterns. A discovery step queries
+actual existing Texture2D assets; exact compatible pattern names can
+reuse the existing texture asset. The texture-repeat bench bound
+both previously generated textures, saved eight complete UV channels,
+and passed local visual review and URP Lit material verification.
+New imported assets also retain an editable source/plan manifest in
+their generated geometry folder. This is representative prototype PBR
+texturing; arbitrary imported texture sets and normal-map authoring were
+not exercised. The wood-grain pattern is stylized and visibly repetitive.
+
+### Scene composition, baking and postprocessing
+
+A first layout failed because local Qwen3 proposed out-of-scale coordinates
+despite numeric bounds. The corrected workflow uses actual prefab renderer
+bounds and model-selected semantic grid slots, lighting themes, camera
+direction and grading categories, then computes physical distances and
+camera framing. Scene-local mesh copies add secondary UV channels,
+preserving source meshes and prefab links. The native Editor performs a
+real asynchronous Progressive CPU lightmap bake. Saved scenes are reopened
+to check the lighting data, lightmaps, renderer indices, static UVs,
+ground contact, separation, framing, prefab references, URP Lit shaders,
+Volume asset and camera settings, and renders with postprocessing disabled
+and enabled.
+
+The first bake passed but the active M5URP3D renderer had no PostProcessData,
+so both render captures were identical. The harness discovers the installed
+URP Runtime PostProcessData asset and clones the active renderer and
+pipeline when necessary, assigning the resource to the clone. The new
+EnvironmentURP pipeline is active in the same designated project; the
+original pipeline assets and existing scenes are preserved. The final and
+repeat environment scenes passed actual baking and local visual review.
+The final repeat saved twelve lightmapped renderers, one lightmap, two
+linked prefabs, grounded non-overlapping bounds and 56% camera coverage
+on each axis. The before/after comparison changed 383,173 pixels. These
+are simple prototype showcase compositions, not claims of production
+lighting quality or arbitrary postprocessing effect support.
+
+### Generalized families and refinement
+
+Added independent parameterized small-building and four-wheel-vehicle
+families. Qwen selects the shape options, proportions and palette; Sculta
+serializes the actual gable cross-section and horizontal-axis wheel
+primitives. The cottage and compact car passed strict mesh/scale/color
+checks, URP prefab import and local visual review on their first attempts
+(184 and 760 triangles respectively). These families remain expandable,
+rather than an unrestricted freeform modeling capability.
+
+Refinement discovers the existing authored plan and checks it against
+the saved source prefab. Qwen selects bounded bevel and smoothing changes.
+The first variant falsely passed with changes to preserved light meshes.
+Explicit part scope and a required actual change for each targeted part
+corrected that defect. The final variants retain the original shared
+materials, dimensions, pivot, named hierarchy and unchanged mesh asset
+references, replacing exactly six requested meshes. Unity verifies a
+linked Prefab Variant, the original source and geometry hashes, inherited
+BoxCollider and Rigidbody settings, and each visible serialized
+MonoBehaviour object reference.
+
+The separate physics fixture preparation initially exposed the old
+component tool's Rigidbody-only schema. The generalized BoxCollider
+operation now fits the collider to actual root-local child mesh bounds.
+The reference test script was authored by the local Qwen3-Coder
+specialist; two misroutes were traced to the source-only classifier and
+its read-only-property interpretation. The prior full-project staging
+guard then rejected the existing project's absolute file dependencies.
+The corrected explicit single-script path reuses source-only candidate
+staging and compiles in the designated live Editor with rollback, avoiding
+a second Unity project. The attachment-and-wiring route now allows an
+explicitly requested script attachment and field assignment within one
+saved prefab operation. The final wired variant saved one inherited
+serialized Rigidbody reference. In actual Play Mode, isolated PhysX
+scenes compared source and variant across 180 steps of 0.02 s. Both
+fell from 1.5 m, rested at essentially zero height and zero speed,
+retained one runtime Rigidbody reference each and had zero measured
+trajectory difference. Play Mode restored and no source/scene assets
+changed.
+
+### Older material routes and integration
+
+The ordinary M5 material route passed its focused Play Mode probe and
+the typed scene color assignment saved a Lit material after an autonomous
+hierarchy-path recovery. The older 2D-to-3D palette transfer first
+rejected unrelated meshes and differing 2D/3D root suffixes. The corrected
+matching normalizes the dimensional suffix, checks unique coverage of
+every source sprite and leaves unrelated meshes alone. The retried
+palette audit saved twelve verified URP Lit assignments. Audit fixtures
+were isolated copies of existing scenes within the same Unity project.
+
+A single ordered natural-language brief generated the textured rain barrel,
+verified its new URP prefab and handed the verified asset to the courtyard
+composition workflow with the existing cottage. The one uninterrupted
+OpenCode run passed strict geometry, UV/texture/tangent material
+verification, local visual review, prefab reuse and placement, camera
+coverage, a real persisted lightmap and Volume with actual rendered
+postprocessing changes. It took 99.901 s and 12,112 observed local tokens.
+An occupied prefab output was rejected at preflight, before any geometry
+planning or tool invocation.
+
+All accepted runs were performed in the existing ModuForgeM5Specialists
+project using OpenCode, local Qwen3, local Qwen-VL and Qwen3-Coder only
+for the requested C# fixture, with general deterministic framework tools.
+The operator started each brief, inspected results after completion and
+changed general harness code only between runs. The URP fixture setup and
+legacy-scene copies were made before launching the relevant acceptance
+briefs. No paid inference, ComfyUI or external generation services were
+used. No new Unity project was used for acceptance.
+
+M7.1–M7.5 and the asset/environment portions of M7.6–M7.7 have passing representative evidence, including fresh and
+repeat prop generation, refinement, local visual review, URP import,
+texture reuse, scene assembly, light baking, postprocessing, wiring and
+Play Mode physics comparison, one uninterrupted integrated environment
+brief, and occupied-path rejection. The game-design foundation was
+verified separately earlier in M7; these isolated asset/environment
+briefs do not constitute a new playable game. The scope is the documented
+supported prototype operations. Arbitrary geometry, production materials,
+additional effect types and lighting in arbitrary scenes need broader
+M8 experimental validation. The mixed game orchestration acceptance below completes the representative technical gate. The project owner approved closure on 2026-12-29.
+
+[Exact briefs, historical receipts, models and rendered evidence](benchmarks/m7-sculta-pipeline-2026-12-28/).
+
+
+## M7 orchestration status and M8 boundary
+
+The original roadmap before Sculta was inserted assigned multi-agent
+integration to M6 and experimental validation to M7. The user moved
+experimental validation to M8 when adding Sculta as the new M7. The
+new M7.6 explicitly requires the improved asset pipeline to operate
+within the general multi-agent orchestration architecture, including
+dependency-aware routing, checkpoint recovery, cumulative limits and
+failure isolation.
+
+The integrated courtyard acceptance previously demonstrated an explicitly
+ordered geometry-to-environment handoff. The new M7 mixed workflow now
+selects capabilities from a natural game brief without an operator-authored
+task sequence. Local Qwen3 extracts the technical requirements, selects
+specialist operations and resolves the mandatory approved game design.
+The controller validates coverage and builds dependency edges from the
+typed plan. It reuses the packaged game recipe and discovers an existing
+music clip; Sculta supplies the new requested geometry and Qwen-VL reviews
+its exported and Unity-imported appearance. Qwen3-Coder authors the new
+follow component in a source-only workspace, and live Editor compilation
+must pass before the saved prefab instance can be wired.
+
+### Final unattended representative gate
+
+The designated Unity project throughout was
+`/home/pfirmino/UnityProjects/ModuForgeM5Specialists`, using its active URP
+configuration. Both final runs generated separate scenes, scripts and
+prefabs from the same brief with distinct output paths. No operator
+intervened after starting either brief. The local model choices, exact
+briefs, typed plans, tool and token ledgers, saved checks, Play Mode
+receipts and visual evidence are archived in
+[the orchestration benchmark](benchmarks/m7-orchestration-2026-12-28/).
+
+| Acceptance | Evidence |
+| --- | --- |
+| Intent and dependencies | Both final runs passed all 15 stages: planning, Sculta, design, placement, programming, assembly, presentation, primitive assembly, two material stages, particles, animation, sound, follow runtime and final gameplay. Each completed dependency preceded its consumer. |
+| Gameplay and reuse | 59 saved game contract checks and 22/22 mandatory gameplay requirements passed independently in both scenes. The shared game recipe and existing music asset were reused. |
+| Model routing and visual review | Qwen3 planning, Qwen3-Coder source generation and live compilation, Qwen-VL Sculta/Unity review. The yellow beacon and orange marker rendered 67 and 381 matching pixels respectively within their own projected bounds in both runs. |
+| Functional runtime | The follower reached 0.74956 m and 0.74921 m in the two runs, with a requested 0.75 m stopping distance and measured speed of approximately 2 m/s. Particle burst, looping animation and music playback/mixer verification passed. |
+| Checkpoint recovery | A separate mixed run paused after verified Sculta import; the subsequent OpenCode resume reused the unchanged Sculta receipt and all 16 existing file fingerprints, completed all 14 then-current stages and passed 22 gameplay requirements. Only the additional material scheduling/visual verification changed after this checkpoint test. |
+| Resource control | Parent limits of 1,800 active seconds, 120,000 observed tokens and 600 tool calls were retained across child workflows. Both final runs and the checkpoint run finished within limits; residency receipts showed at most one local model. A one-tool budget exhausted at planning before creating outputs. A controlled holder of the shared execution lock rejected a competing OpenCode brief before creating outputs. |
+| Failure isolation | Rejected plans, missing scene readiness, audio timeout and incomplete visual execution stopped dependent stages. No recovery was performed by the operator during a run. |
+
+The final fresh run completed in 451.664 s with 38,397 observed tokens
+and 309 tool calls. Its independent repeat completed in 650.985 s
+with 32,688 observed tokens and 328 calls. The checkpoint run completed
+in 425.918 active seconds with 46,230 observed tokens and 285 calls.
+The token ledger records reported provider usage; unreported inference
+overhead is outside the measurement. The checkpoint budget excludes time
+spent paused. No paid model or external generative service participated
+in the acceptance workflows.
+
+### Framework fixes from the orchestration tests
+
+- Preserve the original technical brief for each specialist. Reject
+  altered follower names, target fields, output paths and incomplete
+  capability coverage before Unity mutation.
+- Open and verify the saved target scene before dependent Editor operations.
+  The design Play Mode probe restores the previously active Editor scene.
+- Share parent token, deadline and tool ledgers across Sculta, design,
+  programming and deterministic verification. Record child delta usage
+  rather than resetting the parent's budget. Preserve the existing
+  execution lock and model-residency checks.
+- Use a verified checkpoint after Sculta import, fingerprint existing
+  assets, skip completed mutations and reject unsupported resumes.
+- Ensure the sound workflow has a single active AudioListener. Long clips
+  are sampled during normal playback and then tested near their end
+  boundary so actual looping and mixer routing fit a bounded probe.
+- Extract multiple explicit material colors on scene roots. A named color
+  adjective is preserved alongside a separately requested hex color.
+  Configure presentation lighting before dependent visual checks, render
+  a representative landscape frame, and restrict surface-color pixel
+  evidence to the corresponding renderer's projected bounds.
+
+All 21 framework regression tests passed. The original M7 acceptance is
+approved on 2026-12-29. Broader unfamiliar geometry, advanced surface
+detail, varied lighting/postprocessing, visual-evaluation calibration,
+larger sample sizes and controlled comparisons belong to M8 experimental
+validation. See the [roadmap](ROADMAP.md#m7-remaining-orchestration-acceptance).

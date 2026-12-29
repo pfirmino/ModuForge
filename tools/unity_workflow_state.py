@@ -153,3 +153,40 @@ def record_tool(name):
             raise WorkflowBudgetExceeded("Workflow tool-call budget exhausted.")
     with Path(path).open("a") as stream:
         stream.write(json.dumps({"tool": name, "restore": bool(os.environ.get("MODUFORGE_RESTORE_SCOPE"))}) + "\n")
+
+
+def enter_child_budget(settings):
+    """Install a child budget without replacing an active parent's ledgers or limits.
+
+    Child receipts use delta counts; the parent retains every observed call.
+    An independent workflow retains its own normal ledger and limits.
+    """
+    previous = {key: os.environ.get(key) for key in settings}
+    effective = dict(settings)
+    usage_path = previous.get("MODUFORGE_USAGE_JSONL")
+    tool_path = previous.get("MODUFORGE_TOOL_LEDGER")
+    initial_tokens = usage_total(Path(usage_path))[0] if usage_path else 0
+    initial_tools = tool_total() if tool_path else 0
+    if usage_path:
+        effective["MODUFORGE_USAGE_JSONL"] = usage_path
+        if previous.get("MODUFORGE_WORKFLOW_TOKENS"):
+            effective["MODUFORGE_WORKFLOW_TOKENS"] = str(min(
+                int(previous["MODUFORGE_WORKFLOW_TOKENS"]),
+                initial_tokens + int(settings["MODUFORGE_WORKFLOW_TOKENS"])))
+    if tool_path:
+        effective["MODUFORGE_TOOL_LEDGER"] = tool_path
+        if previous.get("MODUFORGE_WORKFLOW_TOOLS"):
+            effective["MODUFORGE_WORKFLOW_TOOLS"] = str(min(
+                int(previous["MODUFORGE_WORKFLOW_TOOLS"]),
+                initial_tools + int(settings["MODUFORGE_WORKFLOW_TOOLS"])))
+    if previous.get("MODUFORGE_WORKFLOW_DEADLINE"):
+        effective["MODUFORGE_WORKFLOW_DEADLINE"] = str(min(
+            float(previous["MODUFORGE_WORKFLOW_DEADLINE"]),
+            float(settings["MODUFORGE_WORKFLOW_DEADLINE"])))
+    os.environ.update(effective)
+    return previous, initial_tokens, initial_tools
+
+
+def child_budget_usage(initial_tokens, initial_tools):
+    return (usage_total(Path(os.environ["MODUFORGE_USAGE_JSONL"]))[0] - initial_tokens,
+            tool_total() - initial_tools)

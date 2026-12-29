@@ -1,0 +1,20 @@
+{
+  "silhouette": "Upright teal cylinder with a charcoal base and silver cap, forming a vertical axis with a 1:1 width-to-depth ratio",
+  "features": [
+    "Cylinder tapers slightly at the top to accommodate the silver cap",
+    "Charcoal base is a flat, wide platform with a 1:1 ratio to the cylinder's width",
+    "Silver cap is a rounded, flat disk with a slight inward curve",
+    "DeliveryBeacon is a yellow sphere mounted on the cylinder's side at (1, 1, 2), visible above the base",
+    "SignalMarker is a cube placed at (3, 1, 2), positioned forward and elevated relative to the cylinder",
+    "Negative space between the cylinder and base is filled with subtle texture to suggest material continuity",
+    "Base has a slight shadow cast by the cylinder to indicate physical connection",
+    "Cap is visually distinct from the cylinder with a clear boundary and reflective sheen"
+  ],
+  "proportions": [
+    "Cylinder height is 0.9m, with base and cap each contributing roughly 0.2m",
+    "Base is 0.6m wide and 0.2m thick",
+    "Cap is 0.6m wide and 0.1m tall",
+    "DeliveryBeacon is 0.1m in diameter, placed 0.3m above the base",
+    "SignalMarker is 0.1m cube, placed 0.5m forward and 0.3m above the base"
+  ]
+}

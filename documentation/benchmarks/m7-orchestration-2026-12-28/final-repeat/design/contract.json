@@ -1,0 +1,435 @@
+{
+  "scene": "Assets/Scenes/M7MixedCourierVisualRepeat.unity",
+  "answers": {
+    "dimension": "2D",
+    "perspective": "side-view",
+    "core_loop": "Navigate platforms, collect an energy cell, activate a terminal and reach the exit.",
+    "variants": "Single-player keyboard, one fixed level.",
+    "player": "A courier controlled using keyboard movement and jumping.",
+    "goal": "Restore power and reach the exit.",
+    "objectives": "Collect an energy cell, activate a power terminal, and reach the exit; include platforms, a hazard, a power-up, and a slow zone.",
+    "interactions": "Move -> arrow keys and floor; Jump -> space and platforms; Collect -> touch energy cell; Activate -> E near terminal; Exit -> touch exit after terminal; Restart -> R after failure or victory",
+    "feedback": "Move -> visible movement; Jump -> visible airborne motion and landing cue; Collect -> visible pickup effect and HUD counter change; Activate -> terminal color changes and HUD objective confirmation, blocked activation shows a readable prompt; Exit -> victory display or locked-exit prompt; Restart -> reset state and readable HUD confirmation",
+    "rules": "Require one cell before terminal activation, require active terminal before exit, hazards cause failure.",
+    "outcomes": "Activation then exit wins; touching hazard loses; restart resets level and player state.",
+    "progression": "Objective HUD shows zero then one cell and terminal completion; reaching exit completes the playable milestone.",
+    "buffs": "A visibly identified temporary speed boost increases movement speed for three seconds, displays its active state, then returns to baseline, without stacking.",
+    "debuffs": "A visibly identified slow zone reduces movement speed while inside and restores baseline on exit; indicate the slow state.",
+    "juice": "Readable pickup pulse, landing cue, terminal activation flash and clear victory/failure transitions.",
+    "accessibility": "Keyboard control, text and shape alongside colors for objective and status indicators; readable HUD.\\\\\\\\\"\\\\\\\"\\\\\"\\\""
+  },
+  "requirements": [
+    {
+      "id": "player",
+      "category": "player",
+      "criterion": "A courier controlled using keyboard movement and jumping.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/movement",
+          "equals": true
+        },
+        {
+          "pointer": "/jump",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "goal",
+      "category": "goal",
+      "criterion": "Restore power and reach the exit.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/victory",
+          "equals": true
+        },
+        {
+          "pointer": "/exitLocked",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "objectives",
+      "category": "objectives",
+      "criterion": "Collect an energy cell, activate a power terminal, and reach the exit; include platforms, a hazard, a power-up, and a slow zone.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/collected",
+          "equals": true
+        },
+        {
+          "pointer": "/activated",
+          "equals": true
+        },
+        {
+          "pointer": "/exitLocked",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "rules",
+      "category": "rules",
+      "criterion": "Require one cell before terminal activation, require active terminal before exit, hazards cause failure.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/activationLocked",
+          "equals": true
+        },
+        {
+          "pointer": "/exitLocked",
+          "equals": true
+        },
+        {
+          "pointer": "/victory",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "category": "outcomes",
+      "criterion": "Activation then exit wins; touching hazard loses; restart resets level and player state.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/victory",
+          "equals": true
+        },
+        {
+          "pointer": "/failure",
+          "equals": true
+        },
+        {
+          "pointer": "/restartVictory",
+          "equals": true
+        },
+        {
+          "pointer": "/restartFailure",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "progression",
+      "category": "progression",
+      "criterion": "Objective HUD shows zero then one cell and terminal completion; reaching exit completes the playable milestone.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/pickupHud",
+          "equals": true
+        },
+        {
+          "pointer": "/activationHud",
+          "equals": true
+        },
+        {
+          "pointer": "/resetHud",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "buffs",
+      "category": "buffs",
+      "criterion": "A visibly identified temporary speed boost increases movement speed for three seconds, displays its active state, then returns to baseline, without stacking.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/boostApplied",
+          "equals": true
+        },
+        {
+          "pointer": "/boostSpeed",
+          "equals": true
+        },
+        {
+          "pointer": "/boostExpired",
+          "equals": true
+        },
+        {
+          "pointer": "/boostConsumed",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "debuffs",
+      "category": "debuffs",
+      "criterion": "A visibly identified slow zone reduces movement speed while inside and restores baseline on exit; indicate the slow state.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/slowApplied",
+          "equals": true
+        },
+        {
+          "pointer": "/slowSpeed",
+          "equals": true
+        },
+        {
+          "pointer": "/slowExited",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "juice",
+      "category": "juice",
+      "criterion": "Readable pickup pulse, landing cue, terminal activation flash and clear victory/failure transitions.",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/pickupEffect",
+          "equals": true
+        },
+        {
+          "pointer": "/landingCue",
+          "equals": true
+        },
+        {
+          "pointer": "/activationVisual",
+          "equals": true
+        },
+        {
+          "pointer": "/victory",
+          "equals": true
+        },
+        {
+          "pointer": "/failure",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "category": "accessibility",
+      "criterion": "Keyboard control, text and shape alongside colors for objective and status indicators; readable HUD.\\\\\\\\\"\\\\\\\"\\\\\"\\\"",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/keyboard",
+          "equals": true
+        },
+        {
+          "pointer": "/statusText",
+          "equals": true
+        },
+        {
+          "pointer": "/pickupHud",
+          "equals": true
+        },
+        {
+          "pointer": "/activationHud",
+          "equals": true
+        },
+        {
+          "pointer": "/lockedFeedback",
+          "equals": true
+        },
+        {
+          "pointer": "/shapeCues",
+          "equals": true
+        }
+      ]
+    },
+    {
+      "id": "interactions-move",
+      "category": "interactions",
+      "criterion": "arrow keys and floor",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/movement",
+          "equals": true
+        }
+      ],
+      "action": "Move"
+    },
+    {
+      "id": "feedback-move",
+      "category": "feedback",
+      "criterion": "visible movement",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/movement",
+          "equals": true
+        }
+      ],
+      "action": "Move"
+    },
+    {
+      "id": "interactions-jump",
+      "category": "interactions",
+      "criterion": "space and platforms",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/jump",
+          "equals": true
+        }
+      ],
+      "action": "Jump"
+    },
+    {
+      "id": "feedback-jump",
+      "category": "feedback",
+      "criterion": "visible airborne motion and landing cue",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/jump",
+          "equals": true
+        },
+        {
+          "pointer": "/landingCue",
+          "equals": true
+        }
+      ],
+      "action": "Jump"
+    },
+    {
+      "id": "interactions-collect",
+      "category": "interactions",
+      "criterion": "touch energy cell",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/collected",
+          "equals": true
+        }
+      ],
+      "action": "Collect"
+    },
+    {
+      "id": "feedback-collect",
+      "category": "feedback",
+      "criterion": "visible pickup effect and HUD counter change",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/pickupHud",
+          "equals": true
+        },
+        {
+          "pointer": "/pickupEffect",
+          "equals": true
+        }
+      ],
+      "action": "Collect"
+    },
+    {
+      "id": "interactions-activate",
+      "category": "interactions",
+      "criterion": "E near terminal",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/activated",
+          "equals": true
+        },
+        {
+          "pointer": "/activationLocked",
+          "equals": true
+        }
+      ],
+      "action": "Activate"
+    },
+    {
+      "id": "feedback-activate",
+      "category": "feedback",
+      "criterion": "terminal color changes and HUD objective confirmation, blocked activation shows a readable prompt",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/activationHud",
+          "equals": true
+        },
+        {
+          "pointer": "/activationVisual",
+          "equals": true
+        },
+        {
+          "pointer": "/lockedFeedback",
+          "equals": true
+        }
+      ],
+      "action": "Activate"
+    },
+    {
+      "id": "interactions-exit",
+      "category": "interactions",
+      "criterion": "touch exit after terminal",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/victory",
+          "equals": true
+        },
+        {
+          "pointer": "/exitLocked",
+          "equals": true
+        }
+      ],
+      "action": "Exit"
+    },
+    {
+      "id": "feedback-exit",
+      "category": "feedback",
+      "criterion": "victory display or locked-exit prompt",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/victory",
+          "equals": true
+        },
+        {
+          "pointer": "/exitLocked",
+          "equals": true
+        },
+        {
+          "pointer": "/lockedFeedback",
+          "equals": true
+        }
+      ],
+      "action": "Exit"
+    },
+    {
+      "id": "interactions-restart",
+      "category": "interactions",
+      "criterion": "R after failure or victory",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/restartVictory",
+          "equals": true
+        },
+        {
+          "pointer": "/restartFailure",
+          "equals": true
+        }
+      ],
+      "action": "Restart"
+    },
+    {
+      "id": "feedback-restart",
+      "category": "feedback",
+      "criterion": "reset state and readable HUD confirmation",
+      "method": "runtime",
+      "checks": [
+        {
+          "pointer": "/resetHud",
+          "equals": true
+        }
+      ],
+      "action": "Restart"
+    }
+  ]
+}

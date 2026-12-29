@@ -1,0 +1,19 @@
+{"source": "routing", "input": 555, "output": 322}
+{"source": "routing", "input": 519, "output": 183}
+{"source": "routing", "input": 388, "output": 57}
+{"source": "routing", "input": 420, "output": 41}
+{"source": "routing", "input": 94, "output": 25}
+{"source": "routing", "input": 121, "output": 33}
+{"source": "routing", "input": 833, "output": 60}
+{"source": "routing", "input": 268, "output": 14}
+{"source": "routing", "input": 274, "output": 240}
+{"source": "routing", "input": 552, "output": 87}
+{"source": "sculta visual review", "input": 2396, "output": 319}
+{"source": "sculta visual review", "input": 4448, "output": 276}
+{"source": "routing", "input": 579, "output": 206}
+{"source":"opencode","kind":"title","agent":"title","input":997,"output":9}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":3756,"output":255}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":4041,"output":31}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":4457,"output":552}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":5050,"output":177}
+{"source":"opencode","kind":"primary","agent":"unity-programmer","input":5612,"output":150}

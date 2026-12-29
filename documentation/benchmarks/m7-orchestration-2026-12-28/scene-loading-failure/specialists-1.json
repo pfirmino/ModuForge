@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "primitive",
+    "target": "SignalMarker",
+    "shape": "Cube",
+    "position": [
+      3,
+      1,
+      2
+    ],
+    "id": "1-primitive",
+    "depends_on": [
+      "assembly"
+    ]
+  },
+  {
+    "kind": "material",
+    "target": "SignalMarker",
+    "color": "#DD8833",
+    "id": "2-material",
+    "depends_on": [
+      "1-primitive"
+    ]
+  },
+  {
+    "kind": "particles",
+    "target": "DeliveryBeacon",
+    "amount": 16,
+    "color": "#00FFFF",
+    "id": "3-particles",
+    "depends_on": [
+      "assembly"
+    ]
+  },
+  {
+    "kind": "animation",
+    "target": "SignalMarker",
+    "amount": 0.5,
+    "duration": 1,
+    "loop": true,
+    "id": "4-animation",
+    "depends_on": [
+      "2-material"
+    ]
+  },
+  {
+    "kind": "sound",
+    "target": "DeliveryBeacon",
+    "clip": "Assets/Adventure RPG Essentials Music Pack v1.1/WAV/03a World Map.wav",
+    "amount": 0.1,
+    "loop": true,
+    "group": "Music",
+    "id": "5-sound",
+    "depends_on": [
+      "3-particles"
+    ]
+  }
+]

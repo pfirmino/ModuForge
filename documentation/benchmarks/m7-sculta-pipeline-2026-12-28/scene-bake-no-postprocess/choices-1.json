@@ -1,0 +1,22 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/ModuForge/M7TexturedParkBench.prefab",
+      "name": "Park Bench",
+      "slot": "left",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/ModuForge/M7WaterTankURPFinal.prefab",
+      "name": "Water Tank",
+      "slot": "right",
+      "orientation": "front"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "neutral_gray",
+  "daylight": "warm",
+  "camera": "front_right",
+  "grading": "warm",
+  "vignette": "subtle"
+}

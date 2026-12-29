@@ -1,0 +1,50 @@
+{
+  "Seat": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  },
+  "Leg1": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Leg2": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Leg3": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Leg4": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "BackSupport5": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "BackSupport6": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Backrest": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  }
+}

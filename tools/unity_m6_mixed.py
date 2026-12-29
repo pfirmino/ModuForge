@@ -23,8 +23,8 @@ REQUIRED = {
 }
 
 
-def plan_specialists(project, brief, plan):
-    required = {kind for kind, pattern in REQUIRED.items() if re.search(pattern, brief, re.I)}
+def plan_specialists(project, brief, plan, *, required=None, all_materials=False):
+    required = {kind for kind, pattern in REQUIRED.items() if re.search(pattern, brief, re.I)} if required is None else set(required)
     if not required:
         raise ValueError("Specify at least one supported additional specialist operation.")
     clips = []
@@ -61,6 +61,37 @@ def plan_specialists(project, brief, plan):
     }
     for kind, (description, properties) in definitions.items():
         if kind not in required:
+            continue
+        if kind == "material" and all_materials:
+            # A mixed game may request colors on several separate scene roots.
+            # The authored geometry already owns its internal surface palette.
+            material_targets = [target for target in targets if target != plan["prototype"]]
+            schema = object_schema({"materials": {"type": "array", "minItems": 1, "maxItems": len(material_targets),
+                "items": object_schema({"target": {"type": "string", "enum": material_targets},
+                                        "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"}})}})
+            tasks = structured_reply(
+                "Extract every explicitly colored scene primitive, including plain-language color adjectives "
+                "and explicit hex colors. A yellow sphere named Beacon needs #FFFF00 on Beacon. "
+                "Exclude particle colors, lighting colors, the Sculta asset's internal palette, and gameplay design colors. "
+                "Return each requested scene root once with its RGB color. Preserve exact hex values.",
+                brief, json.dumps({"known_targets": material_targets}), schema, 800)["materials"]
+            # Check explicit color-adjective + shape + name declarations independently.
+            named_colors = {"yellow": "#FFFF00", "red": "#FF0000", "green": "#00FF00",
+                            "blue": "#0000FF", "cyan": "#00FFFF", "magenta": "#FF00FF",
+                            "white": "#FFFFFF", "black": "#000000", "orange": "#FFA500"}
+            actual = {task["target"]: task["color"].upper() for task in tasks}
+            if len(actual) != len(tasks):
+                raise ValueError("Duplicate requested material target.")
+            for target in material_targets:
+                for color, rgb in named_colors.items():
+                    if re.search(r"\b" + color + r"\s+(?:sphere|cube|capsule|cylinder)\s+(?:named\s+)?"
+                                 + re.escape(target) + r"\b", brief, re.I) and actual.get(target) != rgb:
+                        raise ValueError("Missing explicit primitive color: " + target + " " + rgb)
+            explicit_hex = set(re.findall(r"#[0-9A-Fa-f]{6}\b", " ".join(sentence for sentence in
+                re.split(r"(?<=[.!?])\s+", brief) if re.search(REQUIRED["material"], sentence, re.I))))
+            if not {color.upper() for color in explicit_hex} <= set(actual.values()):
+                raise ValueError("Missing requested explicit material colors.")
+            steps.extend({"kind": kind, **task} for task in tasks)
             continue
         sentences = re.split(r"(?<=[.!?])\s+", brief)
         specialist_brief = " ".join(sentence for sentence in sentences if re.search(REQUIRED[kind], sentence, re.I))

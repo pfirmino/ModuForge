@@ -1,0 +1,6 @@
+units("m")
+Walls = box(3.6,2.7,2.544) | bevel(all,0.0636) | move(0,0,-0.328) | mat("Walls_material", color=(0.86,0.86,0.82), metallic=0, roughness=0.65)
+Roof = extrude2d([(-1.5,-0.352),(1.5,-0.352),(0,0.352)],-2,2,plane="yz") | move(0,0,1.248) | mat("Roof_material", color=(0.75,0.11,0.08), metallic=0, roughness=0.65)
+Door = box(0.88,0.135,1.6536) | bevel(all,0.0054) | move(0,-1.359,-0.7732) | mat("Door_material", color=(0.48,0.26,0.12), metallic=0, roughness=0.65)
+FrontWindow3 = box(0.52,0.105,0.73776) | bevel(all,0.002625) | move(-1.08,-1.356,-0.0736) | mat("FrontWindow3_material", color=(0.08,0.35,0.75), metallic=0, roughness=0.65)
+FrontWindow4 = box(0.52,0.105,0.73776) | bevel(all,0.002625) | move(1.08,-1.356,-0.0736) | mat("FrontWindow4_material", color=(0.08,0.35,0.75), metallic=0, roughness=0.65)

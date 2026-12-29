@@ -34,6 +34,4 @@ within the installed renderer's supported capabilities. Preserve HUD and
 gameplay readability. Compare before/after scene renders, check bright/dark
 regions and camera framing, then verify the saved profile and camera settings.
 Report missing command support, shader errors and untested effects rather
-than claiming success from a parameter assignment. Current Sculta import
-uses neutral studio preview lighting for visual checks; full lighting bake
-and post-processing acceptance require separate tests.
+than claiming success from a parameter assignment. The Sculta importer uses neutral studio lighting for prop checks. For an explicit new URP environment scene, the guarded environment workflow selects lighting and framing, persists a VolumeProfile, generates secondary lightmap UVs on scene-local mesh copies, bakes lighting, reopens the scene and verifies lightmap indices and before/after render differences. It can clone an existing URP pipeline and renderer and repair a missing PostProcessData resource without altering their source assets; report the active pipeline change. Verify arbitrary lighting/effect requests separately.

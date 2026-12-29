@@ -1,0 +1,37 @@
+{
+  "recipe": "2d side-view",
+  "pickup_goal": 1,
+  "activation_goal": 1,
+  "terminal_x": 3.8,
+  "boost_x": -2.5,
+  "boost_multiplier": 1.5,
+  "boost_duration": 3,
+  "slow_x": 0.6,
+  "slow_multiplier": 0.5,
+  "action_bindings": [
+    {
+      "action": "Move",
+      "kind": "move"
+    },
+    {
+      "action": "Jump",
+      "kind": "jump"
+    },
+    {
+      "action": "Collect",
+      "kind": "collect"
+    },
+    {
+      "action": "Activate",
+      "kind": "activate"
+    },
+    {
+      "action": "Exit",
+      "kind": "exit"
+    },
+    {
+      "action": "Restart",
+      "kind": "restart"
+    }
+  ]
+}

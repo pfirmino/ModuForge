@@ -1,0 +1,133 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj",
+  "brief": "Create a Sculta environment prop CourierPod: upright teal cylindrical delivery container with charcoal base and silver cap, physically connected, dimensions 0.6 x 0.6 x 0.9 m (width x depth x height), imported as Assets/ModuForge/M7MixedCourierPodVisual.prefab with active URP Lit. DeliveryBeacon: stationary yellow sphere at (1, 1, 2). SignalMarker: cube at (3, 1, 2) with material #DD8833. Background plane: warm directional lighting and subtle global vignette.. Export verified mesh and preview. Import as Assets/ModuForge/M7MixedCourierPodVisual.prefab using active URP Lit. Verify local visual review and saved prefab. Preserve existing assets.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          0.6000000238418579,
+          0.6000000238418579,
+          0.8999999761581421
+        ],
+        "triangles": 372,
+        "parts": [
+          "Base",
+          "InspectionCap",
+          "VesselBody"
+        ],
+        "materials": {
+          "Base_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ],
+          "InspectionCap_material": [
+            0.4064483344554901,
+            0.4338796138763428,
+            0.47699984908103943
+          ],
+          "VesselBody_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Base",
+            "InspectionCap",
+            "VesselBody"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized, upright cylindrical container with a consistent teal body, a charcoal-colored base, and a silver cap on top. This matches the brief's description of a 'CourierPod'.",
+          "The front and side views (F and R) show the same object, confirming consistent geometry from multiple angles. The top view (T) clearly shows the circular silhouette with the central silver cap, which is correctly rendered. The isometric view (ISO) confirms the 3D form and the physical connection of all parts.",
+          "The proportions appear consistent with the brief's dimensions (0.6 x 0.6 x 0.9 m). The height is visibly greater than the width and depth, and the base is appropriately sized to support the cylinder.",
+          "The palette is correct: teal for the main body, charcoal for the base, and silver for the cap. The lighting and shading are clean and stylized, appropriate for a prototype environment prop.",
+          "There are no visible gaps, overlaps, or detached parts. All features are physically connected and correctly rendered in all views. The negative space is clear and functional (e.g., the circular top opening is visible)."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "CourierPod",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "cylindrical_vessel",
+  "elapsed_seconds": 96.123,
+  "observed_tokens": 8874,
+  "observed_tool_calls": 25,
+  "unity": {
+    "prefab": "Assets/ModuForge/M7MixedCourierPodVisual.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        0.6,
+        0.9,
+        0.6
+      ],
+      "triangles": 372,
+      "partCount": 3,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 0,
+      "texturedParts": {}
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a stylized, upright cylindrical container with a consistent teal body, a charcoal base, and a silver cap, matching the brief's description.",
+        "The silhouette is clean and physically connected, with no detached or duplicate parts. The front and side views show a consistent rectangular profile with rounded top and bottom edges.",
+        "The isometric view confirms the cylindrical form and the correct placement of the cap and base, with no visual overlap or gaps that suggest physical contact issues.",
+        "The proportions are consistent across views: the height is greater than the width and depth, matching the 0.9m height and 0.6m width/depth specification.",
+        "The color palette is accurate: teal for the body, charcoal for the base, and silver for the cap, with no color mismatches or oversaturation.",
+        "There are no oversized details, blocked functional spaces, or malformed parts. The object is a clean, stylized prototype with clear functional negative space."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "CourierPod",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-w0sbztfj/attempt-1/preview.png",
+  "residents": []
+}

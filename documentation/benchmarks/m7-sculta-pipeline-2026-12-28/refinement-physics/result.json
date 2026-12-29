@@ -1,0 +1,24 @@
+{
+  "route": "sculta_refinement_physics",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Verify Sculta refinement physics for existing source Assets/ModuForge/M7CompactCar.prefab and refined variant Assets/ModuForge/M7CompactCarRefinedFinal.prefab using Assets/Scenes/M7IntegratedCourtyard.unity as the saved Play Mode fixture. Compare actual gravity, ground collision and stopping behavior, preserve all assets and exit Play Mode afterward.\"",
+  "source": "Assets/ModuForge/M7CompactCar.prefab",
+  "variant": "Assets/ModuForge/M7CompactCarRefinedFinal.prefab",
+  "scene": "Assets/Scenes/M7IntegratedCourtyard.unity",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-uixww5se",
+  "physics": {
+    "passed": true,
+    "steps": 180,
+    "step": 0.02,
+    "initial": 1.5,
+    "sourceRest": 5.96046448e-08,
+    "variantRest": 5.96046448e-08,
+    "sourceSpeed": 0.0,
+    "variantSpeed": 0.0,
+    "maximumError": 0.0,
+    "errors": []
+  },
+  "assetsPreserved": true,
+  "elapsed_seconds": 6.721
+}

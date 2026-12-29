@@ -6,6 +6,7 @@ import re
 import subprocess
 
 from unity_command_error import run_editor_eval
+from unity_workflow_state import record_tool, remaining_time
 
 
 ROUTE = re.compile(
@@ -20,7 +21,8 @@ def verify_contract(project, contract_path, asset=None):
     command = [str(VERIFIER), str(contract_path), "--project", str(project)]
     if asset is not None:
         command += ["--asset", asset]
-    result = subprocess.run(command, text=True, capture_output=True, timeout=48)
+    record_tool("unity.saved_contract")
+    result = subprocess.run(command, text=True, capture_output=True, timeout=remaining_time(48))
     if result.returncode not in {0, 1, 2}:
         raise ValueError("The saved-state verifier exited unexpectedly.")
     return json.loads(result.stdout)

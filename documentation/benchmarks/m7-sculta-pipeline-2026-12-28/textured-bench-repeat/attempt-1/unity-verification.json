@@ -1,0 +1,23 @@
+{
+  "verified": true,
+  "dimensions": [
+    1.2,
+    0.85,
+    0.5
+  ],
+  "triangles": 672,
+  "partCount": 8,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 8,
+  "texturedParts": {
+    "BackSupport5": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "BackSupport6": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Backrest": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "Leg1": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Leg2": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Leg3": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Leg4": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Seat": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  }
+}

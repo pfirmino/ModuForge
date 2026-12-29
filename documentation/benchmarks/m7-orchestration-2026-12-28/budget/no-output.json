@@ -1,0 +1,7 @@
+{
+  "outputs_absent": {
+    "unity": "Assets/Scenes/M7MixedCourierBudget.unity",
+    "prefab": "Assets/ModuForge/M7MixedCourierPodBudget.prefab",
+    "cs": "Assets/Scripts/M7/M7MixedCourierFollowBudget.cs"
+  }
+}

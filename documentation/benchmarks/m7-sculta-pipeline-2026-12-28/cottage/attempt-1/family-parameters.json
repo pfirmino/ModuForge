@@ -1,0 +1,11 @@
+{
+  "roof_style": "gable",
+  "roof_height": "small",
+  "door_size": "medium",
+  "window_size": "small",
+  "wall_color": "white",
+  "roof_color": "red",
+  "door_color": "brown",
+  "window_color": "blue",
+  "side_windows": false
+}

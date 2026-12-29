@@ -20,7 +20,7 @@ EXPLANATION = re.compile(
 NO_CHANGES = re.compile(
     r"\b(?:make no changes|without (?:inspecting|changing|modifying|editing)|"
     r"(?:do not|don't) (?:inspect|change|modify|edit) (?:anything|the project)|"
-    r"explain only|question only|read.only)\b", re.I,
+    r"explain only|question only|read.only(?!\s+(?:[\w]+\s+)?(?:property|field|member|reference)\b))\b", re.I,
 )
 SOURCE = re.compile(r"\b(?:c#|c.sharp|code|scripts?|controller)\b|\.cs\b", re.I)
 
@@ -76,6 +76,14 @@ def object_schema(properties):
 def classify_request(brief, context):
     if EXPLANATION.match(brief):
         return "answer", {}
+    # Explicit source-only requests should never be misclassified as discovery
+    # because their description mentions inspection, testing, or serialized references.
+    if (not NO_CHANGES.search(brief)
+            and re.search(r"\bAssets/[\w./-]+\.cs\b", brief, re.I)
+            and not re.search(r"\bAssets/[\w./-]+\.(?:prefab|unity)\b", brief, re.I)
+            and re.search(r"\bonly\s+(?:create|write|generate|implement|edit|update|modify)\b", brief,re.I)
+            and re.search(r"\b(?:script|C#|source|compile)\b",brief,re.I)):
+        return "programming", {}
     allowed = READ_ONLY
     if ACTION.search(brief) and not NO_CHANGES.search(brief):
         allowed += ASSEMBLY

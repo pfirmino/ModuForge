@@ -1,0 +1,42 @@
+{
+  "Seat": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium"
+  },
+  "Leg1": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "Leg2": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "Leg3": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "Leg4": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "BackSupport5": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "BackSupport6": {
+    "pattern": "brushed_metal",
+    "finish": "satin",
+    "tiling": "medium"
+  },
+  "Backrest": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium"
+  }
+}

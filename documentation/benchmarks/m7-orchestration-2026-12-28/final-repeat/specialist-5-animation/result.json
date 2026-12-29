@@ -1,0 +1,42 @@
+{
+  "route": "m5_scene_specialist",
+  "operation": "animation",
+  "stage": "complete",
+  "verified": true,
+  "scene": "Assets/Scenes/M7MixedCourierVisualRepeat.unity",
+  "evidence": "/tmp/moduforge-m5-scene-dsmjs4ng",
+  "specialist": "animation",
+  "saved": {
+    "saved": true,
+    "asset": "Assets/M7MixedCourierVisualRepeat-SignalMarker.anim"
+  },
+  "runtime": {
+    "passed": true,
+    "operation": "animation",
+    "clipLinked": false,
+    "loopMatches": false,
+    "groupMatches": false,
+    "played": false,
+    "peakSamples": 0,
+    "wraps": 0,
+    "audioPeak": 0.0,
+    "muteRestored": false,
+    "listenerReady": false,
+    "audioSeeked": false,
+    "peakParticles": 0,
+    "peakY": 1.5,
+    "startY": 1.0,
+    "loopReturned": true,
+    "loopRoseAgain": true,
+    "shaderColorMatched": false,
+    "low": 1.0,
+    "high": 0.0,
+    "urpVisual": false,
+    "visiblePixels": 0,
+    "visualWidth": 192,
+    "visualHeight": 192,
+    "visualLow": 1.0,
+    "visualHigh": 0.0,
+    "errors": []
+  }
+}

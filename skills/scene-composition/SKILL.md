@@ -25,3 +25,14 @@ Inspect multiple views and the gameplay camera; save only the requested scene.
 Verify object paths, linked prefab assets, transforms, bounds, references and
 camera framing from saved state. For gameplay, verify relevant interactions
 in Play Mode using the existing harness. Report unavailable operations.
+
+
+For a new URP environment display, provide one unused scene path and name
+the intended existing prefab assets. The guarded route discovers actual
+prefabs and bounds, receives a semantic placement/camera/lighting plan
+from local Qwen3 and resolves physical spacing and camera coverage.
+Reopen saved scene assets and verify grounded non-overlapping bounds,
+prefab links, shader references, camera coverage, baked lightmaps and
+actual before/after postprocessing renders. A single ordered brief with
+a Sculta modeling phase followed by the environment phase can use the
+composite route; the generated prefab must pass before assembly begins.

@@ -1,0 +1,42 @@
+{
+  "Body": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Wheel1": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Wheel2": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Wheel3": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Wheel4": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Cabin": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Headlight6": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Taillight7": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Headlight8": {
+    "bevel": "soft",
+    "smooth": true
+  },
+  "Taillight9": {
+    "bevel": "soft",
+    "smooth": true
+  }
+}

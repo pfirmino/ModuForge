@@ -10,19 +10,20 @@ import subprocess
 import time
 
 from unity_sculta_import import target_path, import_prefab
+from unity_sculta_surfaces import select_surfaces
 from unity_sculta_layout import LAYOUT, CONTRACT, compile_layout
 from unity_sculta_families import FAMILY, PARAMETERS, compile_family, palette_schema, validate_selection
 from unity_m6_workflow import switch_model, residency
 from unity_prototype_visual import MODEL, ollama
 from unity_request_route import object_schema, structured_reply, record_usage
-from unity_workflow_state import atomic_json, new_evidence, record_tool, remaining_time, usage_total, tool_total
+from unity_workflow_state import atomic_json, new_evidence, record_tool, remaining_time, usage_total, tool_total, enter_child_budget, child_budget_usage
 
 REQUEST = re.compile(r"\bsculta\b", re.I)
 ACTION = re.compile(r"\b(?:create|generate|model|build|author)\b", re.I)
 def bounded_vector(low, high):
     return {"type": "array", "minItems": 3, "maxItems": 3,
             "items": {"type": "number", "minimum": low, "maximum": high}}
-SHAPES = ("box", "cylinder", "sphere")
+SHAPES = ("box", "cylinder", "sphere", "gable", "cylinder_x")
 CUTTER = object_schema({"shape": {"type": "string", "enum": list(SHAPES)}, "size": bounded_vector(0.01, 1.4), "center": bounded_vector(-0.8, 0.8)})
 PART = object_schema({
     "name": {"type": "string"}, "shape": {"type": "string", "enum": list(SHAPES)},
@@ -142,8 +143,13 @@ def source_for(plan):
         physical = [value * extent for value, extent in zip(item["size"], size)]
         if item["shape"] == "box":
             expression = f'box({tuple_text(physical)})'
+        elif item["shape"] == "gable":
+            width, depth, height = physical
+            expression = (f'extrude2d([({number(-depth/2)},{number(-height/2)}),'
+                          f'({number(depth/2)},{number(-height/2)}),(0,{number(height/2)})],'
+                          f'{number(-width/2)},{number(width/2)},plane="yz")')
         else:
-            primitive = "cyl(0.5,1)" if item["shape"] == "cylinder" else "sphere(0.5)"
+            primitive = {"cylinder":"cyl(0.5,1)","cylinder_x":"cyl(0.5,1,axis=x)","sphere":"sphere(0.5)"}[item["shape"]]
             expression = f'{primitive} | scale({tuple_text(physical)})'
         if bevel:
             expression += f' | bevel({edges},{number(bevel * min(physical))})'
@@ -156,7 +162,11 @@ def source_for(plan):
         expression = geometry(part, part["bevel"], part["edges"])
         for cutter in part["cutters"]:
             expression += f' | cut({geometry(cutter)})'
-        expression += f' | mat("{part["name"]}_material", color=({tuple_text(part["color"])}), roughness=0.65)'
+        if part.get("smooth"):
+            expression += " | smooth(angle=45)"
+        if "surface" in part:
+            expression += " | unwrap(angle=45,margin=0.01)"
+        expression += f' | mat("{part["name"]}_material", color=({tuple_text(part["color"])}), metallic={number(part.get("metallic",0))}, roughness={number(part.get("roughness",0.65))})'
         lines.append(f'{part["name"]} = {expression}')
     return "\n".join(lines) + "\n"
 
@@ -271,16 +281,24 @@ def run_sculta_workflow(brief):
     settings = {"MODUFORGE_USAGE_JSONL": str(evidence / "usage.jsonl"),
                 "MODUFORGE_TOOL_LEDGER": str(evidence / "tools.jsonl"), "MODUFORGE_WORKFLOW_TOOLS": "100",
                 "MODUFORGE_WORKFLOW_TOKENS": "45000", "MODUFORGE_WORKFLOW_DEADLINE": str(started + 900)}
-    previous = {key: os.environ.get(key) for key in settings}
-    os.environ.update(settings)
-    result = {"route": "sculta_workbench", "verified": False, "stage": "preflight", "evidence": str(evidence), "brief": brief, "attempts": []}
+    previous, initial_tokens, initial_tools = enter_child_budget(settings)
+    result = {"route": "sculta_workbench", "verified": False, "stage": "preflight", "evidence": str(evidence), "brief": brief, "project": str(Path.cwd().resolve()), "attempts": []}
     def save():
         result["elapsed_seconds"] = round(time.monotonic() - started, 3)
-        result["observed_tokens"], _ = usage_total(evidence / "usage.jsonl")
-        result["observed_tool_calls"] = tool_total()
+        result["observed_tokens"], result["observed_tool_calls"] = child_budget_usage(initial_tokens, initial_tools)
         atomic_json(evidence / "result.json", result)
     try:
         prefab = target_path(brief)
+        if prefab:
+            project=Path.cwd().resolve()
+            target=project/prefab
+            folder=project/(Path(prefab).with_suffix("").as_posix()+"-Geometry")
+            if (".." in Path(prefab).parts or not target.resolve().is_relative_to(project/"Assets") or
+                not target.parent.is_dir() or target.exists() or folder.exists()):
+                raise ValueError("Choose a new unoccupied prefab and geometry output folder beneath Assets.")
+        textured = bool(re.search(r"\b(?:texture[ds]?|texturing|UVs?|wood grain|brushed metal)\b", brief, re.I))
+        if textured and not prefab:
+            raise ValueError("Textured prop requests require a Unity prefab output for texture validation.")
         if re.search(r"Assets/[^\n]+?\.unity\b", brief, re.I):
             raise ValueError("Scene placement is a separate pending gate. Specify a new prefab output path.")
         version = sculta(["--version"], evidence).strip()
@@ -301,7 +319,7 @@ def run_sculta_workflow(brief):
         if connected and dimensions:
             switch_model("qwen3:latest")
             family = structured_reply(
-                "Choose the generic geometry family. Seating covers chairs, benches and similar supported seating with backrests; cylindrical_vessel covers upright cylindrical storage containers with a base and cap. Choose freeform for other objects.",
+                "Choose the generic geometry family. Seating covers chairs, benches and similar supported seating with backrests; cylindrical_vessel covers upright cylindrical storage containers with a base and cap. Small_building covers a single-story building with gable or flat roof, entry and windows. Four_wheel_vehicle covers a stylized car or similar four-wheel vehicle with body, cabin, wheels and lights. Choose freeform for other objects.",
                 brief, "", FAMILY, 150, timeout=120)["family"]
             result["family"] = family
             contract = structured_reply(
@@ -373,6 +391,10 @@ def run_sculta_workflow(brief):
                     resolve_attachments(plan)
                 row["envelope_fit"] = fit_envelope(plan)
                 validate_plan(plan, dimensions)
+                if textured:
+                    result["stage"] = "surface_plan"
+                    save()
+                    row["surface_plan"] = select_surfaces(plan, brief, directory, feedback)
                 atomic_json(directory / "fitted-plan.json", plan)
                 (directory / "model.sculta").write_text(source_for(plan))
                 result["stage"] = "strict_export"
@@ -389,7 +411,7 @@ def run_sculta_workflow(brief):
                         "--out", "iso.png", "model.sculta"], directory)
                 result["stage"] = "visual_review"
                 save()
-                review = visual_review(directory, brief, contract=contract if family == "freeform" else None)
+                review = visual_review(directory, brief + (" Review geometry and base palette only; texture application is checked in the Unity render stage." if textured else ""), contract=contract if family == "freeform" else None)
                 row["review"] = review
                 atomic_json(directory / "review.json", review)
                 if not review["passed"]:
@@ -397,7 +419,7 @@ def run_sculta_workflow(brief):
                 if prefab:
                     result["stage"] = "unity_import"
                     save()
-                    result["unity"] = import_prefab(Path.cwd().resolve(), prefab, directory, geometry, require_urp=bool(re.search(r"\bURP\b", brief,re.I)))
+                    result["unity"] = import_prefab(Path.cwd().resolve(), prefab, directory, geometry, require_urp=bool(re.search(r"\bURP\b", brief,re.I)), surfaces=row.get("surface_plan"))
                     result["stage"] = "unity_visual_review"
                     save()
                     unity_review = visual_review(directory, brief, ("unity-0.png", "unity-1.png", "unity-2.png", "unity-3.png"), contract=contract if family == "freeform" else None)

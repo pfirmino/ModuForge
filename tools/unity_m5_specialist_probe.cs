@@ -20,6 +20,8 @@ int wraps = 0;
 float audioPeak = 0f;
 bool played = false;
 bool muteRestored = false;
+bool audioSeeked = false;
+bool listenerReady = false;
 bool clipLinked = false;
 bool loopMatches = false;
 bool groupMatches = false;
@@ -28,8 +30,12 @@ float low = 1f, high = 0f;
 bool urpVisual = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null &&
     (operation == "material" || operation == "shader" || operation == "particles");
 var visualCamera = urpVisual ? UnityEngine.Camera.main : null;
-var visualBuffer = urpVisual ? UnityEngine.RenderTexture.GetTemporary(192, 192, 24) : null;
-var visualImage = urpVisual ? new UnityEngine.Texture2D(192, 192) : null;
+// Use a representative landscape frame rather than cropping a side-view scene to a square.
+const int visualHeight = 192;
+int visualWidth = visualCamera == null ? 192 : UnityEngine.Mathf.RoundToInt(visualHeight *
+    UnityEngine.Mathf.Clamp(visualCamera.aspect, 16f / 9f, 2.4f));
+var visualBuffer = urpVisual ? UnityEngine.RenderTexture.GetTemporary(visualWidth, visualHeight, 24) : null;
+var visualImage = urpVisual ? new UnityEngine.Texture2D(visualWidth, visualHeight) : null;
 int visiblePixels = 0;
 float visualLow = 1f, visualHigh = 0f;
 double lastCapture = -1;
@@ -48,19 +54,45 @@ void CaptureVisual()
     var request = new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination = visualBuffer };
     if (!UnityEngine.Rendering.RenderPipeline.SupportsRenderRequest(visualCamera, request))
         throw new System.InvalidOperationException("The current pipeline does not support camera render requests.");
-    UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(visualCamera, request);
+    var previousAspect = visualCamera.aspect;
+    visualCamera.aspect = visualWidth / (float)visualHeight;
+    try { UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(visualCamera, request); }
+    catch { visualCamera.aspect = previousAspect; throw; }
     var previous = UnityEngine.RenderTexture.active;
     try
     {
         UnityEngine.RenderTexture.active = visualBuffer;
-        visualImage.ReadPixels(new UnityEngine.Rect(0, 0, 192, 192), 0, 0);
+        visualImage.ReadPixels(new UnityEngine.Rect(0, 0, visualWidth, visualHeight), 0, 0);
         var viewport = visualCamera.WorldToViewportPoint(target.transform.position);
-        var x = UnityEngine.Mathf.Clamp((int)(viewport.x * 192), 0, 191);
-        var y = UnityEngine.Mathf.Clamp((int)(viewport.y * 192), 0, 191);
+        var x = UnityEngine.Mathf.Clamp((int)(viewport.x * visualWidth), 0, visualWidth - 1);
+        var y = UnityEngine.Mathf.Clamp((int)(viewport.y * visualHeight), 0, visualHeight - 1);
         var pixel = visualImage.GetPixel(x, y);
         var count = 0;
-        foreach (var candidate in visualImage.GetPixels())
-            if (MatchesColor(candidate)) count++;
+        // Restrict surface evidence to the projected bounds of the intended renderer.
+        // A matching color elsewhere in the game background does not verify this object.
+        int left = 0, right = visualWidth, bottom = 0, top = visualHeight;
+        if (operation == "material" || operation == "shader")
+        {
+            var bounds = renderer.bounds;
+            var min = new UnityEngine.Vector2(float.PositiveInfinity, float.PositiveInfinity);
+            var max = new UnityEngine.Vector2(float.NegativeInfinity, float.NegativeInfinity);
+            for (int corner = 0; corner < 8; corner++)
+            {
+                var world = bounds.center + UnityEngine.Vector3.Scale(bounds.extents,
+                    new UnityEngine.Vector3((corner & 1) == 0 ? -1 : 1,
+                        (corner & 2) == 0 ? -1 : 1, (corner & 4) == 0 ? -1 : 1));
+                var projected = visualCamera.WorldToViewportPoint(world);
+                min = UnityEngine.Vector2.Min(min, new UnityEngine.Vector2(projected.x, projected.y));
+                max = UnityEngine.Vector2.Max(max, new UnityEngine.Vector2(projected.x, projected.y));
+            }
+            left = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.FloorToInt(min.x * visualWidth), 0, visualWidth);
+            right = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.CeilToInt(max.x * visualWidth), 0, visualWidth);
+            bottom = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.FloorToInt(min.y * visualHeight), 0, visualHeight);
+            top = UnityEngine.Mathf.Clamp(UnityEngine.Mathf.CeilToInt(max.y * visualHeight), 0, visualHeight);
+        }
+        for (int row = bottom; row < top; row++)
+            for (int column = left; column < right; column++)
+                if (MatchesColor(visualImage.GetPixel(column, row))) count++;
         if (count > visiblePixels)
         {
             visiblePixels = count;
@@ -72,7 +104,7 @@ void CaptureVisual()
             visualHigh = UnityEngine.Mathf.Max(visualHigh, pixel.maxColorComponent);
         }
     }
-    finally { UnityEngine.RenderTexture.active = previous; }
+    finally { UnityEngine.RenderTexture.active = previous; visualCamera.aspect = previousAspect; }
 }
 UnityEngine.Application.LogCallback capture = (message, stack, type) =>
 {
@@ -91,6 +123,11 @@ if (operation == "sound")
     // Replay the cue explicitly so the probe does not miss a short clip during domain reload.
     source.Play();
     played = source.isPlaying;
+    int activeListeners = 0;
+    foreach (var root in scene.GetRootGameObjects())
+        foreach (var listener in root.GetComponentsInChildren<UnityEngine.AudioListener>())
+            if (listener.isActiveAndEnabled) activeListeners++;
+    listenerReady = activeListeners == 1;
 }
 else if (operation == "particles")
 {
@@ -137,6 +174,13 @@ tick = () =>
             source.GetOutputData(sample, 0);
             foreach (var value in sample) audioPeak = UnityEngine.Mathf.Max(audioPeak, UnityEngine.Mathf.Abs(value));
         }
+        // Sample normal playback first, then exercise the end boundary of long clips.
+        if (!audioSeeked && source.clip.length > 3f && elapsed > 1.0 && source.isPlaying)
+        {
+            source.timeSamples = UnityEngine.Mathf.Max(0, source.clip.samples - source.clip.frequency);
+            previousSamples = source.timeSamples;
+            audioSeeked = true;
+        }
         if (elapsed > 0.4 && !muteRestored)
         {
             source.mute = true;
@@ -178,11 +222,11 @@ tick = () =>
         }
         lastCapture = elapsed;
     }
-    var duration = operation == "sound" ? UnityEngine.Mathf.Max(0.65f, source.clip.length + 0.35f) :
+    var duration = operation == "sound" ? UnityEngine.Mathf.Max(0.65f, UnityEngine.Mathf.Min(4f, source.clip.length + 0.35f)) :
         operation == "animation" ? amount * (loop ? 2f : 1f) + 0.25f : 1.4f;
     if (elapsed < duration) return;
     bool passed = false;
-    if (operation == "sound") passed = clipLinked && loopMatches && groupMatches && played && peakSamples > 0 && muteRestored
+    if (operation == "sound") passed = listenerReady && clipLinked && loopMatches && groupMatches && played && peakSamples > 0 && muteRestored
         && (amount == 0f || audioPeak > 0.0001f) && (loop ? source.isPlaying && wraps > 0 : !source.isPlaying);
     else if (operation == "particles") passed = peakParticles >= (int)amount && particles.particleCount == 0;
     else if (operation == "animation") passed = animation.clip != null &&
@@ -207,8 +251,8 @@ tick = () =>
     if (pixelImage != null) UnityEngine.Object.DestroyImmediate(pixelImage);
     UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
         passed = passed && errors.Count == 0, operation, clipLinked, loopMatches, groupMatches,
-        played, peakSamples, wraps, audioPeak, muteRestored, peakParticles, peakY = oldPeak,
-        startY, loopReturned, loopRoseAgain, shaderColorMatched, low, high, urpVisual, visiblePixels, visualLow, visualHigh, errors
+        played, peakSamples, wraps, audioPeak, muteRestored, listenerReady, audioSeeked, peakParticles, peakY = oldPeak,
+        startY, loopReturned, loopRoseAgain, shaderColorMatched, low, high, urpVisual, visiblePixels, visualWidth, visualHeight, visualLow, visualHigh, errors
     }));
 };
 UnityEditor.EditorApplication.update += tick;

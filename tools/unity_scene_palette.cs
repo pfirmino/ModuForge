@@ -20,18 +20,29 @@ string HierarchyPath(UnityEngine.Transform transform)
     return string.Join("/", names);
 }
 
+string PaletteKey(string path)
+{
+    var slash=path.IndexOf('/');
+    var root=slash<0?path:path.Substring(0,slash);
+    var tail=slash<0?"":path.Substring(slash);
+    if(root.EndsWith(" 2D",System.StringComparison.OrdinalIgnoreCase) ||
+       root.EndsWith(" 3D",System.StringComparison.OrdinalIgnoreCase))
+        root=root.Substring(0,root.Length-3);
+    return root+tail;
+}
 var sourceScene = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(source);
 var previewTarget = UnityEditor.SceneManagement.EditorSceneManager.OpenPreviewScene(target);
 var colors = new System.Collections.Generic.Dictionary<string, UnityEngine.Color>(System.StringComparer.Ordinal);
 var expected = new System.Collections.Generic.SortedDictionary<string, UnityEngine.Color>(System.StringComparer.Ordinal);
 var verified = new System.Collections.Generic.Dictionary<string, string>();
 var distinct = new System.Collections.Generic.HashSet<string>();
+var matched = new System.Collections.Generic.HashSet<string>(System.StringComparer.Ordinal);
 try
 {
     foreach (var root in sourceScene.GetRootGameObjects())
     foreach (var sprite in root.GetComponentsInChildren<UnityEngine.SpriteRenderer>(true))
     {
-        var path = HierarchyPath(sprite.transform);
+        var path = PaletteKey(HierarchyPath(sprite.transform));
         if (colors.ContainsKey(path))
             throw new System.InvalidOperationException("Ambiguous source sprite path: " + path);
         colors.Add(path, sprite.color);
@@ -40,9 +51,11 @@ try
     foreach (var mesh in root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true))
     {
         var path = HierarchyPath(mesh.transform);
-        if (expected.ContainsKey(path) || !colors.ContainsKey(path))
-            throw new System.InvalidOperationException("Expected one matching source sprite for mesh: " + path);
-        expected.Add(path, colors[path]);
+        var key = PaletteKey(path);
+        if (!colors.ContainsKey(key)) continue;
+        if (!matched.Add(key) || expected.ContainsKey(path))
+            throw new System.InvalidOperationException("Ambiguous target mesh for source sprite: " + path);
+        expected.Add(path,colors[key]);
         if (mesh.sharedMaterials.Length != 1 || mesh.sharedMaterial == null ||
             (!mesh.sharedMaterial.HasProperty("_BaseColor") && !mesh.sharedMaterial.HasProperty("_Color")))
             throw new System.InvalidOperationException("Expected one colorable material on " + path);
@@ -50,14 +63,14 @@ try
         {
             var asset = UnityEditor.AssetDatabase.GetAssetPath(mesh.sharedMaterial);
             if (!asset.StartsWith(folder + "/", System.StringComparison.Ordinal) || !distinct.Add(asset) ||
-                mesh.sharedMaterial.color != colors[path] ||
+                mesh.sharedMaterial.color != colors[key] ||
                 (RequiresUrpLit(mesh) && mesh.sharedMaterial.shader.name != "Universal Render Pipeline/Lit"))
                 throw new System.InvalidOperationException("Saved palette does not match at " + path);
             verified.Add(path, "#" + UnityEngine.ColorUtility.ToHtmlStringRGBA(mesh.sharedMaterial.color));
         }
     }
-    if (expected.Count == 0)
-        throw new System.InvalidOperationException("No target mesh renderers were found.");
+    if (expected.Count == 0 || matched.Count!=colors.Count)
+        throw new System.InvalidOperationException("Every source sprite must match exactly one target mesh.");
 }
 finally
 {
@@ -78,7 +91,7 @@ if (!targetScene.isLoaded)
 var renderers = new System.Collections.Generic.SortedDictionary<string, UnityEngine.MeshRenderer>(System.StringComparer.Ordinal);
 foreach (var root in targetScene.GetRootGameObjects())
 foreach (var mesh in root.GetComponentsInChildren<UnityEngine.MeshRenderer>(true))
-    renderers.Add(HierarchyPath(mesh.transform), mesh);
+    if (expected.ContainsKey(HierarchyPath(mesh.transform))) renderers.Add(HierarchyPath(mesh.transform), mesh);
 if (renderers.Count != expected.Count)
     throw new System.InvalidOperationException("The loaded scene differs from the saved scene.");
 foreach (var path in expected.Keys)

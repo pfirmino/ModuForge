@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "dimensions": [
+    1.8,
+    1.5,
+    3.6
+  ],
+  "triangles": 760,
+  "partCount": 10,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 0,
+  "texturedParts": {}
+}

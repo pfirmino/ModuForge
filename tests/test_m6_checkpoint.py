@@ -11,6 +11,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import unity_m6_workflow as workflow
 import unity_workflow_state as state
+import unity_m6_mixed as mixed
 
 
 class CheckpointTests(unittest.TestCase):
@@ -82,6 +83,52 @@ class CheckpointTests(unittest.TestCase):
                 state.record_tool("restore")
             self.assertEqual(state.tool_total(), 2)
             self.assertTrue(json.loads(ledger.read_text().splitlines()[-1])["restore"])
+
+    def test_child_budget_preserves_parent_ledger_and_remaining_limits(self):
+        import time
+        root = Path(self.storage.name)
+        usage = root / "parent-usage.jsonl"
+        ledger = root / "parent-tools.jsonl"
+        usage.write_text('{"input": 6, "output": 4}\n')
+        deadline = time.monotonic() + 60
+        parent = {"MODUFORGE_USAGE_JSONL": str(usage),
+                  "MODUFORGE_TOOL_LEDGER": str(ledger),
+                  "MODUFORGE_WORKFLOW_TOKENS": "15",
+                  "MODUFORGE_WORKFLOW_TOOLS": "2",
+                  "MODUFORGE_WORKFLOW_DEADLINE": str(deadline)}
+        with patch.dict(os.environ, parent):
+            state.record_tool("parent")
+            child = {"MODUFORGE_USAGE_JSONL": str(root / "child-usage.jsonl"),
+                     "MODUFORGE_TOOL_LEDGER": str(root / "child-tools.jsonl"),
+                     "MODUFORGE_WORKFLOW_TOKENS": "100",
+                     "MODUFORGE_WORKFLOW_TOOLS": "100",
+                     "MODUFORGE_WORKFLOW_DEADLINE": str(deadline + 100)}
+            previous, tokens, tools = state.enter_child_budget(child)
+            self.assertEqual(previous, parent)
+            self.assertEqual((tokens, tools), (10, 1))
+            self.assertEqual(os.environ["MODUFORGE_WORKFLOW_DEADLINE"], str(deadline))
+            state.record_tool("child")
+            with usage.open("a") as stream:
+                stream.write('{"input": 3, "output": 2}\n')
+            self.assertEqual(state.child_budget_usage(tokens, tools), (5, 1))
+            with self.assertRaises(state.WorkflowBudgetExceeded):
+                state.record_tool("blocked")
+            self.assertFalse((root / "child-tools.jsonl").exists())
+
+    def test_mixed_material_planner_keeps_each_explicit_color(self):
+        brief = "A yellow sphere Beacon. A cube named Marker has a material colored #DD8833."
+        plan = {"prototype": "Follower", "target": "Beacon"}
+        primitive = {"primitives": [{"target": "Marker", "shape": "Cube", "position": [3, 1, 2]}]}
+        materials = {"materials": [{"target": "Beacon", "color": "#FFFF00"},
+                                   {"target": "Marker", "color": "#DD8833"}]}
+        with patch.object(mixed, "structured_reply", side_effect=[primitive, materials]):
+            steps = mixed.plan_specialists(self.project, brief, plan, required={"material"}, all_materials=True)
+        self.assertEqual([(s["target"], s["color"]) for s in steps if s["kind"] == "material"],
+                         [("Beacon", "#FFFF00"), ("Marker", "#DD8833")])
+        self.assertEqual(steps[-1]["depends_on"], [steps[0]["id"]])
+        with patch.object(mixed, "structured_reply", side_effect=[primitive, {"materials": materials["materials"][1:]}]):
+            with self.assertRaisesRegex(ValueError, "Missing explicit primitive color"):
+                mixed.plan_specialists(self.project, brief, plan, required={"material"}, all_materials=True)
 
     def test_measured_budget(self):
         usage = Path(self.storage.name) / "usage.jsonl"

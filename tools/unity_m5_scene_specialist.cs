@@ -19,6 +19,21 @@ if (operation == "sound")
         if (exact.Length != 1) throw new System.InvalidOperationException("Expected one existing mixer group: " + groupName);
         group = exact[0];
     }
+    var listeners = new System.Collections.Generic.List<UnityEngine.AudioListener>();
+    foreach (var root in scene.GetRootGameObjects())
+        foreach (var listener in root.GetComponentsInChildren<UnityEngine.AudioListener>())
+            if (listener.isActiveAndEnabled) listeners.Add(listener);
+    if (listeners.Count > 1)
+        throw new System.InvalidOperationException("Expected exactly one active AudioListener.");
+    if (listeners.Count == 0)
+    {
+        var camera = UnityEngine.Camera.main;
+        if (camera == null || camera.gameObject.scene != scene)
+            throw new System.InvalidOperationException("The target scene needs a main camera for its AudioListener.");
+        var listener = camera.GetComponent<UnityEngine.AudioListener>();
+        if (listener == null) listener = camera.gameObject.AddComponent<UnityEngine.AudioListener>();
+        listener.enabled = true;
+    }
     var source = target.GetComponent<UnityEngine.AudioSource>();
     if (source == null) source = target.AddComponent<UnityEngine.AudioSource>();
     source.clip = clip;

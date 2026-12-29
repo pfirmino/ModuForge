@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "dimensions": [
+    0.7,
+    1.0,
+    0.7
+  ],
+  "triangles": 372,
+  "partCount": 3,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 3,
+  "texturedParts": {
+    "InspectionCap": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "VesselBody": "Assets/ModuForge/M7RainBarrel-Geometry/painted_panels-Texture.asset"
+  }
+}

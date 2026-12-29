@@ -1,0 +1,18 @@
+{
+  "silhouette": "Distinct four-wheel silhouette with two wheels per side, axles horizontal, and a low, compact profile. The car's width is slightly narrower than its depth, with a sloped rear and a flat front.",
+  "features": [
+    "Blue body with smooth, curved panels and a subtle gloss finish",
+    "Charcoal cabin with a raised, defined roofline and a narrow, horizontal strip across the front",
+    "Black wheels with white rims, visible spokes, and realistic ground contact",
+    "White headlights with a narrow, elongated shape and a slight curve",
+    "Red taillights with a rectangular shape and a subtle glow effect",
+    "Grounded pivot at the center of the car's base for realistic physics and movement"
+  ],
+  "proportions": [
+    "Width: 1.8m, slightly narrower than depth (3.6m) for a compact, boxy look",
+    "Height: 1.5m, with a low roofline and a slightly raised cabin",
+    "Wheels: Each wheel is approximately 0.6m in diameter, with a 0.3m width, placed 1.2m apart on each axle",
+    "Headlights: Positioned 0.4m above the ground, 0.5m from the front edge of the car",
+    "Taillights: Positioned 0.4m above the ground, 0.5m from the rear edge of the car"
+  ]
+}

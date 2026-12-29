@@ -12,8 +12,20 @@ PALETTE = {
 }
 COLOR = {"type":"string","enum":list(PALETTE)}
 SCALE = {"type":"string","enum":["small","medium","large"]}
-FAMILY = object_schema({"family":{"type":"string","enum":["seating","cylindrical_vessel","freeform"]}})
+FAMILY = object_schema({"family":{"type":"string","enum":["seating","cylindrical_vessel","small_building","four_wheel_vehicle","freeform"]}})
 PARAMETERS = {
+    "small_building": object_schema({
+        "roof_style":{"type":"string","enum":["gable","flat"]},
+        "roof_height":SCALE,"door_size":SCALE,"window_size":SCALE,
+        "wall_color":COLOR,"roof_color":COLOR,"door_color":COLOR,"window_color":COLOR,
+        "side_windows":{"type":"boolean"},
+    }),
+    "four_wheel_vehicle": object_schema({
+        "wheel_diameter":SCALE,"wheel_width":SCALE,"cabin_length":SCALE,
+        "body_height":SCALE,"body_color":COLOR,"cabin_color":COLOR,
+        "wheel_color":COLOR,"headlight_color":COLOR,"taillight_color":COLOR,
+        "bevel":SCALE,
+    }),
     "seating": object_schema({
         "seat_height":SCALE,"panel_thickness":SCALE,"leg_width":SCALE,"leg_depth":SCALE,
         "backrest":{"type":"boolean"},"backrest_height":SCALE,"backrest_depth":SCALE,
@@ -27,6 +39,9 @@ PARAMETERS = {
     }),
 }
 RANGES = {
+    "small_building":{"roof_height":(.22,.30,.38),"door_size":(.16,.22,.27),"window_size":(.13,.19,.23)},
+    "four_wheel_vehicle":{"wheel_diameter":(.30,.36,.42),"wheel_width":(.12,.16,.20),
+        "cabin_length":(.38,.48,.58),"body_height":(.30,.36,.42),"bevel":(.09,.13,.18)},
     "seating": {"seat_height":(.46,.51,.56),"panel_thickness":(.035,.055,.075),
         "leg_width":(.035,.045,.065),"leg_depth":(.075,.10,.14),
         "backrest_height":(.24,.32,.40),"backrest_depth":(.045,.065,.09),
@@ -58,7 +73,41 @@ def compile_family(family, config, dimensions):
         parts.append({"name":name,"shape":shape,"size":size,
             "center":[v-.5 for v in center],"color":color,
             "bevel":bevel if shape=="box" else 0,"edges":"all","cutters":[]})
-    if family == "seating":
+    if family == "small_building":
+        roof=config["roof_height"] if config["roof_style"]=="gable" else .09
+        wall_height=1-roof+.015
+        part("Walls","box",[.9,.9,wall_height],[.5,.5,wall_height/2],config["wall_color"],.025)
+        part("Roof","gable" if config["roof_style"]=="gable" else "box",
+             [1,1,roof],[.5,.5,1-roof/2],config["roof_color"])
+        door=config["door_size"]
+        door_height=wall_height*.65
+        part("Door","box",[door,.045,door_height],[.5,.047,door_height/2],config["door_color"],.04)
+        w=config["window_size"]
+        for x in (.23,.77):
+            part("FrontWindow"+str(len(parts)),"box",[w,.035,wall_height*.29],[x,.048,wall_height*.60],config["window_color"],.025)
+        if config["side_windows"]:
+            for x in (.048,.952):
+                for y in (.27,.73):
+                    part("SideWindow"+str(len(parts)),"box",[.035,w,wall_height*.29],[x,y,wall_height*.60],config["window_color"],.025)
+    elif family == "four_wheel_vehicle":
+        wheel_z=config["wheel_diameter"]
+        wheel_y=min(.26,wheel_z*dimensions[2]/dimensions[1])
+        wheel_width=config["wheel_width"]
+        bottom=wheel_z*.34
+        body_height=config["body_height"]
+        top=bottom+body_height
+        body_width=1-wheel_width
+        part("Body","box",[body_width,.94,body_height],[.5,.5,bottom+body_height/2],config["body_color"],config["bevel"])
+        for x in (wheel_width/2,1-wheel_width/2):
+            for y in (.22,.78):
+                part("Wheel"+str(len(parts)),"cylinder_x",[wheel_width,wheel_y,wheel_z],[x,y,wheel_z/2],config["wheel_color"])
+        cabin_height=1-top+.018
+        part("Cabin","box",[body_width*.86,config["cabin_length"],cabin_height],[.5,.54,1-cabin_height/2],
+             config["cabin_color"],config["bevel"])
+        for x in (.5-body_width*.31,.5+body_width*.31):
+            part("Headlight"+str(len(parts)),"box",[body_width*.19,.055,body_height*.21],[x,.0275,top-body_height*.30],config["headlight_color"],.1)
+            part("Taillight"+str(len(parts)),"box",[body_width*.15,.055,body_height*.19],[x,.9725,top-body_height*.30],config["taillight_color"],.1)
+    elif family == "seating":
         h,t,w,d = (config[k] for k in ("seat_height","panel_thickness","leg_width","leg_depth"))
         wood,frame=config["wood"],config["frame"]
         part("Seat","box",[1,1,t],[.5,.5,h-t/2],wood,config["bevel"])
@@ -94,6 +143,9 @@ def compile_family(family, config, dimensions):
 
 
 ROLE_TERMS = {
+    "small_building":{"wall_color":"walls?|facade","roof_color":"roof","door_color":"doors?","window_color":"windows?"},
+    "four_wheel_vehicle":{"body_color":"body","cabin_color":"cabin|windows?","wheel_color":"wheels?|tires?","headlight_color":"headlights?","taillight_color":"taillights?"},
+
     "seating": {"wood": "wood|seat|backrest", "frame": "frame|supports?|legs?"},
     "cylindrical_vessel": {"body_color": "body|vessel", "base_color": "base", "cap_color": "cap|lid"},
 }
@@ -102,6 +154,11 @@ ROLE_TERMS = {
 def palette_schema(family, brief):
     """Constrain explicitly named role colors from the user's own brief."""
     schema = deepcopy(PARAMETERS[family])
+    if family == "small_building":
+        if re.search(r"\bgabl(?:e|ed)\b",brief,re.I):
+            schema["properties"]["roof_style"] = {"type":"string","enum":["gable"]}
+        elif re.search(r"\bflat roof\b",brief,re.I):
+            schema["properties"]["roof_style"] = {"type":"string","enum":["flat"]}
     aliases = {"orange-brown": "warm_wood", "orange brown": "warm_wood",
                **{name: name for name in PALETTE if "_" not in name}}
     pattern = "|".join(re.escape(name) for name in sorted(aliases, key=len, reverse=True))
