@@ -386,6 +386,21 @@ questions](RESEARCH.md) and [benchmark protocol](BENCHMARKS.md).
 
 M8.1 representative asset replacement acceptance is complete and ready for owner approval, including the user-supplied Mixamo rigged characters. See [M8.1 findings](M8_ASSET_REPLACEMENT.md). The next implementation increment is reference-image input and local scene interpretation.
 
+### M8 development sequence
+
+| Increment | Scope and acceptance |
+| --- | --- |
+| M8.1 Asset replacement | Representative acceptance passed: static and external GLB models, sprites/Animator sprite sheets, five URP material map types, scene and shared prefab scope, rollback, and Humanoid retargeting with actual gameplay. |
+| M8.2 Reference-image interpretation | Accept local paths and OpenCode attachments, route to Qwen-VL, validate the typed scene specification and object-level crops, distinguish observable geometry from uncertain estimates, and reject invalid input without mutation. Test independent 2D and 3D references. |
+| M8.3 Image-guided asset modeling | Discover visually matching assets; route unfamiliar or mismatched geometry to 2D/3D modeling and material specialists. Verify reference-aligned individual assets and bounded geometry corrections. |
+| M8.4 Reference-driven scene assembly | Assemble editable scenes using verified models, match camera, placement, materials and lighting, compare actual rendered output to the image, and reroute discrepancies automatically. Verify gameplay independently when required. |
+| M8.5 Broader modeling and visual validation | Expand unfamiliar parametric families, texture/shader and lighting capabilities, and calibrate Qwen-VL against independent geometry and human visual checks. |
+| M8.6 Controlled experimental validation | Compare the four research arms at equivalent acceptance, record comparable time, tokens, hardware, intervention, repeatability and cost, and collect independent developer feedback when available. |
+
+Freeze the M8.1 acceptance baseline and record harness revisions for
+subsequent comparative runs. Preserve original research acceptance
+requirements and the user-designated Unity project throughout.
+
 The same designated Unity project is used for development and acceptance
 unless the owner explicitly requests another project. Isolate comparable
 trials in saved scenes or approved fixtures. Use OpenCode, local Qwen3,
