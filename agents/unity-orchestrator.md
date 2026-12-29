@@ -169,4 +169,11 @@ appropriate local specialists. Preserve gameplay root, serialized
 references, physics and prefab relationships. Require saved and relevant
 runtime verification before reporting success. The static 3D mesh prefab-variant route accepts two existing model/prefab
 paths, an unused variant path and a saved Play Mode fixture scene.
-Other replacement operations remain M8 implementation work.
+The scoped visual-swap route also supports compatible single sprites,
+pre-sliced Animator sprite sheets, texture maps and previously verified
+static replacement variants. Provide a source scene, a replacement asset,
+the exact desired renderer/root and either an unused scene path or an
+explicitly authorized shared prefab. Validate mapping, original
+references, saved and Play Mode state. Reject legacy sprite-reference
+animation and incompatible texture import types; rigged model mapping
+is deferred until a suitable fixture is available.

@@ -1,0 +1,45 @@
+{
+  "route": "visual_swap",
+  "verified": false,
+  "stage": "replacement",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the animated sprite sheet on ShieldA in Assets/Scenes/M8FantasyFixture.unity with the enchanted shield frames Assets/M8FantasyFixtures/EnchantedShieldFrames.asset. Save an isolated scene copy Assets/Scenes/M8FantasySpriteSwapRetry.unity. Preserve ShieldB, prefab links, animation playback, frame mapping, sprite pivot, pixels-per-unit, sorting, collider and Rigidbody2D. Verify the saved scene and actual Play Mode sprite animation and collision. Preserve all original assets.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-l95u___v",
+  "elapsed_seconds": 7.958,
+  "observed_tokens": 240,
+  "observed_tool_calls": 7,
+  "plan": {
+    "target": "ShieldA",
+    "property": "_BaseMap"
+  },
+  "scope": "instance",
+  "operation": "sprite",
+  "output": "Assets/Scenes/M8FantasySpriteSwapRetry.unity",
+  "replacement": "Assets/M8FantasyFixtures/EnchantedShieldFrames.asset",
+  "runtime_targets": [
+    "ShieldA"
+  ],
+  "source_fingerprints": {
+    "Assets/M8FantasyFixtures/BronzeShield.png": "397b4a1d974ef642c53ffd0fc335c98baf8a87d34cd46ecee406c899ba05e3cf",
+    "Assets/M8FantasyFixtures/BronzeShield.png.meta": "e417c2851c2e60ceaf7656a3af66c6c41444f638065ad7b0d40170994a8d4f89",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset": "cf6f14c24e379e88dfce99ce1c618e7fa7592bef6b2d996b50bd84e95a7083a2",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset.meta": "a54213bec0e9469cd03aa1dae32abca4a7b467fbc31391f9bfa2844ec956eb16",
+    "Assets/M8FantasyFixtures/EnchantedShield.png": "2d9ba4bd44aebba450ead24af44b10c6db3e7cf3aa3a601e4eae316a2130549c",
+    "Assets/M8FantasyFixtures/EnchantedShield.png.meta": "29f0ddc7cf66d119bd875bd0121df6926993bd1600e6bf4af311811828134517",
+    "Assets/M8FantasyFixtures/EnchantedShieldFrames.asset": "3eee2682ba995ca96c0f2878d75b60af2ab449752d8a14aaf8f69fb6959e0462",
+    "Assets/M8FantasyFixtures/EnchantedShieldFrames.asset.meta": "c938b989a136389133c10d4fd41804644d9dab042122944ac1149187b6d31d81",
+    "Assets/M8FantasyFixtures/FantasyBlock.prefab": "8dcaeba35bd5f328cec8fc103dae067e30312aa95d475de765334c2112576e13",
+    "Assets/M8FantasyFixtures/FantasyBlock.prefab.meta": "13ebf7d8de55035e64cb98133068e29ffccda8710b67b64fe7f7a716951c3e1b",
+    "Assets/M8FantasyFixtures/FantasyShield.prefab": "184c40588275eb889f864df62c57105f79200fd3cf72c7b01416955ed3e7b305",
+    "Assets/M8FantasyFixtures/FantasyShield.prefab.meta": "0a1a7e0523199d54b2e365b58a35ae52e2ff073e7c0d194a620ff36980c0b27c",
+    "Assets/M8FantasyFixtures/ShieldPulse.anim": "76bea66217d56ddad301dd4946746f6a7dc0314d05fe872dac37e6cd3fe26ebf",
+    "Assets/M8FantasyFixtures/ShieldPulse.anim.meta": "831acd1f4d81e4c6c9ff3488e963099c592567c6d683987140411115ce450670",
+    "Assets/M8FantasyFixtures/Slate.mat": "e1ae6e47fa84fb8926d96b56e2d1fb13d000cb8edc6722f7e4adb4e78815ab0d",
+    "Assets/M8FantasyFixtures/Slate.mat.meta": "c2669627c8cd341f7df5c6db76799f8c93f16e7ea72df10643f2d1f0ff79b049",
+    "Assets/M8FantasyFixtures/Slate.png": "aad37ff2ebd124518c86337b40226a58992c87870a033cd2878c5c57f3eaf3d9",
+    "Assets/M8FantasyFixtures/Slate.png.meta": "ca48d508e292a81abf0f1946f78e1edc1da758d2512ff777e54d23a1a56da38b",
+    "Assets/Scenes/M8FantasyFixture.unity": "17685307b5227099c1ea28bfd04aa19bafaa914ab368cd19dabaf8d1cef90b7c",
+    "Assets/Scenes/M8FantasyFixture.unity.meta": "4577d3569951c02cde0776ec3a61e2e97f5eae0ac5f03f4fe3d450a9d86a6f89"
+  },
+  "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Sprite frame mapping, size, pivot, PPU or border is incompatible.\n  at Script.<<Initialize>>g__Map|0_5 (UnityEngine.Sprite original, Script+<>c__DisplayClass0_0& ) [0x001a7] in eval.cs:129 \n  at Script+<<Initialize>>d__0.MoveNext () [0x003f2] in eval.cs:130 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129"
+}

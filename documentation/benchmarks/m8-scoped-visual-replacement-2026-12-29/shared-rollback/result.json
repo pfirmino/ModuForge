@@ -1,0 +1,352 @@
+{
+  "route": "visual_swap",
+  "verified": false,
+  "stage": "runtime",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the base color texture on the explicitly authorized shared prefab Assets/M8FantasyFixtures/RollbackBlock.prefab with Assets/M8FantasyFixtures/RuneGold.png. Both linked blocks in Assets/Scenes/M8RollbackFixture.unity must receive the requested change only when verified with intact Rigidbody and collider physics. If verification fails restore the original shared prefab. Preserve unrelated assets.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-48knkl8j",
+  "elapsed_seconds": 14.227,
+  "observed_tokens": 193,
+  "observed_tool_calls": 28,
+  "texture_import": {
+    "available": true,
+    "normal": false,
+    "srgb": true
+  },
+  "plan": {
+    "target": "BlockA",
+    "property": "_BaseMap"
+  },
+  "scope": "shared",
+  "operation": "texture",
+  "output": "Assets/Scenes/M8RollbackFixture.unity",
+  "replacement": "Assets/M8FantasyFixtures/RuneGold.png",
+  "runtime_targets": [
+    "BlockA",
+    "BlockB"
+  ],
+  "source_fingerprints": {
+    "Assets/M8FantasyFixtures/BronzeShield.png": "397b4a1d974ef642c53ffd0fc335c98baf8a87d34cd46ecee406c899ba05e3cf",
+    "Assets/M8FantasyFixtures/BronzeShield.png.meta": "e417c2851c2e60ceaf7656a3af66c6c41444f638065ad7b0d40170994a8d4f89",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset": "cf6f14c24e379e88dfce99ce1c618e7fa7592bef6b2d996b50bd84e95a7083a2",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset.meta": "a54213bec0e9469cd03aa1dae32abca4a7b467fbc31391f9bfa2844ec956eb16",
+    "Assets/M8FantasyFixtures/FantasyBlock-Visual-m6-koyrrol_/Replacement.mat": "3f81c6ebca37e6cab4c1a18d2f1ade4f85bb7c4218b05f78aa0448316c62b6b2",
+    "Assets/M8FantasyFixtures/FantasyBlock-Visual-m6-koyrrol_/Replacement.mat.meta": "52265f278a5518f5726fb81c317a0dd926c75360f784cc18192fafea419f8ae5",
+    "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab": "645ec1b80c2691a489b8c2f550cad92e74f1f1e525a9aa8225ed35644f5b2f6c",
+    "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab.meta": "f5645da73826d16bade20d64f997473c0c87b64db3a696648d741e211624d441",
+    "Assets/M8FantasyFixtures/RollbackBlock.prefab": "c3652a7541b06da3db9e4a5343a30947d1cead93e57b4d9af2fd0d9a6a421163",
+    "Assets/M8FantasyFixtures/RollbackBlock.prefab.meta": "ef36a3f3f1e921dc89ed02f007093908be3b11a79692f4be5c3c42536c966e94",
+    "Assets/M8FantasyFixtures/RuneGold.png": "76c311241b868968916d1ae21d3c107f05e7bae23baf0cdbc4dd1c31607135d6",
+    "Assets/M8FantasyFixtures/RuneGold.png.meta": "a03ecf349a2ea89c94924c1b3a034874f03811fb21089b721d3e657c41991769",
+    "Assets/M8FantasyFixtures/RuneNormal.png": "cf7e7be2764eb825dd4506ce2b508d245cfbece64d914b798cc96f8d7c6b2292",
+    "Assets/M8FantasyFixtures/RuneNormal.png.meta": "3ada61a8a71074f75629358b3f03aab0caa6f148f97b21a2b8bdb58b2de9f34c",
+    "Assets/M8FantasyFixtures/ShieldMecanim.controller": "0f3e2d02792671bdbade3c81fd140a894ea0d6406546ba9441849565dd14788d",
+    "Assets/M8FantasyFixtures/ShieldMecanim.controller.meta": "78a6bf08aefe16468fffaf983e330d04a13958ad74378aa9beddfe9d448234d1",
+    "Assets/M8FantasyFixtures/ShieldMecanimPulse.anim": "03f9fc61cba40fb9ef1d679110514eea426cda8f4c76132336a13aad75541c9a",
+    "Assets/M8FantasyFixtures/ShieldMecanimPulse.anim.meta": "564cc3ad0323db0c5b963442ae7b3198a8bf779837d9b61e4f1438e288ffbc8e",
+    "Assets/M8FantasyFixtures/Slate.png": "aad37ff2ebd124518c86337b40226a58992c87870a033cd2878c5c57f3eaf3d9",
+    "Assets/M8FantasyFixtures/Slate.png.meta": "ca48d508e292a81abf0f1946f78e1edc1da758d2512ff777e54d23a1a56da38b",
+    "Assets/Scenes/M8RollbackFixture.unity": "af0b9f90af0681d9e28a9ee2ac8222ae501c2e998b7400ca7e1c2ad7f5031ea6",
+    "Assets/Scenes/M8RollbackFixture.unity.meta": "6be0ff25afd8bd1712280137859f7c4d6dac9273c206f6b4d17c13fb74e1e3e5"
+  },
+  "edit": {
+    "verified": true,
+    "before": [
+      {
+        "name": "RollbackBlock",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "meshVisual": [],
+        "material": "Assets/M8FantasyFixtures/FantasyBlock-Visual-m6-koyrrol_/Replacement.mat#Replacement",
+        "shader": "Universal Render Pipeline/Lit",
+        "maps": {
+          "_BaseMap": "Assets/M8FantasyFixtures/Slate.png#Slate",
+          "_BumpMap": "Assets/M8FantasyFixtures/RuneNormal.png#RuneNormal",
+          "_MetallicGlossMap": "",
+          "_OcclusionMap": "",
+          "_EmissionMap": ""
+        },
+        "scalars": {
+          "_Metallic": 0.0,
+          "_Smoothness": 0.2,
+          "_BumpScale": 1.0,
+          "_OcclusionStrength": 1.0,
+          "_Cull": 2.0
+        },
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": null
+      }
+    ],
+    "after": [
+      {
+        "name": "RollbackBlock",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "meshVisual": [],
+        "material": "Assets/M8FantasyFixtures/RollbackBlock-Visual-m6-48knkl8j/Replacement.mat#Replacement",
+        "shader": "Universal Render Pipeline/Lit",
+        "maps": {
+          "_BaseMap": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+          "_BumpMap": "Assets/M8FantasyFixtures/RuneNormal.png#RuneNormal",
+          "_MetallicGlossMap": "",
+          "_OcclusionMap": "",
+          "_EmissionMap": ""
+        },
+        "scalars": {
+          "_Metallic": 0.0,
+          "_Smoothness": 0.2,
+          "_BumpScale": 1.0,
+          "_OcclusionStrength": 1.0,
+          "_Cull": 2.0
+        },
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": null
+      }
+    ],
+    "frames": [],
+    "clipPath": ""
+  },
+  "saved": {
+    "verified": true,
+    "before": [
+      {
+        "name": "RollbackBlock",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "meshVisual": [],
+        "material": "Assets/M8FantasyFixtures/RollbackBlock-Visual-m6-48knkl8j/Replacement.mat#Replacement",
+        "shader": "Universal Render Pipeline/Lit",
+        "maps": {
+          "_BaseMap": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+          "_BumpMap": "Assets/M8FantasyFixtures/RuneNormal.png#RuneNormal",
+          "_MetallicGlossMap": "",
+          "_OcclusionMap": "",
+          "_EmissionMap": ""
+        },
+        "scalars": {
+          "_Metallic": 0.0,
+          "_Smoothness": 0.2,
+          "_BumpScale": 1.0,
+          "_OcclusionStrength": 1.0,
+          "_Cull": 2.0
+        },
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": null
+      }
+    ],
+    "after": [
+      {
+        "name": "RollbackBlock",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "meshVisual": [],
+        "material": "Assets/M8FantasyFixtures/RollbackBlock-Visual-m6-48knkl8j/Replacement.mat#Replacement",
+        "shader": "Universal Render Pipeline/Lit",
+        "maps": {
+          "_BaseMap": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+          "_BumpMap": "Assets/M8FantasyFixtures/RuneNormal.png#RuneNormal",
+          "_MetallicGlossMap": "",
+          "_OcclusionMap": "",
+          "_EmissionMap": ""
+        },
+        "scalars": {
+          "_Metallic": 0.0,
+          "_Smoothness": 0.2,
+          "_BumpScale": 1.0,
+          "_OcclusionStrength": 1.0,
+          "_Cull": 2.0
+        },
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": null
+      }
+    ],
+    "frames": [],
+    "clipPath": ""
+  },
+  "runtime": {
+    "passed": false,
+    "refs": true,
+    "physics": false,
+    "rendered": true,
+    "frames": 0,
+    "targets": 2,
+    "animationPlaying": false,
+    "maxAnimationTime": 0.0,
+    "states": [],
+    "errors": []
+  },
+  "reason": "Focused Play Mode validation failed.",
+  "rollback": true
+}

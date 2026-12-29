@@ -63,3 +63,19 @@ on all axes may be incompatible with original aspect ratio.
 Compare before/after heading using independent reference-aligned
 views; route any measured orientation discrepancy through a bounded
 correction, then verify the saved variant and runtime again.
+
+
+For a compatible sprite-sheet update, match unique frame names or
+identical unique frame rectangles, validate size, pivot, PPU and borders,
+clone affected sprite curves, and use an instance-scoped Animator
+override controller. Exercise actual frame changes in Play Mode.
+Legacy sprite-reference Animation playback is unsupported by this
+route. For texture maps, validate explicit map intent independently
+of the local model, reject a normal map in a color slot or sRGB data
+maps, and compare unaffected maps and scalar values after save.
+
+For scene-instance mesh replacement, reuse a verified fitted variant
+visual hierarchy and keep the original gameplay root linked to its
+prefab. An explicitly authorized shared prefab update uses the same
+visual replacement and verifies all intended linked instances, with
+a saved prefab checkpoint and automatic rollback on runtime failure.

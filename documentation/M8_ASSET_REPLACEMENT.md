@@ -4,7 +4,11 @@ Status: added to M8 on 2026-12-29. Initial harness skill guidance is
 available. The first independent static 3D prefab-variant replacement
 route passed two unattended runs on 2026-12-29. The user-supplied
 textured GLB replacement, uniform fit, URP Lit conversion and automatic
-heading correction also passed. Other M8.1 operations remain open.
+heading correction also passed. Representative static mesh, single
+sprite, Animator sprite-sheet, five material-map, instance and shared
+prefab replacement and rollback tests passed on 2026-12-29. Rigged
+mesh and skeletal-animation compatibility are explicitly deferred
+until the owner supplies a suitable model.
 
 ## Objective
 
@@ -181,3 +185,62 @@ records contain metadata and receipts only.
 5. Independent fresh repeats and negative cases across the supported
    replacement operations, including transactional recovery and
    gameplay regression verification.
+
+
+## Scoped sprite, texture and mesh replacement acceptance — 2026-12-29
+
+The project owner requested the remaining replacement tests with fantasy
+(DnD-style) content and deferred rigged model/animation compatibility.
+No DnD asset pack was present in the designated project. Original
+fantasy shield and rune textures were prepared as independent test
+inputs. The sprite sheets contain two editable same-sized frame assets
+with matched 64 pixels-per-unit, center pivots and frame rectangles.
+All tests ran through the actual OpenCode orchestrator with local Qwen3,
+using the same ModuForgeM5Specialists project.
+
+The new typed visual-swap route resolves the stored scene, existing
+replacement asset and target renderer, then distinguishes isolated
+scene copies from explicitly authorized shared prefab updates. It
+verifies saved state in a fresh Editor readback, preserves source
+dependency fingerprints, checks actual Play Mode output, and records
+receipts. For sprite sheets, it maps unique matching names or frame
+rectangles, clones the affected animation clips, and creates an
+AnimatorOverrideController scoped to the selected instance. Material
+replacement maps explicit requests to the actual URP shader property,
+checks color-space and normal-map import types, and verifies other
+maps, scalar settings and tiling. Verified static 3D visual variants
+can be applied within an existing scene instance or shared prefab;
+their original mesh renderers are disabled and their fitted visual
+hierarchy is copied while preserving the gameplay root and prefab link.
+
+| Acceptance | Result |
+| --- | --- |
+| Single sprite | Passed, original PPU/pivot/sorting/physics retained. |
+| Animated sprite sheet | Two fresh passes, both replacement frames observed in actual Animator playback. Other instance retained its original sprite and controller. |
+| Base color | Two passes; final repeat preserved inherited normal map, UV tiling [2,2], offset [0.1,0.2], smoothness and all other maps; other instance retained its material. |
+| Normal map | Passed shared prefab propagation to both instances, with original prefab GUID and source scene fingerprints preserved. |
+| Metallic/smoothness, occlusion, emission | Each passed the requested map binding, import-type, other-map, scalar, saved and Play Mode checks. Emission color/intensity is retained; this tests map assignment, not creation of a new emission effect. |
+| Scoped 3D mesh | Passed: only CarA changed in the isolated scene, CarB retained prototype geometry. |
+| Shared 3D mesh | Passed: both instances received the new visual, retaining existing prefab links, wired Rigidbody references and actual falling/resting behavior. |
+| Incompatible texture | Rejected before output creation. |
+| Legacy sprite animation | Rejected before mutation after earlier actual playback failures. Standard Animator sprite playback is supported; legacy Sprite-reference animation remains unsupported. |
+| Shared prefab rollback | Runtime failure on intentionally missing Rigidbody triggered automatic restoration; every source/dependency fingerprint matched its pre-test value. |
+
+Initial failures exposed Unity fake-null component inspection, renamed
+main sprite frame assets, the legacy Animation component's failure to
+display changing sprite references despite advancing time, and an
+incorrect local model choice of the base-color slot for a normal map.
+The framework now uses explicit component null checks, unique rect
+fallback, scoped Animator overrides and independently validated map
+intent/import type. The incorrectly mapped disposable fixture was
+restored between attempts; it is recorded as failed despite its initial
+nominal success receipt. Subsequent correct attempts were unattended.
+
+All 26 framework regression tests passed. Representative non-rigged
+M8.1 acceptance is ready for owner review, with skeletal/rigged
+compatibility deferred at the owner's request. Broader input-format,
+arbitrary hierarchy and rig/general animation coverage should be
+evaluated separately; current sprite-sheet evidence uses pre-sliced
+editable frames and standard Unity Animator controllers.
+
+[Exact briefs, historical receipts and original fantasy fixtures](benchmarks/m8-scoped-visual-replacement-2026-12-29/).

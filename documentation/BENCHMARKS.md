@@ -2091,3 +2091,40 @@ shader, ambiguous multi-image heading judgment and model-unload
 timing, all recorded in the
 [historical benchmark](benchmarks/m8-glb-replacement-2026-12-29/).
 No operator modified the task assets during a run.
+
+
+### M8.1 scoped replacement acceptance — 2026-12-29
+
+| Run | Result | Active elapsed (s) | Observed tokens | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| sprite-null-failure | Rejected/failed | 12.883 | 239 | 7 |
+| sprite-frame-name-failure | Rejected/failed | 7.958 | 240 | 7 |
+| legacy-frame-failure | Rejected/failed | 19.818 | 240 | 26 |
+| legacy-playback-failure | Rejected/failed | 20.737 | 240 | 26 |
+| sprite-sheet | Passed | 15.070 | 244 | 26 |
+| base-color | Passed | 20.628 | 236 | 26 |
+| wrong-map-audit | Failed semantic audit (incorrect normal-map slot); fixture restored | 19.140 | 245 | 26 |
+| shared-normal | Passed | 17.114 | 228 | 26 |
+| single-sprite | Passed | 14.403 | 202 | 26 |
+| base-color-repeat | Passed | 21.324 | 217 | 27 |
+| mesh-instance | Passed | 14.238 | 218 | 28 |
+| mesh-shared | Passed | 17.920 | 225 | 28 |
+| incompatible-map | Expected pre-mutation rejection | 8.561 | 179 | 6 |
+| sprite-sheet-repeat | Passed | 13.532 | 226 | 26 |
+| metallic-smoothness | Passed | 11.706 | 210 | 27 |
+| occlusion | Passed | 13.440 | 208 | 27 |
+| emission | Passed | 14.145 | 202 | 27 |
+| shared-rollback | Expected runtime rejection; all source fingerprints restored | 14.227 | 193 | 28 |
+| legacy-rejected | Expected pre-mutation rejection | 7.600 | 220 | 5 |
+
+
+The final positive scope covers single sprites, two independent Animator
+sprite-sheet runs, five URP material map types, unique scene-instance
+replacement and shared prefab propagation for both texture and mesh
+replacement. The two car scopes used the verified imported GLB variant
+and independently verified actual gravity, resting state and wired body
+references. A controlled incompatible shared-prefab fixture triggered
+automatic rollback; independent hashes matched all original files.
+The owner deferred rigged model compatibility. Original fantasy fixture
+images, exact briefs, raw local receipts and negative cases are retained.
+[Historical benchmark](benchmarks/m8-scoped-visual-replacement-2026-12-29/).

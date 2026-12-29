@@ -1,0 +1,12 @@
+{
+  "route": "visual_swap",
+  "verified": false,
+  "stage": "planning",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the animated sprite sheet on ShieldA in Assets/Scenes/M8FantasyFixture.unity with the enchanted shield frames Assets/M8FantasyFixtures/EnchantedShieldFrames.asset. Save an isolated scene copy Assets/Scenes/M8FantasyLegacyRejected.unity. Preserve ShieldB, prefab links, animation playback, frame mapping, sprite pivot, pixels-per-unit, sorting, collider and Rigidbody2D. Verify the saved scene and actual Play Mode sprite animation and collision. Preserve all original assets.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-h5_5y6r6",
+  "elapsed_seconds": 7.6,
+  "observed_tokens": 220,
+  "observed_tool_calls": 5,
+  "reason": "Legacy sprite-reference playback is unsupported; use a compatible Sprite Animator controller."
+}

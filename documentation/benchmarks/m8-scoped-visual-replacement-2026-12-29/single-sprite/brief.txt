@@ -1,0 +1,1 @@
+"Replace the single sprite on TokenA in Assets/Scenes/M8FantasySingleFixture.unity with Assets/M8FantasyFixtures/EnchantedToken.asset. Save an isolated scene copy Assets/Scenes/M8FantasySingleSwap.unity. Preserve all other objects, prefab links, sorting, pivot, pixels-per-unit, collider and Rigidbody2D. Verify saved replacement and Play Mode behavior. Preserve original assets."

@@ -1,0 +1,1171 @@
+{
+  "route": "visual_swap",
+  "verified": true,
+  "stage": "complete",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the base color texture of BlockA in Assets/Scenes/M8FantasyMecanimFixture.unity with Assets/M8FantasyFixtures/RuneGold.png. Save an isolated scene copy Assets/Scenes/M8FantasyTextureSwap.unity. Preserve BlockB's original shared material, the prefab links, all UV tiling and offset, smoothness, collider, Rigidbody and transforms. Use URP Lit and verify saved state and actual Play Mode physics and render. Preserve all original assets.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8r8306w8",
+  "elapsed_seconds": 20.628,
+  "observed_tokens": 236,
+  "observed_tool_calls": 26,
+  "plan": {
+    "target": "BlockA",
+    "property": "_BaseMap"
+  },
+  "scope": "instance",
+  "operation": "texture",
+  "output": "Assets/Scenes/M8FantasyTextureSwap.unity",
+  "replacement": "Assets/M8FantasyFixtures/RuneGold.png",
+  "runtime_targets": [
+    "BlockA"
+  ],
+  "source_fingerprints": {
+    "Assets/M8FantasyFixtures/BronzeShield.png": "397b4a1d974ef642c53ffd0fc335c98baf8a87d34cd46ecee406c899ba05e3cf",
+    "Assets/M8FantasyFixtures/BronzeShield.png.meta": "e417c2851c2e60ceaf7656a3af66c6c41444f638065ad7b0d40170994a8d4f89",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset": "cf6f14c24e379e88dfce99ce1c618e7fa7592bef6b2d996b50bd84e95a7083a2",
+    "Assets/M8FantasyFixtures/BronzeShieldFrames.asset.meta": "a54213bec0e9469cd03aa1dae32abca4a7b467fbc31391f9bfa2844ec956eb16",
+    "Assets/M8FantasyFixtures/FantasyBlock.prefab": "8dcaeba35bd5f328cec8fc103dae067e30312aa95d475de765334c2112576e13",
+    "Assets/M8FantasyFixtures/FantasyBlock.prefab.meta": "13ebf7d8de55035e64cb98133068e29ffccda8710b67b64fe7f7a716951c3e1b",
+    "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab": "645ec1b80c2691a489b8c2f550cad92e74f1f1e525a9aa8225ed35644f5b2f6c",
+    "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab.meta": "f5645da73826d16bade20d64f997473c0c87b64db3a696648d741e211624d441",
+    "Assets/M8FantasyFixtures/RuneGold.png": "76c311241b868968916d1ae21d3c107f05e7bae23baf0cdbc4dd1c31607135d6",
+    "Assets/M8FantasyFixtures/RuneGold.png.meta": "a03ecf349a2ea89c94924c1b3a034874f03811fb21089b721d3e657c41991769",
+    "Assets/M8FantasyFixtures/ShieldMecanim.controller": "0f3e2d02792671bdbade3c81fd140a894ea0d6406546ba9441849565dd14788d",
+    "Assets/M8FantasyFixtures/ShieldMecanim.controller.meta": "78a6bf08aefe16468fffaf983e330d04a13958ad74378aa9beddfe9d448234d1",
+    "Assets/M8FantasyFixtures/ShieldMecanimPulse.anim": "03f9fc61cba40fb9ef1d679110514eea426cda8f4c76132336a13aad75541c9a",
+    "Assets/M8FantasyFixtures/ShieldMecanimPulse.anim.meta": "564cc3ad0323db0c5b963442ae7b3198a8bf779837d9b61e4f1438e288ffbc8e",
+    "Assets/M8FantasyFixtures/Slate.mat": "e1ae6e47fa84fb8926d96b56e2d1fb13d000cb8edc6722f7e4adb4e78815ab0d",
+    "Assets/M8FantasyFixtures/Slate.mat.meta": "c2669627c8cd341f7df5c6db76799f8c93f16e7ea72df10643f2d1f0ff79b049",
+    "Assets/M8FantasyFixtures/Slate.png": "aad37ff2ebd124518c86337b40226a58992c87870a033cd2878c5c57f3eaf3d9",
+    "Assets/M8FantasyFixtures/Slate.png.meta": "ca48d508e292a81abf0f1946f78e1edc1da758d2512ff777e54d23a1a56da38b",
+    "Assets/Scenes/M8FantasyMecanimFixture.unity": "73dc0c26d83ca6193420f9c70cdc25df794380ed9d1f9479515a3906ca8ac81a",
+    "Assets/Scenes/M8FantasyMecanimFixture.unity.meta": "abaf8824196fc80a6af1c2c03b5019bcd6513a108152f8225e50072fcd4aed17"
+  },
+  "edit": {
+    "verified": true,
+    "before": [
+      {
+        "name": "BlockA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/M8FantasyFixtures/Slate.mat#Slate",
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "BlockB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/M8FantasyFixtures/Slate.mat#Slate",
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "Main Camera",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Camera"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "Directional Light",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.3303661,
+          -0.24321036,
+          0.08852133,
+          0.9076734
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Light"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "ShieldA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      },
+      {
+        "name": "ShieldB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      }
+    ],
+    "after": [
+      {
+        "name": "BlockA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/Scenes/M8FantasyTextureSwap-Visual/Replacement.mat#Replacement",
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "BlockB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/M8FantasyFixtures/Slate.mat#Slate",
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "Main Camera",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Camera"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "Directional Light",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.3303661,
+          -0.24321036,
+          0.08852133,
+          0.9076734
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Light"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "ShieldA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      },
+      {
+        "name": "ShieldB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      }
+    ],
+    "frames": [],
+    "clipPath": ""
+  },
+  "saved": {
+    "verified": true,
+    "before": [
+      {
+        "name": "BlockA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/Scenes/M8FantasyTextureSwap-Visual/Replacement.mat#Replacement",
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "BlockB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/M8FantasyFixtures/Slate.mat#Slate",
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "Main Camera",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Camera"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "Directional Light",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.3303661,
+          -0.24321036,
+          0.08852133,
+          0.9076734
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Light"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "ShieldA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      },
+      {
+        "name": "ShieldB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      }
+    ],
+    "after": [
+      {
+        "name": "BlockA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/Scenes/M8FantasyTextureSwap-Visual/Replacement.mat#Replacement",
+        "texture": "Assets/M8FantasyFixtures/RuneGold.png#RuneGold",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "BlockB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyBlock.prefab",
+        "position": [
+          3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.MeshFilter",
+          "UnityEngine.BoxCollider",
+          "UnityEngine.MeshRenderer",
+          "UnityEngine.Rigidbody"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "Assets/M8FantasyFixtures/Slate.mat#Slate",
+        "texture": "Assets/M8FantasyFixtures/Slate.png#Slate",
+        "uv": [
+          2.0,
+          2.0,
+          0.1,
+          0.2
+        ],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [
+          1.0,
+          1.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rigidbody2D": null,
+        "kinematic": true
+      },
+      {
+        "name": "Main Camera",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          -10.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Camera"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "Directional Light",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.3303661,
+          -0.24321036,
+          0.08852133,
+          0.9076734
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.Light"
+        ],
+        "sprite": "",
+        "sorting": 0,
+        "pixelsPerUnit": 0.0,
+        "pivot": [],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "",
+        "collider2D": [],
+        "collider3D": [],
+        "rigidbody2D": null,
+        "kinematic": null
+      },
+      {
+        "name": "ShieldA",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -3.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      },
+      {
+        "name": "ShieldB",
+        "prefab": "Assets/M8FantasyFixtures/FantasyShieldMecanim.prefab",
+        "position": [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ],
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "components": [
+          "UnityEngine.Transform",
+          "UnityEngine.SpriteRenderer",
+          "UnityEngine.Rigidbody2D",
+          "UnityEngine.BoxCollider2D",
+          "UnityEngine.Animator"
+        ],
+        "sprite": "Assets/M8FantasyFixtures/BronzeShieldFrames.asset#BronzeShieldFrames",
+        "sorting": 2,
+        "pixelsPerUnit": 64.0,
+        "pivot": [
+          0.5,
+          0.5
+        ],
+        "material": "",
+        "texture": "",
+        "uv": [],
+        "clip": "",
+        "animatorController": "Assets/M8FantasyFixtures/ShieldMecanim.controller#ShieldMecanim",
+        "collider2D": [
+          1.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        "collider3D": [],
+        "rigidbody2D": "Dynamic",
+        "kinematic": null
+      }
+    ],
+    "frames": [],
+    "clipPath": ""
+  },
+  "runtime": {
+    "passed": true,
+    "refs": true,
+    "physics": true,
+    "rendered": true,
+    "frames": 0,
+    "targets": 1,
+    "animationPlaying": false,
+    "maxAnimationTime": 0.0,
+    "states": [],
+    "errors": []
+  },
+  "sourcePreserved": true
+}

@@ -1,0 +1,1 @@
+"Replace the base color texture of BlockA in Assets/Scenes/M8FantasyMecanimFixture.unity with Assets/M8FantasyFixtures/RuneNormal.png. Save a new scene copy Assets/Scenes/M8IncompatibleTexture.unity. Reject incompatible import types before mutation. Preserve original assets and scene."

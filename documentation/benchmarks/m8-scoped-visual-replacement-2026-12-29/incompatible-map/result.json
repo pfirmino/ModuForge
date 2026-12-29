@@ -1,0 +1,17 @@
+{
+  "route": "visual_swap",
+  "verified": false,
+  "stage": "planning",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the base color texture of BlockA in Assets/Scenes/M8FantasyMecanimFixture.unity with Assets/M8FantasyFixtures/RuneNormal.png. Save a new scene copy Assets/Scenes/M8IncompatibleTexture.unity. Reject incompatible import types before mutation. Preserve original assets and scene.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-6px9g3de",
+  "elapsed_seconds": 8.561,
+  "observed_tokens": 179,
+  "observed_tool_calls": 6,
+  "texture_import": {
+    "available": true,
+    "normal": true,
+    "srgb": false
+  },
+  "reason": "Replacement texture import settings do not match the requested material property."
+}
