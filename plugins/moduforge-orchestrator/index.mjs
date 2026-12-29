@@ -204,6 +204,15 @@ export default {
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "rig_replacement") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Humanoid replacement verified: ${result.scene}. Evidence: ${result.evidence}`
+          : `Humanoid replacement stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified humanoid replacement result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "visual_swap") {
         const result = routed.result;
         const message = result.verified

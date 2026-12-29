@@ -1,0 +1,397 @@
+{
+  "route": "rig_replacement",
+  "verified": false,
+  "stage": "planning",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Replace the Vampire Mixamo humanoid character with the non-rigged car_high3D model in Assets/Scenes/M7BaseRegression3D.unity as a negative rig compatibility test. The proposed Vampire source scene is Assets/Scenes/M8IncompatibleRigSource.unity and replacement scene is Assets/Scenes/M8IncompatibleRigTarget.unity. Reject a model without compatible humanoid avatar and skinning before creating outputs. Preserve original assets.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-18z0njrw",
+  "discovered": [
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 8.233334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.53333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.63333344
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/running.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 8.333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.63333344
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.56666672
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/running.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/Idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Idle",
+          "length": 8.233334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/Jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Jump",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/ReplacementHumanoid.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/Run.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Run",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/SourceHumanoid.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/Walk.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Walk",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/Idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Idle",
+          "length": 8.233334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/Jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Jump",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/ReplacementHumanoid.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/Run.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Run",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/SourceHumanoid.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Scenes/M8WarrockRigRepeat-Rig/Walk.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "Walk",
+          "length": 1.03333342
+        }
+      ]
+    }
+  ],
+  "gameplay_roots": [
+    "Player"
+  ],
+  "elapsed_seconds": 14.502,
+  "observed_tokens": 1486,
+  "observed_tool_calls": 9,
+  "reason": "Character and output roles must be distinct and explicitly named in the brief: {\"source\": \"Assets/Characters/VampireCharacter/Vampire A Lusth.fbx\", \"replacement\": \"Assets/Scenes/M8WarrockRig-Rig/ReplacementHumanoid.fbx\", \"source_scene\": \"Assets/Scenes/M8IncompatibleRigSource.unity\", \"replacement_scene\": \"Assets/Scenes/M8IncompatibleRigTarget.unity\", \"target\": \"Player\"}"
+}

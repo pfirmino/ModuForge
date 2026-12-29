@@ -32,6 +32,7 @@ from unity_environment_scene import run_environment_scene
 from unity_sculta_refine import run_sculta_refinement, verify_refinement_physics
 from unity_asset_replace import run_asset_replacement
 from unity_visual_swap import run_visual_swap
+from unity_rig_replace import run_rig_replacement
 from unity_sculta_composite import run_sculta_composite
 from unity_m7_workflow import run_m7_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
@@ -1141,6 +1142,9 @@ def route_request(arguments):
         report["missing_design"] = missing_design(answers)
         report["design_complete"] = not report["missing_design"]
         return {"route": "game_design", "result": report}
+    rig = None if EXPLANATION.match(brief) or NO_CHANGES.search(brief) else run_rig_replacement(Path.cwd().resolve(), brief, require_editor_ready)
+    if rig is not None:
+        return rig
     visual_swap = None if EXPLANATION.match(brief) or NO_CHANGES.search(brief) else run_visual_swap(Path.cwd().resolve(), brief, require_editor_ready)
     if visual_swap is not None:
         return visual_swap

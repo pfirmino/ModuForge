@@ -175,5 +175,10 @@ static replacement variants. Provide a source scene, a replacement asset,
 the exact desired renderer/root and either an unused scene path or an
 explicitly authorized shared prefab. Validate mapping, original
 references, saved and Play Mode state. Reject legacy sprite-reference
-animation and incompatible texture import types; rigged model mapping
-is deferred until a suitable fixture is available.
+animation and incompatible texture import types; the Humanoid rig replacement route supports explicitly named skinned
+FBX assets, a saved gameplay scene and two unused scene destinations.
+Discover actual avatars and animation clips, create isolated Humanoid
+imports, verify required bone mappings and skin deformation, preserve
+the gameplay capsule and wire the shared locomotion controller to the
+replacement avatar. Reject unrelated or incompatible assets before
+mutation; verify actual animation poses and gameplay in Play Mode.

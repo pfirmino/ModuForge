@@ -20,6 +20,8 @@ var burst = twoD ? null : UnityEngine.GameObject.Find("Pickup Effect").GetCompon
 var start = actor.transform.position;
 var cameraStart = camera.transform.position;
 var startFrame = UnityEngine.Time.frameCount;
+var rigAnimator=actor.GetComponentInChildren<UnityEngine.Animator>();
+var rigStates=new System.Collections.Generic.HashSet<string>();
 var deadline = UnityEditor.EditorApplication.timeSinceStartup + 24 + watchSeconds * 3;
 var errors = new System.Collections.Generic.List<string>();
 UnityEngine.Application.LogCallback log = (message, stack, kind) =>
@@ -77,7 +79,7 @@ void Finish(string error)
     UnityEditor.SessionState.SetString(key, Newtonsoft.Json.JsonConvert.SerializeObject(new {
         passed, error, phase, frames = UnityEngine.Time.frameCount - startFrame,
         moved, jumped, cleared, cameraFollowed, orbitVerified, orbitDegrees, pickup, effectVerified, effectReset, hudUpdated, paused, resumed, victory,
-        restarted, failed, restartedAfterFailure, jumpHeight, distance, errors, position = actor.transform.position.ToString()
+        restarted, failed, restartedAfterFailure, jumpHeight, distance, rigStates, errors, position = actor.transform.position.ToString()
     }));
     Cleanup();
 }
@@ -91,6 +93,9 @@ tick = () =>
     try
     {
         var now = UnityEditor.EditorApplication.timeSinceStartup;
+        if(rigAnimator!=null && rigAnimator.runtimeAnimatorController!=null)
+            foreach(var name in new[]{"Idle","Walk","Run","Jump"})
+                if(rigAnimator.GetCurrentAnimatorStateInfo(0).IsName(name))rigStates.Add(name);
         var position = actor.transform.position;
         if (now > deadline) { Finish("Timed out waiting for " + phase); return; }
         if (phase == "begin" && now - elapsedAt > 0.35 + watchSeconds)

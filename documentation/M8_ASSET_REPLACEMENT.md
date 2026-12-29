@@ -6,9 +6,11 @@ route passed two unattended runs on 2026-12-29. The user-supplied
 textured GLB replacement, uniform fit, URP Lit conversion and automatic
 heading correction also passed. Representative static mesh, single
 sprite, Animator sprite-sheet, five material-map, instance and shared
-prefab replacement and rollback tests passed on 2026-12-29. Rigged
-mesh and skeletal-animation compatibility are explicitly deferred
-until the owner supplies a suitable model.
+prefab replacement and rollback tests passed on 2026-12-29. The
+subsequently supplied Mixamo Vampire and Warrock humanoids passed
+rigged replacement, retargeting, visual and gameplay verification.
+M8.1 representative technical acceptance is complete and ready for
+owner approval.
 
 ## Objective
 
@@ -244,3 +246,67 @@ evaluated separately; current sprite-sheet evidence uses pre-sliced
 editable frames and standard Unity Animator controllers.
 
 [Exact briefs, historical receipts and original fantasy fixtures](benchmarks/m8-scoped-visual-replacement-2026-12-29/).
+
+
+## Humanoid rig replacement — 2026-12-29
+
+The owner supplied Vampire and Warrock Mixamo characters with
+animation folders. The local OpenCode orchestrator discovered both
+models and the original Vampire Idle, Walk, Run and Jump FBX clips.
+Unity initially imported the characters as Generic with no Humanoid
+Avatar. The reusable rig route creates isolated FBX copies, changes
+their ModelImporter configuration to Humanoid, creates and checks
+each Avatar, and imports the source animation clips using the source
+Avatar. It verifies the skin's root and bind poses, valid in-hierarchy
+bone references, and required hips, head, limbs, hands and feet.
+Vampire has 99 skin bones and 9,073 vertices; Warrock has 81 bones and
+7,872 vertices. Both have valid Humanoid Avatars and the checked
+required mappings. Equal raw bone counts are unnecessary for
+Humanoid retargeting.
+
+The controller is shared between both characters. A reusable
+HumanoidLocomotionAnimator component in the existing ModuForge
+package maps CharacterController velocity and grounding to tuned
+Idle, Walk, Run and Jump states. Root motion is disabled so the
+existing gameplay actor retains movement authority. The rig route
+preserves the two-metre capsule controller, existing gameplay root,
+components and serialized references; it explicitly rebinds the
+known visual Animator. It rejects external gameplay references to
+unknown removed bones or visual objects.
+
+The source and replacement scenes are isolated copies of the
+existing M7BaseRegression3D playable scene, using the same Unity
+project. The final scene is
+`Assets/Scenes/M8WarrockRigFinal.unity`, and the matching source scene
+is `Assets/Scenes/M8VampireRigFinal.unity`. All source FBX/material
+and gameplay-scene dependency fingerprints (18) remained unchanged.
+
+| Acceptance | Final evidence |
+| --- | --- |
+| Rig discovery and role validation | Vampire and Warrock found using the requested names, including the Warock spelling variation; unrelated nonrigged model rejected before outputs. |
+| Import compatibility | Valid Humanoid Avatars; 99 and 81 bones, required mappings, bind poses and supported URP Lit surfaces. |
+| Retargeting | All four original Vampire humanoid clips played on both Avatars using the same controller. Actual bone rotations and baked mesh deformation changed in every clip. |
+| Scale and gameplay preservation | Both models fit the original 2 m capsule and ground; saved root components, transforms and gameplay references match. Locomotion Animator reference intentionally remapped. |
+| Local visual review | Reference-independent actual baked poses passed Qwen-VL silhouette, coherent body, plausible posture and severe-deformation checks. No user model or animation binaries were copied into the public benchmark. |
+| Gameplay | Existing movement, jump, camera orbit/follow, pickup/effect, HUD, pause/resume, victory, failure and restart checks passed. Idle, Run and Jump observed during actual gameplay. |
+| Repeatability | Initial functional pass, independent visual repeat and final fresh pass without operator intervention after launch. |
+
+Planning initially confused the gameplay root with a scene path;
+the harness now discovers eligible CharacterController roots and
+constrains the local model to their actual names. An early runtime
+preview included unrelated scene geometry. The final verifier bakes
+actual animated skins and renders them in isolated preview scenes
+before local Qwen-VL review. Both original FBX assets lacked texture
+maps; Vampire's original material also had white emission enabled.
+These source-material properties are preserved. The visual evidence
+validates prototype rig deformation, not final art.
+
+The final run took 79.472 active seconds, 9,582 observed tokens and
+87 tool calls. The independent visual repeat took 98.040 seconds,
+9,634 tokens and 91 tool calls. All 28 framework tests and live Unity
+compilation passed. Representative M8.1 technical acceptance is
+complete and ready for owner approval. Arbitrary rig hierarchies,
+non-Humanoid mapping, legacy sprite-reference animation, and broader
+unfamiliar assets remain limitations for future experimental validation.
+
+[Historical humanoid benchmark](benchmarks/m8-humanoid-replacement-2026-12-29/).

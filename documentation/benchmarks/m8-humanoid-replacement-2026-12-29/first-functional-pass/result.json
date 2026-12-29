@@ -1,0 +1,581 @@
+{
+  "route": "rig_replacement",
+  "verified": true,
+  "stage": "complete",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "brief": "\"Set up the supplied Vampire Mixamo humanoid character using the existing third-person gameplay prototype Assets/Scenes/M7BaseRegression3D.unity, keeping Player's gameplay root and capsule collider. Save the Vampire version as Assets/Scenes/M8VampireRig.unity. Discover its idle, walking, running and jump animation FBX clips and configure a valid Humanoid Avatar and shared Animator controller with movement and jump animation. Replace the Vampire rigged character with the supplied Warrock (Warok) Mixamo character in a new scene Assets/Scenes/M8WarrockRig.unity. Retarget the same Vampire animation clips and controller to Warrock's own valid humanoid avatar, preserve the Player root, inspector references, collision, scale and existing gameplay. Verify both skinned models, required bone mapping, actual clip playback and skin deformation, and final gameplay with movement and jump animation. Preserve original assets and scenes.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-hpec_1r5",
+  "discovered": [
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 8.233334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/left turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.53333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/right turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.63333344
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/running.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Animations/walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/idle.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 8.333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/jump.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 2.16666675
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/left turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.63333344
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right strafe walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right strafe.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.6666667
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right turn 90.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.9333334
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/right turn.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.56666672
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/running.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.700000048
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Animations/walking.fbx",
+      "skinCount": 0,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 1.03333342
+        }
+      ]
+    },
+    {
+      "path": "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx",
+      "skinCount": 1,
+      "clips": [
+        {
+          "name": "mixamo.com",
+          "length": 0.0333333351
+        }
+      ]
+    }
+  ],
+  "gameplay_roots": [
+    "Player"
+  ],
+  "elapsed_seconds": 52.18,
+  "observed_tokens": 952,
+  "observed_tool_calls": 82,
+  "plan": {
+    "source": "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx",
+    "replacement": "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx",
+    "source_scene": "Assets/Scenes/M8VampireRig.unity",
+    "replacement_scene": "Assets/Scenes/M8WarrockRig.unity",
+    "target": "Player"
+  },
+  "clip_plan": {
+    "Idle": "Assets/Characters/VampireCharacter/Animations/idle.fbx",
+    "Walk": "Assets/Characters/VampireCharacter/Animations/walking.fbx",
+    "Run": "Assets/Characters/VampireCharacter/Animations/running.fbx",
+    "Jump": "Assets/Characters/VampireCharacter/Animations/jump.fbx"
+  },
+  "output_folder": "Assets/Scenes/M8WarrockRig-Rig",
+  "source_fingerprints": {
+    "Assets/Characters/VampireCharacter/Animations/idle.fbx": "890a5422753a54a368e5c5cacb7655b19bfe739a942b50e367cc3191c1880876",
+    "Assets/Characters/VampireCharacter/Animations/idle.fbx.meta": "e4b7bbca5af26c712ab811a59f8758bd1e0da8a1c055f1429781178c6cac55c3",
+    "Assets/Characters/VampireCharacter/Animations/jump.fbx": "4c8034ffb9a61711717a83bcf83764b876cce5b9d1aa8d5fa4351baf52902ff3",
+    "Assets/Characters/VampireCharacter/Animations/jump.fbx.meta": "c85f0e96cd2b3aa45514aa40e8746b53bceda5a305314efddaf39a7ed0fe54dd",
+    "Assets/Characters/VampireCharacter/Animations/running.fbx": "86e8c26128adb6b3436c6431cb3700f63b6aea14a5bbba4243d03f67c267eea9",
+    "Assets/Characters/VampireCharacter/Animations/running.fbx.meta": "fa5ca5ebacae50ff8cf6fcd7ba64cca42758ebf0f8a76925a71457d3e28899cb",
+    "Assets/Characters/VampireCharacter/Animations/walking.fbx": "253b878501158e2df4446d3f6c775a14bcea534c01c36b59b2ba3821bc341885",
+    "Assets/Characters/VampireCharacter/Animations/walking.fbx.meta": "d36a747a1a904b574828798ef12cab1e31b354997d858169efeb9340a6edda6c",
+    "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx": "9f1e5a52521c908f379d850a193a0c1e3596bed808023ed894455a6102989d3f",
+    "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx.meta": "d8502e5e5c8f1682788bc2745fdca11f2fcd77f6ac496b41875abfaa9c2c3bb1",
+    "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx": "042cc5121cf3cdd7e69a160c009cc1c3a641c3984bc0647e650e5a8844b492c5",
+    "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx.meta": "fda9a066f8366cab384a1b2112be3e7b7200e047680545d60f9a99e490f23e51",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset": "2951a0f833c8076d4605be6f1e62cd6561b75a3ea63e69e9664e67a53e10985b",
+    "Assets/Scenes/M7BaseRegression3D-Panel.asset.meta": "5b589aed512e061c9c239c6fcb3260099b87eaff24c6667c3367531931342b6b",
+    "Assets/Scenes/M7BaseRegression3D.unity": "c0320084195f46c642b9cde675122c0a3d3d27c95d73470a35bd23b9e3772d85",
+    "Assets/Scenes/M7BaseRegression3D.unity.meta": "616a9d18bf9d50bdfb58d13eb25ca07631a5915622ee43501e7ee9d724884d0e",
+    "Assets/UI Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss": "341561a31fcbb6f0c53c2ca99c2c311e2904369efb470004dd3ae9701b8cb433",
+    "Assets/UI Toolkit/UnityThemes/UnityDefaultRuntimeTheme.tss.meta": "a60aea952cca59fab374f0caa878a1599e40214ec0a34c1fab484015f929cee5"
+  },
+  "imported": {
+    "verified": true,
+    "source": "Assets/Scenes/M8WarrockRig-Rig/SourceHumanoid.fbx",
+    "candidate": "Assets/Scenes/M8WarrockRig-Rig/ReplacementHumanoid.fbx",
+    "sourceInspection": {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/SourceHumanoid.fbx",
+      "avatar": "SourceHumanoidAvatar",
+      "human": true,
+      "valid": true,
+      "bones": 99,
+      "vertices": 9073,
+      "mapped": [
+        "Hips:mixamorig:Hips",
+        "Head:mixamorig:Head",
+        "LeftUpperArm:mixamorig:LeftArm",
+        "RightUpperArm:mixamorig:RightArm",
+        "LeftHand:mixamorig:LeftHand",
+        "RightHand:mixamorig:RightHand",
+        "LeftUpperLeg:mixamorig:LeftUpLeg",
+        "RightUpperLeg:mixamorig:RightUpLeg",
+        "LeftFoot:mixamorig:LeftFoot",
+        "RightFoot:mixamorig:RightFoot"
+      ]
+    },
+    "replacementInspection": {
+      "path": "Assets/Scenes/M8WarrockRig-Rig/ReplacementHumanoid.fbx",
+      "avatar": "ReplacementHumanoidAvatar",
+      "human": true,
+      "valid": true,
+      "bones": 81,
+      "vertices": 7872,
+      "mapped": [
+        "Hips:mixamorig:Hips",
+        "Head:mixamorig:Head",
+        "LeftUpperArm:mixamorig:LeftArm",
+        "RightUpperArm:mixamorig:RightArm",
+        "LeftHand:mixamorig:LeftHand",
+        "RightHand:mixamorig:RightHand",
+        "LeftUpperLeg:mixamorig:LeftUpLeg",
+        "RightUpperLeg:mixamorig:RightUpLeg",
+        "LeftFoot:mixamorig:LeftFoot",
+        "RightFoot:mixamorig:RightFoot"
+      ]
+    },
+    "controllerPath": "Assets/Scenes/M8WarrockRig-Rig/SharedHumanoid.controller",
+    "clips": [
+      {
+        "name": "Idle",
+        "path": "Assets/Scenes/M8WarrockRig-Rig/Idle.fbx",
+        "original": "Assets/Characters/VampireCharacter/Animations/idle.fbx",
+        "human": true,
+        "length": 8.233334
+      },
+      {
+        "name": "Walk",
+        "path": "Assets/Scenes/M8WarrockRig-Rig/Walk.fbx",
+        "original": "Assets/Characters/VampireCharacter/Animations/walking.fbx",
+        "human": true,
+        "length": 1.03333342
+      },
+      {
+        "name": "Run",
+        "path": "Assets/Scenes/M8WarrockRig-Rig/Run.fbx",
+        "original": "Assets/Characters/VampireCharacter/Animations/running.fbx",
+        "human": true,
+        "length": 0.700000048
+      },
+      {
+        "name": "Jump",
+        "path": "Assets/Scenes/M8WarrockRig-Rig/Jump.fbx",
+        "original": "Assets/Characters/VampireCharacter/Animations/jump.fbx",
+        "human": true,
+        "length": 2.16666675
+      }
+    ]
+  },
+  "source_assembly": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8VampireRig.unity",
+    "model": "Assets/Scenes/M8WarrockRig-Rig/SourceHumanoid.fbx",
+    "controller": "Assets/Scenes/M8WarrockRig-Rig/SharedHumanoid.controller",
+    "avatar": "SourceHumanoidAvatar",
+    "scale": 0.8906872,
+    "height": 1.99999988,
+    "capsuleHeight": 2.0,
+    "ground": 0.0,
+    "expectedGround": 0.0,
+    "renderers": 1
+  },
+  "source_saved": {
+    "verified": true,
+    "types": [
+      "UnityEngine.Transform",
+      "UnityEngine.CharacterController",
+      "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+      "ModuForge.Gameplay.Prototype.PrototypeInput",
+      "ModuForge.Gameplay.Character3D.HumanoidLocomotionAnimator"
+    ],
+    "refs": [
+      "ThirdPersonActor.m_Script=ThirdPersonActor",
+      "ThirdPersonActor.run=Run",
+      "ThirdPersonActor.spawnPoint=Spawn",
+      "ThirdPersonActor.cameraHeading=Main Camera",
+      "PrototypeInput.m_Script=PrototypeInput",
+      "PrototypeInput.actor=Player",
+      "PrototypeInput.lookReceiver=Main Camera",
+      "HumanoidLocomotionAnimator.m_Script=HumanoidLocomotionAnimator",
+      "HumanoidLocomotionAnimator.animator=SourceHumanoid",
+      "HumanoidLocomotionAnimator.controller=Player"
+    ],
+    "position": [
+      0.0,
+      1.0,
+      -5.0
+    ],
+    "capsuleHeight": 2.0,
+    "capsuleRadius": 0.5,
+    "skinCount": 1
+  },
+  "source_animation": {
+    "passed": true,
+    "clips": [
+      {
+        "name": "Idle",
+        "passed": true,
+        "normalizedTime": 0.0580504239,
+        "boneDegrees": 0.451107055,
+        "meshDisplacement": 0.00667542033
+      },
+      {
+        "name": "Walk",
+        "passed": true,
+        "normalizedTime": 0.4644316,
+        "boneDegrees": 25.5634537,
+        "meshDisplacement": 1.06973374
+      },
+      {
+        "name": "Run",
+        "passed": true,
+        "normalizedTime": 0.6848465,
+        "boneDegrees": 88.11917,
+        "meshDisplacement": 2.7114532
+      },
+      {
+        "name": "Jump",
+        "passed": true,
+        "normalizedTime": 0.2213563,
+        "boneDegrees": 86.36541,
+        "meshDisplacement": 0.753364265
+      }
+    ],
+    "rootMotionDisabled": true,
+    "errors": []
+  },
+  "replacement_assembly": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8WarrockRig.unity",
+    "model": "Assets/Scenes/M8WarrockRig-Rig/ReplacementHumanoid.fbx",
+    "controller": "Assets/Scenes/M8WarrockRig-Rig/SharedHumanoid.controller",
+    "avatar": "ReplacementHumanoidAvatar",
+    "scale": 0.8185442,
+    "height": 2.0,
+    "capsuleHeight": 2.0,
+    "ground": 0.0,
+    "expectedGround": 0.0,
+    "renderers": 1
+  },
+  "replacement_saved": {
+    "verified": true,
+    "types": [
+      "UnityEngine.Transform",
+      "UnityEngine.CharacterController",
+      "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+      "ModuForge.Gameplay.Prototype.PrototypeInput",
+      "ModuForge.Gameplay.Character3D.HumanoidLocomotionAnimator"
+    ],
+    "refs": [
+      "ThirdPersonActor.m_Script=ThirdPersonActor",
+      "ThirdPersonActor.run=Run",
+      "ThirdPersonActor.spawnPoint=Spawn",
+      "ThirdPersonActor.cameraHeading=Main Camera",
+      "PrototypeInput.m_Script=PrototypeInput",
+      "PrototypeInput.actor=Player",
+      "PrototypeInput.lookReceiver=Main Camera",
+      "HumanoidLocomotionAnimator.m_Script=HumanoidLocomotionAnimator",
+      "HumanoidLocomotionAnimator.animator=ReplacementHumanoid",
+      "HumanoidLocomotionAnimator.controller=Player"
+    ],
+    "position": [
+      0.0,
+      1.0,
+      -5.0
+    ],
+    "capsuleHeight": 2.0,
+    "capsuleRadius": 0.5,
+    "skinCount": 1
+  },
+  "replacement_animation": {
+    "passed": true,
+    "clips": [
+      {
+        "name": "Idle",
+        "passed": true,
+        "normalizedTime": 0.0577174425,
+        "boneDegrees": 0.4647801,
+        "meshDisplacement": 0.008190066
+      },
+      {
+        "name": "Walk",
+        "passed": true,
+        "normalizedTime": 0.461304843,
+        "boneDegrees": 25.1583652,
+        "meshDisplacement": 0.9332978
+      },
+      {
+        "name": "Run",
+        "passed": true,
+        "normalizedTime": 0.6838967,
+        "boneDegrees": 88.06775,
+        "meshDisplacement": 2.44043159
+      },
+      {
+        "name": "Jump",
+        "passed": true,
+        "normalizedTime": 0.2212771,
+        "boneDegrees": 86.381134,
+        "meshDisplacement": 0.8507742
+      }
+    ],
+    "rootMotionDisabled": true,
+    "errors": []
+  },
+  "gameplay": {
+    "passed": true,
+    "error": "",
+    "phase": "complete",
+    "frames": 1814,
+    "moved": true,
+    "jumped": true,
+    "cleared": true,
+    "cameraFollowed": true,
+    "orbitVerified": true,
+    "orbitDegrees": 27.0000019,
+    "pickup": true,
+    "effectVerified": true,
+    "effectReset": true,
+    "hudUpdated": true,
+    "paused": true,
+    "resumed": true,
+    "victory": true,
+    "restarted": true,
+    "failed": true,
+    "restartedAfterFailure": true,
+    "jumpHeight": 1.41800165,
+    "distance": 9.188377,
+    "rigStates": [
+      "Jump",
+      "Idle",
+      "Run"
+    ],
+    "errors": [],
+    "position": "(0.00, 1.00, -5.00)"
+  },
+  "sourcePreserved": true,
+  "residents": [
+    {
+      "name": "qwen3:latest",
+      "vram_bytes": 9969650892
+    }
+  ],
+  "scene": "Assets/Scenes/M8WarrockRig.unity"
+}

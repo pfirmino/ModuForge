@@ -384,6 +384,8 @@ questions](RESEARCH.md) and [benchmark protocol](BENCHMARKS.md).
 | Cost and performance | Record total tokens, elapsed time, peak VRAM/RAM, estimated energy, build/runtime results, module authoring and maintenance effort, and actual human effort. Report unavailable measurements; compare equivalent outputs. |
 | External pilot | Collect independent developer feedback where available on usability and development outcomes. Record evidence and limitations, sample sizes and uncertainty; obtain owner approval before public MVP. |
 
+M8.1 representative asset replacement acceptance is complete and ready for owner approval, including the user-supplied Mixamo rigged characters. See [M8.1 findings](M8_ASSET_REPLACEMENT.md). The next implementation increment is reference-image input and local scene interpretation.
+
 The same designated Unity project is used for development and acceptance
 unless the owner explicitly requests another project. Isolate comparable
 trials in saved scenes or approved fixtures. Use OpenCode, local Qwen3,

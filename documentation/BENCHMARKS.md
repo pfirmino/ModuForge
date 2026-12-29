@@ -2128,3 +2128,27 @@ automatic rollback; independent hashes matched all original files.
 The owner deferred rigged model compatibility. Original fantasy fixture
 images, exact briefs, raw local receipts and negative cases are retained.
 [Historical benchmark](benchmarks/m8-scoped-visual-replacement-2026-12-29/).
+
+
+### M8.1 Humanoid character replacement and locomotion — 2026-12-29
+
+| Run | Outcome | Active elapsed (s) | Observed tokens | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| role-failure | Rejected | 17.550 | 417 | 6 |
+| root-selection-failure | Rejected | 16.676 | 1,529 | 8 |
+| first-functional-pass | Functional pass; preview audit exposed unrelated geometry | 52.180 | 952 | 82 |
+| visual-repeat | Passed | 98.040 | 9,634 | 91 |
+| incompatible-rig | Expected pre-mutation rejection | 14.502 | 1,486 | 9 |
+| final | Passed | 79.472 | 9,582 | 87 |
+
+
+All rig requests ran unattended through OpenCode with local Qwen3 and,
+for the final visual acceptance, Qwen-VL. Both previously Generic
+Mixamo imports were normalized into valid isolated Humanoid Avatars.
+The final two successful runs passed all four independent clip
+deformation checks per character, local visual pose review and actual
+third-person gameplay. Idle, Run and Jump states were observed while
+the existing gameplay controller moved and jumped. Eighteen input
+and dependency fingerprints were unchanged. The negative nonrigged
+asset request stopped before any output. [Historical
+evidence](benchmarks/m8-humanoid-replacement-2026-12-29/).

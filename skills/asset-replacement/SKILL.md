@@ -79,3 +79,20 @@ visual hierarchy and keep the original gameplay root linked to its
 prefab. An explicitly authorized shared prefab update uses the same
 visual replacement and verifies all intended linked instances, with
 a saved prefab checkpoint and automatic rollback on runtime failure.
+
+
+For supported Humanoid FBX replacement, establish the original and
+replacement character roles by bounded discovery. Normalize separate
+import copies via Unity ModelImporter to valid Human Avatars; inspect
+skin bind poses, all bone references and required human bone mappings.
+Retarget the original Humanoid animation clips through the shared
+Animator controller and explicitly wire the target Animator while
+retaining the original gameplay capsule and serialized references.
+Use the reusable locomotion component for speed/grounded states;
+disable root motion when the gameplay controller owns movement.
+Verify actual state playback, bone rotation and baked mesh deformation
+on both avatars and compare rendered poses with local Qwen-VL. Run
+actual gameplay movement and jump checks after replacement. Preserve
+source materials, including missing textures or original emission.
+Reject incompatible rigs or external references that require a
+different remapping workflow.

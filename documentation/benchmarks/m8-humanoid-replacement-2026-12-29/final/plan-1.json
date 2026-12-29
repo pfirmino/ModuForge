@@ -1,0 +1,7 @@
+{
+  "source": "Assets/Characters/VampireCharacter/Vampire A Lusth.fbx",
+  "replacement": "Assets/Characters/WarrockCharacter/Warrok W Kurniawan.fbx",
+  "source_scene": "Assets/Scenes/M8VampireRigFinal.unity",
+  "replacement_scene": "Assets/Scenes/M8WarrockRigFinal.unity",
+  "target": "Player"
+}
