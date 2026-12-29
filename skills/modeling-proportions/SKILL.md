@@ -52,3 +52,21 @@ parts and preserve all other mesh references. Compare the saved variant
 link, dimensions, materials, local transforms, serialized object
 references, and applicable collider/Rigidbody settings. Use the actual
 Play Mode physics comparison for a physics-bearing source and variant.
+
+
+## Image-guided modeling
+
+When the orchestrator supplies an object crop and scene reference, use
+them as the geometry specification together with the typed part
+hierarchy, image-space landmarks, estimated proportions and material
+roles. Preserve the object's recognizable silhouette and significant
+components. Select a parameterized family only if it matches the
+reference; otherwise use shared grids, compound primitives or native
+Sculta modeling operations. Build primary forms before details and
+preserve coherent connections and functional space. For a 2D target,
+project the same semantic blockout into editable shapes and layers
+according to the requested camera. Compare a reference-aligned preview
+with the crop through local Qwen-VL and measurable landmark/part-ratio
+checks. Refine the identified geometry or proportion discrepancies
+within the shared budget. Keep the editable source, reference identity
+and verification receipts for assembly.

@@ -145,3 +145,27 @@ surface colors and perform lighting setup before visual verification.
 If requested, pause after Sculta or planning; continue through
 `Resume M7 integrated workflow <checkpoint-id>` using verified saved
 fingerprints. Report the first failed dependency with its receipt.
+
+
+For an image-guided scene request, consult the reference-image-scenes
+skill. Use local Qwen-VL for reference interpretation and comparison
+renders, and select the appropriate 2D or 3D assembly and asset
+specialists from the validated scene specification. Route missing or visually
+mismatched assets to modeling with object-specific reference crops and
+part/proportion specifications. Require asset-level visual and geometry
+verification before assembly; route final geometry mismatches back to
+modeling within the shared workflow budget. Preserve the
+user-provided reference and any explicit gameplay requirements. The
+M8 image-attachment adapter and integrated reconstruction route require
+implementation and acceptance testing before claiming unattended
+end-to-end support.
+
+
+For a request to replace a prototype model, sprite or texture, consult
+the asset-replacement skill. Resolve the source and destination,
+identify instance versus prefab/material scope, and route import,
+visual replacement, material and animation compatibility checks to the
+appropriate local specialists. Preserve gameplay root, serialized
+references, physics and prefab relationships. Require saved and relevant
+runtime verification before reporting success. The M8 typed replacement
+route and unattended acceptance remain implementation work.
