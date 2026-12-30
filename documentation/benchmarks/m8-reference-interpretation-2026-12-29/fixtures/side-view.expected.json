@@ -1,0 +1,46 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "landmarks": [
+    {
+      "label": "red circle",
+      "color": "#D84949",
+      "bounds": [
+        120,
+        439,
+        290,
+        695
+      ]
+    },
+    {
+      "label": "yellow triangle",
+      "color": "#E8BA36",
+      "bounds": [
+        397,
+        258,
+        555,
+        514
+      ]
+    },
+    {
+      "label": "blue square",
+      "color": "#3478CC",
+      "bounds": [
+        671,
+        420,
+        841,
+        676
+      ]
+    },
+    {
+      "label": "gray platform",
+      "color": "#53616D",
+      "bounds": [
+        70,
+        742,
+        931,
+        857
+      ]
+    }
+  ]
+}

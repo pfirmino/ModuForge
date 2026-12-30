@@ -1,0 +1,24 @@
+{
+  "silhouette": "The background is a flat, light blue rectangle that fills the entire frame above and below the gray platform. It has sharp, straight edges at the top and bottom of the image, and the left and right edges are aligned with the image borders.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "unknown",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#D0D0E0",
+      "confidence": 1.0,
+      "visible_detail": "The background is a solid, uniform light blue color with no texture or pattern. It serves as the backdrop for the scene, contrasting with the gray platform and the three 3D objects."
+    }
+  ],
+  "negative_space": "The negative space is the area between the three objects and the edges of the gray platform, as well as the space above and below the platform. It is defined by the light blue fill",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

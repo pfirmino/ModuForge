@@ -1,0 +1,1 @@
+"Analyze the attached reference image and produce a validated 2D or 3D scene specification including major objects, relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2."

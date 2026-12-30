@@ -1,0 +1,54 @@
+{
+  "silhouette": "The visible silhouette is that of a cylinder, viewed from a slightly elevated angle. The top is a flat, circular surface, and the sides curve downward to meet the ground plane. The bottom edge is not fully visible due to perspective, but it",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "cylinder_body",
+      "label": "Cylinder Body",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        110,
+        830,
+        890
+      ],
+      "parent": "",
+      "color": "#D4A017",
+      "confidence": 0.99,
+      "visible_detail": "The main body of the cylinder is a solid, yellow shape with a smooth, curved surface. The top is a flat, circular cap, and the bottom is a flat circular base resting on the ground plane. The sides are vertical and cylindrical, with a slight"
+    },
+    {
+      "id": "top_cap",
+      "label": "Top Cap",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        110,
+        830,
+        200
+      ],
+      "parent": "cylinder_body",
+      "color": "#D4A017",
+      "confidence": 0.99,
+      "visible_detail": "The top cap is a flat, circular surface that forms the uppermost part of the cylinder. It is seamlessly connected to the top edge of the cylinder body."
+    },
+    {
+      "id": "bottom_base",
+      "label": "Bottom Base",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        800,
+        830,
+        890
+      ],
+      "parent": "cylinder_body",
+      "color": "#D4A017",
+      "confidence": 0.99,
+      "visible_detail": "The bottom base is a flat, circular surface that forms the lowermost part of the cylinder. It is seamlessly connected to the bottom edge of the cylinder body and rests on the ground plane."
+    }
+  ],
+  "negative_space": "The negative space is the area surrounding the cylinder, including the light blue background above and the gray ground plane below. There is no negative space within the cylinder's",
+  "unknown_geometry": "None",
+  "crop_contains_object": true
+}

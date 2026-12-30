@@ -1,0 +1,46 @@
+{
+  "dimension": "3d",
+  "projection": "perspective",
+  "landmarks": [
+    {
+      "label": "blue cube",
+      "color": "#3478CC",
+      "bounds": [
+        598,
+        377,
+        749,
+        600
+      ]
+    },
+    {
+      "label": "red sphere",
+      "color": "#D84949",
+      "bounds": [
+        447,
+        400,
+        555,
+        561
+      ]
+    },
+    {
+      "label": "yellow cylinder",
+      "color": "#E8BA36",
+      "bounds": [
+        271,
+        354,
+        392,
+        596
+      ]
+    },
+    {
+      "label": "gray floor",
+      "color": "#A9B0B7",
+      "bounds": [
+        0,
+        428,
+        1000,
+        770
+      ]
+    }
+  ]
+}

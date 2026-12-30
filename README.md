@@ -18,7 +18,7 @@ ModuForge is a public, open-source research project under the [MIT License](LICE
 | M5 | Passed and approved on 2026-12-22. Representative graybox, audio, VFX, material, shader and animation tests passed locally, including URP and independent Music/SFX bus verification. See the [final benchmark](documentation/BENCHMARKS.md#m5-independent-audio-buses--acceptance). |
 | M6 | Passed and approved on 2026-12-27. Two unattended mixed-specialist acceptance runs passed all 15 stages. [Integration evidence](documentation/M6_INTEGRATION.md) includes local recovery, checkpoints and resource limits. |
 | M7 | Passed and approved on 2026-12-29. Two final unattended mixed-game runs passed all 15 stages and 22 game-design requirements; checkpoint recovery and resource controls passed. See [Sculta and orchestration evidence](documentation/M7_SCULTA.md). |
-| M8 | M8.1 representative asset replacement acceptance passed, including textured GLB, sprite/texture swaps, scoped prefab updates and Humanoid animation retargeting. Image-guided reconstruction and comparative experimental validation remain planned. |
+| M8 | M8.1 representative asset replacement acceptance passed, including textured GLB, sprite/texture swaps, scoped prefab updates and Humanoid animation retargeting. M8.2 local image interpretation passed with path and attachment repeats. Image-guided modeling, scene reconstruction and comparative experimental validation remain planned. |
 | M9 | Public MVP and release validation are planned. |
 
 Every complete game developed through ModuForge requires an explicit [game design foundation](documentation/GAME_DESIGN_REQUIREMENTS.md), supported by the local Qwen3 game-design specialist.

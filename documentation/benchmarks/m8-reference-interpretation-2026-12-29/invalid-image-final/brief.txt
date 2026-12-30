@@ -1,0 +1,1 @@
+"Analyze the reference image \"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/invalid.png\" for M8.2. Interpretation only."

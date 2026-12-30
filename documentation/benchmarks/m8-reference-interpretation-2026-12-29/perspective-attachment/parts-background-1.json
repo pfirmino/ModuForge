@@ -1,0 +1,24 @@
+{
+  "silhouette": "The background is a flat, light blue rectangle that fills the entire frame above and below the gray platform. It has a uniform color and no visible texture or pattern.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#D0D0D0",
+      "confidence": 1.0,
+      "visible_detail": "The background is a solid, light blue color, occupying the entire frame. It is a flat, uniform plane with no texture or variation in color."
+    }
+  ],
+  "negative_space": "The negative space is the area between the three objects on the gray platform and the edges of the frame. It is defined by the light blue background and the gray platform, creating",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

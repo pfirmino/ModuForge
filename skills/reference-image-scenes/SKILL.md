@@ -80,3 +80,15 @@ layout corrections to assembly, and framing corrections to camera and
 lighting configuration. Use bounded corrections and verify again. For playable scenes, run
 independent interaction and gameplay checks. Save evidence of the
 reference identity, plan, selected assets, output scene and renders.
+
+
+For the supported M8.2 interpretation route, provide a readable local
+PNG, JPEG or WebP path or one OpenCode image attachment. The local
+vision route retains the original file bytes, image hash, dimensions,
+typed scene specification and per-object crops. Normalized image
+bounds are [left, top, right, bottom] on a 0–1000 scale, top-left
+origin. Use the model estimates and separately recorded pixel-region
+evidence. Keep uncalibrated metric dimensions and camera parameters
+unresolved; image-plane proxies provide relative layout. Report the
+verified specification and evidence path. Modeling and scene
+reconstruction require the subsequent M8.3–M8.4 capabilities.

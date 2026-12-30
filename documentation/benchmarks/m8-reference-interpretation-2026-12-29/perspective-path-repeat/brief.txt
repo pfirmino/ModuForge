@@ -1,0 +1,1 @@
+"Analyze the reference image \"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/perspective.png\" and produce a validated 2D or 3D scene specification including major objects, their relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2."

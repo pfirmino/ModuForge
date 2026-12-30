@@ -1,0 +1,13 @@
+{
+  "route": "reference_image",
+  "verified": false,
+  "stage": "input",
+  "brief": "\"Analyze the attached reference image and produce a validated 2D or 3D scene specification including major objects, relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-6vfex5_6",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reason": "Provide exactly one attached image or explicit local PNG, JPEG or WebP path.",
+  "elapsed_seconds": 0.0,
+  "observed_tokens": 0,
+  "observed_tool_calls": 0
+}

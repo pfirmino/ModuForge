@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checks": {
+    "route_verified": true,
+    "dimension": true,
+    "projection": true,
+    "input_identity": true,
+    "uncalibrated_scale": true,
+    "crop_evidence": true,
+    "no_unity_mutation": true,
+    "landmarks": true
+  },
+  "landmarks": [
+    {
+      "expected": "red circle",
+      "matched": "red_circle",
+      "iou": 0.9846,
+      "rgb_distance": 0.0,
+      "passed": true
+    },
+    {
+      "expected": "yellow triangle",
+      "matched": "yellow_triangle",
+      "iou": 0.9899,
+      "rgb_distance": 0.0,
+      "passed": true
+    },
+    {
+      "expected": "blue square",
+      "matched": "blue_square",
+      "iou": 0.9769,
+      "rgb_distance": 0.0,
+      "passed": true
+    },
+    {
+      "expected": "gray platform",
+      "matched": "gray_bar",
+      "iou": 0.9902,
+      "rgb_distance": 0.0,
+      "passed": true
+    }
+  ],
+  "fixture": "side-view.png",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-whf54cfj"
+}

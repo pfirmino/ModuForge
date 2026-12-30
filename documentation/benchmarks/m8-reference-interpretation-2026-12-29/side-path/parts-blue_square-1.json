@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid blue square with sharp, clean edges, centered within a light gray background. The ",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "rectangle",
+      "bounds": [
+        148,
+        117,
+        852,
+        883
+      ],
+      "parent": "",
+      "color": "#346ECF",
+      "confidence": 1.0,
+      "visible_detail": "solid blue square with no texture or pattern"
+    }
+  ],
+  "negative_space": "The blue square is surrounded by a uniform light gray background, creating a clear contrast. The negative space is rectangular and frames the blue square on all four sides.",
+  "unknown_geometry": "None. All visible geometry is accounted for in the blue square and its surrounding background.",
+  "crop_contains_object": true
+}

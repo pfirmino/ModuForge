@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid, upright yellow triangle with its apex pointing upwards and its base horizontal. The triangle is centered within the frame and has a pixelated, low-resolution appearance.",
+  "symmetry": "bilateral",
+  "parts": [
+    {
+      "id": "triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        156,
+        117,
+        844,
+        883
+      ],
+      "parent": "",
+      "color": "#D4A017",
+      "confidence": 1.0,
+      "visible_detail": "The triangle is a single, solid shape with no internal structure or texture. Its edges are straight and form a perfect equilateral triangle, though the pixelation suggests it may not be perfectly geometric at the pixel level."
+    }
+  ],
+  "negative_space": "The negative space is the light gray background surrounding the yellow triangle. It is uniform and fills the entire area outside the triangle's boundaries.",
+  "unknown_geometry": "None. All visible geometry is accounted for in the triangle part.",
+  "crop_contains_object": true
+}

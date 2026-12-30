@@ -2152,3 +2152,35 @@ the existing gameplay controller moved and jumped. Eighteen input
 and dependency fingerprints were unchanged. The negative nonrigged
 asset request stopped before any output. [Historical
 evidence](benchmarks/m8-humanoid-replacement-2026-12-29/).
+
+
+### M8.2 local reference-image interpretation — 2026-12-29
+
+| Run | Independent result | Active elapsed (s) | Observed tokens | Tool calls |
+| --- | --- | ---: | ---: | ---: |
+| initial-parent-failure | Failed | 60.281 | 4,954 | 6 |
+| residency-failure | Failed | 20.139 | 0 | 24 |
+| side-path | Passed | 89.316 | 7,672 | 12 |
+| attachment-failure | Failed | 0.000 | 0 | 0 |
+| perspective-bounds-failure | Failed independent bounds gate | 146.458 | 10,021 | 29 |
+| perspective-attachment | Passed | 158.450 | 10,065 | 25 |
+| side-attachment-repeat | Passed | 72.279 | 7,749 | 28 |
+| perspective-path-repeat | Passed | 81.566 | 10,146 | 20 |
+| invalid-image | Expected rejection before inference | 0.043 | 0 | 1 |
+| original-bytes-repeat | Passed | 61.998 | 7,749 | 25 |
+| invalid-image-final | Expected rejection before inference | 0.029 | 0 | 1 |
+
+
+Independent landmark checks passed the final 2D and 3D runs in
+both local path and actual OpenCode attachment modes. The 2D
+minimum overlap was 0.9769, with exact RGB samples. The 3D
+minimum overlap was 0.7919, with color distance below the
+predefined 75 threshold. The final attachment archived the exact
+original file bytes; both invalid-image runs used zero model
+tokens and no Unity calls. All model-led attempts used Qwen-VL
+locally via OpenCode without operator intervention after launch.
+The original controlled reference images and independent
+benchmark verifier were not passed to the model as expected
+answers. The benchmark covers interpretation only; actual asset
+modeling and scene reconstruction are later increments.
+[Historical evidence](benchmarks/m8-reference-interpretation-2026-12-29/).

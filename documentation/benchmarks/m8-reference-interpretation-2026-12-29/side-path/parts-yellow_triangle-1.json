@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid, upright yellow triangle with its apex pointing upwards and its base horizontal. A",
+  "symmetry": "bilateral",
+  "parts": [
+    {
+      "id": "triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        156,
+        117,
+        844,
+        883
+      ],
+      "parent": "",
+      "color": "#D4A017",
+      "confidence": 1.0,
+      "visible_detail": "The triangle is filled with a solid yellow color and has a pixelated edge, indicating it's"
+    }
+  ],
+  "negative_space": "The negative space is the light gray background surrounding the yellow triangle. It forms a rectangular frame around the triangle, with the top and bottom edges of the frame being ",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid red circle centered in the lower half of the image, set against a light grayish-be",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "red_circle",
+      "label": "Red Circle",
+      "family": "sphere",
+      "bounds": [
+        210,
+        375,
+        900,
+        950
+      ],
+      "parent": "none",
+      "color": "#d33a3a",
+      "confidence": 1.0,
+      "visible_detail": "The circle is solid red with no internal details or texture. Its edges are slightly pixel-"
+    }
+  ],
+  "negative_space": "The red circle is surrounded by light grayish-be background, which forms the negative space. The background is uniform and fills the entire area outside the circle.",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

@@ -13,7 +13,51 @@ function promptText(content) {
   return (content ?? []).filter((part) => part.type === "text").map((part) => part.text).join("\n");
 }
 
-function callRouter(directory, brief, context, approvedDesign) {
+// Forward only current-turn image attachments; never fetch remote URLs.
+function imageAttachments(content) {
+  if (!Array.isArray(content)) return [];
+  const images = [];
+  for (const part of content) {
+    const mime = part.mediaType ?? part.mimeType ?? part.mime ?? "";
+    if (part.type !== "image" && !(part.type === "file" && mime.startsWith("image/"))) continue;
+    const value = part.image ?? part.data ?? part.url;
+    const name = part.filename ?? part.name ?? "attached-image";
+    if (value instanceof Uint8Array) {
+      images.push({ name, data: Buffer.from(value).toString("base64") });
+    } else if (value instanceof URL && value.protocol === "file:") {
+      images.push({ name, path: fileURLToPath(value) });
+    } else if (typeof value === "string") {
+      if (value.startsWith("data:image/") && value.includes(";base64,")) {
+        images.push({ name, data: value.split(";base64,", 2)[1] });
+      } else if (value.startsWith("file:")) {
+        images.push({ name, path: fileURLToPath(value) });
+      } else if (value.startsWith("/") || value.startsWith("./") || value.startsWith("Assets/")) {
+        images.push({ name, path: value });
+      } else if (mime.startsWith("image/") && /^[A-Za-z0-9+/=]+$/.test(value)) {
+        images.push({ name, data: value });
+      } else images.push({ name, unsupported: true });
+    } else images.push({ name, unsupported: true });
+  }
+  return images;
+}
+
+function admittedImages(files) {
+  const images = [];
+  for (const file of files ?? []) {
+    const uri = file.uri ?? file.url ?? "";
+    const mime = file.mime ?? file.mimeType ?? file.mediaType ?? "";
+    const name = file.filename ?? file.name ?? "attached-image";
+    if (!mime.startsWith("image/") && !/^data:image\//i.test(uri) &&
+        !/\.(png|jpe?g|webp)(?:$|[?#])/i.test(uri)) continue;
+    if (uri.startsWith("file:")) images.push({ name, path: fileURLToPath(uri) });
+    else if (/^data:image\/[^;]+;base64,/i.test(uri)) images.push({ name, data: uri.split(";base64,", 2)[1] });
+    else if (uri.startsWith("/") || uri.startsWith("./")) images.push({ name, path: uri });
+    else images.push({ name, unsupported: true });
+  }
+  return images;
+}
+
+function callRouter(directory, brief, context, approvedDesign, attachments = []) {
   const env = { ...process.env, PWD: directory, MODUFORGE_OPENCODE_BIN: process.execPath };
   delete env.MODUFORGE_WORKFLOW_BRIEF;
   delete env.MODUFORGE_REUSE_SCRIPTS;
@@ -50,12 +94,12 @@ function callRouter(directory, brief, context, approvedDesign) {
     });
     child.stdin.end(JSON.stringify({
       jsonrpc: "2.0", id: 1, method: "tools/call",
-      params: { name: "route", arguments: { brief, context, ...(approvedDesign ? { approved_design: approvedDesign } : {}) } },
+      params: { name: "route", arguments: { brief, context, ...(approvedDesign ? { approved_design: approvedDesign } : {}), ...(attachments.length ? { attachments } : {}) } },
     }) + "\n");
   });
 }
 
-async function routeOnce(key, directory, brief, context, approvedDesign) {
+async function routeOnce(key, directory, brief, context, approvedDesign, attachments) {
   await mkdir(stateDirectory, { recursive: true, mode: 0o700 });
   const claim = join(stateDirectory, `${key}.started`);
   const receipt = join(stateDirectory, `${key}.json`);
@@ -73,7 +117,7 @@ async function routeOnce(key, directory, brief, context, approvedDesign) {
 
   let result;
   try {
-    result = await callRouter(directory, brief, context, approvedDesign);
+    result = await callRouter(directory, brief, context, approvedDesign, attachments);
   } catch (error) {
     result = { error: error.message };
   }
@@ -109,6 +153,12 @@ export default {
       }
     });
     const verifiedBlockers = new Map();
+    await ctx.session.hook("prompt", (event) => {
+      const attachments = admittedImages(event.prompt.files);
+      if (attachments.length) {
+        event.metadata = { ...event.metadata, moduforgeReferenceAttachments: attachments };
+      }
+    });
     const specialistBriefs = new Map([
       ["unity-sculta", /\bsculta\b/i],
       ["unity-object-prototyping", /^(?:place a prototype named|create a shared)\b/i],
@@ -145,7 +195,8 @@ export default {
       if (!routedAgent(event.agent) || process.env.MODUFORGE_PROGRAMMING_BRIEF !== undefined) return;
       const users = event.messages.filter((message) => message.role === "user");
       const latest = users.at(-1);
-      const brief = promptText(latest?.content);
+      const attachments = latest?.metadata?.moduforgeReferenceAttachments ?? imageAttachments(latest?.content);
+      const brief = promptText(latest?.content) || (attachments.length ? "Interpret the attached reference image." : "");
       if (!latest?.id || !brief.trim()) return;
 
       // Direct turns run the router once here. Keep the reporting model from issuing a second mutation.
@@ -181,7 +232,7 @@ export default {
           sessionID: event.sessionID, agent: event.agent,
           action: "unity_router_route", resources: [directory],
         });
-        routed = await routeOnce(key, directory, brief, context, approvedDesign);
+        routed = await routeOnce(key, directory, brief, context, approvedDesign, attachments);
       } catch (error) {
         routed = { result: { error: error.message } };
       }
@@ -202,6 +253,15 @@ export default {
           : `Live programming stopped: ${result.reason}. Evidence: ${result.evidence}`;
         verifiedBlockers.set(event.sessionID, message);
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "reference_image") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Reference image interpreted: ${result.dimension}, ${result.projection}, ${result.objects} objects. Verified scene specification: ${result.specification}. Modeling and scene assembly remain pending. Evidence: ${result.evidence}`
+          : `Reference image interpretation stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified reference-image result exactly: ${message}` });
         return;
       }
       if (routed.result.route === "rig_replacement") {

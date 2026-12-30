@@ -1,0 +1,193 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "viewpoint": "top_down",
+  "camera_evidence": "no perspective cues, flat appearance, uniform scale across objects",
+  "lighting": {
+    "description": "even, diffuse lighting with no visible shadows or highlights",
+    "direction": "top",
+    "confidence": 0.95
+  },
+  "materials": [
+    {
+      "id": "red_circle_material",
+      "label": "Red Circle Material",
+      "color": "#E03C3C",
+      "surface": "flat"
+    },
+    {
+      "id": "yellow_triangle_material",
+      "label": "Yellow Triangle Material",
+      "color": "#D4A017",
+      "surface": "flat"
+    },
+    {
+      "id": "blue_square_material",
+      "label": "Blue Square Material",
+      "color": "#3A7CA5",
+      "surface": "flat"
+    },
+    {
+      "id": "gray_bar_material",
+      "label": "Gray Bar Material",
+      "color": "#5A677B",
+      "surface": "flat"
+    }
+  ],
+  "objects": [
+    {
+      "id": "red_circle",
+      "label": "Red Circle",
+      "family": "polygon",
+      "bounds": [
+        119,
+        440,
+        291,
+        695
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "red_circle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid red circle, no texture or shading variation",
+      "uncertainty": "no depth or occlusion cues",
+      "model_bounds": [
+        100,
+        300,
+        300,
+        600
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          119,
+          440,
+          291,
+          695
+        ],
+        "sampled_color": "#D84949",
+        "overlap_with_model": 0.3605,
+        "pixels": 5972
+      }
+    },
+    {
+      "id": "yellow_triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        396,
+        258,
+        555,
+        513
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "yellow_triangle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid yellow triangle, no texture or shading variation",
+      "uncertainty": "no depth or occlusion cues",
+      "model_bounds": [
+        350,
+        250,
+        550,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          396,
+          258,
+          555,
+          513
+        ],
+        "sampled_color": "#E8BA36",
+        "overlap_with_model": 0.6409,
+        "pixels": 3528
+      }
+    },
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "polygon",
+      "bounds": [
+        670,
+        419,
+        842,
+        674
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "blue_square_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid blue square, no texture or shading variation",
+      "uncertainty": "no depth or occlusion cues",
+      "model_bounds": [
+        650,
+        400,
+        850,
+        700
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          670,
+          419,
+          842,
+          674
+        ],
+        "sampled_color": "#3478CC",
+        "overlap_with_model": 0.731,
+        "pixels": 7656
+      }
+    },
+    {
+      "id": "gray_bar",
+      "label": "Gray Bar",
+      "family": "rectangle",
+      "bounds": [
+        70,
+        742,
+        932,
+        856
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "gray_bar_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid gray horizontal bar, no texture or shading variation",
+      "uncertainty": "no depth or occlusion cues",
+      "model_bounds": [
+        60,
+        700,
+        940,
+        850
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          70,
+          742,
+          932,
+          856
+        ],
+        "sampled_color": "#53616D",
+        "overlap_with_model": 0.6787,
+        "pixels": 17199
+      }
+    }
+  ],
+  "uncertainties": [
+    "no depth cues or perspective distortion",
+    "no shadows or lighting direction cues",
+    "no texture or material variation",
+    "no occlusion or overlapping cues"
+  ]
+}

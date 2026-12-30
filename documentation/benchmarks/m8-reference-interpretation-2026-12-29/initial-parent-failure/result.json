@@ -1,0 +1,23 @@
+{
+  "route": "reference_image",
+  "verified": false,
+  "stage": "object_crops",
+  "brief": "\"Analyze the reference image \\\"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/side-view.png\\\" and produce a validated 2D or 3D scene specification including major objects, their relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-u3jp86ge",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reference": {
+    "kind": "local_path",
+    "path": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/side-view.png",
+    "name": "side-view.png",
+    "sha256": "08bebcbcb760b1e91e4e3073250ee8dd8202c14b464da48bad783fc31bc99940",
+    "bytes": 3352,
+    "format": "PNG",
+    "width": 768,
+    "height": 512
+  },
+  "elapsed_seconds": 60.281,
+  "observed_tokens": 4954,
+  "observed_tool_calls": 6,
+  "reason": "Object crop failed: red_circle Missing or cyclic parent: none"
+}

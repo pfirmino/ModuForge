@@ -15,12 +15,13 @@ project and check the available CLI commands when using a different version.
 | [Qwen3-Coder](https://ollama.com/library/qwen3-coder) | Required for the programming specialist. The current installation still needs end-to-end generation and reliable cold-start verification. |
 | Unity Editor with a working license, Unity CLI, and `com.unity.pipeline` | The CLI's `unity mcp` process exposes typed operations from the open Editor. |
 | Git, Bash, tar, Python 3, and ripgrep | Installation and local compatibility and discovery checks. |
+| Pillow, NumPy, jsonschema (Python packages) | Required for M8.2 local reference-image interpretation, image crops, pixel-region refinement and specification validation. Earlier Unity routes can run without them. |
 
 The research reference GPU is an RTX 3090 with 24 GB VRAM. Model size,
 context, and available memory affect startup time. Record the actual model
 digests and hardware for comparisons. [Qwen3-VL](https://ollama.com/library/qwen3-vl)
-is optional for future visual experiments. The current harness has no
-configured visual specialist.
+is required for local visual review and reference-image interpretation. The
+tested visual model is `qwen3-vl:8b-instruct-q4_K_M`.
 
 ## 1. Start Ollama and pull the models
 
@@ -39,6 +40,7 @@ In another terminal:
 ```sh
 ollama pull qwen3:latest
 ollama pull qwen3-coder:latest  # For the programming specialist
+ollama pull qwen3-vl:8b-instruct-q4_K_M  # For visual review and reference images
 ollama list
 ```
 
@@ -46,6 +48,12 @@ The harness uses `http://127.0.0.1:11434/v1`. The one-model server limit
 prevents simultaneous model residency within that server. An idle model can
 stay warm for five minutes and may be evicted earlier when another model is
 requested. Use `ollama ps` to observe residency.
+
+For reference-image interpretation, install Pillow, NumPy and jsonschema
+into the Python 3 environment used by ModuForge tools (for example, with
+`python3 -m pip install Pillow numpy jsonschema` in an activated virtual
+environment). The earlier Unity routes remain available without these
+image-processing dependencies.
 
 ## 2. Install the OpenCode configuration
 

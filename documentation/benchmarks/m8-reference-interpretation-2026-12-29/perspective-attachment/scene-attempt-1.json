@@ -1,0 +1,150 @@
+{
+  "dimension": "3d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "objects show perspective foreshortening and cast shadows, indicating a single viewpoint with directional lighting",
+  "lighting": {
+    "description": "single directional light source from top-left, casting soft shadows to the right and rear of objects",
+    "direction": "top",
+    "confidence": 0.95
+  },
+  "materials": [
+    {
+      "id": "yellow_cylinder_material",
+      "label": "Yellow Cylinder Material",
+      "color": "#D4A017",
+      "surface": "matte"
+    },
+    {
+      "id": "red_sphere_material",
+      "label": "Red Sphere Material",
+      "color": "#E03C3C",
+      "surface": "matte"
+    },
+    {
+      "id": "blue_cube_material",
+      "label": "Blue Cube Material",
+      "color": "#3A5FBA",
+      "surface": "matte"
+    },
+    {
+      "id": "floor_material",
+      "label": "Floor Material",
+      "color": "#A0A0A0",
+      "surface": "matte"
+    },
+    {
+      "id": "background_material",
+      "label": "Background Material",
+      "color": "#D4E1F2",
+      "surface": "matte"
+    }
+  ],
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "label": "Yellow Cylinder",
+      "family": "prop",
+      "bounds": [
+        250,
+        300,
+        350,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "yellow_cylinder_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "cylindrical shape with flat top and bottom, visible side faces",
+      "uncertainty": "exact height and radius not determinable from single view"
+    },
+    {
+      "id": "red_sphere",
+      "label": "Red Sphere",
+      "family": "prop",
+      "bounds": [
+        400,
+        350,
+        500,
+        500
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "red_sphere_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "spherical shape with visible curvature, no sharp edges",
+      "uncertainty": "exact diameter not determinable from single view"
+    },
+    {
+      "id": "blue_cube",
+      "label": "Blue Cube",
+      "family": "prop",
+      "bounds": [
+        550,
+        350,
+        650,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "blue_cube_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "cuboid with visible front, top, and side faces",
+      "uncertainty": "exact dimensions not determinable from single view"
+    },
+    {
+      "id": "floor",
+      "label": "Floor",
+      "family": "platform",
+      "bounds": [
+        0,
+        400,
+        1000,
+        700
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "floor_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "flat, gray surface with visible perspective edges",
+      "uncertainty": "exact size and depth not determinable from single view"
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "flat, light blue surface",
+      "uncertainty": "exact size and depth not determinable from single view"
+    }
+  ],
+  "uncertainties": [
+    "exact dimensions of objects not determinable from single view",
+    "exact camera parameters (FOV, position, orientation) not determinable",
+    "depth and scale relationships not fully resolvable from single perspective view"
+  ]
+}

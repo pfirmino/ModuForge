@@ -1,0 +1,54 @@
+{
+  "silhouette": "The visible silhouette of the blue cube is a trapezoidal shape, appearing as a right-angled corner view. The top edge is horizontal, the right edge is vertical, and the bottom edge is horizontal, forming a right angle. The left edge is not ",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "top_face",
+      "label": "Top face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        500,
+        220,
+        1000,
+        400
+      ],
+      "parent": "",
+      "color": "#1E50A0",
+      "confidence": 0.98,
+      "visible_detail": "The top face is a horizontal rectangle, colored solid blue, with a slight gradient suggesting light from above."
+    },
+    {
+      "id": "right_face",
+      "label": "Right face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        500,
+        400,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#1E50A0",
+      "confidence": 0.98,
+      "visible_detail": "The right face is a vertical rectangle, colored solid blue, with a slight gradient suggesting light from the left."
+    },
+    {
+      "id": "front_face",
+      "label": "Front face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        500,
+        400,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#1E50A0",
+      "confidence": 0.98,
+      "visible_detail": "The front face is a vertical rectangle, colored solid blue, with a slight gradient suggesting light from the left."
+    }
+  ],
+  "negative_space": "The negative space around the blue cube is defined by the light gray ground plane and the light blue sky background. The ground plane is a horizontal rectangle at the bottom of the",
+  "unknown_geometry": "unknown",
+  "crop_contains_object": true
+}

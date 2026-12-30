@@ -1,0 +1,27 @@
+{
+  "route": "reference_image",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Analyze the reference image \\\"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/perspective.png\\\" and produce a validated 2D or 3D scene specification including major objects, their relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-081v57zz",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reference": {
+    "kind": "local_path",
+    "path": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/perspective.png",
+    "name": "perspective.png",
+    "sha256": "b40530adbb2d21c822de9c5f9fa4553170ea63bd3423705d75a2b33067f6a43e",
+    "bytes": 7393,
+    "format": "PNG",
+    "width": 768,
+    "height": 512
+  },
+  "elapsed_seconds": 81.566,
+  "observed_tokens": 10146,
+  "observed_tool_calls": 20,
+  "specification": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-081v57zz/scene-spec.json",
+  "objects": 5,
+  "dimension": "3d",
+  "projection": "perspective",
+  "residents": []
+}

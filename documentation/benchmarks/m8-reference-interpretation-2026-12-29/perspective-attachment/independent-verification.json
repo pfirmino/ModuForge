@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "checks": {
+    "route_verified": true,
+    "dimension": true,
+    "projection": true,
+    "input_identity": true,
+    "uncalibrated_scale": true,
+    "crop_evidence": true,
+    "no_unity_mutation": true,
+    "landmarks": true
+  },
+  "landmarks": [
+    {
+      "expected": "blue cube",
+      "matched": "blue_cube",
+      "iou": 0.98,
+      "rgb_distance": 38.07,
+      "passed": true
+    },
+    {
+      "expected": "red sphere",
+      "matched": "red_sphere",
+      "iou": 0.7919,
+      "rgb_distance": 24.12,
+      "passed": true
+    },
+    {
+      "expected": "yellow cylinder",
+      "matched": "yellow_cylinder",
+      "iou": 0.9837,
+      "rgb_distance": 41.82,
+      "passed": true
+    },
+    {
+      "expected": "gray floor",
+      "matched": "floor",
+      "iou": 0.9942,
+      "rgb_distance": 0.0,
+      "passed": true
+    }
+  ],
+  "fixture": "perspective.png",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-0q0276cj"
+}

@@ -155,10 +155,10 @@ mismatched assets to modeling with object-specific reference crops and
 part/proportion specifications. Require asset-level visual and geometry
 verification before assembly; route final geometry mismatches back to
 modeling within the shared workflow budget. Preserve the
-user-provided reference and any explicit gameplay requirements. The
-M8 image-attachment adapter and integrated reconstruction route require
-implementation and acceptance testing before claiming unattended
-end-to-end support.
+user-provided reference and any explicit gameplay requirements. The M8.2 image-attachment and local-path interpretation route
+now produces verified scene specifications and object crops. The
+M8.3–M8.4 modeling and reconstruction handoffs still require
+implementation and acceptance before claiming complete scene creation.
 
 
 For a request to replace a prototype model, sprite or texture, consult

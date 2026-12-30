@@ -1,0 +1,24 @@
+{
+  "silhouette": "The floor is a flat, gray plane that extends horizontally across the entire image. It has a slight perspective, appearing wider at the bottom and tapering slightly toward the top, suggesting a 3D space. The edges are straight and meet the\u6d45\u84dd",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "floor",
+      "label": "floor",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#a0a0a0",
+      "confidence": 1.0,
+      "visible_detail": "The floor is a flat, gray plane that extends horizontally across the entire image. It has a slight perspective, appearing wider at the bottom and tapering slightly toward the top, suggesting a 3D space. The edges are straight and meet the\u6d45\u84dd"
+    }
+  ],
+  "negative_space": "The negative space is the\u6d45\u84dd\u533a\u57df surrounding the floor, which is not part of the floor itself. It forms the background and is visible above the floor plane.",
+  "unknown_geometry": "None visible. All geometry is observable and described above.",
+  "crop_contains_object": true
+}

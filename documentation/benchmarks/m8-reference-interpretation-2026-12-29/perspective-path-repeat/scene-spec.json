@@ -1,0 +1,692 @@
+{
+  "dimension": "3d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "objects appear to have depth and perspective; vanishing point implied by floor edges; no extreme fisheye or orthographic cues",
+  "lighting": {
+    "description": "single dominant light source from top-front, casting soft shadows behind objects",
+    "direction": "top",
+    "confidence": 0.95
+  },
+  "materials": [
+    {
+      "id": "yellow_cylinder_material",
+      "label": "Yellow Cylinder Material",
+      "color": "#D4A017",
+      "surface": "matte"
+    },
+    {
+      "id": "red_sphere_material",
+      "label": "Red Sphere Material",
+      "color": "#E03C3C",
+      "surface": "matte"
+    },
+    {
+      "id": "blue_cube_material",
+      "label": "Blue Cube Material",
+      "color": "#3A5FBA",
+      "surface": "matte"
+    },
+    {
+      "id": "floor_material",
+      "label": "Floor Material",
+      "color": "#A0A0A0",
+      "surface": "matte"
+    },
+    {
+      "id": "background_material",
+      "label": "Background Material",
+      "color": "#D4E1F0",
+      "surface": "matte"
+    }
+  ],
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "label": "Yellow Cylinder",
+      "family": "prop",
+      "bounds": [
+        271,
+        355,
+        393,
+        595
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "yellow_cylinder_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "cylindrical shape, top face visible, side faces visible, no back visible",
+      "uncertainty": "no back visible, no exact height or radius from single view",
+      "model_bounds": [
+        250,
+        300,
+        350,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          271,
+          355,
+          393,
+          595
+        ],
+        "sampled_color": "#C8A02F",
+        "overlap_with_model": 0.3963,
+        "pixels": 4235
+      },
+      "crop": "crop-yellow_cylinder.png",
+      "crop_pixels": [
+        181,
+        163,
+        329,
+        323
+      ],
+      "modeling": {
+        "silhouette": "The visible silhouette is that of a cylinder, viewed from a slightly elevated angle. The top is a flat, circular surface, and the sides curve downward to meet the ground plane. The bottom edge is not fully visible due to perspective, but it",
+        "symmetry": "radial",
+        "parts": [
+          {
+            "id": "cylinder_body",
+            "label": "Cylinder Body",
+            "family": "cylinder",
+            "bounds": [
+              182,
+              112,
+              811,
+              888
+            ],
+            "parent": "",
+            "color": "#D4A017",
+            "confidence": 0.99,
+            "visible_detail": "The main body of the cylinder is a solid, yellow shape with a smooth, curved surface. The top is a flat, circular cap, and the bottom is a flat circular base resting on the ground plane. The sides are vertical and cylindrical, with a slight",
+            "model_bounds": [
+              170,
+              110,
+              830,
+              890
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                182,
+                112,
+                811,
+                888
+              ],
+              "sampled_color": "#C8A02F",
+              "overlap_with_model": 0.9481,
+              "pixels": 9567
+            }
+          },
+          {
+            "id": "top_cap",
+            "label": "Top Cap",
+            "family": "cylinder",
+            "bounds": [
+              170,
+              110,
+              830,
+              200
+            ],
+            "parent": "cylinder_body",
+            "color": "#D4A017",
+            "confidence": 0.99,
+            "visible_detail": "The top cap is a flat, circular surface that forms the uppermost part of the cylinder. It is seamlessly connected to the top edge of the cylinder body.",
+            "model_bounds": [
+              170,
+              110,
+              830,
+              200
+            ]
+          },
+          {
+            "id": "bottom_base",
+            "label": "Bottom Base",
+            "family": "cylinder",
+            "bounds": [
+              170,
+              800,
+              830,
+              890
+            ],
+            "parent": "cylinder_body",
+            "color": "#D4A017",
+            "confidence": 0.99,
+            "visible_detail": "The bottom base is a flat, circular surface that forms the lowermost part of the cylinder. It is seamlessly connected to the bottom edge of the cylinder body and rests on the ground plane.",
+            "model_bounds": [
+              170,
+              800,
+              830,
+              890
+            ]
+          }
+        ],
+        "negative_space": "The negative space is the area surrounding the cylinder, including the light blue background above and the gray ground plane below. There is no negative space within the cylinder's",
+        "unknown_geometry": "None",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.332,
+        0.475
+      ],
+      "relative_image_size": [
+        0.122,
+        0.24
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            -0.252,
+            0.025000000000000022
+          ],
+          "size": [
+            0.183,
+            0.24
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "red_sphere",
+      "label": "Red Sphere",
+      "family": "prop",
+      "bounds": [
+        453,
+        402,
+        555,
+        537
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "red_sphere_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "spherical shape, surface appears uniformly lit, no back visible",
+      "uncertainty": "no back visible, no exact diameter from single view",
+      "model_bounds": [
+        400,
+        350,
+        500,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          453,
+          402,
+          555,
+          537
+        ],
+        "sampled_color": "#C24242",
+        "overlap_with_model": 0.2314,
+        "pixels": 1757
+      },
+      "crop": "crop-red_sphere.png",
+      "crop_pixels": [
+        321,
+        187,
+        454,
+        293
+      ],
+      "modeling": {
+        "silhouette": "The visible silhouette of the Red Sphere is a circular shape with a slightly irregular top edge, suggesting a pixelated or low-resolution rendering. The sphere appears to be resting on a flat surface, with a clear horizon line dividing the ",
+        "symmetry": "radial",
+        "parts": [
+          {
+            "id": "root",
+            "label": "Red Sphere",
+            "family": "sphere",
+            "bounds": [
+              165,
+              170,
+              789,
+              943
+            ],
+            "parent": "",
+            "color": "#c0392b",
+            "confidence": 1.0,
+            "visible_detail": "The sphere is rendered with a pixelated texture, showing a gradient of red shades from top to bottom, indicating a light source from above. The top edge has a jagged, pixelated appearance, which is consistent with the low-resolution style. ",
+            "model_bounds": [
+              150,
+              150,
+              850,
+              850
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                165,
+                170,
+                789,
+                943
+              ],
+              "sampled_color": "#B93F3F",
+              "overlap_with_model": 0.7743,
+              "pixels": 5148
+            }
+          }
+        ],
+        "negative_space": "The negative space around the Red Sphere is defined by the background, which is divided into two horizontal sections: a light blue upper section and a gray lower section. The gray ",
+        "unknown_geometry": "None",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.504,
+        0.4695
+      ],
+      "relative_image_size": [
+        0.102,
+        0.135
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.006000000000000005,
+            0.030500000000000027
+          ],
+          "size": [
+            0.153,
+            0.135
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "blue_cube",
+      "label": "Blue Cube",
+      "family": "prop",
+      "bounds": [
+        598,
+        378,
+        748,
+        598
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "blue_cube_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "cuboid shape, three faces visible, no back visible",
+      "uncertainty": "no back visible, no exact dimensions from single view",
+      "model_bounds": [
+        550,
+        350,
+        700,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          598,
+          378,
+          748,
+          598
+        ],
+        "sampled_color": "#2C65AC",
+        "overlap_with_model": 0.386,
+        "pixels": 5307
+      },
+      "crop": "crop-blue_cube.png",
+      "crop_pixels": [
+        432,
+        175,
+        602,
+        325
+      ],
+      "modeling": {
+        "silhouette": "The visible silhouette of the blue cube is a three-dimensional rectangular prism, appearing as a hexagon from the current viewing angle. It has a distinct front face, a top face, and a side face, all of which are visible. The cube is set on",
+        "symmetry": "asymmetric",
+        "parts": [
+          {
+            "id": "front_face",
+            "label": "front face",
+            "family": "cylinder",
+            "bounds": [
+              159,
+              120,
+              841,
+              880
+            ],
+            "parent": "",
+            "color": "#2F5B9E",
+            "confidence": 0.98,
+            "visible_detail": "The front face is a large, flat, blue rectangle that dominates the cube's visible area. It is the primary surface facing the viewer.",
+            "model_bounds": [
+              170,
+              120,
+              830,
+              880
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                159,
+                120,
+                841,
+                880
+              ],
+              "sampled_color": "#2C65AC",
+              "overlap_with_model": 0.9677,
+              "pixels": 12086
+            }
+          },
+          {
+            "id": "top_face",
+            "label": "top face",
+            "family": "cylinder",
+            "bounds": [
+              170,
+              120,
+              830,
+              250
+            ],
+            "parent": "",
+            "color": "#2F5B9E",
+            "confidence": 0.98,
+            "visible_detail": "The top face is a smaller, flat, blue rectangle, appearing as a trapezoid due to perspective. It is positioned above the front face.",
+            "model_bounds": [
+              170,
+              120,
+              830,
+              250
+            ]
+          },
+          {
+            "id": "side_face",
+            "label": "side face",
+            "family": "cylinder",
+            "bounds": [
+              170,
+              250,
+              250,
+              880
+            ],
+            "parent": "",
+            "color": "#2F5B9E",
+            "confidence": 0.98,
+            "visible_detail": "The side face is a flat, blue rectangle, appearing as a trapezoid due to perspective. It is positioned to the left of the front face.",
+            "model_bounds": [
+              170,
+              250,
+              250,
+              880
+            ]
+          }
+        ],
+        "negative_space": "The negative space around the cube is the background, which consists of a light blue sky and a gray ground plane. The cube occupies the central area of the image, with the negative",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.673,
+        0.488
+      ],
+      "relative_image_size": [
+        0.15,
+        0.22
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.25950000000000006,
+            0.01200000000000001
+          ],
+          "size": [
+            0.22499999999999998,
+            0.22
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "floor",
+      "label": "Floor",
+      "family": "platform",
+      "bounds": [
+        0,
+        428,
+        1000,
+        768
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "floor_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "flat surface, edges recede to vanishing point, shadows cast on it",
+      "uncertainty": "no thickness, no exact size from single view",
+      "model_bounds": [
+        0,
+        400,
+        1000,
+        700
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          0,
+          428,
+          1000,
+          768
+        ],
+        "sampled_color": "#A9B0B7",
+        "overlap_with_model": 0.7391,
+        "pixels": 40928
+      },
+      "crop": "crop-floor.png",
+      "crop_pixels": [
+        0,
+        201,
+        768,
+        412
+      ],
+      "modeling": {
+        "silhouette": "The floor is a flat, gray plane that extends horizontally across the entire image. It has a slight perspective, appearing wider at the bottom and tapering slightly toward the top, suggesting a 3D space. The edges are straight and meet the\u6d45\u84dd",
+        "symmetry": "asymmetric",
+        "parts": [
+          {
+            "id": "floor",
+            "label": "floor",
+            "family": "plane",
+            "bounds": [
+              0,
+              85,
+              1000,
+              908
+            ],
+            "parent": "",
+            "color": "#a0a0a0",
+            "confidence": 1.0,
+            "visible_detail": "The floor is a flat, gray plane that extends horizontally across the entire image. It has a slight perspective, appearing wider at the bottom and tapering slightly toward the top, suggesting a 3D space. The edges are straight and meet the\u6d45\u84dd",
+            "model_bounds": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                0,
+                85,
+                1000,
+                908
+              ],
+              "sampled_color": "#A9B0B7",
+              "overlap_with_model": 0.823,
+              "pixels": 40750
+            }
+          }
+        ],
+        "negative_space": "The negative space is the\u6d45\u84dd\u533a\u57df surrounding the floor, which is not part of the floor itself. It forms the background and is visible above the floor plane.",
+        "unknown_geometry": "None visible. All geometry is observable and described above.",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.5,
+        0.598
+      ],
+      "relative_image_size": [
+        1.0,
+        0.34
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.0,
+            -0.09799999999999998
+          ],
+          "size": [
+            1.5,
+            0.34
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "flat surface, no texture, uniform color",
+      "uncertainty": "no depth, no real-world scale from single view",
+      "model_bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crop": "crop-background.png",
+      "crop_pixels": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "modeling": {
+        "silhouette": "The background is a flat, light blue rectangle that fills the entire frame above and below the gray platform. It has sharp, straight edges at the top and bottom of the image, and the left and right edges are aligned with the image borders.",
+        "symmetry": "asymmetric",
+        "parts": [
+          {
+            "id": "background",
+            "label": "Background",
+            "family": "unknown",
+            "bounds": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "parent": "",
+            "color": "#D0D0E0",
+            "confidence": 1.0,
+            "visible_detail": "The background is a solid, uniform light blue color with no texture or pattern. It serves as the backdrop for the scene, contrasting with the gray platform and the three 3D objects.",
+            "model_bounds": [
+              0,
+              0,
+              1000,
+              1000
+            ]
+          }
+        ],
+        "negative_space": "The negative space is the area between the three objects and the edges of the gray platform, as well as the space above and below the platform. It is defined by the light blue fill",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.5,
+        0.5
+      ],
+      "relative_image_size": [
+        1.0,
+        1.0
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1.5,
+            1.0
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    }
+  ],
+  "uncertainties": [
+    "no back of any object visible",
+    "no exact dimensions or scale from single view",
+    "no exact camera parameters or depth from single view",
+    "no real-world dimensions from a single view"
+  ],
+  "schema_version": 1,
+  "reference": {
+    "kind": "local_path",
+    "path": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/perspective.png",
+    "name": "perspective.png",
+    "sha256": "b40530adbb2d21c822de9c5f9fa4553170ea63bd3423705d75a2b33067f6a43e",
+    "bytes": 7393,
+    "format": "PNG",
+    "width": 768,
+    "height": 512
+  },
+  "absolute_scale_known": false,
+  "camera_world_parameters": {
+    "status": "unresolved",
+    "position": null,
+    "rotation": null,
+    "fov": null,
+    "orthographic_size": null
+  },
+  "coordinate_system": "normalized image bounds 0\u20131000, top-left origin",
+  "handoff": {
+    "modeling": "pending M8.3",
+    "assembly": "pending M8.4"
+  }
+}

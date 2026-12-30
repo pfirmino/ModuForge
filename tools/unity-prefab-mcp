@@ -33,6 +33,7 @@ from unity_sculta_refine import run_sculta_refinement, verify_refinement_physics
 from unity_asset_replace import run_asset_replacement
 from unity_visual_swap import run_visual_swap
 from unity_rig_replace import run_rig_replacement
+from unity_reference_image import run_reference_image
 from unity_sculta_composite import run_sculta_composite
 from unity_m7_workflow import run_m7_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
@@ -206,7 +207,7 @@ ROUTE = {
     "description": "Route the original interactive Unity request through the local classifier and guarded specialists.",
     "inputSchema": {
         "type": "object",
-        "properties": {"brief": {"type": "string"}, "context": {"type": "string"}, "approved_design": {"type": "object"}},
+        "properties": {"brief": {"type": "string"}, "context": {"type": "string"}, "approved_design": {"type": "object"}, "attachments": {"type": "array", "items": {"type": "object"}}},
         "required": ["brief", "context"],
         "additionalProperties": False,
     },
@@ -1104,6 +1105,9 @@ def route_request(arguments):
     context = arguments["context"]
     if not isinstance(brief, str) or not brief.strip() or not isinstance(context, str):
         raise ValueError("Provide the current interactive brief and its preceding context.")
+    reference = run_reference_image(Path.cwd().resolve(), brief, arguments.get("attachments"))
+    if reference is not None:
+        return reference
     if re.match(r'^\s*["\']?(?:draft|propose|review|refine)\s+(?:a |the )?(?:game design|GDD|game design document)\b', brief, re.I):
         report = dispatch({"agent": "unity-game-designer", "brief": brief})
         answers = read_design_answers(report["report"])

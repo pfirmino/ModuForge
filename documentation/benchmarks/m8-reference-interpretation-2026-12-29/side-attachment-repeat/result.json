@@ -1,0 +1,26 @@
+{
+  "route": "reference_image",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Analyze the attached reference image and produce a validated 2D or 3D scene specification including major objects, relative bounds, geometry, parts, materials, camera and lighting. Preserve uncertainties from the single view. Interpretation only for M8.2.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-whf54cfj",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reference": {
+    "kind": "attachment",
+    "name": "side-view.png",
+    "sha256": "08bebcbcb760b1e91e4e3073250ee8dd8202c14b464da48bad783fc31bc99940",
+    "bytes": 3352,
+    "format": "PNG",
+    "width": 768,
+    "height": 512
+  },
+  "elapsed_seconds": 72.279,
+  "observed_tokens": 7749,
+  "observed_tool_calls": 28,
+  "specification": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-whf54cfj/scene-spec.json",
+  "objects": 4,
+  "dimension": "2d",
+  "projection": "orthographic",
+  "residents": []
+}

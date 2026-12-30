@@ -1,0 +1,54 @@
+{
+  "silhouette": "The visible silhouette of the blue cube is a three-dimensional rectangular prism, appearing as a hexagon from the current viewing angle. It has a distinct front face, a top face, and a side face, all of which are visible. The cube is set on",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "front_face",
+      "label": "front face",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        120,
+        830,
+        880
+      ],
+      "parent": "",
+      "color": "#2F5B9E",
+      "confidence": 0.98,
+      "visible_detail": "The front face is a large, flat, blue rectangle that dominates the cube's visible area. It is the primary surface facing the viewer."
+    },
+    {
+      "id": "top_face",
+      "label": "top face",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        120,
+        830,
+        250
+      ],
+      "parent": "",
+      "color": "#2F5B9E",
+      "confidence": 0.98,
+      "visible_detail": "The top face is a smaller, flat, blue rectangle, appearing as a trapezoid due to perspective. It is positioned above the front face."
+    },
+    {
+      "id": "side_face",
+      "label": "side face",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        250,
+        250,
+        880
+      ],
+      "parent": "",
+      "color": "#2F5B9E",
+      "confidence": 0.98,
+      "visible_detail": "The side face is a flat, blue rectangle, appearing as a trapezoid due to perspective. It is positioned to the left of the front face."
+    }
+  ],
+  "negative_space": "The negative space around the cube is the background, which consists of a light blue sky and a gray ground plane. The cube occupies the central area of the image, with the negative",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}
