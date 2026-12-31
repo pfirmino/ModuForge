@@ -1,0 +1,30 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-gjjcz4gx",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/house-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/house-repeat/result.json in Assets/Scenes/M8ReferenceCompoundHouseA.unity. Match the compound house reference, preserve the prefab and semantic parts, save and reopen the editable scene, render it, and verify against the original reference using local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundHouseA.unity",
+    "rootCount": 2,
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 3.9630392795138887,
+    "fraction_within_rgb_distance_45": 0.9902571614583333,
+    "landmark_color_match": {
+      "house": 0.9906535178098322
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual scenes are identical in geometry, placement, palette, and framing. Both show two identical houses with red roofs, orange walls, brown doors, and blue windows, positioned side by side against a light gray background. There are no visible differences in any aspect of the scene."
+  },
+  "elapsed_seconds": 32.186,
+  "observed_tokens": 1169,
+  "observed_tool_calls": 7
+}

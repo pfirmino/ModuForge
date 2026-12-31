@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "All images show a red sphere with consistent proportions and color. The pixelated version is a low-res representation, while the others are smooth 3D renders, but the core shape, color, and relative size are identical and match the reference."
+}

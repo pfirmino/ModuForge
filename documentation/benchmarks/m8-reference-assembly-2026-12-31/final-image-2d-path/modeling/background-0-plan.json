@@ -1,0 +1,5 @@
+{
+  "shape": "rectangle",
+  "depth_ratio": 0.5,
+  "reason": "Solid light gray background fills the crop area as a rectangle."
+}

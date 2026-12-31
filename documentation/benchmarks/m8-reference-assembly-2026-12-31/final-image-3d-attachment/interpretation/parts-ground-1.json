@@ -1,0 +1,24 @@
+{
+  "silhouette": "A flat, gray, rectangular plane viewed from a slightly elevated angle, with a perspective that makes the front edges appear longer than the sides. The plane extends horizontally across the entire width of the image and has a slight depth, f",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "ground_plane",
+      "label": "Ground Plane",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#a0a0a0",
+      "confidence": 1.0,
+      "visible_detail": "visible"
+    }
+  ],
+  "negative_space": "The negative space is the light blue background surrounding the gray ground plane, which is not part of the ground plane itself but forms the backdrop of the scene.",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

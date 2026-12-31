@@ -1,0 +1,5 @@
+{
+  "shape": "circle",
+  "depth_ratio": 0.3,
+  "reason": "Solid red circle matches observed silhouette and color with no depth cues."
+}

@@ -2205,3 +2205,13 @@ correction, perspective and support-surface fit, repeated acceptance
 and objective image comparison. The final 3D repeat passed in 28.503
 seconds with 1,689 local-model tokens and 11 tool calls. M8.4 remains
 open for compound scenes, reopening verification and bounded corrections.
+
+
+### M8.4 final representative acceptance (2026-12-31)
+
+[Final report](M8_4_ACCEPTANCE.md) and [historical evidence](benchmarks/m8-reference-assembly-2026-12-31/)
+record the final correction repeats, clean scenes, invalid dependency gate
+and four successful single-brief image-to-scene runs. The last 3D
+path repeat passed in 99.262 seconds with 34,368 recorded local-model
+tokens and 79 tool calls. M8.4 was approved on 2026-12-31; M8.5 and
+M8.6 remain open.

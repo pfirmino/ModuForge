@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The red sphere in the reference image matches the editable prototype in all views: it has the correct spherical silhouette, consistent proportions, and a matching red color palette. The lighting and shading differences are expected from different camera angles and are not material mismatches."
+}

@@ -1,0 +1,192 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "visual_review",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-_y546fqx",
+  "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-lg41v9mf/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8v_bc0q9/result.json in Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatF.unity. Match the original reference; save, reopen, render and correct measured discrepancies.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatF.unity",
+    "rootCount": 6,
+    "projected": {
+      "object_0": [
+        0.265377045,
+        0.4049998,
+        0.39862296,
+        0.644999743
+      ],
+      "object_1": [
+        0.462048352,
+        0.465999931,
+        0.5499517,
+        0.59799993
+      ],
+      "object_2": [
+        0.587727547,
+        0.40200004,
+        0.75827235,
+        0.622000039
+      ],
+      "object_3": [
+        0.0,
+        0.224165961,
+        1.0,
+        0.5720002
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 4
+  },
+  "metrics": {
+    "mean_rgb_error": 20.63375006781684,
+    "fraction_within_rgb_distance_45": 0.8132044474283854,
+    "landmark_color_match": {
+      "object_0": 0.03804347826086957,
+      "object_1": 0.7456597222222222,
+      "object_2": 0.0,
+      "object_3": 0.1238796027131783
+    },
+    "landmark_luminance_ratio": {
+      "object_0": 0.6593795342556278,
+      "object_1": 0.7451817117259929,
+      "object_2": 0.6674690578123994,
+      "object_3": 0.935868767357202
+    },
+    "projected_iou": {
+      "object_0": 0.9155986411887239,
+      "object_1": 0.896972042542772,
+      "object_2": 0.8795339804156932,
+      "object_3": 0.9774770907472398
+    },
+    "geometry_errors": {
+      "object_0": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "object_1": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "object_2": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "object_3": {
+        "center_error": 0.0039,
+        "size_ratio": 1.023
+      }
+    },
+    "passed": false,
+    "support_edge_iou": {
+      "object_3": 0.9781659388646285
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, and color palette. Both scenes contain a yellow cylinder, a red sphere, and a blue cube arranged in the same order from left to right. The framing is consistent, showing the same perspective and camera angle. The lighting is nearly identical, with the only difference being that the right scene has visible shadows cast by the objects, while the left scene does not. This is a minor difference in lighting cues and falls within the acceptable range of prototype fidelity as specified. No major parts are missing, no materials are wrong, and no composition or dominant color is incorrect."
+  },
+  "model_correction_decision": {
+    "specialist": "light",
+    "reason": "The primary discrepancy is in the illumination, as evidenced by the presence of visible shadows in the right scene but not in the left. The lighting cues differ significantly, with the right scene showing shadow details that the left scene lacks. This indicates a deviation in the light setup, which is critical for accurate scene rendering. The other metrics, such as geometry, material, and placement, are consistent and within acceptable ranges. The mean RGB error and fraction within RGB distance are also within acceptable thresholds, and the projected IoU for all objects is high, indicating accurate object placement and size ratios. The only notable issue is the lighting, which affects the visual fidelity and realism of the scene. Therefore, the discrepancy is classified as 'light' due to the visible shadow differences and the impact on the overall scene appearance."
+  },
+  "correction_decision": {
+    "specialist": "light",
+    "reason": "Projected geometry aligns but scene-wide landmark luminance differs."
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": false,
+    "stage": "visual_review",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-o7919g5g",
+    "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-lg41v9mf/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-8v_bc0q9/result.json in Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatFRevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatFRevision1.unity",
+      "rootCount": 6,
+      "projected": {
+        "object_0": [
+          0.265377045,
+          0.4049998,
+          0.39862296,
+          0.644999743
+        ],
+        "object_1": [
+          0.462048352,
+          0.465999931,
+          0.5499517,
+          0.59799993
+        ],
+        "object_2": [
+          0.587727547,
+          0.40200004,
+          0.75827235,
+          0.622000039
+        ],
+        "object_3": [
+          0.0,
+          0.224165961,
+          1.0,
+          0.5720002
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 4
+    },
+    "metrics": {
+      "mean_rgb_error": 20.63375006781684,
+      "fraction_within_rgb_distance_45": 0.8132044474283854,
+      "landmark_color_match": {
+        "object_0": 0.03804347826086957,
+        "object_1": 0.7456597222222222,
+        "object_2": 0.0,
+        "object_3": 0.1238796027131783
+      },
+      "landmark_luminance_ratio": {
+        "object_0": 0.6593795342556278,
+        "object_1": 0.7451817117259929,
+        "object_2": 0.6674690578123994,
+        "object_3": 0.935868767357202
+      },
+      "projected_iou": {
+        "object_0": 0.9155986411887239,
+        "object_1": 0.896972042542772,
+        "object_2": 0.8795339804156932,
+        "object_3": 0.9774770907472398
+      },
+      "geometry_errors": {
+        "object_0": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "object_1": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "object_2": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "object_3": {
+          "center_error": 0.0039,
+          "size_ratio": 1.023
+        }
+      },
+      "passed": false,
+      "support_edge_iou": {
+        "object_3": 0.9781659388646285
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, and color palette. Both scenes contain a yellow cylinder, a red sphere, and a blue cube arranged in the same order from left to right. The framing is consistent, showing the same perspective and camera angle. The lighting is nearly identical, with the only difference being that the right scene has visible shadows cast by the objects, while the left scene does not. This is a minor difference in lighting cues and falls within the acceptable range of prototype fidelity as specified. No major parts are missing, no materials are wrong, and no composition or dominant color is incorrect."
+    },
+    "elapsed_seconds": 5.805,
+    "observed_tokens": 1279,
+    "observed_tool_calls": 8
+  },
+  "elapsed_seconds": 19.707,
+  "observed_tokens": 4771,
+  "observed_tool_calls": 23
+}

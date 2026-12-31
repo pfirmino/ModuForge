@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The gray_ground matches the reference by being a flat, gray surface with the correct depth ratio and lighting, despite minor perspective shifts in the prototype views."
+}

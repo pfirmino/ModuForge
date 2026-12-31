@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid, horizontal rectangle with a dark gray fill, centered within a lighter gray background. The rectangle has sharp, straight edges and is bounded by thin black lines at the top and bottom of the image.",
+  "symmetry": "bilateral",
+  "parts": [
+    {
+      "id": "gray_bar",
+      "label": "Gray Bar",
+      "family": "rectangle",
+      "bounds": [
+        45,
+        167,
+        955,
+        833
+      ],
+      "parent": "",
+      "color": "#5a646e",
+      "confidence": 1.0,
+      "visible_detail": "The bar is a solid, dark gray rectangle with no visible texture or gradient. It is centered horizontally and vertically within the image frame."
+    }
+  ],
+  "negative_space": "The gray bar is surrounded by a light gray background, creating a clear contrast. The negative space is uniform and forms a rectangular frame around the bar, with equal margins on ",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

@@ -1,0 +1,24 @@
+{
+  "silhouette": "The object is a sphere with a slightly irregular top edge, appearing as if it has two small, jagged protrusions or notches. The overall shape is circular and symmetrical, with a smooth, rounded contour.",
+  "symmetry": "bilateral",
+  "parts": [
+    {
+      "id": "red_sphere",
+      "label": "red_sphere",
+      "family": "sphere",
+      "bounds": [
+        140,
+        160,
+        780,
+        900
+      ],
+      "parent": "",
+      "color": "#c0392b",
+      "confidence": 0.99,
+      "visible_detail": "The sphere is rendered with a pixelated texture, showing a gradient of red shades that simulate lighting and curvature. The top has two small, jagged notches, and the surface has a checkerboard-like pattern due to the pixelation."
+    }
+  ],
+  "negative_space": "The sphere is set against a simple background divided horizontally: the top half is a light blue, and the bottom half is a gray. There is no negative space within the sphere itself",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The red sphere in all images maintains a consistent spherical silhouette, approximate relative proportions, and a matching red color palette. The lighting and shading differences across the views are expected for a simple 3D object under varying illumination, and the matte finish is consistent with a basic prototype."
+}

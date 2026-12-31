@@ -1,0 +1,103 @@
+{
+  "dimension": "3d",
+  "width": 768,
+  "height": 512,
+  "orthographic": false,
+  "shadow_receiver": false,
+  "background": "#D4E1F0",
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "path": "Assets/M8ReferenceModels/PerspectiveRepeat/yellow_cylinder-1/yellow_cylinder.prefab",
+      "bounds": [
+        0.271,
+        0.405,
+        0.393,
+        0.645
+      ],
+      "center": [
+        -1.2599999999999998,
+        0.1250000000000001
+      ],
+      "size": [
+        0.915,
+        1.2
+      ],
+      "support": false
+    },
+    {
+      "id": "red_sphere",
+      "path": "Assets/M8ReferenceModels/PerspectiveA/red_sphere-1/red_sphere.prefab",
+      "bounds": [
+        0.453,
+        0.46299999999999997,
+        0.555,
+        0.598
+      ],
+      "center": [
+        0.030000000000000027,
+        0.15250000000000014
+      ],
+      "size": [
+        0.765,
+        0.675
+      ],
+      "support": false
+    },
+    {
+      "id": "blue_cube",
+      "path": "Assets/M8ReferenceModels/PerspectiveB/blue_cube-1/blue_cube.prefab",
+      "bounds": [
+        0.598,
+        0.402,
+        0.748,
+        0.622
+      ],
+      "center": [
+        1.2975000000000003,
+        0.06000000000000005
+      ],
+      "size": [
+        1.125,
+        1.1
+      ],
+      "support": false
+    },
+    {
+      "id": "floor",
+      "path": "Assets/M8ReferenceModels/PerspectiveA/floor-1/floor.prefab",
+      "bounds": [
+        0.0,
+        0.23199999999999998,
+        1.0,
+        0.5720000000000001
+      ],
+      "center": [
+        0.0,
+        -0.4899999999999999
+      ],
+      "size": [
+        7.5,
+        1.7000000000000002
+      ],
+      "support": true,
+      "far_edge": [
+        0.20833333333333334,
+        0.7916666666666666,
+        0.5720000000000001
+      ]
+    }
+  ],
+  "camera": {
+    "elevation": 30,
+    "fov": 55,
+    "yaw": 0,
+    "light_yaw": 30,
+    "light_elevation": 60,
+    "reason": "The camera is positioned slightly above eye level (30\u00b0 elevation) to capture the floor and objects in perspective. A 65\u00b0 vertical FOV provides a natural field of view for a human observer. The camera is slightly rotated to the right (15\u00b0 yaw) to align with the implied vanishing point on the floor. The light source is positioned at a 30\u00b0 yaw and 60\u00b0 elevation to match the top-front direction described in the lighting evidence, casting soft shadows behind objects as observed.",
+    "model_yaw": 15,
+    "model_fov": 65,
+    "alignment": "Symmetric observed horizontal support edge in front view."
+  },
+  "assumption": "Single-view estimated depth and camera, image-space bounds are observations."
+}

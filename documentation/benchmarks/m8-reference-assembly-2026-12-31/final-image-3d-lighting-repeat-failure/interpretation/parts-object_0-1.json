@@ -1,0 +1,24 @@
+{
+  "silhouette": "The visible silhouette is that of a yellow cylinder, viewed from a slightly elevated angle. The top surface is a flat, circular disc, and the sides curve downward to form the cylindrical body. The bottom edge is not fully visible due to the",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "cylinder_body",
+      "label": "cylinder body",
+      "family": "cylinder",
+      "bounds": [
+        175,
+        115,
+        825,
+        885
+      ],
+      "parent": "",
+      "color": "#D4A017",
+      "confidence": 0.99,
+      "visible_detail": "The main body of the cylinder, with a smooth, curved surface. The top and bottom edges are circular, though the bottom is partially obscured by the perspective."
+    }
+  ],
+  "negative_space": "The negative space is the background, which is divided into two horizontal bands: a light blue upper band and a gray lower band. The cylinder occupies the central area, casting no ",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

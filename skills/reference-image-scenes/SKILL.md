@@ -112,3 +112,15 @@ route to Sculta and review both the strict specialist output and the
 actual imported prefab against the reference crop. A front-facing
 triangular roof requires the reference-facing gable orientation.
 Single-view world depth remains estimated.
+
+For a complete reference scene, the user may supply a local image path
+or attach an image and request a new Assets/Scenes Unity scene in one
+brief. The integrated reference-reconstruction route owns the typed
+interpretation, accepted prefab-modeling receipt and verified scene
+assembly under a shared resource budget. Preserve prefab links,
+reopen the saved scene before isolated rendering, and use independent
+projection, palette-region and illumination checks alongside Qwen-VL.
+Route unambiguous measured discrepancies to camera, placement, lighting,
+material or geometry correction. A corrected asset or scene is a distinct
+candidate, and the acceptance receipt must identify the final successful
+revision. Preserve failed attempts.

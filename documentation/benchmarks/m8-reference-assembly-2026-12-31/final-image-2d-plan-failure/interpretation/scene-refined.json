@@ -1,0 +1,225 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "viewpoint": "top_down",
+  "camera_evidence": "no perspective cues, flat 2d rendering",
+  "lighting": {
+    "description": "even, diffuse lighting with no shadows or highlights",
+    "direction": "top",
+    "confidence": 0.98
+  },
+  "materials": [
+    {
+      "id": "red_circle_material",
+      "label": "Red Circle",
+      "color": "#E03A3A",
+      "surface": "flat"
+    },
+    {
+      "id": "yellow_triangle_material",
+      "label": "Yellow Triangle",
+      "color": "#D4A017",
+      "surface": "flat"
+    },
+    {
+      "id": "blue_square_material",
+      "label": "Blue Square",
+      "color": "#3A75C4",
+      "surface": "flat"
+    },
+    {
+      "id": "gray_bar_material",
+      "label": "Gray Bar",
+      "color": "#5A6A7A",
+      "surface": "flat"
+    },
+    {
+      "id": "background_material",
+      "label": "Background",
+      "color": "#F0F4F8",
+      "surface": "flat"
+    }
+  ],
+  "objects": [
+    {
+      "id": "red_circle",
+      "label": "Red Circle",
+      "family": "polygon",
+      "bounds": [
+        119,
+        440,
+        291,
+        695
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "red_circle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid red circle, no texture or outline, centered vertically in its bounds",
+      "uncertainty": "no depth or perspective cues",
+      "model_bounds": [
+        100,
+        300,
+        300,
+        600
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          119,
+          440,
+          291,
+          695
+        ],
+        "sampled_color": "#D84949",
+        "overlap_with_model": 0.3605,
+        "pixels": 5972
+      }
+    },
+    {
+      "id": "yellow_triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        396,
+        258,
+        555,
+        513
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "yellow_triangle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid yellow triangle, no texture or outline, apex pointing up",
+      "uncertainty": "no depth or perspective cues",
+      "model_bounds": [
+        350,
+        250,
+        550,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          396,
+          258,
+          555,
+          513
+        ],
+        "sampled_color": "#E8BA36",
+        "overlap_with_model": 0.6409,
+        "pixels": 3528
+      }
+    },
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "polygon",
+      "bounds": [
+        670,
+        419,
+        842,
+        674
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "blue_square_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid blue square, no texture or outline, aligned with grid",
+      "uncertainty": "no depth or perspective cues",
+      "model_bounds": [
+        650,
+        350,
+        850,
+        650
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          670,
+          419,
+          842,
+          674
+        ],
+        "sampled_color": "#3478CC",
+        "overlap_with_model": 0.6196,
+        "pixels": 7656
+      }
+    },
+    {
+      "id": "gray_bar",
+      "label": "Gray Bar",
+      "family": "rectangle",
+      "bounds": [
+        70,
+        742,
+        932,
+        856
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "gray_bar_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid gray horizontal bar, no texture or outline, spans full width",
+      "uncertainty": "no depth or perspective cues",
+      "model_bounds": [
+        60,
+        700,
+        940,
+        850
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          70,
+          742,
+          932,
+          856
+        ],
+        "sampled_color": "#53616D",
+        "overlap_with_model": 0.6787,
+        "pixels": 17199
+      }
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid light gray background, no texture or outline",
+      "uncertainty": "no depth or perspective cues",
+      "model_bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ]
+    }
+  ],
+  "uncertainties": [
+    "no depth or perspective cues",
+    "no shadows or highlights",
+    "no texture or outline on any object",
+    "no real-world dimensions or scale cues"
+  ]
+}

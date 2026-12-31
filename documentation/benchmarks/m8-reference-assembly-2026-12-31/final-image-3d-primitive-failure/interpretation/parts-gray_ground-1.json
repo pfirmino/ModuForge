@@ -1,0 +1,24 @@
+{
+  "silhouette": "A flat, gray, rectangular plane that extends from the bottom edge of the image to the top, with a slight perspective slant, appearing wider at the bottom and tapering slightly toward the top edges.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "ground",
+      "label": "Gray Ground",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#A9A9A9",
+      "confidence": 1.0,
+      "visible_detail": "The ground is a flat, gray surface with a slight perspective slant, appearing wider at the bottom and tapering slightly toward the top edges. It serves as the base for the three 3D objects: a yellow cylinder on the left, a red sphere in the"
+    }
+  ],
+  "negative_space": "The negative space is the light blue background surrounding the gray ground, which is visible above the ground plane. There is also negative space between the objects on the ground",
+  "unknown_geometry": "None visible",
+  "crop_contains_object": true
+}

@@ -1,0 +1,24 @@
+{
+  "silhouette": "The visible silhouette of the Red Sphere is a circular shape with a slightly irregular top edge, suggesting a pixelated or low-resolution rendering. The sphere appears to be resting on a flat surface, with a clear horizon line dividing the ",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "root",
+      "label": "Red Sphere",
+      "family": "sphere",
+      "bounds": [
+        150,
+        150,
+        850,
+        850
+      ],
+      "parent": "",
+      "color": "#c0392b",
+      "confidence": 1.0,
+      "visible_detail": "The sphere is rendered with a pixelated texture, showing a gradient of red shades from top to bottom, indicating a light source from above. The top edge has a jagged, pixelated appearance, which is consistent with the low-resolution style. "
+    }
+  ],
+  "negative_space": "The negative space around the Red Sphere is defined by the background, which is divided into two horizontal sections: a light blue upper section and a gray lower section. The gray ",
+  "unknown_geometry": "None",
+  "crop_contains_object": true
+}

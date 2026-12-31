@@ -255,6 +255,13 @@ export default {
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "reference_reconstruction") {
+        const result = routed.result;
+        const message = result.verified ? `Reference reconstructed and verified in ${result.scene}. Evidence: ${result.evidence}` : `Reference reconstruction stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified reference reconstruction result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "reference_assembly") {
         const result = routed.result;
         const message = result.verified ? `Reference scene verified. Evidence: ${result.evidence}` : `Reference assembly stopped at ${result.stage}: ${result.reason ?? result.review?.reason}. Evidence: ${result.evidence}`;

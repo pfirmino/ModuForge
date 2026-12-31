@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The blue_cube in the reference image matches the prototype's cuboid silhouette, approximate proportions, and dominant blue color across all views, despite lighting and perspective differences."
+}

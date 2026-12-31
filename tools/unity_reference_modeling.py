@@ -33,9 +33,34 @@ REVIEW = object_schema({key: {"type": "boolean"} for key in ("silhouette", "prop
 
 
 def select_plan(brief, item, dimension, feedback):
-    return structured_reply(
-        "You are the local prototype modeling specialist. Choose the simplest editable geometry matching the supplied object interpretation. For 2D choose circle, triangle or rectangle; for 3D choose Cube, Sphere, Cylinder, Capsule or floor. Use background for nonphysical backdrop, including a uniform background filling the entire frame. A backdrop is not a physical floor or object. For recognizable geometry with multiple major parts select compound; choose sculta for 3D geometry that needs procedural mesh refinement or bevels, and unsupported only when no available workflow fits. Depth ratio is estimated depth divided by width; do not claim exact dimensions. Explain the choice. Incorporate any review feedback.",
-        brief, json.dumps({"dimension": dimension, "object": item, "feedback": feedback}), PLAN, 400)
+    from copy import deepcopy
+    schema=deepcopy(PLAN)
+    schema["properties"]["shape"]["enum"]=(["circle","triangle","rectangle","compound","background","unsupported"] if dimension=="2d"
+        else ["Cube","Sphere","Cylinder","Capsule","floor","background","compound","sculta","unsupported"])
+    if dimension=="3d" and len(item["material_ids"])==1:
+        # Visible faces and end caps of one solid are not separate
+        # semantic components. Constrain the geometry choice only when
+        # the observed primitive and its intrinsic parts unambiguously agree.
+        description=(item["label"]+" "+item["observed"]).lower()
+        names=[(part["id"]+" "+part["label"]).lower() for part in item["modeling"]["parts"]]
+        semantic=None
+        if re.search(r"\b(cube|cuboid|rectangular prism)\b",description.replace("_"," ")) and all("face" in name or "cube" in name or "root" in name for name in names):
+            semantic="Cube"
+        elif re.search(r"\b(cylinder|cylindrical)\b",description.replace("_"," ")) and all(any(term in name for term in ("cylinder","cap","base","body","face","root")) for name in names):
+            semantic="Cylinder"
+        elif re.search(r"\b(sphere|spherical)\b",description.replace("_"," ")) and len(names)==1:
+            semantic="Sphere"
+        if semantic:
+            schema["properties"]["shape"]["enum"]=[semantic]
+    plan=structured_reply(
+        "You are the local prototype modeling specialist. Choose the simplest editable geometry matching the supplied object interpretation. The target dimension supplied in context is authoritative even when the source is a flat illustration. For 2D choose circle, triangle or rectangle; for 3D choose Cube, Sphere, Cylinder, Capsule or floor. Prioritize the observed semantic silhouette and visible faces over an ambiguous family label. Use background for nonphysical backdrop, including a uniform background filling the entire frame. A backdrop is not a physical floor or object. For recognizable geometry with multiple major parts select compound; choose sculta for 3D geometry that needs procedural mesh refinement or bevels, and unsupported only when no available workflow fits. Depth ratio is estimated depth divided by width; do not claim exact dimensions. Explain the choice in a single short sentence, at most 120 characters. Incorporate any review feedback.",
+        brief, json.dumps({"target_dimension": dimension, "object": item, "feedback": feedback}), schema, 700)
+    # Normalize only case-equivalent shape names; semantic shape selection
+    # remains a local model decision within the target dimension.
+    allowed=schema["properties"]["shape"]["enum"]
+    match=next((shape for shape in allowed if shape.lower()==str(plan.get("shape","")).lower()),None)
+    if match: plan["shape"]=match
+    return plan
 
 
 
@@ -116,6 +141,14 @@ def compound_parts(brief, item, dimension, width, height, feedback, reference, c
                 # A vertical member has its longest axis along world Y.
                 dimensions = sorted([w*width,h*height,d*width])
                 w,h,d = dimensions[0]/width, dimensions[2]/height, dimensions[1]/width
+                if "rectangular" in description and len(flat_surfaces)==1:
+                    part_bounds=observed[part["name"]]["bounds"]
+                    surface_bounds=observed[flat_surfaces[0]]["bounds"]
+                    # Infer a conservative support cross-section from the
+                    # projected width relative to the supporting surface.
+                    ratio=(part_bounds[2]-part_bounds[0])/max(1,surface_bounds[2]-surface_bounds[0])
+                    cross_section=max(.015,min(.18,ratio*.75))
+                    w,d=min(w,cross_section),min(d,cross_section)
             if "underside" in description and not part["supports"]:
                 if len(flat_surfaces) != 1:
                     raise ValueError(part["name"]+" must identify the part it supports.")
@@ -171,8 +204,8 @@ def review_asset(crop, previews, item, plan):
     from PIL import Image
     images = [image_bytes(Image.open(p)) for p in [crop, *previews]]
     envelope = ollama("chat", {"model": MODEL, "stream": False, "keep_alive": "5m", "think": False,
-        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 450}, "format": REVIEW,
-        "messages": [{"role": "user", "images": images, "content": "First image is the reference crop including surrounding context. Remaining images show the actual editable Unity prototype from different views. Compare only the named object. Allow simple primitive geometry, estimated hidden depth and lighting differences. Check recognizable silhouette, approximate relative proportions and dominant palette. Reject material mismatches and missing major features. Object: " + item["label"] + ". Model plan: " + json.dumps(plan)}]})
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 700}, "format": REVIEW,
+        "messages": [{"role": "user", "images": images, "content": "First image is the reference crop including surrounding context. Remaining images show the actual editable Unity prototype from different views. Compare only the named object. Allow simple primitive geometry, estimated hidden depth and lighting differences. Check recognizable silhouette, approximate relative proportions and dominant palette. Give a short explanation in one or two sentences. Reject material mismatches and missing major features. Object: " + item["label"] + ". Model plan: " + json.dumps(plan)}]})
     record_usage("reference asset visual review", envelope)
     return json.loads(envelope["message"]["content"])
 
@@ -231,9 +264,22 @@ def run_reference_modeling(project, brief):
         for item in spec["objects"]:
             result["stage"] = item["id"]
             feedback = ""
+            # The interpreted full-frame backdrop is an environment
+            # observation, not a physical object. Preserve the semantic
+            # classification even if the geometry planner suggests a plane.
+            observed_text=item["observed"].lower()
+            backdrop_description=" ".join((item["label"], item["id"], observed_text)).lower()
+            if item["layer"]=="background" and item["bounds"]==[0,0,1000,1000] and "background" in backdrop_description and any(word in observed_text for word in ("solid","uniform","fills","entire frame","flat surface","no depth cues")):
+                result["assets"].append({"id":item["id"],"status":"background","reason":"Interpreted nonphysical full-frame backdrop."})
+                continue
             for attempt in range(3):
                 switch_model("qwen3:latest")
-                plan = select_plan(brief, item, dimension, feedback)
+                try:
+                    plan = select_plan(brief, item, dimension, feedback)
+                except (ValueError, TypeError) as error:
+                    feedback = "Return complete schema-valid compact JSON. Prior model response was invalid: "+str(error)[:160]
+                    atomic_json(evidence/f'{item["id"]}-{attempt}-plan-rejection.json',{"reason":feedback})
+                    continue
                 atomic_json(evidence/f'{item["id"]}-{attempt}-plan.json', plan)
                 from jsonschema import validate
                 validate(plan, PLAN)

@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-owx5b90h",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/side-path/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/3d-final-repeat/result.json in Assets/Scenes/M8ReferenceFinalInvalidReceipt.unity. Validate the dependency and stop if it does not match.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "The modeling receipt does not identify this scene specification.",
+  "elapsed_seconds": 0.014,
+  "observed_tokens": 0,
+  "observed_tool_calls": 2
+}

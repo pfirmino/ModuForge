@@ -1,0 +1,5 @@
+{
+  "shape": "triangle",
+  "depth_ratio": 0.5,
+  "reason": "Simple 2D triangle matches observed solid yellow triangle with no depth cues."
+}

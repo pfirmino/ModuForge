@@ -1,0 +1,41 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "visual_review",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-lxmw1jl6",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundTableB.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundTableB.unity",
+    "rootCount": 3,
+    "projected": {
+      "table": [
+        0.3599037,
+        0.3800006,
+        0.6400963,
+        0.7199996
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 14.31100802951389,
+    "fraction_within_rgb_distance_45": 0.8761686197916667,
+    "landmark_color_match": {
+      "table": 0.08362771739130435
+    },
+    "projected_iou": {
+      "table": 0.48308926880020264
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": false,
+    "reason": "The two tables are not the same. The left table has a larger surface area and four legs, while the right table is smaller and has only three legs. The geometry, placement, and palette are different between the two. The framing is also different, as the right table is shown from a different angle and is smaller in scale."
+  },
+  "elapsed_seconds": 20.918,
+  "observed_tokens": 1585,
+  "observed_tool_calls": 11
+}

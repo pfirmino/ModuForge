@@ -1,0 +1,249 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-cc93c4pr",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/side-path/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/2d-final-legacy-repeat/result.json in Assets/Scenes/M8ReferencePlacementCorrectionA.unity. Use initial estimates from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-assembly-2026-12-31/correction-fixtures/placement/initial-estimates.json. Save, reopen and compare the actual scene with the reference. Identify and automatically correct any discrepancy through the responsible specialist.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferencePlacementCorrectionARevision1.unity",
+    "rootCount": 5,
+    "savedSceneReopened": true,
+    "dependencyCount": 4,
+    "projected": {
+      "red_circle": [
+        0.118999958,
+        0.305,
+        0.290999979,
+        0.56
+      ],
+      "yellow_triangle": [
+        0.396,
+        0.487,
+        0.555,
+        0.742
+      ],
+      "blue_square": [
+        0.67,
+        0.325999945,
+        0.841999948,
+        0.581
+      ],
+      "gray_bar": [
+        0.06999996,
+        0.144,
+        0.932000041,
+        0.258
+      ]
+    }
+  },
+  "metrics": {
+    "mean_rgb_error": 2.961556328667535,
+    "fraction_within_rgb_distance_45": 0.9748484293619791,
+    "landmark_color_match": {
+      "red_circle": 1.0,
+      "yellow_triangle": 0.9890625,
+      "blue_square": 1.0,
+      "gray_bar": 1.0
+    },
+    "landmark_luminance_ratio": {
+      "red_circle": 0.9502762430939227,
+      "yellow_triangle": 0.8606245988081842,
+      "blue_square": 0.922872340425532,
+      "gray_bar": 1.0934256055363323
+    },
+    "geometry_errors": {
+      "red_circle": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "yellow_triangle": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "blue_square": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "gray_bar": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      }
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, and framing. Both scenes contain a red circle, a yellow triangle, and a blue square arranged in the same order from left to right. The colors are consistent (red, yellow, blue), and the shapes are positioned identically relative to each other and to the dark gray bar beneath them. There are no missing major parts, materially wrong proportions, or wrong dominant colors. Minor differences in shading or lighting are acceptable within prototype fidelity."
+  },
+  "model_correction_decision": {
+    "specialist": "geometry",
+    "reason": "The primary discrepancy is in the modeled object proportions or semantic parts. The geometry_errors metric shows that the red_circle has a center_error of 0.42, indicating a misplacement in the scene layout. This suggests that the relative positioning of the red circle is incorrect compared to the reference scene. The size_ratio for the red_circle is 1.0, which indicates that the size is correct, but the center position is off. This misplacement affects the overall scene layout and is the primary issue to be corrected. The other objects (yellow_triangle, blue_square, gray_bar) have center_error of 0.0, indicating correct placement. The color and luminance ratios are mostly correct, with the red_circle having a luminance ratio of 1.98, which is slightly off but not a primary issue. The main issue is the misplacement of the red_circle, which is a geometry error."
+  },
+  "correction_decision": {
+    "specialist": "placement",
+    "reason": "Projected sizes are correct but one or more image-space centers are displaced."
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-sa57t2d9",
+    "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/side-path/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/2d-final-legacy-repeat/result.json in Assets/Scenes/M8ReferencePlacementCorrectionARevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferencePlacementCorrectionARevision1.unity",
+      "rootCount": 5,
+      "savedSceneReopened": true,
+      "dependencyCount": 4,
+      "projected": {
+        "red_circle": [
+          0.118999958,
+          0.305,
+          0.290999979,
+          0.56
+        ],
+        "yellow_triangle": [
+          0.396,
+          0.487,
+          0.555,
+          0.742
+        ],
+        "blue_square": [
+          0.67,
+          0.325999945,
+          0.841999948,
+          0.581
+        ],
+        "gray_bar": [
+          0.06999996,
+          0.144,
+          0.932000041,
+          0.258
+        ]
+      }
+    },
+    "metrics": {
+      "mean_rgb_error": 2.961556328667535,
+      "fraction_within_rgb_distance_45": 0.9748484293619791,
+      "landmark_color_match": {
+        "red_circle": 1.0,
+        "yellow_triangle": 0.9890625,
+        "blue_square": 1.0,
+        "gray_bar": 1.0
+      },
+      "landmark_luminance_ratio": {
+        "red_circle": 0.9502762430939227,
+        "yellow_triangle": 0.8606245988081842,
+        "blue_square": 0.922872340425532,
+        "gray_bar": 1.0934256055363323
+      },
+      "geometry_errors": {
+        "red_circle": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "yellow_triangle": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "blue_square": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "gray_bar": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        }
+      },
+      "passed": true
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, and framing. Both scenes contain a red circle, a yellow triangle, and a blue square arranged in the same order from left to right. The colors are consistent (red, yellow, blue), and the shapes are positioned identically relative to each other and to the dark gray bar beneath them. There are no missing major parts, materially wrong proportions, or wrong dominant colors. Minor differences in shading or lighting are acceptable within prototype fidelity."
+    },
+    "elapsed_seconds": 18.843,
+    "observed_tokens": 1256,
+    "observed_tool_calls": 8
+  },
+  "initial_attempt": {
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferencePlacementCorrectionA.unity",
+      "rootCount": 5,
+      "savedSceneReopened": true,
+      "dependencyCount": 4,
+      "projected": {
+        "red_circle": [
+          0.438999951,
+          0.405,
+          0.610999942,
+          0.66
+        ],
+        "yellow_triangle": [
+          0.396,
+          0.487,
+          0.555,
+          0.742
+        ],
+        "blue_square": [
+          0.67,
+          0.325999945,
+          0.841999948,
+          0.581
+        ],
+        "gray_bar": [
+          0.06999996,
+          0.144,
+          0.932000041,
+          0.258
+        ]
+      }
+    },
+    "metrics": {
+      "mean_rgb_error": 9.424090915256077,
+      "fraction_within_rgb_distance_45": 0.9208501180013021,
+      "landmark_color_match": {
+        "red_circle": 0.0,
+        "yellow_triangle": 0.40078125,
+        "blue_square": 1.0,
+        "gray_bar": 1.0
+      },
+      "landmark_luminance_ratio": {
+        "red_circle": 1.9806629834254144,
+        "yellow_triangle": 0.7880340236647947,
+        "blue_square": 0.922872340425532,
+        "gray_bar": 1.0934256055363323
+      },
+      "geometry_errors": {
+        "red_circle": {
+          "center_error": 0.42,
+          "size_ratio": 1.0
+        },
+        "yellow_triangle": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "blue_square": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "gray_bar": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        }
+      },
+      "passed": false
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left and right scenes are identical in major geometry, relative placement, palette, and framing. Both scenes contain a red circle, a yellow triangle, and a blue square arranged in the same order from left to right. The colors are consistent (red, yellow, blue), and the shapes are positioned identically relative to each other and to the gray bars beneath them. There are no missing major parts, materially wrong proportions, or wrong dominant colors. Minor differences in shading or shadowing are acceptable within prototype fidelity."
+    }
+  },
+  "accepted_scene": "Assets/Scenes/M8ReferencePlacementCorrectionARevision1.unity",
+  "elapsed_seconds": 60.837,
+  "observed_tokens": 3426,
+  "observed_tool_calls": 27
+}

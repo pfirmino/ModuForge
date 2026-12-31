@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The light blue background in the reference image is a flat, uniform plane. The prototype images show a light blue rectangular plane that matches this in both color and apparent flatness, with no significant depth or lighting discrepancies."
+}

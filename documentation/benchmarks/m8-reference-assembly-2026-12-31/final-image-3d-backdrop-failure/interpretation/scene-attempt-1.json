@@ -1,0 +1,151 @@
+{
+  "dimension": "2d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "no camera parameters visible",
+  "lighting": {
+    "description": "even, diffuse lighting with no strong shadows or highlights",
+    "direction": "top",
+    "confidence": 0.9
+  },
+  "materials": [
+    {
+      "id": "yellow_cylinder_material",
+      "label": "Yellow Cylinder Material",
+      "color": "#D4A017",
+      "surface": "matte"
+    },
+    {
+      "id": "red_sphere_material",
+      "label": "Red Sphere Material",
+      "color": "#E03C3C",
+      "surface": "matte"
+    },
+    {
+      "id": "blue_cube_material",
+      "label": "Blue Cube Material",
+      "color": "#3A5FBA",
+      "surface": "matte"
+    },
+    {
+      "id": "gray_ground_material",
+      "label": "Gray Ground Material",
+      "color": "#A0A0A0",
+      "surface": "matte"
+    },
+    {
+      "id": "light_blue_background_material",
+      "label": "Light Blue Background Material",
+      "color": "#D4E6F1",
+      "surface": "matte"
+    }
+  ],
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "label": "Yellow Cylinder",
+      "family": "prop",
+      "bounds": [
+        250,
+        300,
+        350,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "yellow_cylinder_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cylindrical shape, yellow color, matte finish, standing upright on gray surface",
+      "uncertainty": "no visible texture or seams, no shadow cues"
+    },
+    {
+      "id": "red_sphere",
+      "label": "Red Sphere",
+      "family": "prop",
+      "bounds": [
+        400,
+        350,
+        500,
+        500
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "red_sphere_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "spherical shape, red color, matte finish, standing on gray surface",
+      "uncertainty": "no visible texture or seams, no shadow cues"
+    },
+    {
+      "id": "blue_cube",
+      "label": "Blue Cube",
+      "family": "prop",
+      "bounds": [
+        550,
+        350,
+        650,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "blue_cube_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cubical shape, blue color, matte finish, standing upright on gray surface",
+      "uncertainty": "no visible texture or seams, no shadow cues"
+    },
+    {
+      "id": "gray_ground",
+      "label": "Gray Ground",
+      "family": "platform",
+      "bounds": [
+        0,
+        400,
+        1000,
+        700
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "gray_ground_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "flat, gray surface, appears to be a platform or floor",
+      "uncertainty": "no visible texture or seams, no shadow cues"
+    },
+    {
+      "id": "light_blue_background",
+      "label": "Light Blue Background",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "light_blue_background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid light blue background, fills entire frame",
+      "uncertainty": "no visible texture or seams, no shadow cues"
+    }
+  ],
+  "uncertainties": [
+    "no camera parameters visible",
+    "no shadow cues visible",
+    "no texture or seam details visible",
+    "no real-world dimensions or scale cues visible"
+  ]
+}

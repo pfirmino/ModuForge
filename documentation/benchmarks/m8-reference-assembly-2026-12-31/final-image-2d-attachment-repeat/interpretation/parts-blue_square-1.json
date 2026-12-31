@@ -1,0 +1,24 @@
+{
+  "silhouette": "A solid blue square with sharp, clean edges, centered within a light gray background. The square is perfectly aligned with the crop boundaries, leaving equal margins on all sides.",
+  "symmetry": "radial",
+  "parts": [
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "rectangle",
+      "bounds": [
+        148,
+        117,
+        852,
+        883
+      ],
+      "parent": "",
+      "color": "#346ECF",
+      "confidence": 1.0,
+      "visible_detail": "solid fill, no texture, no border"
+    }
+  ],
+  "negative_space": "The blue square is surrounded by a uniform light gray background, forming a rectangular negative space around the square. The negative space is equal in width on all sides of the\u84dd\u8272",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

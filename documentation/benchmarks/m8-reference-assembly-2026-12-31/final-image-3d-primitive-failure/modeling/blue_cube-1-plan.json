@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.35,
+  "reason": "Compound covers all observed semantic parts exactly once with accurate silhouette and color."
+}

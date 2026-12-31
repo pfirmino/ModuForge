@@ -1,0 +1,24 @@
+{
+  "silhouette": "The visible silhouette of the blue cube is a right-angled trapezoid, appearing as a vertical rectangle with a slanted top edge. The left side is a vertical edge, the bottom is a horizontal edge, and the right side is a vertical edge. The sl",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "blue_cube",
+      "label": "blue_cube",
+      "family": "cylinder",
+      "bounds": [
+        499,
+        225,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#1E50A0",
+      "confidence": 0.99,
+      "visible_detail": "The blue cube is a 3D rectangular prism with a visible front face and a right side face. The front face is a flat blue rectangle. The right side face is a trapezoid, with the top edge slanted inward, suggesting perspective. The cube's top, "
+    }
+  ],
+  "negative_space": "The negative space around the blue cube is the light gray ground plane and the light blue sky background. The ground plane is a horizontal rectangle at the bottom of the image, and",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

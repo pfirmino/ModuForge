@@ -15,6 +15,8 @@ try
     UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject,scene);
     var camera = cameraObject.AddComponent<UnityEngine.Camera>();
     camera.fieldOfView = (float)estimated["fov"];
+    camera.orthographic = (bool)plan["orthographic"];
+    camera.orthographicSize = plan["orthographic_size"] == null ? 2.5f : (float)plan["orthographic_size"];
     camera.aspect = (float)width / height;
     camera.transform.rotation = UnityEngine.Quaternion.Euler((float)estimated["elevation"],(float)estimated["yaw"],0);
     camera.transform.position = -camera.transform.forward * 10 + UnityEngine.Vector3.up;
@@ -27,9 +29,29 @@ try
     UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(lightObject,scene);
     var light = lightObject.AddComponent<UnityEngine.Light>();
     light.type = UnityEngine.LightType.Directional;
-    light.intensity = 1.15f;
-    light.shadows = UnityEngine.LightShadows.Soft;
+    light.intensity = estimated["intensity"] == null ? (camera.orthographic ? 0.85f : 1.15f) : (float)estimated["intensity"];
+    light.shadows = plan["cast_shadows"]!=null && !(bool)plan["cast_shadows"] ? UnityEngine.LightShadows.None : UnityEngine.LightShadows.Soft;
     lightObject.transform.rotation = UnityEngine.Quaternion.Euler((float)estimated["light_elevation"],(float)estimated["light_yaw"],0);
+
+    if ((bool)plan["shadow_receiver"])
+    {
+        var receiver = UnityEngine.GameObject.CreatePrimitive(UnityEngine.PrimitiveType.Plane);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(receiver,scene);
+        receiver.name = "Reference Shadow Receiver";
+        receiver.transform.position = new UnityEngine.Vector3(0,-0.003f,0);
+        receiver.transform.localScale = new UnityEngine.Vector3(30,1,30);
+        UnityEngine.Object.DestroyImmediate(receiver.GetComponent<UnityEngine.Collider>());
+        var shader = UnityEngine.Shader.Find("Universal Render Pipeline/Lit");
+        if (shader == null || !shader.isSupported) throw new System.InvalidOperationException("URP Lit unavailable.");
+        var material = new UnityEngine.Material(shader) { color = color };
+        material.SetFloat("_Smoothness",0);
+        var materialPath = scenePath.Substring(0,scenePath.Length-6)+"-ShadowReceiver.mat";
+        if (UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(materialPath)!=null)
+            throw new System.InvalidOperationException("Choose a fresh shadow receiver material path.");
+        UnityEditor.AssetDatabase.CreateAsset(material,materialPath);
+        receiver.GetComponent<UnityEngine.MeshRenderer>().sharedMaterial=material;
+        UnityEditor.AssetDatabase.SaveAssets();
+    }
 
     var projected = new System.Collections.Generic.Dictionary<string,object>();
     UnityEngine.Bounds BoundsOf(UnityEngine.GameObject root)
@@ -73,6 +95,28 @@ try
         foreach(var renderer in instance.GetComponentsInChildren<UnityEngine.MeshRenderer>())
             if(renderer.sharedMaterial==null || renderer.sharedMaterial.shader.name!="Universal Render Pipeline/Lit" || !renderer.sharedMaterial.shader.isSupported)
                 throw new System.InvalidOperationException("Invalid URP Lit surface.");
+        var surface=plan["surface_overrides"]?[(string)item["id"]];
+        if (surface!=null)
+        {
+            if (!UnityEngine.ColorUtility.TryParseHtmlString((string)surface,out var overrideColor))
+                throw new System.InvalidOperationException("Invalid surface estimate.");
+            int index=0;
+            foreach(var renderer in instance.GetComponentsInChildren<UnityEngine.MeshRenderer>())
+            {
+                var materials=renderer.sharedMaterials;
+                for(int slot=0;slot<materials.Length;slot++)
+                {
+                    var material=new UnityEngine.Material(materials[slot]) { color=overrideColor };
+                    var materialPath=scenePath.Substring(0,scenePath.Length-6)+"-"+instance.name+"-"+index+++".mat";
+                    if(UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Material>(materialPath)!=null)
+                        throw new System.InvalidOperationException("Choose a fresh surface material destination.");
+                    UnityEditor.AssetDatabase.CreateAsset(material,materialPath);
+                    materials[slot]=material;
+                }
+                renderer.sharedMaterials=materials;
+            }
+            UnityEditor.AssetDatabase.SaveAssets();
+        }
         var target=new UnityEngine.Vector4((float)item["bounds"][0],(float)item["bounds"][1],(float)item["bounds"][2],(float)item["bounds"][3]);
         bool support=(bool)item["support"];
         if(support)
@@ -111,7 +155,13 @@ try
                 var observedHeight=rect.w-rect.y;
                 if(observedHeight<=0) throw new System.InvalidOperationException("Invalid projected silhouette.");
                 var scale=UnityEngine.Mathf.Clamp((target.w-target.y)/observedHeight,.5f,2);
-                instance.transform.localScale*=scale;
+                if (camera.orthographic)
+                {
+                    var horizontal=UnityEngine.Mathf.Clamp((target.z-target.x)/(rect.z-rect.x),.7f,1.4f);
+                    instance.transform.localScale=UnityEngine.Vector3.Scale(instance.transform.localScale,
+                        new UnityEngine.Vector3(horizontal,scale,horizontal));
+                }
+                else instance.transform.localScale*=scale;
                 var bound=BoundsOf(instance);
                 instance.transform.position-=UnityEngine.Vector3.up*bound.min.y;
                 rect=Projection(instance);
@@ -120,8 +170,35 @@ try
                 instance.transform.position+=desired-current;
             }
         }
+        var offset=plan["placement_offsets"]?[(string)item["id"]];
+        if (offset!=null)
+        {
+            var initial=Projection(instance);
+            float x=(initial.x+initial.z)/2,y=initial.y;
+            instance.transform.position+=Ground(x+(float)offset[0],y+(float)offset[1])-Ground(x,y);
+        }
         var final=Projection(instance);
         projected.Add(instance.name,new[]{UnityEngine.Mathf.Clamp01(final.x),UnityEngine.Mathf.Clamp01(final.y),UnityEngine.Mathf.Clamp01(final.z),UnityEngine.Mathf.Clamp01(final.w)});
+    }
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene, scenePath))
+        throw new System.InvalidOperationException("Could not save scene.");
+    UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+    scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    var roots = scene.GetRootGameObjects();
+    var savedCamera = System.Array.Find(roots, root => root.name == "Reference Camera");
+    if (savedCamera == null || savedCamera.GetComponent<UnityEngine.Camera>() == null)
+        throw new System.InvalidOperationException("Saved camera missing.");
+    cameraObject = savedCamera;
+    camera = savedCamera.GetComponent<UnityEngine.Camera>();
+    camera.aspect = (float)plan["width"] / (float)plan["height"];
+    int dependencyCount = 0;
+    foreach (var item in plan["objects"])
+    {
+        var root = System.Array.Find(roots, candidate => candidate.name == (string)item["id"]);
+        if (root == null || !UnityEditor.PrefabUtility.IsPartOfPrefabInstance(root) ||
+            UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root) != (string)item["path"])
+            throw new System.InvalidOperationException("Saved prefab connection differs from the verified dependency.");
+        dependencyCount++;
     }
     foreach(var root in scene.GetRootGameObjects())
     {
@@ -141,9 +218,7 @@ try
     image.ReadPixels(new UnityEngine.Rect(0,0,width,height),0,0);
     System.IO.File.WriteAllBytes(renderPath,UnityEngine.ImageConversion.EncodeToPNG(image));
     camera.targetTexture=null;
-    if(!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene,scenePath))
-        throw new System.InvalidOperationException("Could not save scene.");
-    return new {verified=true,scene=scenePath,rootCount=scene.rootCount,projected};
+    return new {verified=true,scene=scenePath,rootCount=scene.rootCount,projected,savedSceneReopened=true,dependencyCount};
 }
 finally
 {

@@ -1,0 +1,5 @@
+{
+  "shape": "Cylinder",
+  "depth_ratio": 0.5,
+  "reason": "Matches observed cylindrical silhouette and semantic parts with yellow color and matte finish."
+}

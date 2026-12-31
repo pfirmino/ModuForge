@@ -1,0 +1,5 @@
+{
+  "shape": "floor",
+  "depth_ratio": 0.34,
+  "reason": "Flat gray surface matches observed ground plane with no texture or depth cues."
+}

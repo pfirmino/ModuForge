@@ -1,0 +1,119 @@
+{
+  "model": {
+    "parts": [
+      {
+        "name": "cylinder_body",
+        "shape": "Cube",
+        "center": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "size": [
+          0.8,
+          1.0,
+          0.8
+        ],
+        "color": "#D4A017",
+        "layer": 0,
+        "supports": "bottom_base"
+      },
+      {
+        "name": "top_cap",
+        "shape": "Cube",
+        "center": [
+          0.5,
+          0.95,
+          0.5
+        ],
+        "size": [
+          0.8,
+          0.1,
+          0.8
+        ],
+        "color": "#D4A017",
+        "layer": 1,
+        "supports": ""
+      },
+      {
+        "name": "bottom_base",
+        "shape": "Cube",
+        "center": [
+          0.5,
+          0.05,
+          0.5
+        ],
+        "size": [
+          0.8,
+          0.1,
+          0.8
+        ],
+        "color": "#D4A017",
+        "layer": 0,
+        "supports": ""
+      }
+    ]
+  },
+  "resolved_parts": [
+    {
+      "name": "cylinder_body",
+      "shape": "Cube",
+      "position": [
+        0.0,
+        -0.06000000000000005,
+        0.0
+      ],
+      "scale": [
+        0.7320000000000001,
+        1.08,
+        0.7320000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#D4A017"
+    },
+    {
+      "name": "top_cap",
+      "shape": "Cube",
+      "position": [
+        0.0,
+        -0.5399999999999999,
+        0.0
+      ],
+      "scale": [
+        0.7320000000000001,
+        0.12,
+        0.7320000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#D4A017"
+    },
+    {
+      "name": "bottom_base",
+      "shape": "Cube",
+      "position": [
+        0.0,
+        0.54,
+        0.0
+      ],
+      "scale": [
+        0.7320000000000001,
+        0.12,
+        0.7320000000000001
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "color": "#D4A017"
+    }
+  ]
+}

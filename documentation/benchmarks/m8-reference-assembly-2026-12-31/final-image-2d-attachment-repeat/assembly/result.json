@@ -1,0 +1,83 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-9knguivi",
+  "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nrcrp94u/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-3pj4xyax/result.json in Assets/Scenes/M8ReferenceImageEndToEnd2DRepeat.unity. Match the original reference; save, reopen, render and correct measured discrepancies.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceImageEndToEnd2DRepeat.unity",
+    "rootCount": 5,
+    "savedSceneReopened": true,
+    "dependencyCount": 4,
+    "projected": {
+      "red_circle": [
+        0.118999958,
+        0.305,
+        0.290999979,
+        0.56
+      ],
+      "yellow_triangle": [
+        0.396,
+        0.487,
+        0.555,
+        0.742
+      ],
+      "blue_square": [
+        0.67,
+        0.325999945,
+        0.841999948,
+        0.581
+      ],
+      "gray_bar": [
+        0.06999996,
+        0.144,
+        0.932000041,
+        0.258
+      ]
+    }
+  },
+  "metrics": {
+    "mean_rgb_error": 2.6046023898654513,
+    "fraction_within_rgb_distance_45": 0.9748484293619791,
+    "landmark_color_match": {
+      "red_circle": 1.0,
+      "yellow_triangle": 0.9890625,
+      "blue_square": 1.0,
+      "gray_bar": 1.0
+    },
+    "landmark_luminance_ratio": {
+      "red_circle": 0.9502762430939227,
+      "yellow_triangle": 0.8606245988081842,
+      "blue_square": 0.922872340425532,
+      "gray_bar": 1.0553633217993081
+    },
+    "geometry_errors": {
+      "red_circle": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "yellow_triangle": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "blue_square": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "gray_bar": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      }
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left and right scenes are identical in major geometry, relative placement, palette, and framing. Both scenes contain a red circle, a yellow triangle, and a blue square arranged in the same order. The colors are consistent (red, yellow, blue), and the lighting and shading are uniform across both scenes. No major parts are missing, and there are no material or compositional errors. The only minor difference is that the blue square on the right has a slightly different hue (a more teal-blue), but this is within acceptable prototype fidelity and does not affect the overall structural or compositional match."
+  },
+  "elapsed_seconds": 6.11,
+  "observed_tokens": 1271,
+  "observed_tool_calls": 7
+}

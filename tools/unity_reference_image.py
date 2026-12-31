@@ -291,6 +291,35 @@ def run_reference_image(project,brief,attachments):
                 refined_part=refine_color_bounds(cropped,part["bounds"],part["color"])
                 if refined_part:
                     part["bounds"]=refined_part["bounds"];part["pixel_evidence"]=refined_part
+            # A partially cropped single-part object can reveal a more
+            # reliable color than the initial full-image interpretation.
+            # Use it only to recover a unique nearby connected region.
+            if len(item["material_ids"])==1 and item["layer"]!="background" and not item.get("pixel_evidence"):
+                measured=[part["pixel_evidence"] for part in parts["parts"] if part.get("pixel_evidence")]
+                sampled=max(measured,key=lambda row:row["pixels"])["sampled_color"] if measured else None
+                if sampled:
+                    rgb=np.array([int(sampled[i:i+2],16) for i in (1,3,5)])
+                    if any(np.linalg.norm(rgb-np.array([int(part["color"][i:i+2],16) for i in (1,3,5)]))>75 for part in parts["parts"]):
+                        sampled=None
+                if sampled:
+                    recovered=refine_color_bounds(image,item["bounds"],sampled)
+                    if recovered:
+                        item["bounds"]=recovered["bounds"]
+                        item["pixel_evidence"]={**recovered,"source":"crop_semantic_palette"}
+                        if sum(item["material_ids"][0] in obj["material_ids"] for obj in plan["objects"])==1:
+                            material=next(m for m in plan["materials"] if m["id"]==item["material_ids"][0])
+                            item["pixel_evidence"]["original_material_color"]=material["color"]
+                            material["color"]=recovered["sampled_color"]
+                        cropped,rectangle=crop_image(image,item["bounds"])
+                        cropped.save(evidence/f"crop-{item['id']}.png")
+                        parts=vision(cropped,description+" The crop has been expanded using a measured color region.",PART_SCHEMA,47,1500)
+                        validate_parts(parts)
+                        atomic_json(evidence/f"parts-{item['id']}-expanded.json",parts)
+                        for part in parts["parts"]:
+                            part["model_bounds"]=part["bounds"][:]
+                            refined_part=refine_color_bounds(cropped,part["bounds"],part["color"])
+                            if refined_part:
+                                part["bounds"]=refined_part["bounds"];part["pixel_evidence"]=refined_part
             bounds=item["bounds"]
             objects.append({**item,"crop":f"crop-{item['id']}.png","crop_pixels":rectangle,"modeling":parts,
                 "relative_image_center":[(bounds[0]+bounds[2])/2000,(bounds[1]+bounds[3])/2000],

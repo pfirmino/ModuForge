@@ -1,0 +1,61 @@
+{
+  "dimension": "2d",
+  "width": 768,
+  "height": 512,
+  "orthographic_size": 2.5,
+  "background": null,
+  "objects": [
+    {
+      "id": "red_circle",
+      "path": "Assets/M8ReferenceModels/SideC/red_circle-1/red_circle.prefab",
+      "center": [
+        -2.2125000000000004,
+        -0.3375
+      ],
+      "size": [
+        1.2899999999999998,
+        1.275
+      ],
+      "layer": 200
+    },
+    {
+      "id": "yellow_triangle",
+      "path": "Assets/M8ReferenceModels/SideC/yellow_triangle-1/yellow_triangle.prefab",
+      "center": [
+        -0.18375000000000016,
+        0.5725
+      ],
+      "size": [
+        1.1925000000000001,
+        1.275
+      ],
+      "layer": 100
+    },
+    {
+      "id": "blue_square",
+      "path": "Assets/M8ReferenceModels/SideC/blue_square-1/blue_square.prefab",
+      "center": [
+        1.92,
+        -0.23249999999999993
+      ],
+      "size": [
+        1.2899999999999998,
+        1.275
+      ],
+      "layer": 100
+    },
+    {
+      "id": "gray_bar",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd2DRepeat/gray_bar-1/gray_bar.prefab",
+      "center": [
+        0.007500000000000007,
+        -1.495
+      ],
+      "size": [
+        6.465,
+        0.5700000000000001
+      ],
+      "layer": 0
+    }
+  ]
+}

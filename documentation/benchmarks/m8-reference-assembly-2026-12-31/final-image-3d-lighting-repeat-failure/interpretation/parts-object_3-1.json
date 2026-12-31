@@ -1,0 +1,24 @@
+{
+  "silhouette": "The floor is a flat, gray plane that extends from the bottom edge of the image to the top, with a slight perspective that makes it appear to recede into the distance. It is bounded by the light blue background on all sides.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "floor",
+      "label": "floor",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#A9A9A9",
+      "confidence": 1.0,
+      "visible_detail": "The floor is a flat, gray plane that extends from the bottom edge of the image to the top, with a slight perspective that makes it appear to recede into the distance. It is bounded by the light blue background on all sides."
+    }
+  ],
+  "negative_space": "The negative space is the light blue background surrounding the gray floor. It is visible above the floor and on the left and right sides, forming a border around the scene.",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

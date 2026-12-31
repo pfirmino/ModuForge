@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The gray ground in the reference image matches the flat, elongated gray plane in the prototype views. Its proportions and color are consistent across all views, with no significant lighting or depth discrepancies."
+}

@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "Both images show a solid blue square with clean edges and uniform color, matching the reference. The only difference is the background color, which does not affect the object's silhouette, proportions, or dominant palette."
+}

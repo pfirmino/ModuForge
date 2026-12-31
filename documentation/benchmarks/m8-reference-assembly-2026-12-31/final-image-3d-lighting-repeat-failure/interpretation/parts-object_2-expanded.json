@@ -1,0 +1,69 @@
+{
+  "silhouette": "A blue cube viewed from a three-quarter perspective, showing three of its faces. The cube is positioned on a gray surface with a light blue background.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "front_face",
+      "label": "front face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        120,
+        830,
+        880
+      ],
+      "parent": "",
+      "color": "#2E5AA8",
+      "confidence": 0.99,
+      "visible_detail": "The front face is a large, solid blue rectangle, occupying the majority of the cube's visible area."
+    },
+    {
+      "id": "top_face",
+      "label": "top face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        120,
+        830,
+        250
+      ],
+      "parent": "",
+      "color": "#2E5AA8",
+      "confidence": 0.99,
+      "visible_detail": "The top face is a blue rectangle, appearing slightly darker due to lighting, and is connected to the front face along the top edge."
+    },
+    {
+      "id": "left_face",
+      "label": "left face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        170,
+        120,
+        250,
+        880
+      ],
+      "parent": "",
+      "color": "#2E5AA8",
+      "confidence": 0.99,
+      "visible_detail": "The left face is a blue rectangle, connected to the front face along the left edge and to the top face along the left-top edge."
+    },
+    {
+      "id": "right_face",
+      "label": "right face of the cube",
+      "family": "cylinder",
+      "bounds": [
+        750,
+        120,
+        830,
+        880
+      ],
+      "parent": "",
+      "color": "#2E5AA8",
+      "confidence": 0.99,
+      "visible_detail": "The right face is a blue rectangle, connected to the front face along the right edge and to the top face along the right-top edge."
+    }
+  ],
+  "negative_space": "The negative space is the gray surface beneath the cube and the light blue background above it. There is no negative space within the cube itself, as it is a solid object.",
+  "unknown_geometry": "None",
+  "crop_contains_object": true
+}

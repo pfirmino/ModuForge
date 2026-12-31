@@ -36,7 +36,10 @@ try
             (float)item["size"][0]/bounds.size.x, (float)item["size"][1]/bounds.size.y, 1);
         bounds = renderers[0].bounds;
         foreach (var renderer in renderers) bounds.Encapsulate(renderer.bounds);
-        instance.transform.position += new UnityEngine.Vector3((float)item["center"][0], (float)item["center"][1], 0) - bounds.center;
+        var offset = plan["placement_offsets"]?[(string)item["id"]];
+        float dx = offset == null ? 0 : (float)offset[0] * 5 * (float)plan["width"] / (float)plan["height"];
+        float dy = offset == null ? 0 : (float)offset[1] * 5;
+        instance.transform.position += new UnityEngine.Vector3((float)item["center"][0]+dx, (float)item["center"][1]+dy, 0) - bounds.center;
     }
     var cameraObject = new UnityEngine.GameObject("Reference Camera");
     UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(cameraObject, scene);
@@ -49,6 +52,33 @@ try
         throw new System.InvalidOperationException("Invalid background color.");
     camera.backgroundColor = color;
     cameraObject.tag = "MainCamera";
+    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene, scenePath))
+        throw new System.InvalidOperationException("Could not save scene.");
+    UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+    scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(scenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+    var roots = scene.GetRootGameObjects();
+    var savedCamera = System.Array.Find(roots, root => root.name == "Reference Camera");
+    if (savedCamera == null || savedCamera.GetComponent<UnityEngine.Camera>() == null)
+        throw new System.InvalidOperationException("Saved camera missing.");
+    cameraObject = savedCamera;
+    camera = savedCamera.GetComponent<UnityEngine.Camera>();
+    camera.aspect = (float)plan["width"] / (float)plan["height"];
+    int dependencyCount = 0;
+    var projected = new System.Collections.Generic.Dictionary<string,object>();
+    foreach (var item in plan["objects"])
+    {
+        var root = System.Array.Find(roots, candidate => candidate.name == (string)item["id"]);
+        if (root == null || !UnityEditor.PrefabUtility.IsPartOfPrefabInstance(root) ||
+            UnityEditor.PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root) != (string)item["path"])
+            throw new System.InvalidOperationException("Saved prefab connection differs from the verified dependency.");
+        var sprites=root.GetComponentsInChildren<UnityEngine.SpriteRenderer>();
+        var rect=sprites[0].bounds;
+        foreach (var sprite in sprites) rect.Encapsulate(sprite.bounds);
+        var a=camera.WorldToViewportPoint(rect.min);
+        var b=camera.WorldToViewportPoint(rect.max);
+        projected.Add((string)item["id"],new[]{a.x,a.y,b.x,b.y});
+        dependencyCount++;
+    }
     foreach (var root in scene.GetRootGameObjects())
     {
         var copy = UnityEngine.Object.Instantiate(root);
@@ -72,9 +102,7 @@ try
     image.ReadPixels(new UnityEngine.Rect(0,0,width,height),0,0);
     System.IO.File.WriteAllBytes(renderPath,UnityEngine.ImageConversion.EncodeToPNG(image));
     camera.targetTexture = null;
-    if (!UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene,scenePath))
-        throw new System.InvalidOperationException("Could not save scene.");
-    return new { verified = true, scene = scenePath, rootCount = scene.rootCount };
+    return new { verified = true, scene = scenePath, rootCount = scene.rootCount, savedSceneReopened = true, dependencyCount, projected };
 }
 finally
 {

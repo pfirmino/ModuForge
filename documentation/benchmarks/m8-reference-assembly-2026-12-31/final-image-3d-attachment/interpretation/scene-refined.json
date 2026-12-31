@@ -1,0 +1,192 @@
+{
+  "dimension": "2d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "no camera parameters visible, but perspective cues suggest a front-facing camera with slight angle",
+  "lighting": {
+    "description": "soft, diffuse lighting with no strong shadows, suggesting a single or multiple omnidirectional light sources",
+    "direction": "top",
+    "confidence": 0.9
+  },
+  "materials": [
+    {
+      "id": "material_ground",
+      "label": "Ground Plane",
+      "color": "#A0A0A0",
+      "surface": "flat"
+    },
+    {
+      "id": "material_cylinder",
+      "label": "Yellow Cylinder",
+      "color": "#D4A017",
+      "surface": "smooth"
+    },
+    {
+      "id": "material_sphere",
+      "label": "Red Sphere",
+      "color": "#E63946",
+      "surface": "smooth"
+    },
+    {
+      "id": "material_cube",
+      "label": "Blue Cube",
+      "color": "#2E5FAA",
+      "surface": "smooth"
+    }
+  ],
+  "objects": [
+    {
+      "id": "ground",
+      "label": "Ground Plane",
+      "family": "platform",
+      "bounds": [
+        0,
+        428,
+        1000,
+        768
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "material_ground"
+      ],
+      "visibility": "visible",
+      "confidence": 1.0,
+      "observed": "flat, gray surface extending to edges, no texture or detail, serves as base for other objects",
+      "uncertainty": "no uncertainty, fully visible and defined",
+      "model_bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          0,
+          428,
+          1000,
+          768
+        ],
+        "sampled_color": "#A9B0B7",
+        "overlap_with_model": 0.34,
+        "pixels": 40928
+      }
+    },
+    {
+      "id": "cylinder",
+      "label": "Yellow Cylinder",
+      "family": "cylinder",
+      "bounds": [
+        271,
+        355,
+        393,
+        595
+      ],
+      "parent": "ground",
+      "layer": "midground",
+      "material_ids": [
+        "material_cylinder"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "yellow cylinder with rounded top and vertical sides, standing upright on ground",
+      "uncertainty": "no uncertainty, fully visible and defined",
+      "model_bounds": [
+        250,
+        300,
+        400,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          271,
+          355,
+          393,
+          595
+        ],
+        "sampled_color": "#C8A02F",
+        "overlap_with_model": 0.5534,
+        "pixels": 4235
+      }
+    },
+    {
+      "id": "sphere",
+      "label": "Red Sphere",
+      "family": "sphere",
+      "bounds": [
+        457,
+        402,
+        555,
+        534
+      ],
+      "parent": "ground",
+      "layer": "midground",
+      "material_ids": [
+        "material_sphere"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "red sphere with smooth surface, centered between cylinder and cube",
+      "uncertainty": "no uncertainty, fully visible and defined",
+      "model_bounds": [
+        400,
+        350,
+        500,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          457,
+          402,
+          555,
+          534
+        ],
+        "sampled_color": "#C34242",
+        "overlap_with_model": 0.2082,
+        "pixels": 1666
+      }
+    },
+    {
+      "id": "cube",
+      "label": "Blue Cube",
+      "family": "cylinder",
+      "bounds": [
+        598,
+        378,
+        748,
+        598
+      ],
+      "parent": "ground",
+      "layer": "midground",
+      "material_ids": [
+        "material_cube"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "blue cube with sharp edges and flat faces, standing upright on ground",
+      "uncertainty": "no uncertainty, fully visible and defined",
+      "model_bounds": [
+        550,
+        350,
+        650,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          598,
+          378,
+          748,
+          598
+        ],
+        "sampled_color": "#2C65AC",
+        "overlap_with_model": 0.203,
+        "pixels": 5307
+      }
+    }
+  ],
+  "uncertainties": [
+    "no visible camera parameters",
+    "no visible lighting parameters",
+    "no visible depth or scale cues beyond relative positioning"
+  ]
+}

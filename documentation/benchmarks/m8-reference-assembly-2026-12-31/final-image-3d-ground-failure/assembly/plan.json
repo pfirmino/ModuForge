@@ -1,0 +1,127 @@
+{
+  "dimension": "3d",
+  "width": 768,
+  "height": 512,
+  "orthographic": false,
+  "shadow_receiver": false,
+  "background": null,
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "path": "Assets/M8ReferenceModels/PerspectiveA/yellow_cylinder-1/yellow_cylinder.prefab",
+      "bounds": [
+        0.271,
+        0.405,
+        0.393,
+        0.645
+      ],
+      "center": [
+        -1.2599999999999998,
+        0.1250000000000001
+      ],
+      "size": [
+        0.915,
+        1.2
+      ],
+      "support": false
+    },
+    {
+      "id": "red_sphere",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatB/red_sphere-1/red_sphere.prefab",
+      "bounds": [
+        0.457,
+        0.46599999999999997,
+        0.555,
+        0.598
+      ],
+      "center": [
+        0.04500000000000004,
+        0.15999999999999986
+      ],
+      "size": [
+        0.735,
+        0.66
+      ],
+      "support": false
+    },
+    {
+      "id": "blue_cube",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatB/blue_cube-1/blue_cube.prefab",
+      "bounds": [
+        0.598,
+        0.402,
+        0.748,
+        0.622
+      ],
+      "center": [
+        1.2975000000000003,
+        0.06000000000000005
+      ],
+      "size": [
+        1.125,
+        1.1
+      ],
+      "support": false
+    },
+    {
+      "id": "gray_ground",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatB/gray_ground-1/gray_ground.prefab",
+      "bounds": [
+        0.0,
+        0.23199999999999998,
+        1.0,
+        0.5720000000000001
+      ],
+      "center": [
+        0.0,
+        -0.4899999999999999
+      ],
+      "size": [
+        7.5,
+        1.7000000000000002
+      ],
+      "support": true,
+      "far_edge": [
+        0.20833333333333334,
+        0.7916666666666666,
+        0.5720000000000001
+      ]
+    },
+    {
+      "id": "light_blue_background",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatB/light_blue_background-1/light_blue_background.prefab",
+      "bounds": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        7.5,
+        5.0
+      ],
+      "support": true,
+      "far_edge": [
+        0.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "camera": {
+    "elevation": 30,
+    "fov": 60,
+    "yaw": 0,
+    "light_yaw": 0,
+    "light_elevation": 90,
+    "reason": "Based on the earlier context, the camera is positioned at a front viewpoint with no visible camera parameters, no depth cues, and no shadows. The lighting is uniform, with no shadows and no visible light sources, and the direction is top. To match the original reference scene, the camera should be set to a front viewpoint with an elevation of 30 degrees downward from horizontal, a field of view of 60 degrees vertically, and a yaw of 0 degrees. The light should be positioned at a top direction with a yaw of 0 degrees and an elevation of 90 degrees.",
+    "model_yaw": 0,
+    "model_fov": 60,
+    "alignment": "Symmetric observed horizontal support edge in front view."
+  },
+  "assumption": "Single-view estimated depth and camera, image-space bounds are observations."
+}

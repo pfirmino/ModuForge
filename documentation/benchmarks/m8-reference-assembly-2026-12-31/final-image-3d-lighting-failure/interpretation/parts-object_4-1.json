@@ -1,0 +1,84 @@
+{
+  "silhouette": "The visible silhouette is a light blue rectangular background that fills the entire frame, with a gray platform in the center. On the platform are three 3D objects: a yellow cylinder on the left, a red sphere in the middle, and a blue cube.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "light blue background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#D0D9E6",
+      "confidence": 1.0,
+      "visible_detail": "The background is a solid light blue color, filling the entire image. It has no texture or pattern and serves as a backdrop for the objects on the gray platform."
+    },
+    {
+      "id": "platform",
+      "label": "gray platform",
+      "family": "plane",
+      "bounds": [
+        0,
+        420,
+        1000,
+        680
+      ],
+      "parent": "",
+      "color": "#A0A0A0",
+      "confidence": 1.0,
+      "visible_detail": "The platform is a gray, flat surface that extends horizontally across the middle of the image. It is the base on which the three 3D objects rest."
+    },
+    {
+      "id": "yellow_cylinder",
+      "label": "yellow cylinder",
+      "family": "cylinder",
+      "bounds": [
+        260,
+        350,
+        400,
+        580
+      ],
+      "parent": "",
+      "color": "#D4A017",
+      "confidence": 1.0,
+      "visible_detail": "A yellow cylinder with a circular top and rectangular sides, standing upright on the gray platform. Its height is approximately equal to its diameter."
+    },
+    {
+      "id": "red_sphere",
+      "label": "red sphere",
+      "family": "sphere",
+      "bounds": [
+        430,
+        380,
+        550,
+        520
+      ],
+      "parent": "",
+      "color": "#D03025",
+      "confidence": 1.0,
+      "visible_detail": "A red sphere with a smooth, rounded surface, positioned between the yellow cylinder and the blue cube. It appears to be slightly smaller than the cylinder and cube."
+    },
+    {
+      "id": "blue_cube",
+      "label": "blue cube",
+      "family": "cylinder",
+      "bounds": [
+        580,
+        360,
+        750,
+        580
+      ],
+      "parent": "",
+      "color": "#2E5FAA",
+      "confidence": 1.0,
+      "visible_detail": "A blue cube with six square faces, standing upright on the gray platform. Its dimensions appear to be roughly equal to the yellow cylinder."
+    }
+  ],
+  "negative_space": "The negative space is the light blue background surrounding the gray platform and the three 3D objects. It is uniform and uncluttered, providing a clean contrast to the objects on ",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

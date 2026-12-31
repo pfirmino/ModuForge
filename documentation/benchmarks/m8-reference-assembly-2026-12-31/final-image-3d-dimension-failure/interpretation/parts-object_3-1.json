@@ -1,0 +1,69 @@
+{
+  "silhouette": "A flat, gray, rectangular plane that extends from the bottom edge of the image to the top, with a slight perspective slant, appearing wider at the bottom and tapering slightly toward the top edges.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "ground",
+      "label": "gray_ground",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#A9A9A9",
+      "confidence": 1.0,
+      "visible_detail": "The ground is a flat, gray surface with a slight perspective slant, appearing wider at the bottom and tapering slightly toward the top edges. It supports three 3D objects: a yellow cylinder on the left, a red sphere in the center, and a\u84dd\u8272\u7acb\u65b9"
+    },
+    {
+      "id": "cylinder",
+      "label": "yellow_cylinder",
+      "family": "cylinder",
+      "bounds": [
+        260,
+        0,
+        400,
+        500
+      ],
+      "parent": "ground",
+      "color": "#DAA520",
+      "confidence": 1.0,
+      "visible_detail": "A yellow cylinder standing upright on the gray ground, positioned on the left side of the scene."
+    },
+    {
+      "id": "sphere",
+      "label": "red_sphere",
+      "family": "sphere",
+      "bounds": [
+        450,
+        0,
+        550,
+        500
+      ],
+      "parent": "ground",
+      "color": "#DC143C",
+      "confidence": 1.0,
+      "visible_detail": "A red sphere resting on the gray ground, positioned in the center of the scene, between the yellow cylinder and the blue cube."
+    },
+    {
+      "id": "cube",
+      "label": "blue_cube",
+      "family": "cylinder",
+      "bounds": [
+        600,
+        0,
+        750,
+        500
+      ],
+      "parent": "ground",
+      "color": "#1E90FF",
+      "confidence": 1.0,
+      "visible_detail": "A blue cube standing upright on the gray ground, positioned on the right side of the scene."
+    }
+  ],
+  "negative_space": "The negative space is the light blue background that surrounds the gray ground and the three 3D objects. It is visible above the ground plane and on the left and right sides of the",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

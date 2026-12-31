@@ -1,0 +1,104 @@
+{
+  "dimension": "3d",
+  "width": 768,
+  "height": 512,
+  "orthographic": false,
+  "shadow_receiver": false,
+  "background": "#D0D0D0",
+  "objects": [
+    {
+      "id": "object_0",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatD/object_0-1/object_0.prefab",
+      "bounds": [
+        0.271,
+        0.405,
+        0.393,
+        0.645
+      ],
+      "center": [
+        -1.2599999999999998,
+        0.1250000000000001
+      ],
+      "size": [
+        0.915,
+        1.2
+      ],
+      "support": false
+    },
+    {
+      "id": "object_1",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatD/object_1-1/object_1.prefab",
+      "bounds": [
+        0.457,
+        0.46599999999999997,
+        0.555,
+        0.598
+      ],
+      "center": [
+        0.04500000000000004,
+        0.15999999999999986
+      ],
+      "size": [
+        0.735,
+        0.66
+      ],
+      "support": false
+    },
+    {
+      "id": "object_2",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatF/object_2-1/object_2.prefab",
+      "bounds": [
+        0.598,
+        0.402,
+        0.748,
+        0.622
+      ],
+      "center": [
+        1.2975000000000003,
+        0.06000000000000005
+      ],
+      "size": [
+        1.125,
+        1.1
+      ],
+      "support": false
+    },
+    {
+      "id": "object_3",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DRepeatD/object_3-1/object_3.prefab",
+      "bounds": [
+        0.0,
+        0.23199999999999998,
+        1.0,
+        0.5720000000000001
+      ],
+      "center": [
+        0.0,
+        -0.4899999999999999
+      ],
+      "size": [
+        7.5,
+        1.7000000000000002
+      ],
+      "support": true,
+      "far_edge": [
+        0.20833333333333334,
+        0.7916666666666666,
+        0.5720000000000001
+      ]
+    }
+  ],
+  "camera": {
+    "elevation": 30,
+    "fov": 60,
+    "yaw": 0,
+    "light_yaw": -180,
+    "light_elevation": 45,
+    "reason": "Matched reference scene with verified modeling receipt. Adjusted elevation and light direction to align with original reference. Reopened and rendered to correct discrepancies.",
+    "model_elevation": 30,
+    "model_yaw": 0,
+    "model_fov": 60,
+    "alignment": "Symmetric observed horizontal support edge in front view."
+  },
+  "assumption": "Single-view estimated depth and camera, image-space bounds are observations."
+}

@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-gvikq1cs",
+  "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-tpv0wwny/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-ybzfy6_5/result.json in Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatDRevision1.unity. Match the original reference and verify the saved scene.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "0 is less than the minimum of 10\n\nFailed validating 'minimum' in schema['properties']['elevation']:\n    {'maximum': 65, 'minimum': 10, 'type': 'number'}\n\nOn instance['elevation']:\n    0",
+  "elapsed_seconds": 1.315,
+  "observed_tokens": 361,
+  "observed_tool_calls": 5
+}

@@ -1,0 +1,92 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-utb48ccy",
+  "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/perspective-path-repeat/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/3d-final-repeat/result.json in Assets/Scenes/M8ReferencePlacement3DCorrectionARevision1.unity. Match the original reference and verify the saved scene.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferencePlacement3DCorrectionARevision1.unity",
+    "rootCount": 6,
+    "projected": {
+      "yellow_cylinder": [
+        0.263444245,
+        0.4050006,
+        0.4005558,
+        0.645000637
+      ],
+      "red_sphere": [
+        0.459018439,
+        0.4629994,
+        0.548981547,
+        0.5979994
+      ],
+      "blue_cube": [
+        0.5860701,
+        0.40200004,
+        0.7599299,
+        0.622000039
+      ],
+      "floor": [
+        0.00282359123,
+        0.223427773,
+        0.9971765,
+        0.572000444
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 4
+  },
+  "metrics": {
+    "mean_rgb_error": 11.800990634494358,
+    "fraction_within_rgb_distance_45": 0.945220947265625,
+    "landmark_color_match": {
+      "yellow_cylinder": 1.0,
+      "red_sphere": 0.7267801857585139,
+      "blue_cube": 1.0,
+      "floor": 0.9202701065891473
+    },
+    "landmark_luminance_ratio": {
+      "yellow_cylinder": 0.9421886896809321,
+      "red_sphere": 1.2237554721557422,
+      "blue_cube": 1.0221252736110216,
+      "floor": 1.0286862088251985
+    },
+    "projected_iou": {
+      "yellow_cylinder": 0.889782081519122,
+      "red_sphere": 0.8819838775983079,
+      "blue_cube": 0.8627638469569595,
+      "floor": 0.9700328713052968
+    },
+    "geometry_errors": {
+      "yellow_cylinder": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "red_sphere": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "blue_cube": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "floor": {
+        "center_error": 0.0043,
+        "size_ratio": 1.0252
+      }
+    },
+    "passed": true,
+    "support_edge_iou": {
+      "floor": 0.9781659388646285
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, framing, and visible lighting cues. All three objects \u2014 the yellow cylinder, red sphere, and blue cube \u2014 are positioned in the same spatial arrangement. The lighting and shadows are consistent, and the color palette is unchanged. Minor differences in surface shading or mesh tessellation are within acceptable prototype fidelity and do not affect the overall composition or object identity."
+  },
+  "elapsed_seconds": 19.886,
+  "observed_tokens": 1611,
+  "observed_tool_calls": 11
+}

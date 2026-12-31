@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-7np13q4c",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/perspective-path-repeat/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/3d-final-repeat/result.json in Assets/Scenes/M8ReferenceLightCorrectionFinalRepeatB.unity. Use initial estimates from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-assembly-2026-12-31/correction-fixtures/light/initial-estimates.json. Save, reopen and compare the actual scene with the reference. Identify and automatically correct any discrepancy through the responsible specialist.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "timed out",
+  "elapsed_seconds": 90.106,
+  "observed_tokens": 0,
+  "observed_tool_calls": 5
+}

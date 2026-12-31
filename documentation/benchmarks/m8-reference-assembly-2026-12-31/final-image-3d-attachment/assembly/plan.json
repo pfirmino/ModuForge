@@ -1,0 +1,103 @@
+{
+  "dimension": "3d",
+  "width": 768,
+  "height": 512,
+  "orthographic": false,
+  "shadow_receiver": false,
+  "background": null,
+  "objects": [
+    {
+      "id": "ground",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/ground-1/ground.prefab",
+      "bounds": [
+        0.0,
+        0.23199999999999998,
+        1.0,
+        0.5720000000000001
+      ],
+      "center": [
+        0.0,
+        -0.4899999999999999
+      ],
+      "size": [
+        7.5,
+        1.7000000000000002
+      ],
+      "support": true,
+      "far_edge": [
+        0.20833333333333334,
+        0.7916666666666666,
+        0.5720000000000001
+      ]
+    },
+    {
+      "id": "cylinder",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/cylinder-1/cylinder.prefab",
+      "bounds": [
+        0.271,
+        0.405,
+        0.393,
+        0.645
+      ],
+      "center": [
+        -1.2599999999999998,
+        0.1250000000000001
+      ],
+      "size": [
+        0.915,
+        1.2
+      ],
+      "support": false
+    },
+    {
+      "id": "sphere",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/sphere-1/sphere.prefab",
+      "bounds": [
+        0.457,
+        0.46599999999999997,
+        0.555,
+        0.598
+      ],
+      "center": [
+        0.04500000000000004,
+        0.15999999999999986
+      ],
+      "size": [
+        0.735,
+        0.66
+      ],
+      "support": false
+    },
+    {
+      "id": "cube",
+      "path": "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/cube-1/cube.prefab",
+      "bounds": [
+        0.598,
+        0.402,
+        0.748,
+        0.622
+      ],
+      "center": [
+        1.2975000000000003,
+        0.06000000000000005
+      ],
+      "size": [
+        1.125,
+        1.1
+      ],
+      "support": false
+    }
+  ],
+  "camera": {
+    "elevation": 15,
+    "fov": 60,
+    "yaw": 0,
+    "light_yaw": 0,
+    "light_elevation": 45,
+    "reason": "The reference scene indicates a front-facing camera with a slight downward angle (elevation 15\u00b0) to capture the floor and objects in perspective. The FOV of 60\u00b0 is standard for a balanced view. Lighting is described as soft and diffuse with a top direction, suggesting a light source at 45\u00b0 elevation and 0\u00b0 yaw. These parameters align with the observed perspective and floor cues, and they match the original reference scene.",
+    "model_yaw": 0,
+    "model_fov": 60,
+    "alignment": "Symmetric observed horizontal support edge in front view."
+  },
+  "assumption": "Single-view estimated depth and camera, image-space bounds are observations."
+}

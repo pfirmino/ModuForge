@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-0y3f_g74",
+  "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-44twn64t/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dmiwqp0s/result.json in Assets/Scenes/M8ReferenceImageEndToEnd3DRevision1.unity. Match the original reference and verify the saved scene.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "90 is greater than the maximum of 85\n\nFailed validating 'maximum' in schema['properties']['light_elevation']:\n    {'maximum': 85, 'minimum': 25, 'type': 'number'}\n\nOn instance['light_elevation']:\n    90",
+  "elapsed_seconds": 1.032,
+  "observed_tokens": 320,
+  "observed_tool_calls": 5
+}

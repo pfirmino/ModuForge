@@ -1,0 +1,55 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-48sligiz",
+  "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-httuq4iv/result.json in Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity. Match the original reference and verify the saved scene.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity",
+    "rootCount": 4,
+    "projected": {
+      "table": [
+        0.225000814,
+        0.1437496,
+        0.7765633,
+        0.7181239
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 26.806121961805555,
+    "fraction_within_rgb_distance_45": 0.8358854166666667,
+    "landmark_color_match": {
+      "table": 0.49774398395721925
+    },
+    "landmark_luminance_ratio": {
+      "table": 0.8938112240866474
+    },
+    "projected_iou": {
+      "table": 0.9974593088993775
+    },
+    "geometry_errors": {
+      "table": {
+        "center_error": 0.0007,
+        "size_ratio": 1.0025
+      }
+    },
+    "passed": true,
+    "support_edge_iou": {},
+    "compound_region_area_ratio": {
+      "#d1974e": 1.414926498303807,
+      "#614631": 1.0875715365511285
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual images are identical in geometry, relative placement, color palette, framing, and lighting cues. Both show a simple 3D table with a light brown top and dark brown legs, viewed from the same isometric angle. The shadows are cast in the same direction and intensity. All visual elements are consistent, with no missing parts, wrong proportions, or incorrect dominant colors. Minor differences in shading or mesh tessellation are within acceptable prototype fidelity."
+  },
+  "elapsed_seconds": 27.248,
+  "observed_tokens": 1615,
+  "observed_tool_calls": 11
+}

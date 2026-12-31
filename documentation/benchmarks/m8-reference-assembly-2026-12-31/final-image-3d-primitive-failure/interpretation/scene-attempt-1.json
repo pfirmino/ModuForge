@@ -1,0 +1,155 @@
+{
+  "dimension": "2d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "no visible camera parameters, no depth cues, no shadows",
+  "lighting": {
+    "description": "uniform, no shadows, no visible light sources",
+    "direction": "top",
+    "confidence": 0.9
+  },
+  "materials": [
+    {
+      "id": "yellow_cylinder_material",
+      "label": "Yellow Cylinder Material",
+      "color": "#D4A017",
+      "surface": "diffuse"
+    },
+    {
+      "id": "red_sphere_material",
+      "label": "Red Sphere Material",
+      "color": "#E03C3C",
+      "surface": "diffuse"
+    },
+    {
+      "id": "blue_cube_material",
+      "label": "Blue Cube Material",
+      "color": "#3A5FBA",
+      "surface": "diffuse"
+    },
+    {
+      "id": "gray_ground_material",
+      "label": "Gray Ground Material",
+      "color": "#A0A0A0",
+      "surface": "diffuse"
+    },
+    {
+      "id": "light_blue_background_material",
+      "label": "Light Blue Background Material",
+      "color": "#D4E6F1",
+      "surface": "diffuse"
+    }
+  ],
+  "objects": [
+    {
+      "id": "yellow_cylinder",
+      "label": "Yellow Cylinder",
+      "family": "prop",
+      "bounds": [
+        250,
+        300,
+        350,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "yellow_cylinder_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cylinder shape, yellow color, no texture, no shadow, no reflection, no occlusion, no edges or seams visible, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, ",
+      "uncertainty": "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real "
+    },
+    {
+      "id": "red_sphere",
+      "label": "Red Sphere",
+      "family": "prop",
+      "bounds": [
+        400,
+        350,
+        500,
+        500
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "red_sphere_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "sphere shape, red color, no texture, no shadow, no reflection, no occlusion, no edges or seams visible, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size,  ",
+      "uncertainty": "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real "
+    },
+    {
+      "id": "blue_cube",
+      "label": "Blue Cube",
+      "family": "prop",
+      "bounds": [
+        550,
+        350,
+        650,
+        550
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "blue_cube_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cube shape, blue color, no texture, no shadow, no reflection, no occlusion, no edges or seams visible, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size,  ",
+      "uncertainty": "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real "
+    },
+    {
+      "id": "gray_ground",
+      "label": "Gray Ground",
+      "family": "platform",
+      "bounds": [
+        0,
+        400,
+        1000,
+        700
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "gray_ground_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "flat surface, gray color, no texture, no shadow, no reflection, no occlusion, no edges or seams visible, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size,  ",
+      "uncertainty": "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real "
+    },
+    {
+      "id": "light_blue_background",
+      "label": "Light Blue Background",
+      "family": "platform",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "light_blue_background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "flat surface, light blue color, no texture, no shadow, no reflection, no occlusion, no edges or seams visible, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size",
+      "uncertainty": "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues, no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real "
+    }
+  ],
+  "uncertainties": [
+    "no visible edges or seams, no lighting variation, no perspective distortion, no depth cues",
+    "no camera parameters, no real-world dimensions, no scale or size, no occlusion, no real 3D",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real ",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real ",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real ",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real ",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real ",
+    "no real 3D, no real-world dimensions, no scale or size, no occlusion, no real 3D, no real "
+  ]
+}

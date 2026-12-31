@@ -1,0 +1,171 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "visual_review",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-twkszf76",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundTableE.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL. Correct rejected geometry through the modeling specialist if needed.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundTableE.unity",
+    "rootCount": 3,
+    "projected": {
+      "table": [
+        0.22499764,
+        0.143755049,
+        0.7765601,
+        0.7172073
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 14.474397786458333,
+    "fraction_within_rgb_distance_45": 0.847138671875,
+    "landmark_color_match": {
+      "table": 0.3051052807486631
+    },
+    "projected_iou": {
+      "table": 0.9990398165933004
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": false,
+    "reason": "The two tables are not identical. The left table has a lighter wood tone and thinner, more slender legs, while the right table has a slightly darker wood tone and thicker, blockier legs. The right table also appears to have a more pronounced shadow under its legs, suggesting a different lighting setup or material properties. The overall geometry is similar, but the visual style and material details differ significantly."
+  },
+  "correction_decision": {
+    "specialist": "geometry",
+    "reason": "The primary discrepancy is geometry, as the review explicitly states that the two tables are not identical in terms of proportions and structural details. The left table has thinner, more slender legs, while the right table has thicker, blockier legs. These differences in geometry are significant enough to affect the visual style and material appearance. Additionally, the review notes a more pronounced shadow under the right table's legs, which could be a result of differing geometry affecting light interaction. Since the review explicitly mentions geometry as the source of the discrepancy, this classification is supported by the evidence provided."
+  },
+  "modeling_correction": {
+    "brief": "Model the individual reference assets from \"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json\" in \"Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundTableE\" as a 3D prototype. Create a revised candidate matching the reference. Preserve semantic parts and URP Lit. Measured scene discrepancy: The two tables are not identical. The left table has a lighter wood tone and thinner, more slender legs, while the right table has a slightly darker wood tone and thicker, blockier legs. The right table also appears to have a more pronounced shadow under its legs, suggesting a different lighting setup or material properties. The overall geometry is similar, but the visual style and material details differ significantly. Specialist diagnosis: The primary discrepancy is geometry, as the review explicitly states that the two tables are not identical in terms of proportions and structural details. The left table has thinner, more slender legs, while the right table has thicker, blockier legs. These differences in geometry are significant enough to affect the visual style and material appearance. Additionally, the review notes a more pronounced shadow under the right table's legs, which could be a result of differing geometry affecting light interaction. Since the review explicitly mentions geometry as the source of the discrepancy, this classification is supported by the evidence provided.",
+    "route": "reference_modeling",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-so2xacwc",
+    "assets": [
+      {
+        "id": "table",
+        "prefab": "Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundTableE/table-1/table.prefab",
+        "source": "new",
+        "geometry": {
+          "partCount": 5,
+          "colors": {
+            "table_top": "#D29B5C",
+            "leg_1": "#7A5233",
+            "leg_2": "#7A5233",
+            "leg_3": "#7A5233",
+            "leg_4": "#7A5233"
+          },
+          "shaders": {
+            "table_top": "Universal Render Pipeline/Lit",
+            "leg_1": "Universal Render Pipeline/Lit",
+            "leg_2": "Universal Render Pipeline/Lit",
+            "leg_3": "Universal Render Pipeline/Lit",
+            "leg_4": "Universal Render Pipeline/Lit"
+          },
+          "validatedMeshes": 5,
+          "partBounds": {
+            "table_top": {
+              "min": [
+                -1.89466667,
+                0.51,
+                -1.02680731
+              ],
+              "max": [
+                0.34800005,
+                0.7033334,
+                0.6401407
+              ]
+            },
+            "leg_1": {
+              "min": [
+                -1.7717067,
+                0.0,
+                -0.944641948
+              ],
+              "max": [
+                -1.57837331,
+                0.51,
+                -0.64711833
+              ]
+            },
+            "leg_2": {
+              "min": [
+                0.06878199,
+                0.0,
+                -0.936023951
+              ],
+              "max": [
+                0.222673491,
+                0.51,
+                -0.7821325
+              ]
+            },
+            "leg_3": {
+              "min": [
+                0.05270887,
+                0.0,
+                0.379392684
+              ],
+              "max": [
+                0.22369945,
+                0.51,
+                0.55038327
+              ]
+            },
+            "leg_4": {
+              "min": [
+                -1.77036607,
+                0.0,
+                0.379392684
+              ],
+              "max": [
+                -1.59937561,
+                0.51,
+                0.55038327
+              ]
+            }
+          },
+          "dimensions": [
+            2.24266672,
+            0.7033334,
+            1.66694808
+          ]
+        },
+        "review": {
+          "silhouette": true,
+          "proportions": true,
+          "palette": true,
+          "reason": "The table in the reference image and the prototype images share a consistent silhouette, with a rectangular top and four legs. The relative proportions are maintained across all views, with the table top appearing significantly larger than the legs. The dominant color palette, featuring a light brown top and darker brown legs, is consistent across all images. The prototype accurately represents the compound structure of the table, with the top and legs as distinct parts, and the depth ratio is appropriately estimated for the isometric perspective. The lighting and shading are simplified but consistent with the flat, stylized aesthetic of the reference image."
+        },
+        "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+      }
+    ],
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "specification": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json",
+    "specification_sha256": "643a4f47812ec4afc32783a46d6af48ebe05ad4d26f634bf33ada651b2fff8f4",
+    "source_dimension": "2d",
+    "target_dimension": "3d",
+    "elapsed_seconds": 32.07,
+    "observed_tokens": 8659,
+    "observed_tool_calls": 14
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": false,
+    "stage": "input",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-3ds00xhd",
+    "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-so2xacwc/result.json in Assets/Scenes/M8ReferenceCompoundTableERevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "reason": "90 is greater than the maximum of 45\n\nFailed validating 'maximum' in schema['properties']['yaw']:\n    {'maximum': 45, 'minimum': -45, 'type': 'number'}\n\nOn instance['yaw']:\n    90",
+    "elapsed_seconds": 6.65,
+    "observed_tokens": 385,
+    "observed_tool_calls": 5
+  },
+  "elapsed_seconds": 80.793,
+  "observed_tokens": 11214,
+  "observed_tool_calls": 33
+}

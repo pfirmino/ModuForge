@@ -1,0 +1,276 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-vcosas2x",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/perspective-path-repeat/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/3d-final-repeat/result.json in Assets/Scenes/M8ReferenceCamera3DCorrectionB.unity. Use initial estimates from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-assembly-2026-12-31/correction-fixtures/camera3d/initial-estimates.json. Save, reopen and compare the actual scene with the reference. Identify and automatically correct any discrepancy through the responsible specialist.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCamera3DCorrectionBRevision1.unity",
+    "rootCount": 6,
+    "projected": {
+      "yellow_cylinder": [
+        0.263444245,
+        0.4050006,
+        0.4005558,
+        0.645000637
+      ],
+      "red_sphere": [
+        0.459018439,
+        0.4629994,
+        0.548981547,
+        0.5979994
+      ],
+      "blue_cube": [
+        0.5860701,
+        0.40200004,
+        0.7599299,
+        0.622000039
+      ],
+      "floor": [
+        0.00282359123,
+        0.223427773,
+        0.9971765,
+        0.572000444
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 4
+  },
+  "metrics": {
+    "mean_rgb_error": 11.800990634494358,
+    "fraction_within_rgb_distance_45": 0.945220947265625,
+    "landmark_color_match": {
+      "yellow_cylinder": 1.0,
+      "red_sphere": 0.7267801857585139,
+      "blue_cube": 1.0,
+      "floor": 0.9202701065891473
+    },
+    "landmark_luminance_ratio": {
+      "yellow_cylinder": 0.9421886896809321,
+      "red_sphere": 1.2237554721557422,
+      "blue_cube": 1.0221252736110216,
+      "floor": 1.0286862088251985
+    },
+    "projected_iou": {
+      "yellow_cylinder": 0.889782081519122,
+      "red_sphere": 0.8819838775983079,
+      "blue_cube": 0.8627638469569595,
+      "floor": 0.9700328713052968
+    },
+    "geometry_errors": {
+      "yellow_cylinder": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "red_sphere": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "blue_cube": {
+        "center_error": 0.0,
+        "size_ratio": 1.0
+      },
+      "floor": {
+        "center_error": 0.0043,
+        "size_ratio": 1.0252
+      }
+    },
+    "passed": true,
+    "support_edge_iou": {
+      "floor": 0.9781659388646285
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, framing, and visible lighting cues. All three objects \u2014 the yellow cylinder, red sphere, and blue cube \u2014 are positioned in the same spatial arrangement. The lighting and shadows are consistent, and the color palette is unchanged. Minor differences in surface shading or mesh tessellation are within acceptable prototype fidelity and do not affect the overall composition or object identity."
+  },
+  "model_correction_decision": {
+    "specialist": "geometry",
+    "reason": "The geometry_errors metric reveals that the floor has a center_error of 0.1295 and a size_ratio of 2.2159, indicating a significant discrepancy in the modeled object proportions or semantic parts. The size_ratio of 2.2159 suggests that the floor is disproportionately larger than it should be, which is inconsistent with the reference scene. This error in geometry is the primary discrepancy, as it affects the spatial relationships and proportions of the scene. The other objects (yellow cylinder, red sphere, blue cube) have perfect geometry with size_ratio of 1.0 and center_error of 0.0, indicating they are correctly modeled. The floor's geometry is the only issue, and it must be corrected to align with the reference scene."
+  },
+  "correction_decision": {
+    "specialist": "camera",
+    "reason": "Foreground projections align, but the ground surface projected extent is wrong; re-estimate the camera-to-ground fit."
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-bm2aw5vj",
+    "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/perspective-path-repeat/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/3d-final-repeat/result.json in Assets/Scenes/M8ReferenceCamera3DCorrectionBRevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceCamera3DCorrectionBRevision1.unity",
+      "rootCount": 6,
+      "projected": {
+        "yellow_cylinder": [
+          0.263444245,
+          0.4050006,
+          0.4005558,
+          0.645000637
+        ],
+        "red_sphere": [
+          0.459018439,
+          0.4629994,
+          0.548981547,
+          0.5979994
+        ],
+        "blue_cube": [
+          0.5860701,
+          0.40200004,
+          0.7599299,
+          0.622000039
+        ],
+        "floor": [
+          0.00282359123,
+          0.223427773,
+          0.9971765,
+          0.572000444
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 4
+    },
+    "metrics": {
+      "mean_rgb_error": 11.800990634494358,
+      "fraction_within_rgb_distance_45": 0.945220947265625,
+      "landmark_color_match": {
+        "yellow_cylinder": 1.0,
+        "red_sphere": 0.7267801857585139,
+        "blue_cube": 1.0,
+        "floor": 0.9202701065891473
+      },
+      "landmark_luminance_ratio": {
+        "yellow_cylinder": 0.9421886896809321,
+        "red_sphere": 1.2237554721557422,
+        "blue_cube": 1.0221252736110216,
+        "floor": 1.0286862088251985
+      },
+      "projected_iou": {
+        "yellow_cylinder": 0.889782081519122,
+        "red_sphere": 0.8819838775983079,
+        "blue_cube": 0.8627638469569595,
+        "floor": 0.9700328713052968
+      },
+      "geometry_errors": {
+        "yellow_cylinder": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "red_sphere": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "blue_cube": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "floor": {
+          "center_error": 0.0043,
+          "size_ratio": 1.0252
+        }
+      },
+      "passed": true,
+      "support_edge_iou": {
+        "floor": 0.9781659388646285
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, framing, and visible lighting cues. All three objects \u2014 the yellow cylinder, red sphere, and blue cube \u2014 are positioned in the same spatial arrangement. The lighting and shadows are consistent, and the color palette is unchanged. Minor differences in surface shading or mesh tessellation are within acceptable prototype fidelity and do not affect the overall composition or object identity."
+    },
+    "elapsed_seconds": 21.024,
+    "observed_tokens": 1703,
+    "observed_tool_calls": 11
+  },
+  "initial_attempt": {
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceCamera3DCorrectionB.unity",
+      "rootCount": 6,
+      "projected": {
+        "yellow_cylinder": [
+          0.258269727,
+          0.404999822,
+          0.405730546,
+          0.6449998
+        ],
+        "red_sphere": [
+          0.459044,
+          0.4629998,
+          0.5489562,
+          0.597999752
+        ],
+        "blue_cube": [
+          0.6018512,
+          0.40200004,
+          0.7441486,
+          0.622
+        ],
+        "floor": [
+          0.20833379,
+          0.0,
+          1.0,
+          0.7534094
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 4
+    },
+    "metrics": {
+      "mean_rgb_error": 17.361277262369793,
+      "fraction_within_rgb_distance_45": 0.7255884806315104,
+      "landmark_color_match": {
+        "yellow_cylinder": 1.0,
+        "red_sphere": 0.6439628482972136,
+        "blue_cube": 0.9977678571428571,
+        "floor": 0.8848110465116279
+      },
+      "landmark_luminance_ratio": {
+        "yellow_cylinder": 0.9545407203091555,
+        "red_sphere": 1.2928091394762349,
+        "blue_cube": 1.089345063735273,
+        "floor": 1.0882764074817253
+      },
+      "projected_iou": {
+        "yellow_cylinder": 0.8273372291797206,
+        "red_sphere": 0.8814893863794047,
+        "blue_cube": 0.9486491608516363,
+        "floor": 0.40337729684812706
+      },
+      "geometry_errors": {
+        "yellow_cylinder": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "red_sphere": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "blue_cube": {
+          "center_error": 0.0,
+          "size_ratio": 1.0
+        },
+        "floor": {
+          "center_error": 0.1295,
+          "size_ratio": 2.2159
+        }
+      },
+      "passed": false,
+      "support_edge_iou": {
+        "floor": 0.9780701754385964
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual scenes are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both scenes contain a yellow cylinder, a red sphere, and a blue cube arranged in the same order from left to right. The camera perspective is the same, showing the objects from a slightly elevated angle. The lighting is consistent, with soft shadows cast beneath each object. Minor differences in surface shading or mesh tessellation are acceptable within prototype fidelity, and no major parts are missing or materially wrong. The dominant colors (yellow, red, blue) are preserved exactly."
+    }
+  },
+  "accepted_scene": "Assets/Scenes/M8ReferenceCamera3DCorrectionBRevision1.unity",
+  "elapsed_seconds": 64.491,
+  "observed_tokens": 4552,
+  "observed_tool_calls": 25
+}

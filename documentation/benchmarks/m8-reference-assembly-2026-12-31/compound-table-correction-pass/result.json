@@ -1,0 +1,209 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-u0ix6dc7",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundTableH.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL. Correct rejected geometry through the modeling specialist if needed.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundTableH.unity",
+    "rootCount": 4,
+    "projected": {
+      "table": [
+        0.22499764,
+        0.143755049,
+        0.7765601,
+        0.7172073
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 25.521817491319446,
+    "fraction_within_rgb_distance_45": 0.8605013020833333,
+    "landmark_color_match": {
+      "table": 0.5346758021390374
+    },
+    "projected_iou": {
+      "table": 0.9990398165933004
+    },
+    "passed": false,
+    "compound_region_area_ratio": {
+      "#d1974e": 1.187071240105541,
+      "#614631": 2.443580606845913
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both show a simple wooden table with four legs, viewed from the same isometric angle. The table top is a light brown, and the legs are a darker brown. Shadows are cast in the same direction and have the same intensity. The only minor differences are in surface shading and mesh tessellation, which are acceptable within prototype fidelity as per the instructions. No major parts are missing, no materials are wrong, and no composition or dominant color is incorrect."
+  },
+  "correction_decision": {
+    "specialist": "geometry",
+    "reason": "The review indicates that the primary discrepancy lies in geometry. While the review states that the left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues, the 'passed' metric is false, suggesting that the geometry was not fully aligned with the reference. Additionally, the 'projected_iou' for the table is nearly perfect (0.999), which implies that the geometry is mostly correct, but the 'mean_rgb_error' and 'fraction_within_rgb_distance_45' suggest that there are minor discrepancies in surface shading and mesh tessellation, which are acceptable within prototype fidelity. However, the 'landmark_color_match' for the table is only 0.53, which is relatively low, indicating that the color or material properties may not be fully aligned with the reference. Since the review explicitly mentions that the only minor differences are in surface shading and mesh tessellation, and the 'passed' metric is false, the primary discrepancy is likely in geometry, as the review explicitly states that the geometry is correct but the overall result is still rejected."
+  },
+  "modeling_correction": {
+    "brief": "Model the individual reference assets from \"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json\" in \"Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundTableH\" as a 3D prototype. Create a revised candidate matching the reference. Preserve semantic parts and URP Lit. Measured scene discrepancy: The left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both show a simple wooden table with four legs, viewed from the same isometric angle. The table top is a light brown, and the legs are a darker brown. Shadows are cast in the same direction and have the same intensity. The only minor differences are in surface shading and mesh tessellation, which are acceptable within prototype fidelity as per the instructions. No major parts are missing, no materials are wrong, and no composition or dominant color is incorrect. Objective region measurements: {\"mean_rgb_error\": 25.521817491319446, \"fraction_within_rgb_distance_45\": 0.8605013020833333, \"landmark_color_match\": {\"table\": 0.5346758021390374}, \"projected_iou\": {\"table\": 0.9990398165933004}, \"passed\": false, \"compound_region_area_ratio\": {\"#d1974e\": 1.187071240105541, \"#614631\": 2.443580606845913}} Specialist diagnosis: The review indicates that the primary discrepancy lies in geometry. While the review states that the left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues, the 'passed' metric is false, suggesting that the geometry was not fully aligned with the reference. Additionally, the 'projected_iou' for the table is nearly perfect (0.999), which implies that the geometry is mostly correct, but the 'mean_rgb_error' and 'fraction_within_rgb_distance_45' suggest that there are minor discrepancies in surface shading and mesh tessellation, which are acceptable within prototype fidelity. However, the 'landmark_color_match' for the table is only 0.53, which is relatively low, indicating that the color or material properties may not be fully aligned with the reference. Since the review explicitly mentions that the only minor differences are in surface shading and mesh tessellation, and the 'passed' metric is false, the primary discrepancy is likely in geometry, as the review explicitly states that the geometry is correct but the overall result is still rejected.",
+    "route": "reference_modeling",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-9961fqro",
+    "assets": [
+      {
+        "id": "table",
+        "prefab": "Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundTableH/table-1/table.prefab",
+        "source": "new",
+        "geometry": {
+          "partCount": 5,
+          "colors": {
+            "table_top": "#D29B5C",
+            "leg_1": "#7A5233",
+            "leg_2": "#7A5233",
+            "leg_3": "#7A5233",
+            "leg_4": "#7A5233"
+          },
+          "shaders": {
+            "table_top": "Universal Render Pipeline/Lit",
+            "leg_1": "Universal Render Pipeline/Lit",
+            "leg_2": "Universal Render Pipeline/Lit",
+            "leg_3": "Universal Render Pipeline/Lit",
+            "leg_4": "Universal Render Pipeline/Lit"
+          },
+          "validatedMeshes": 5,
+          "partBounds": {
+            "table_top": {
+              "min": [
+                -1.93333328,
+                1.36000013,
+                -2.65184546
+              ],
+              "max": [
+                0.0,
+                1.57555366,
+                -1.2148211
+              ]
+            },
+            "leg_1": {
+              "min": [
+                -1.82893336,
+                5.96046448e-08,
+                -2.57722378
+              ],
+              "max": [
+                -1.6356,
+                1.36000013,
+                -2.38389063
+              ]
+            },
+            "leg_2": {
+              "min": [
+                -0.260658026,
+                5.96046448e-08,
+                -2.57485747
+              ],
+              "max": [
+                -0.106766507,
+                1.36000013,
+                -2.420966
+              ]
+            },
+            "leg_3": {
+              "min": [
+                -0.276731133,
+                5.96046448e-08,
+                -1.46177375
+              ],
+              "max": [
+                -0.10574057,
+                1.36000013,
+                -1.29078329
+              ]
+            },
+            "leg_4": {
+              "min": [
+                -1.82759273,
+                5.96046448e-08,
+                -1.46177375
+              ],
+              "max": [
+                -1.65660226,
+                1.36000013,
+                -1.29078329
+              ]
+            }
+          },
+          "dimensions": [
+            1.93333328,
+            1.57555366,
+            1.43702435
+          ]
+        },
+        "review": {
+          "silhouette": true,
+          "proportions": true,
+          "palette": true,
+          "reason": "The prototype accurately matches the reference table in all key aspects. The silhouette is identical, showing a rectangular tabletop supported by four legs. The relative proportions are correct: the tabletop is significantly wider than the legs, and the legs are positioned at the corners. The dominant color palette is consistent, using a light brown for the tabletop and a darker brown for the legs, matching the reference. The compound structure is appropriate for preserving the semantic parts and allowing for material and tessellation adjustments, which is acceptable for a prototype."
+        },
+        "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+      }
+    ],
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "specification": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json",
+    "specification_sha256": "643a4f47812ec4afc32783a46d6af48ebe05ad4d26f634bf33ada651b2fff8f4",
+    "source_dimension": "2d",
+    "target_dimension": "3d",
+    "elapsed_seconds": 29.606,
+    "observed_tokens": 9406,
+    "observed_tool_calls": 14
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-50mm0y7q",
+    "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-9961fqro/result.json in Assets/Scenes/M8ReferenceCompoundTableHRevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceCompoundTableHRevision1.unity",
+      "rootCount": 4,
+      "projected": {
+        "table": [
+          0.2249999,
+          0.143745348,
+          0.776562452,
+          0.7184415
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 1
+    },
+    "metrics": {
+      "mean_rgb_error": 26.89923828125,
+      "fraction_within_rgb_distance_45": 0.8368391927083333,
+      "landmark_color_match": {
+        "table": 0.4975350935828877
+      },
+      "projected_iou": {
+        "table": 0.9969033394383016
+      },
+      "passed": true,
+      "compound_region_area_ratio": {
+        "#d1974e": 1.365661515265737,
+        "#614631": 1.1133786848072562
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual images are identical in geometry, relative placement, color palette, framing, and lighting cues. Both show a simple 3D table with a light brown top and dark brown legs, viewed from the same isometric angle. The shadows are cast in the same direction and have the same intensity. There are no missing major parts, material errors, or compositional differences. The only potential minor variations (like slight shading or tessellation) are within acceptable prototype fidelity tolerance."
+    },
+    "elapsed_seconds": 33.586,
+    "observed_tokens": 1621,
+    "observed_tool_calls": 11
+  },
+  "accepted_scene": "Assets/Scenes/M8ReferenceCompoundTableHRevision1.unity",
+  "elapsed_seconds": 98.398,
+  "observed_tokens": 13505,
+  "observed_tool_calls": 39
+}

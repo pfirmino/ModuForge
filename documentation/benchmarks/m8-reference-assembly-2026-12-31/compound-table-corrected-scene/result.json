@@ -1,0 +1,45 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-50mm0y7q",
+  "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-9961fqro/result.json in Assets/Scenes/M8ReferenceCompoundTableHRevision1.unity. Match the original reference and verify the saved scene.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundTableHRevision1.unity",
+    "rootCount": 4,
+    "projected": {
+      "table": [
+        0.2249999,
+        0.143745348,
+        0.776562452,
+        0.7184415
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 26.89923828125,
+    "fraction_within_rgb_distance_45": 0.8368391927083333,
+    "landmark_color_match": {
+      "table": 0.4975350935828877
+    },
+    "projected_iou": {
+      "table": 0.9969033394383016
+    },
+    "passed": true,
+    "compound_region_area_ratio": {
+      "#d1974e": 1.365661515265737,
+      "#614631": 1.1133786848072562
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual images are identical in geometry, relative placement, color palette, framing, and lighting cues. Both show a simple 3D table with a light brown top and dark brown legs, viewed from the same isometric angle. The shadows are cast in the same direction and have the same intensity. There are no missing major parts, material errors, or compositional differences. The only potential minor variations (like slight shading or tessellation) are within acceptable prototype fidelity tolerance."
+  },
+  "elapsed_seconds": 33.586,
+  "observed_tokens": 1621,
+  "observed_tool_calls": 11
+}

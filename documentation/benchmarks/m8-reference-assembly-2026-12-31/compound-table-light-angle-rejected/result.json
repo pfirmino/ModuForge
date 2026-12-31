@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-cs42mjjz",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundTableA.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "315 is greater than the maximum of 180\n\nFailed validating 'maximum' in schema['properties']['light_yaw']:\n    {'maximum': 180, 'minimum': -180, 'type': 'number'}\n\nOn instance['light_yaw']:\n    315",
+  "elapsed_seconds": 24.232,
+  "observed_tokens": 403,
+  "observed_tool_calls": 5
+}

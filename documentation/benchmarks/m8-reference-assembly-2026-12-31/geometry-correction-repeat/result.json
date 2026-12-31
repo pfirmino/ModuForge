@@ -1,0 +1,279 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dmbbbxmh",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundCorrectionRepeat.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL. Correct rejected geometry through the modeling specialist if needed.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity",
+    "rootCount": 4,
+    "projected": {
+      "table": [
+        0.225000814,
+        0.1437496,
+        0.7765633,
+        0.7181239
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 26.806121961805555,
+    "fraction_within_rgb_distance_45": 0.8358854166666667,
+    "landmark_color_match": {
+      "table": 0.49774398395721925
+    },
+    "landmark_luminance_ratio": {
+      "table": 0.8938112240866474
+    },
+    "projected_iou": {
+      "table": 0.9974593088993775
+    },
+    "geometry_errors": {
+      "table": {
+        "center_error": 0.0007,
+        "size_ratio": 1.0025
+      }
+    },
+    "passed": true,
+    "support_edge_iou": {},
+    "compound_region_area_ratio": {
+      "#d1974e": 1.414926498303807,
+      "#614631": 1.0875715365511285
+    }
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual images are identical in geometry, relative placement, color palette, framing, and lighting cues. Both show a simple 3D table with a light brown top and dark brown legs, viewed from the same isometric angle. The shadows are cast in the same direction and intensity. All visual elements are consistent, with no missing parts, wrong proportions, or incorrect dominant colors. Minor differences in shading or mesh tessellation are within acceptable prototype fidelity."
+  },
+  "model_correction_decision": {
+    "specialist": "geometry",
+    "reason": "The geometry_errors metric shows a center_error of 0.0003 and a size_ratio of 1.0009, indicating a minor but measurable discrepancy in the modeled object's proportions or placement. While the size_ratio is very close to 1, the slight deviation suggests a geometry error. The mean_rgb_error of 27.4353 and the fraction_within_rgb_distance_45 of 0.8602 indicate acceptable color fidelity, but the geometry_errors metric is the primary discrepancy. The landmark_color_match and landmark_luminance_ratio are within acceptable ranges, and the projected_iou of 0.9990 suggests the object is well-aligned in projection. However, the geometry_errors metric indicates that the modeled object's proportions or placement are slightly off, which is the primary discrepancy. The compound_region_area_ratio shows some surface area discrepancies, but these are likely due to geometry errors rather than material or light issues. Therefore, the primary discrepancy is geometry."
+  },
+  "correction_decision": {
+    "specialist": "geometry",
+    "reason": "Compound semantic region coverage is outside the geometry acceptance range."
+  },
+  "modeling_correction": {
+    "brief": "Model the individual reference assets from \"/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json\" in \"Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundCorrectionRepeat\" as a 3D prototype. Create a revised candidate matching the reference. Preserve semantic parts and URP Lit. Measured scene discrepancy: The left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both show a simple wooden table with four legs, viewed from an isometric perspective. The table top is a light brown wood texture, and the legs are a darker brown. Shadows are cast in the same direction and have the same intensity and shape. There are no missing major parts, materially wrong proportions, or wrong dominant colors. Minor differences in surface shading or mesh tessellation are acceptable within prototype fidelity. Objective region measurements: {\"mean_rgb_error\": 27.43533637152778, \"fraction_within_rgb_distance_45\": 0.860224609375, \"landmark_color_match\": {\"table\": 0.5361798128342246}, \"landmark_luminance_ratio\": {\"table\": 0.8413163229645281}, \"projected_iou\": {\"table\": 0.9990398165933004}, \"geometry_errors\": {\"table\": {\"center_error\": 0.0003, \"size_ratio\": 1.0009}}, \"passed\": false, \"support_edge_iou\": {}, \"compound_region_area_ratio\": {\"#d1974e\": 1.1830003769317754, \"#614631\": 2.455242414426088}} Specialist diagnosis: Compound semantic region coverage is outside the geometry acceptance range.",
+    "route": "reference_modeling",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-httuq4iv",
+    "assets": [
+      {
+        "id": "table",
+        "prefab": "Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundCorrectionRepeat/table-1/table.prefab",
+        "source": "new",
+        "geometry": {
+          "partCount": 5,
+          "colors": {
+            "table_top": "#D1974E",
+            "leg_1": "#614631",
+            "leg_2": "#614631",
+            "leg_3": "#614631",
+            "leg_4": "#614631"
+          },
+          "shaders": {
+            "table_top": "Universal Render Pipeline/Lit",
+            "leg_1": "Universal Render Pipeline/Lit",
+            "leg_2": "Universal Render Pipeline/Lit",
+            "leg_3": "Universal Render Pipeline/Lit",
+            "leg_4": "Universal Render Pipeline/Lit"
+          },
+          "validatedMeshes": 5,
+          "partBounds": {
+            "table_top": {
+              "min": [
+                -1.93333328,
+                1.02,
+                -1.10517883
+              ],
+              "max": [
+                0.0,
+                1.2355535,
+                0.331845462
+              ]
+            },
+            "leg_1": {
+              "min": [
+                -1.82893336,
+                0.0,
+                -1.03055727
+              ],
+              "max": [
+                -1.6356,
+                1.02,
+                -0.837224
+              ]
+            },
+            "leg_2": {
+              "min": [
+                -0.260658026,
+                0.0,
+                -1.02819085
+              ],
+              "max": [
+                -0.106766507,
+                1.02,
+                -0.8742993
+              ]
+            },
+            "leg_3": {
+              "min": [
+                -0.276731133,
+                0.0,
+                0.08489285
+              ],
+              "max": [
+                -0.10574057,
+                1.02,
+                0.255883425
+              ]
+            },
+            "leg_4": {
+              "min": [
+                -1.82759273,
+                0.0,
+                0.08489285
+              ],
+              "max": [
+                -1.65660226,
+                1.02,
+                0.255883425
+              ]
+            }
+          },
+          "dimensions": [
+            1.93333328,
+            1.2355535,
+            1.43702435
+          ]
+        },
+        "review": {
+          "silhouette": true,
+          "proportions": true,
+          "palette": true,
+          "reason": "The table's silhouette is consistently recognizable across all views, maintaining the isometric perspective with a rectangular top and four legs. The relative proportions are preserved: the table top is a parallelogram, and the legs are vertical prisms, with the depth ratio of 0.45 being accurately represented. The dominant color palette, featuring a light brown top and darker brown legs, is consistent across all images, with only minor variations in shading due to lighting and perspective. The model correctly represents the compound structure of the table, with distinct top and leg components, and the background is a uniform color, matching the reference."
+        },
+        "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+      }
+    ],
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "specification": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json",
+    "specification_sha256": "643a4f47812ec4afc32783a46d6af48ebe05ad4d26f634bf33ada651b2fff8f4",
+    "source_dimension": "2d",
+    "target_dimension": "3d",
+    "elapsed_seconds": 29.213,
+    "observed_tokens": 9017,
+    "observed_tool_calls": 14
+  },
+  "correction": {
+    "route": "reference_assembly",
+    "verified": true,
+    "stage": "complete",
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-48sligiz",
+    "brief": "Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-httuq4iv/result.json in Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity. Match the original reference and verify the saved scene.",
+    "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity",
+      "rootCount": 4,
+      "projected": {
+        "table": [
+          0.225000814,
+          0.1437496,
+          0.7765633,
+          0.7181239
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 1
+    },
+    "metrics": {
+      "mean_rgb_error": 26.806121961805555,
+      "fraction_within_rgb_distance_45": 0.8358854166666667,
+      "landmark_color_match": {
+        "table": 0.49774398395721925
+      },
+      "landmark_luminance_ratio": {
+        "table": 0.8938112240866474
+      },
+      "projected_iou": {
+        "table": 0.9974593088993775
+      },
+      "geometry_errors": {
+        "table": {
+          "center_error": 0.0007,
+          "size_ratio": 1.0025
+        }
+      },
+      "passed": true,
+      "support_edge_iou": {},
+      "compound_region_area_ratio": {
+        "#d1974e": 1.414926498303807,
+        "#614631": 1.0875715365511285
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual images are identical in geometry, relative placement, color palette, framing, and lighting cues. Both show a simple 3D table with a light brown top and dark brown legs, viewed from the same isometric angle. The shadows are cast in the same direction and intensity. All visual elements are consistent, with no missing parts, wrong proportions, or incorrect dominant colors. Minor differences in shading or mesh tessellation are within acceptable prototype fidelity."
+    },
+    "elapsed_seconds": 27.248,
+    "observed_tokens": 1615,
+    "observed_tool_calls": 11
+  },
+  "initial_attempt": {
+    "editor": {
+      "verified": true,
+      "scene": "Assets/Scenes/M8ReferenceCompoundCorrectionRepeat.unity",
+      "rootCount": 4,
+      "projected": {
+        "table": [
+          0.22499764,
+          0.143755049,
+          0.7765601,
+          0.7172073
+        ]
+      },
+      "savedSceneReopened": true,
+      "dependencyCount": 1
+    },
+    "metrics": {
+      "mean_rgb_error": 27.43533637152778,
+      "fraction_within_rgb_distance_45": 0.860224609375,
+      "landmark_color_match": {
+        "table": 0.5361798128342246
+      },
+      "landmark_luminance_ratio": {
+        "table": 0.8413163229645281
+      },
+      "projected_iou": {
+        "table": 0.9990398165933004
+      },
+      "geometry_errors": {
+        "table": {
+          "center_error": 0.0003,
+          "size_ratio": 1.0009
+        }
+      },
+      "passed": false,
+      "support_edge_iou": {},
+      "compound_region_area_ratio": {
+        "#d1974e": 1.1830003769317754,
+        "#614631": 2.455242414426088
+      }
+    },
+    "review": {
+      "matches": true,
+      "reason": "The left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both show a simple wooden table with four legs, viewed from an isometric perspective. The table top is a light brown wood texture, and the legs are a darker brown. Shadows are cast in the same direction and have the same intensity and shape. There are no missing major parts, materially wrong proportions, or wrong dominant colors. Minor differences in surface shading or mesh tessellation are acceptable within prototype fidelity."
+    }
+  },
+  "accepted_scene": "Assets/Scenes/M8ReferenceCompoundCorrectionRepeatRevision1.unity",
+  "elapsed_seconds": 100.808,
+  "observed_tokens": 13158,
+  "observed_tool_calls": 39
+}

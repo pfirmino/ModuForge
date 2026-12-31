@@ -3,7 +3,7 @@
 Status: M8.2 representative reference-image interpretation acceptance
 passed on 2026-12-29. Local paths, OpenCode attachments, validated scene
 and object specifications, repeatability and invalid-image rejection
-passed. M8.3 representative asset modeling acceptance was approved on 2026-12-31. M8.4 scene reconstruction remains open.
+passed. M8.3 representative asset modeling acceptance was approved on 2026-12-31. M8.4 representative scene reconstruction acceptance passed on 2026-12-31 and was approved by the owner.
 
 ## Objective
 
@@ -296,3 +296,96 @@ receipts. The existing project was reused. These results cover
 controlled primitive references with approximate single-view depth.
 M8.4 remains open for compound-scene acceptance, saved-scene
 reopening validation and bounded automatic cross-specialist correction.
+
+### M8.4 compound reconstruction and automatic geometry correction
+
+Saved 2D and 3D scenes now reopen before the isolated reference render.
+The live Editor verifies the saved camera and every expected linked
+prefab instance against the accepted dependency path. The 2D compound
+house passed reopening, Qwen-VL and independent comparison in 32.186
+seconds with 1,169 recorded tokens and 99.03% pixels within RGB distance
+45.
+
+The 3D table exposed an incomplete initial object box, an angular
+convention error, an isometric versus perspective discrepancy, an
+orientation mismatch and oversized support geometry. The assembly
+harness normalizes equivalent angle representations, refines a uniquely
+identified compound foreground using its semantic palette, estimates
+the dominant rectangular surface orientation and fits orthographic
+projected dimensions. A reference-supported shadow receiver is created
+when a shadow is observed with no modeled supporting surface.
+
+A prototype visual judgment alone accepted a table with overly broad
+legs. Independent compound color-region coverage rejected it: the
+support-region area was 2.4436 times the reference. The orchestrator
+classified the discrepancy as geometry, ran the existing local
+modeling specialist with the measured discrepancy, saved a distinct
+candidate prefab, reassembled a separate scene and reopened it for
+final comparison. The corrected support-region ratio was 1.1134,
+the tabletop region ratio was 1.3657 and projected bounds IoU was
+0.9969. Both the visual and independent gates passed. The complete
+unattended correction consumed 13,505 recorded local-model tokens.
+The source prefab and initial rejected scene were preserved.
+The benchmark retains all attempted outputs, including failures.
+
+The bounded correction path currently handles geometry and material
+discrepancies via asset modeling. Camera, placement and lighting
+specialist correction and representative correction-repeat acceptance
+remain open.
+
+### M8.4 remaining correction routes and repeatability
+
+The scene assembly harness now accepts bounded starting estimates without
+changing the observed reference targets. It evaluates post-save,
+reopened scenes and routes measured deviations to the responsible
+specialist. Controlled correction fixtures intentionally provide an
+inaccurate starting camera, object location, light intensity or
+scene-instance surface color. They contain no corrected solution.
+
+Local Qwen3 initially classified a uniform 0.625 projection-scale
+error as asset geometry. The harness now uses a shared scale-ratio
+signature for camera errors, a displaced center at correct scale
+for placement, a misprojected supporting surface at otherwise
+aligned foreground coordinates for perspective camera correction,
+scene-wide luminance differences for lighting, localized color errors
+for material, and compound-region coverage for geometry.
+The model's independent classification is retained alongside the
+effective routing decision.
+
+| Unattended correction | Result | Recorded tokens |
+| --- | --- | ---: |
+| 2D camera | Passed, corrected all four size ratios to 1.0 | 3394 |
+| 2D placement | Passed, corrected all projected center errors to zero | 3426 |
+| 3D lighting | Passed, corrected underexposure | 4296 |
+| 3D camera | Passed, floor IoU 0.9700 and support-edge IoU 0.9782 | 4552 |
+| 3D placement | Passed, corrected displaced sphere | 4392 |
+| Compound geometry repeat | Passed, projected IoU 0.9975, support region ratio 1.0876 | 13158 |
+| 3D material | Passed, restored verified source binding without altering the prefab | 4440 |
+
+Additional pure regression tests passed (39 total). The final
+lighting repeat was interrupted by a machine restart. Unity CLI
+then reported STATUS_BLOCKED_BY_DIALOG_SOFTWARE_TERMS in the
+designated project; the editor requires the owner's acceptance of
+the software terms. No operator accepted the terms or substituted
+another Unity project. The interrupted repeat is retained without a
+success receipt. The remaining lighting/material repeat and final
+negative/clean acceptance checks await the live Editor. Human
+approval remains pending.
+
+
+### M8.4 final acceptance — 2026-12-31
+
+The final lighting and material repeats passed. Fresh clean 2D and 3D
+scenes passed reopening, objective comparison and Qwen-VL review; a
+mismatched receipt was rejected with zero model tokens and no created
+scene. The single-brief image-to-scene entry point now hands off the
+original image or attachment through interpretation, asset modeling,
+assembly and correction in one cumulative budget. Both 2D and 3D
+succeeded with local paths and OpenCode attachments, including a
+fresh repeat for each dimension. The final 3D path repeat achieved
+95.70% pixel agreement and a minimum projected IoU of 0.8795.
+
+See the [final acceptance report](M8_4_ACCEPTANCE.md) and historical
+benchmark for exact receipts, failed attempts, rendered scenes and
+resource measurements. All representative M8.4 criteria passed;
+the project owner approved closure on 2026-12-31. M8.5 and M8.6 remain open.

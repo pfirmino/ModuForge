@@ -1,0 +1,27 @@
+{
+  "route": "reference_image",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Reconstruct the attached reference image as a 3D prototype scene at Assets/Scenes/M8ReferenceImageEndToEnd3D.unity. Interpret the image, discover or model its assets, preserve colors and proportions, assemble an editable URP scene, save and reopen it, then compare the actual Unity render to the original reference. Correct measured discrepancies automatically.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-44twn64t",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reference": {
+    "kind": "attachment",
+    "name": "perspective.png",
+    "sha256": "b40530adbb2d21c822de9c5f9fa4553170ea63bd3423705d75a2b33067f6a43e",
+    "bytes": 7393,
+    "format": "PNG",
+    "width": 768,
+    "height": 512,
+    "original_file": "reference-original.png"
+  },
+  "elapsed_seconds": 48.875,
+  "observed_tokens": 10082,
+  "observed_tool_calls": 24,
+  "specification": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-44twn64t/scene-spec.json",
+  "objects": 5,
+  "dimension": "2d",
+  "projection": "perspective",
+  "residents": []
+}

@@ -1,0 +1,39 @@
+{
+  "silhouette": "The background is a flat, light blue rectangle that fills the entire frame above and below the gray platform. The platform itself is a gray rectangle, angled to suggest perspective, with its top surface visible and its sides receding into a",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#D0D0E0",
+      "confidence": 1.0,
+      "visible_detail": "The background is a flat, light blue rectangle that fills the entire frame above and below the gray platform. The platform itself is a gray rectangle, angled to suggest perspective, with its top surface visible and its sides receding into a"
+    },
+    {
+      "id": "platform",
+      "label": "platform",
+      "family": "plane",
+      "bounds": [
+        0,
+        420,
+        1000,
+        680
+      ],
+      "parent": "",
+      "color": "#A0A0A0",
+      "confidence": 1.0,
+      "visible_detail": "The platform is a gray rectangle, angled to suggest perspective, with its top surface visible and its sides receding into a"
+    }
+  ],
+  "negative_space": "The negative space is the light blue background surrounding the gray platform. There is also negative space between the three objects on the platform, which is the gray surface of",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

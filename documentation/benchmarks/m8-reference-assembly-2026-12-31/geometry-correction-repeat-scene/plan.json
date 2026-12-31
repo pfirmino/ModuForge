@@ -1,0 +1,47 @@
+{
+  "dimension": "3d",
+  "width": 640,
+  "height": 480,
+  "orthographic": true,
+  "shadow_receiver": true,
+  "background": null,
+  "objects": [
+    {
+      "id": "table",
+      "path": "Assets/M8ReferenceModels/Corrections/M8ReferenceCompoundCorrectionRepeat/table-1/table.prefab",
+      "bounds": [
+        0.225,
+        0.14375000000000004,
+        0.7765625,
+        0.7166666666666667
+      ],
+      "center": [
+        0.005208333333333777,
+        -0.3489583333333332
+      ],
+      "size": [
+        3.677083333333334,
+        2.864583333333333
+      ],
+      "support": false,
+      "original_bounds": [
+        0.21,
+        0.38,
+        0.79,
+        0.72
+      ]
+    }
+  ],
+  "camera": {
+    "elevation": 25.51155210236133,
+    "fov": 60,
+    "yaw": -60,
+    "light_yaw": -45,
+    "light_elevation": 75,
+    "reason": "The isometric viewpoint suggests a 45-degree elevation and 90-degree yaw. The single directional light source from the top-left (315-degree yaw) with a high elevation (75 degrees) matches the shadow direction and consistent shading. The FOV of 60 degrees provides a balanced perspective for the scene.",
+    "model_yaw": 90,
+    "model_fov": 60,
+    "alignment": "Measured orientation of the visible long edge of the rectangular surface."
+  },
+  "assumption": "Single-view estimated depth and camera, image-space bounds are observations."
+}

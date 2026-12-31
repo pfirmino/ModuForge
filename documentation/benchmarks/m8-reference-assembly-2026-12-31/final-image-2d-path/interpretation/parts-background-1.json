@@ -1,0 +1,24 @@
+{
+  "silhouette": "The background is a solid, light gray rectangle that fills the entire crop area. It has no visible texture or gradient.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "sphere",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#f0f0f0",
+      "confidence": 1.0,
+      "visible_detail": "solid light gray"
+    }
+  ],
+  "negative_space": "The negative space is the area between the three shapes and the bottom bar, as well as the areas above and below the shapes. It is uniform light gray, matching the background color",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

@@ -1,0 +1,28 @@
+{
+  "route": "reference_image",
+  "verified": true,
+  "stage": "complete",
+  "brief": "\"Reconstruct the reference image /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/side-view.png as a 2D prototype scene at Assets/Scenes/M8ReferenceImageEndToEnd2DB.unity. Interpret the image, discover or model its assets, preserve their colors and proportions, assemble an editable scene, save and reopen it, then compare the actual Unity render to the original reference. Correct measured discrepancies automatically.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-u6cbk6rm",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "unity_mutations": 0,
+  "reference": {
+    "kind": "local_path",
+    "path": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/side-view.png",
+    "name": "side-view.png",
+    "sha256": "08bebcbcb760b1e91e4e3073250ee8dd8202c14b464da48bad783fc31bc99940",
+    "bytes": 3352,
+    "format": "PNG",
+    "width": 768,
+    "height": 512,
+    "original_file": "reference-original.png"
+  },
+  "elapsed_seconds": 37.596,
+  "observed_tokens": 9398,
+  "observed_tool_calls": 21,
+  "specification": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-u6cbk6rm/scene-spec.json",
+  "objects": 5,
+  "dimension": "2d",
+  "projection": "orthographic",
+  "residents": []
+}

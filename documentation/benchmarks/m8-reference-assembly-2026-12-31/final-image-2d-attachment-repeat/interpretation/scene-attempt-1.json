@@ -1,0 +1,125 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "viewpoint": "top_down",
+  "camera_evidence": "no perspective cues, flat appearance, uniform scale across objects",
+  "lighting": {
+    "description": "even, diffuse lighting with no visible shadows or highlights",
+    "direction": "top",
+    "confidence": 0.95
+  },
+  "materials": [
+    {
+      "id": "red_circle_material",
+      "label": "Red Circle Material",
+      "color": "#E03C3C",
+      "surface": "flat"
+    },
+    {
+      "id": "yellow_triangle_material",
+      "label": "Yellow Triangle Material",
+      "color": "#D4A017",
+      "surface": "flat"
+    },
+    {
+      "id": "blue_square_material",
+      "label": "Blue Square Material",
+      "color": "#3A7CA5",
+      "surface": "flat"
+    },
+    {
+      "id": "gray_bar_material",
+      "label": "Gray Bar Material",
+      "color": "#5A6770",
+      "surface": "flat"
+    }
+  ],
+  "objects": [
+    {
+      "id": "red_circle",
+      "label": "Red Circle",
+      "family": "polygon",
+      "bounds": [
+        100,
+        300,
+        280,
+        680
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "red_circle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid red circle, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or perspective cues"
+    },
+    {
+      "id": "yellow_triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        380,
+        250,
+        550,
+        550
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "yellow_triangle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid yellow triangle, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or perspective cues"
+    },
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "polygon",
+      "bounds": [
+        650,
+        400,
+        830,
+        680
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "blue_square_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "solid blue square, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or perspective cues"
+    },
+    {
+      "id": "gray_bar",
+      "label": "Gray Bar",
+      "family": "rectangle",
+      "bounds": [
+        60,
+        730,
+        930,
+        850
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "gray_bar_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid gray horizontal bar, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or perspective cues"
+    }
+  ],
+  "uncertainties": [
+    "no depth cues or perspective distortion",
+    "no shadows or lighting direction cues",
+    "no texture or material variation",
+    "no camera parameters or real-world scale"
+  ]
+}

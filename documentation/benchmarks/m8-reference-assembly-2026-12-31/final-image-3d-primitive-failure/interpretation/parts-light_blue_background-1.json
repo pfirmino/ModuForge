@@ -1,0 +1,24 @@
+{
+  "silhouette": "The background is a solid, flat, light blue rectangle that fills the entire frame above and below the gray platform. It has no visible edges or contours other than the implied boundaries of the image crop.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "background",
+      "label": "Light Blue Background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "color": "#D0D9E6",
+      "confidence": 1.0,
+      "visible_detail": "solid light blue plane"
+    }
+  ],
+  "negative_space": "The negative space is the gray platform area, which is a distinct, lower-level plane in the scene. The background is the space surrounding the platform, with no other visible gaps,",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

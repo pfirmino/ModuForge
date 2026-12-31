@@ -1,0 +1,12 @@
+{
+  "route": "reference_assembly",
+  "verified": false,
+  "stage": "assembly",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-4h50faxe",
+  "brief": "Assemble the reference scene from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q1aj4829/scene-spec.json using the verified modeling receipt /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-dykbvi9r/result.json in Assets/Scenes/M8ReferenceImageEndToEnd3DRepeatB.unity. Match the original reference; save, reopen, render and correct measured discrepancies.",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "reason": "error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Reference target does not intersect estimated ground plane.\n  at Script.<<Initialize>>g__Ground|0_2 (System.Single x, System.Single y, Script+<>c__DisplayClass0_0& ) [0x0005c] in eval.cs:92 \n  at Script+<<Initialize>>d__0.MoveNext () [0x00aa9] in eval.cs:131 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129",
+  "elapsed_seconds": 4.3,
+  "observed_tokens": 417,
+  "observed_tool_calls": 6
+}

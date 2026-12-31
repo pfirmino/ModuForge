@@ -1,0 +1,54 @@
+{
+  "silhouette": "The visible silhouette of the blue cube is a trapezoidal shape, appearing as a slanted rectangle due to perspective. The top edge is horizontal, while the left and right sides are angled inward, suggesting the cube is viewed from an angle. ",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "top_face",
+      "label": "top face",
+      "family": "cylinder",
+      "bounds": [
+        394,
+        227,
+        999,
+        394
+      ],
+      "parent": "",
+      "color": "#1e50a0",
+      "confidence": 0.98,
+      "visible_detail": "The top face is a flat, horizontal rectangle, colored in a medium blue. It is the uppermost visible surface of the cube."
+    },
+    {
+      "id": "front_face",
+      "label": "front face",
+      "family": "cylinder",
+      "bounds": [
+        394,
+        394,
+        999,
+        999
+      ],
+      "parent": "",
+      "color": "#1e50a0",
+      "confidence": 0.98,
+      "visible_detail": "The front face is a large, flat rectangle, also medium blue. It is the primary face visible from the viewer's perspective."
+    },
+    {
+      "id": "left_face",
+      "label": "left face",
+      "family": "cylinder",
+      "bounds": [
+        394,
+        394,
+        500,
+        999
+      ],
+      "parent": "",
+      "color": "#1e50a0",
+      "confidence": 0.98,
+      "visible_detail": "The left face is a vertical rectangle, colored medium blue. It is partially obscured by the front face but still visible as a slanted plane."
+    }
+  ],
+  "negative_space": "The negative space around the blue cube is the light gray floor and the light blue background. The cube occupies the right side of the image, leaving a significant amount of empty,",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

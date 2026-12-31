@@ -1,0 +1,22 @@
+{
+  "dimension": "2d",
+  "width": 640,
+  "height": 480,
+  "orthographic_size": 2.5,
+  "background": null,
+  "objects": [
+    {
+      "id": "house",
+      "path": "Assets/M8ReferenceModels/CompoundHouseRepeat/house-1/house.prefab",
+      "center": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        3.6,
+        3.3000000000000003
+      ],
+      "layer": 200
+    }
+  ]
+}

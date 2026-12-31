@@ -1,0 +1,41 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-m8mrhx4a",
+  "brief": "\"Assemble the reference scene from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json using the verified modeling receipt /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-repeat/result.json in Assets/Scenes/M8ReferenceCompoundTableG.unity. Match the 3D compound table reference, preserve the editable prefab and connected parts, save and reopen the scene, render it, and verify against the reference using local Qwen-VL. Correct rejected geometry through the modeling specialist if needed.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferenceCompoundTableG.unity",
+    "rootCount": 4,
+    "projected": {
+      "table": [
+        0.22499764,
+        0.143755049,
+        0.7765601,
+        0.7172073
+      ]
+    },
+    "savedSceneReopened": true,
+    "dependencyCount": 1
+  },
+  "metrics": {
+    "mean_rgb_error": 25.521817491319446,
+    "fraction_within_rgb_distance_45": 0.8605013020833333,
+    "landmark_color_match": {
+      "table": 0.5346758021390374
+    },
+    "projected_iou": {
+      "table": 0.9990398165933004
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left reference and right actual images are identical in major geometry, relative placement, palette, framing, and visible lighting cues. Both show a simple wooden table with four legs, viewed from the same isometric angle. The table top is a light brown, and the legs are a darker brown. Shadows are cast in the same direction and have the same intensity. The only minor differences are in surface shading and mesh tessellation, which are acceptable within prototype fidelity as per the instructions. No major parts are missing, no materials are wrong, and no composition or dominant color is incorrect."
+  },
+  "elapsed_seconds": 27.294,
+  "observed_tokens": 1685,
+  "observed_tool_calls": 11
+}

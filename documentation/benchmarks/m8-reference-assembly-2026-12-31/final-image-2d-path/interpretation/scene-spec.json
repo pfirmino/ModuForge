@@ -1,0 +1,611 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "viewpoint": "top_down",
+  "camera_evidence": "no perspective cues, flat appearance, no shadows or depth",
+  "lighting": {
+    "description": "even, diffuse lighting with no directional shadows",
+    "direction": "top",
+    "confidence": 0.98
+  },
+  "materials": [
+    {
+      "id": "red_circle_material",
+      "label": "Red Circle",
+      "color": "#E03C3C",
+      "surface": "flat"
+    },
+    {
+      "id": "yellow_triangle_material",
+      "label": "Yellow Triangle",
+      "color": "#D4A017",
+      "surface": "flat"
+    },
+    {
+      "id": "blue_square_material",
+      "label": "Blue Square",
+      "color": "#3A75C4",
+      "surface": "flat"
+    },
+    {
+      "id": "gray_bar_material",
+      "label": "Gray Bar",
+      "color": "#5A677B",
+      "surface": "flat"
+    },
+    {
+      "id": "background_material",
+      "label": "Background",
+      "color": "#F0F4F8",
+      "surface": "flat"
+    }
+  ],
+  "objects": [
+    {
+      "id": "red_circle",
+      "label": "Red Circle",
+      "family": "polygon",
+      "bounds": [
+        119,
+        440,
+        291,
+        695
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "red_circle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid red circle, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or seams, no texture mapping evidence",
+      "model_bounds": [
+        100,
+        300,
+        300,
+        600
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          119,
+          440,
+          291,
+          695
+        ],
+        "sampled_color": "#D84949",
+        "overlap_with_model": 0.3605,
+        "pixels": 5972
+      },
+      "crop": "crop-red_circle.png",
+      "crop_pixels": [
+        64,
+        207,
+        251,
+        374
+      ],
+      "modeling": {
+        "silhouette": "A solid red circle centered within a light gray background. The circle's edge is slightly pixelated, indicating low resolution or a digital rendering.",
+        "symmetry": "radial",
+        "parts": [
+          {
+            "id": "circle",
+            "label": "Red Circle",
+            "family": "silhouette",
+            "bounds": [
+              150,
+              108,
+              850,
+              892
+            ],
+            "parent": "",
+            "color": "#d33a3a",
+            "confidence": 1.0,
+            "visible_detail": "The circle is a single, solid shape with no internal structure or texture. Its boundary is defined by a smooth, curved edge with minor pixelation artifacts.",
+            "model_bounds": [
+              144,
+              114,
+              856,
+              886
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                150,
+                108,
+                850,
+                892
+              ],
+              "sampled_color": "#D84949",
+              "overlap_with_model": 0.9683,
+              "pixels": 13469
+            }
+          }
+        ],
+        "negative_space": "The circle is surrounded by a uniform light gray background, which forms a rectangular frame around the circle. The negative space is symmetrical and fills the entire area outside,",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.205,
+        0.5675
+      ],
+      "relative_image_size": [
+        0.172,
+        0.255
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            -0.44250000000000006,
+            -0.0675
+          ],
+          "size": [
+            0.258,
+            0.255
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "yellow_triangle",
+      "label": "Yellow Triangle",
+      "family": "polygon",
+      "bounds": [
+        396,
+        258,
+        555,
+        513
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "yellow_triangle_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid yellow triangle, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or seams, no texture mapping evidence",
+      "model_bounds": [
+        350,
+        250,
+        550,
+        550
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          396,
+          258,
+          555,
+          513
+        ],
+        "sampled_color": "#E8BA36",
+        "overlap_with_model": 0.6409,
+        "pixels": 3528
+      },
+      "crop": "crop-yellow_triangle.png",
+      "crop_pixels": [
+        277,
+        114,
+        454,
+        281
+      ],
+      "modeling": {
+        "silhouette": "A solid, upright yellow triangle with its apex pointing upwards and its base horizontal. The triangle is centered within the frame and has a pixelated, low-resolution appearance.",
+        "symmetry": "bilateral",
+        "parts": [
+          {
+            "id": "triangle",
+            "label": "Yellow Triangle",
+            "family": "polygon",
+            "bounds": [
+              158,
+              108,
+              842,
+              892
+            ],
+            "parent": "",
+            "color": "#D4A017",
+            "confidence": 1.0,
+            "visible_detail": "The triangle is a single, solid shape with no internal structure or texture. Its edges are straight and form a perfect equilateral triangle, though the pixelation suggests it may not be perfectly geometric at the pixel level.",
+            "model_bounds": [
+              156,
+              117,
+              844,
+              883
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                158,
+                108,
+                842,
+                892
+              ],
+              "sampled_color": "#E8BA36",
+              "overlap_with_model": 0.9715,
+              "pixels": 7991
+            }
+          }
+        ],
+        "negative_space": "The negative space is the light gray background surrounding the yellow triangle. It is uniform and fills the entire area outside the triangle's boundaries.",
+        "unknown_geometry": "None. All visible geometry is accounted for in the triangle part.",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.4755,
+        0.3855
+      ],
+      "relative_image_size": [
+        0.159,
+        0.255
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            -0.03675000000000003,
+            0.11449999999999999
+          ],
+          "size": [
+            0.2385,
+            0.255
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "blue_square",
+      "label": "Blue Square",
+      "family": "polygon",
+      "bounds": [
+        670,
+        419,
+        842,
+        674
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "blue_square_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid blue square, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or seams, no texture mapping evidence",
+      "model_bounds": [
+        650,
+        400,
+        850,
+        700
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          670,
+          419,
+          842,
+          674
+        ],
+        "sampled_color": "#3478CC",
+        "overlap_with_model": 0.731,
+        "pixels": 7656
+      },
+      "crop": "crop-blue_square.png",
+      "crop_pixels": [
+        487,
+        196,
+        674,
+        364
+      ],
+      "modeling": {
+        "silhouette": "A solid blue square with sharp, clean edges, centered within a light gray background. The square is perfectly aligned with the crop boundaries, leaving equal margins on all sides.",
+        "symmetry": "radial",
+        "parts": [
+          {
+            "id": "blue_square",
+            "label": "Blue Square",
+            "family": "rectangle",
+            "bounds": [
+              150,
+              113,
+              850,
+              893
+            ],
+            "parent": "",
+            "color": "#346ECF",
+            "confidence": 1.0,
+            "visible_detail": "solid fill, no texture, no border",
+            "model_bounds": [
+              148,
+              117,
+              852,
+              883
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                150,
+                113,
+                850,
+                893
+              ],
+              "sampled_color": "#3478CC",
+              "overlap_with_model": 0.9766,
+              "pixels": 17161
+            }
+          }
+        ],
+        "negative_space": "The blue square is surrounded by a uniform light gray background, forming a rectangular negative space around the square. The negative space is equal in width on all sides of the\u84dd\u8272",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.756,
+        0.5465
+      ],
+      "relative_image_size": [
+        0.172,
+        0.255
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.384,
+            -0.046499999999999986
+          ],
+          "size": [
+            0.258,
+            0.255
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "gray_bar",
+      "label": "Gray Bar",
+      "family": "rectangle",
+      "bounds": [
+        70,
+        742,
+        932,
+        856
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "gray_bar_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid gray horizontal bar, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or seams, no texture mapping evidence",
+      "model_bounds": [
+        60,
+        700,
+        940,
+        850
+      ],
+      "pixel_evidence": {
+        "bounds": [
+          70,
+          742,
+          932,
+          856
+        ],
+        "sampled_color": "#53616D",
+        "overlap_with_model": 0.6787,
+        "pixels": 17199
+      },
+      "crop": "crop-gray_bar.png",
+      "crop_pixels": [
+        26,
+        361,
+        743,
+        457
+      ],
+      "modeling": {
+        "silhouette": "A solid, horizontal rectangle with a dark gray fill, centered within a lighter gray background. The rectangle has sharp, straight edges and is bounded by thin black lines at the top and bottom of the image.",
+        "symmetry": "bilateral",
+        "parts": [
+          {
+            "id": "gray_bar",
+            "label": "Gray Bar",
+            "family": "rectangle",
+            "bounds": [
+              39,
+              203,
+              961,
+              812
+            ],
+            "parent": "",
+            "color": "#5a646e",
+            "confidence": 1.0,
+            "visible_detail": "The bar is a solid, dark gray rectangle with no visible texture or gradient. It is centered horizontally and vertically within the image frame.",
+            "model_bounds": [
+              45,
+              167,
+              955,
+              833
+            ],
+            "pixel_evidence": {
+              "bounds": [
+                39,
+                203,
+                961,
+                812
+              ],
+              "sampled_color": "#53616D",
+              "overlap_with_model": 0.9035,
+              "pixels": 19824
+            }
+          }
+        ],
+        "negative_space": "The gray bar is surrounded by a light gray background, creating a clear contrast. The negative space is uniform and forms a rectangular frame around the bar, with equal margins on ",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.501,
+        0.799
+      ],
+      "relative_image_size": [
+        0.862,
+        0.114
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.0015000000000000013,
+            -0.29900000000000004
+          ],
+          "size": [
+            1.293,
+            0.114
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "background_material"
+      ],
+      "visibility": "visible",
+      "confidence": 0.99,
+      "observed": "solid light gray background, no texture, no outline, no shadow, no depth",
+      "uncertainty": "no visible edges or seams, no texture mapping evidence",
+      "model_bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "crop": "crop-background.png",
+      "crop_pixels": [
+        0,
+        0,
+        768,
+        512
+      ],
+      "modeling": {
+        "silhouette": "The background is a solid, light gray rectangle that fills the entire crop area. It has no visible texture or gradient.",
+        "symmetry": "asymmetric",
+        "parts": [
+          {
+            "id": "background",
+            "label": "Background",
+            "family": "sphere",
+            "bounds": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "parent": "",
+            "color": "#f0f0f0",
+            "confidence": 1.0,
+            "visible_detail": "solid light gray",
+            "model_bounds": [
+              0,
+              0,
+              1000,
+              1000
+            ]
+          }
+        ],
+        "negative_space": "The negative space is the area between the three shapes and the bottom bar, as well as the areas above and below the shapes. It is uniform light gray, matching the background color",
+        "unknown_geometry": "none",
+        "crop_contains_object": true
+      },
+      "relative_image_center": [
+        0.5,
+        0.5
+      ],
+      "relative_image_size": [
+        1.0,
+        1.0
+      ],
+      "world_geometry": {
+        "status": "estimated_relative_only",
+        "position": null,
+        "rotation": null,
+        "dimensions_m": null,
+        "image_plane_proxy": {
+          "units": "image_height",
+          "center": [
+            0.0,
+            0.0
+          ],
+          "size": [
+            1.5,
+            1.0
+          ]
+        },
+        "reason": "Single uncalibrated view; world transform and absolute scale require reconstruction or user calibration."
+      }
+    }
+  ],
+  "uncertainties": [
+    "no depth cues or perspective distortion",
+    "no shadows or lighting directionality",
+    "no texture or material mapping evidence",
+    "no camera parameters or viewpoint metadata",
+    "no real-world scale or dimension cues"
+  ],
+  "schema_version": 1,
+  "reference": {
+    "kind": "local_path",
+    "path": "/home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-interpretation-2026-12-29/fixtures/side-view.png",
+    "name": "side-view.png",
+    "sha256": "08bebcbcb760b1e91e4e3073250ee8dd8202c14b464da48bad783fc31bc99940",
+    "bytes": 3352,
+    "format": "PNG",
+    "width": 768,
+    "height": 512,
+    "original_file": "reference-original.png"
+  },
+  "absolute_scale_known": false,
+  "viewpoint_status": "ambiguous_flat_view",
+  "camera_world_parameters": {
+    "status": "unresolved",
+    "position": null,
+    "rotation": null,
+    "fov": null,
+    "orthographic_size": null
+  },
+  "coordinate_system": "normalized image bounds 0\u20131000, top-left origin",
+  "handoff": {
+    "modeling": "pending M8.3",
+    "assembly": "pending M8.4"
+  }
+}

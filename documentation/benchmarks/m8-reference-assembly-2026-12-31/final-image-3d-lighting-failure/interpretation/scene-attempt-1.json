@@ -1,0 +1,152 @@
+{
+  "dimension": "2d",
+  "projection": "perspective",
+  "viewpoint": "front",
+  "camera_evidence": "no visible camera parameters, no depth cues, no shadows, no lighting gradients",
+  "lighting": {
+    "description": "uniform, no directional or ambient lighting cues",
+    "direction": "uncertain",
+    "confidence": 0.9
+  },
+  "materials": [
+    {
+      "id": "material_0",
+      "label": "yellow_cylinder_material",
+      "color": "#D4A017",
+      "surface": "matte"
+    },
+    {
+      "id": "material_1",
+      "label": "red_sphere_material",
+      "color": "#E63946",
+      "surface": "matte"
+    },
+    {
+      "id": "material_2",
+      "label": "blue_cube_material",
+      "color": "#35495E",
+      "surface": "matte"
+    },
+    {
+      "id": "material_3",
+      "label": "gray_ground_material",
+      "color": "#A9A9A9",
+      "surface": "matte"
+    },
+    {
+      "id": "material_4",
+      "label": "light_blue_background_material",
+      "color": "#D0E1F0",
+      "surface": "matte"
+    }
+  ],
+  "objects": [
+    {
+      "id": "object_0",
+      "label": "yellow_cylinder",
+      "family": "cylinder",
+      "bounds": [
+        250,
+        300,
+        350,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "material_0"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cylindrical shape, top face, side surface, no texture or detail",
+      "uncertainty": "no depth cues, no shadows, no lighting gradients"
+    },
+    {
+      "id": "object_1",
+      "label": "red_sphere",
+      "family": "sphere",
+      "bounds": [
+        400,
+        350,
+        500,
+        500
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "material_1"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "spherical shape, no texture or detail, no shadows",
+      "uncertainty": "no depth cues, no lighting gradients"
+    },
+    {
+      "id": "object_2",
+      "label": "blue_cube",
+      "family": "cylinder",
+      "bounds": [
+        550,
+        350,
+        700,
+        550
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "material_2"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "cuboid shape, front face, side surfaces, no texture or detail",
+      "uncertainty": "no depth cues, no shadows, no lighting gradients"
+    },
+    {
+      "id": "object_3",
+      "label": "gray_ground",
+      "family": "plane",
+      "bounds": [
+        0,
+        400,
+        1000,
+        700
+      ],
+      "parent": "",
+      "layer": "midground",
+      "material_ids": [
+        "material_3"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "flat surface, no texture or detail, no shadows",
+      "uncertainty": "no depth cues, no lighting gradients"
+    },
+    {
+      "id": "object_4",
+      "label": "light_blue_background",
+      "family": "plane",
+      "bounds": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "parent": "",
+      "layer": "background",
+      "material_ids": [
+        "material_4"
+      ],
+      "visibility": "visible",
+      "confidence": 0.95,
+      "observed": "flat surface, no texture or detail, no shadows",
+      "uncertainty": "no depth cues, no lighting gradients"
+    }
+  ],
+  "uncertainties": [
+    "no depth cues",
+    "no shadows",
+    "no lighting gradients",
+    "no camera parameters",
+    "no real-world dimensions"
+  ]
+}

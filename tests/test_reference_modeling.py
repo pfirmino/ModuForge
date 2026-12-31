@@ -54,3 +54,23 @@ class ReferenceModelingTests(unittest.TestCase):
         self.assertIn('plane="xz"',source_for(compile_family("small_building",parameters,[3,2,3])))
         parameters["roof_style"] = "gable"
         self.assertIn('plane="yz"',source_for(compile_family("small_building",parameters,[3,2,3])))
+
+    def test_scene_correction_preserves_reference_targets(self):
+        from unity_reference_assembly import apply_scene_estimates, correct_scene_plan
+        baseline = {"dimension":"2d","orthographic_size":2.5,
+                    "objects":[{"id":"circle","center":[-1,0],"size":[1,1]}]}
+        candidate = apply_scene_estimates(baseline,{"orthographic_size":4,"placement":{"circle":[.25,0]}})
+        self.assertEqual(candidate["objects"],baseline["objects"])
+        self.assertEqual(correct_scene_plan(candidate,baseline,"camera",{},{},"")["orthographic_size"],2.5)
+        self.assertEqual(correct_scene_plan(candidate,baseline,"placement",{},{},"")["placement_offsets"],{})
+        self.assertNotIn("placement_offsets",baseline)
+
+    def test_light_and_material_correction_reuse_reference_estimates(self):
+        from unity_reference_assembly import apply_scene_estimates, correct_scene_plan
+        baseline = {"dimension":"3d","camera":{"elevation":30,"yaw":0,"fov":50,
+                    "light_yaw":20,"light_elevation":55},"objects":[{"id":"sphere"}]}
+        candidate = apply_scene_estimates(baseline,{"lighting":{"intensity":.05},"surface":{"sphere":"#00FF00"}})
+        self.assertEqual(correct_scene_plan(candidate,baseline,"light",{},{},"")["camera"]["intensity"],1.15)
+        self.assertEqual(correct_scene_plan(candidate,baseline,"material",{},{},"")["surface_overrides"],{})
+        with self.assertRaises(ValueError):
+            apply_scene_estimates(baseline,{"placement":{"missing":[.1,0]}})
