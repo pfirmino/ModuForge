@@ -199,7 +199,10 @@ def run_reference_modeling(project, brief):
         dest = destination[1]
         if (project/dest).exists():
             raise ValueError("Choose a fresh asset output folder.")
-        spec = json.loads(spec_path.read_text())
+        spec_bytes = spec_path.read_bytes()
+        spec = json.loads(spec_bytes)
+        result.update(project=str(project), specification=str(spec_path),
+                      specification_sha256=hashlib.sha256(spec_bytes).hexdigest())
         reference = spec["reference"]
         original = spec_path.parent/reference.get("original_file","reference.png")
         if original.parent.resolve() != spec_path.parent or hashlib.sha256(original.read_bytes()).hexdigest() != reference["sha256"]:

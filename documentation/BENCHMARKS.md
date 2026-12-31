@@ -2195,3 +2195,13 @@ OpenCode and local Qwen3/Qwen-VL. Independent landmark and mesh/support
 checks exposed false positive visual verdicts and verified the harness
 corrections. Acceptance was approved on 2026-12-31. M8.4 scene
 reconstruction remains pending.
+
+
+### M8.4 initial scene assembly (2026-12-31)
+
+[Initial scene assembly benchmark](benchmarks/m8-reference-assembly-2026-12-31/)
+records the unattended 2D and 3D scene creation runs, isolated render
+correction, perspective and support-surface fit, repeated acceptance
+and objective image comparison. The final 3D repeat passed in 28.503
+seconds with 1,689 local-model tokens and 11 tool calls. M8.4 remains
+open for compound scenes, reopening verification and bounded corrections.

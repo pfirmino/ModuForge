@@ -1,0 +1,58 @@
+{
+  "route": "reference_assembly",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-3s1erm5p",
+  "editor": {
+    "verified": true,
+    "scene": "Assets/Scenes/M8ReferencePerspectiveA.unity",
+    "rootCount": 6,
+    "projected": {
+      "yellow_cylinder": [
+        0.261095643,
+        0.404999554,
+        0.402904421,
+        0.6449995
+      ],
+      "red_sphere": [
+        0.45909366,
+        0.46299997,
+        0.548906446,
+        0.59799993
+      ],
+      "blue_cube": [
+        0.5826868,
+        0.402000129,
+        0.7633131,
+        0.6220001
+      ],
+      "floor": [
+        0.0,
+        0.224811465,
+        1.0,
+        0.572000742
+      ]
+    }
+  },
+  "metrics": {
+    "mean_rgb_error": 11.065679762098524,
+    "fraction_within_rgb_distance_45": 0.9103444417317709,
+    "landmark_color_match": {
+      "yellow_cylinder": 1.0,
+      "red_sphere": 0.8173374613003096,
+      "blue_cube": 1.0,
+      "floor": 0.9105499031007752
+    },
+    "projected_iou": {
+      "yellow_cylinder": 0.8603103160583452,
+      "red_sphere": 0.8805168809480578,
+      "blue_cube": 0.8304430682404541,
+      "floor": 0.9792929175056293
+    },
+    "passed": true
+  },
+  "review": {
+    "matches": true,
+    "reason": "The left and right scenes are identical in geometry, placement, palette, and framing. All three objects \u2014 the yellow cylinder, red sphere, and blue cube \u2014 are positioned in the same relative locations, with the same colors and lighting. The camera framing and background are also unchanged. There are no visible differences between the two scenes."
+  }
+}

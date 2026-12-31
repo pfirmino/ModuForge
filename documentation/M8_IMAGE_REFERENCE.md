@@ -229,3 +229,70 @@ lighting against the full reference.
 
 [Exact briefs, previews, independent evaluators, historical failures,
 token and timing receipts](benchmarks/m8-reference-modeling-2026-12-31/).
+
+## M8.4 implementation plan — 2026-12-31
+
+M8.3 owner approval establishes the asset-modeling handoff. M8.4 begins
+with the following acceptance sequence in the existing
+ModuForgeM5Specialists Unity project. New scene assets use Assets/Scenes.
+
+1. Admit the reference specification and successful matching modeling
+   receipt before any scene mutation. Check original image identity,
+   complete object coverage, target dimension, accepted visual reviews
+   and existing prefab paths. Revalidate actual saved prefab geometry
+   and materials before placing instances. The initial read-only
+   dependency admission helper is implemented and passed the historical
+   2D and 3D receipts; a mismatched receipt was rejected. Live prefab
+   revalidation remains part of the next implementation step.
+2. Assemble a controlled 2D scene with linked prefab instances, correct
+   image-plane placement, scale, layer order and orthographic camera
+   framing. Preserve source assets. Save the scene, render it through
+   Unity, and evaluate semantic landmark position, dimensions and
+   palette independently of Qwen-VL.
+3. Assemble a controlled 3D scene with linked prefabs, supporting
+   surfaces, estimated depth, camera perspective, lighting, background
+   and verified URP materials. Explicitly record single-view
+   reconstruction assumptions. Render actual Unity output and evaluate
+   projected landmarks, composition and visibility.
+4. Route measured failures by responsibility (asset geometry, placement,
+   camera, surface or lighting) within the shared execution budget.
+   Re-render and retain every attempted scene receipt. A failed
+   dependency blocks the scene rather than silently omitting an object.
+5. Run fresh and repeated 2D/3D assembly and an unfamiliar compound
+   reference via a single unattended OpenCode brief per run. Include
+   invalid or mismatched receipt rejection and check unrelated scenes
+   and prefabs are preserved. Report timing, local model tokens, tool
+   usage, final renders and independent acceptance results.
+
+The initial dependency gate is implemented independently of scene
+mutation. M8.4 is open pending live assembly and rendered acceptance.
+
+### M8.4 initial 2D and 3D assembly acceptance
+
+The initial local OpenCode routes now save separate editable Unity
+scenes with linked existing prefab instances. A 2D orthographic camera
+uses observed image-space positions and dimensions. The first capture
+included objects from another open scene, so capturing copies of only
+the target roots in a Unity preview scene isolates the actual render.
+The clean 2D repeat passed Qwen-VL and independent pixel/landmark
+checks (97.48% pixels within RGB distance 45).
+
+For 3D, Qwen3 selects a bounded camera and lighting estimate. The
+renderer revalidates URP Lit surfaces, and the assembly tool fits
+grounded mesh projections to the observed object bounds. A supporting
+surface is estimated from the reference floor edge, including its
+unclipped far-edge width. An observed symmetric front-view edge
+constrains camera alignment. The earlier far-edge correction without
+camera alignment worsened the result, and a later overly restrictive
+schema rejected the model's FOV; these attempts are retained.
+The corrected 3D scene and fresh repeat passed the local visual
+and independent projected-bounds gates. The final repeat used 1,689
+recorded model tokens and 11 tool calls in 28.503 seconds, with 94.35%
+pixels within RGB distance 45 and a minimum projected IoU of 0.8628.
+
+[Historical scene assembly evidence](benchmarks/m8-reference-assembly-2026-12-31/)
+contains the saved-scene paths, rendered images, plans and failure
+receipts. The existing project was reused. These results cover
+controlled primitive references with approximate single-view depth.
+M8.4 remains open for compound-scene acceptance, saved-scene
+reopening validation and bounded automatic cross-specialist correction.
