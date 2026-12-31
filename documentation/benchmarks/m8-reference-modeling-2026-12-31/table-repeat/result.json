@@ -1,0 +1,111 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/table-interpretation/scene-spec.json in Assets/M8ReferenceModels/CompoundTableRepeat as a 3D prototype. Reconstruct the table as one editable prefab from its semantic parts, preserving silhouette, connected forms, relative proportions, and palette. Use URP Lit materials and verify against the crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-4jsubbea",
+  "assets": [
+    {
+      "id": "table",
+      "prefab": "Assets/M8ReferenceModels/CompoundTableRepeat/table-1/table.prefab",
+      "source": "new",
+      "geometry": {
+        "partCount": 5,
+        "colors": {
+          "table_top": "#D29B5C",
+          "leg_1": "#7A5233",
+          "leg_2": "#7A5233",
+          "leg_3": "#7A5233",
+          "leg_4": "#7A5233"
+        },
+        "shaders": {
+          "table_top": "Universal Render Pipeline/Lit",
+          "leg_1": "Universal Render Pipeline/Lit",
+          "leg_2": "Universal Render Pipeline/Lit",
+          "leg_3": "Universal Render Pipeline/Lit",
+          "leg_4": "Universal Render Pipeline/Lit"
+        },
+        "validatedMeshes": 5,
+        "partBounds": {
+          "table_top": {
+            "min": [
+              -1.89466667,
+              1.50666666,
+              -2.76680732
+            ],
+            "max": [
+              0.34800005,
+              1.7,
+              -1.09985924
+            ]
+          },
+          "leg_1": {
+            "min": [
+              -1.7717067,
+              0.0,
+              -2.70147061
+            ],
+            "max": [
+              -1.57837331,
+              1.50666666,
+              -2.12347054
+            ]
+          },
+          "leg_2": {
+            "min": [
+              0.0317066759,
+              0.0,
+              -2.70147061
+            ],
+            "max": [
+              0.22504,
+              1.50666666,
+              -2.12347054
+            ]
+          },
+          "leg_3": {
+            "min": [
+              0.0317066759,
+              0.0,
+              -1.74319625
+            ],
+            "max": [
+              0.22504,
+              1.50666666,
+              -1.16519618
+            ]
+          },
+          "leg_4": {
+            "min": [
+              -1.7717067,
+              0.0,
+              -1.74319625
+            ],
+            "max": [
+              -1.57837331,
+              1.50666666,
+              -1.16519618
+            ]
+          }
+        },
+        "dimensions": [
+          2.24266672,
+          1.7,
+          1.66694808
+        ]
+      },
+      "review": {
+        "silhouette": true,
+        "proportions": true,
+        "palette": true,
+        "reason": "The table's silhouette is consistently a rectangular top supported by four legs, matching the reference. The relative proportions of the top to the legs are preserved across all views. The dominant color palette (light wood top, dark brown legs) is consistent. The model uses simple primitive geometry (rectangular prisms) and maintains estimated hidden depth and lighting differences appropriate for an isometric view. No major features are missing, and the material mismatch is rejected as the colors are consistent with the reference."
+      },
+      "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+    }
+  ],
+  "source_dimension": "2d",
+  "target_dimension": "3d",
+  "elapsed_seconds": 37.199,
+  "observed_tokens": 8243,
+  "observed_tool_calls": 14
+}

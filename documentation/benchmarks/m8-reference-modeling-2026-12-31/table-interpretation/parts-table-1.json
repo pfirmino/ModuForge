@@ -1,0 +1,84 @@
+{
+  "silhouette": "The table has a rectangular top viewed from an isometric perspective, with four legs supporting it. The top is slightly angled, and the legs are positioned at the corners, creating a simple, blocky silhouette.",
+  "symmetry": "asymmetric",
+  "parts": [
+    {
+      "id": "table_top",
+      "label": "Table Top",
+      "family": "furniture",
+      "bounds": [
+        75,
+        100,
+        925,
+        850
+      ],
+      "parent": "",
+      "color": "#D29B5C",
+      "confidence": 0.99,
+      "visible_detail": "The table top is a flat, rectangular surface with a light brown color. It has a slight perspective distortion, appearing as a parallelogram due to the isometric view. The edges are clean and straight, with a consistent thickness along the 3"
+    },
+    {
+      "id": "leg_1",
+      "label": "Leg 1",
+      "family": "furniture",
+      "bounds": [
+        175,
+        500,
+        250,
+        980
+      ],
+      "parent": "table_top",
+      "color": "#7A5233",
+      "confidence": 0.99,
+      "visible_detail": "A vertical rectangular leg, dark brown, positioned at the front-left corner of the table top. It connects directly to the underside of the table top."
+    },
+    {
+      "id": "leg_2",
+      "label": "Leg 2",
+      "family": "furniture",
+      "bounds": [
+        425,
+        700,
+        480,
+        980
+      ],
+      "parent": "table_top",
+      "color": "#7A5233",
+      "confidence": 0.99,
+      "visible_detail": "A vertical rectangular leg, dark brown, positioned at the front-right corner of the table top. It connects directly to the underside of the table top."
+    },
+    {
+      "id": "leg_3",
+      "label": "Leg 3",
+      "family": "furniture",
+      "bounds": [
+        550,
+        900,
+        600,
+        980
+      ],
+      "parent": "table_top",
+      "color": "#7A5233",
+      "confidence": 0.99,
+      "visible_detail": "A vertical rectangular leg, dark brown, positioned at the back-right corner of the table top. It connects directly to the underside of the table top."
+    },
+    {
+      "id": "leg_4",
+      "label": "Leg 4",
+      "family": "furniture",
+      "bounds": [
+        775,
+        700,
+        825,
+        980
+      ],
+      "parent": "table_top",
+      "color": "#7A5233",
+      "confidence": 0.99,
+      "visible_detail": "A vertical rectangular leg, dark brown, positioned at the back-left corner of the table top. It connects directly to the underside of the table top."
+    }
+  ],
+  "negative_space": "The negative space is the light gray background surrounding the table, which is uniform and provides contrast to the table's silhouette. There is also negative space under the legs",
+  "unknown_geometry": "none",
+  "crop_contains_object": true
+}

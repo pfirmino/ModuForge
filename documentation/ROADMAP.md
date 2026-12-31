@@ -384,7 +384,7 @@ questions](RESEARCH.md) and [benchmark protocol](BENCHMARKS.md).
 | Cost and performance | Record total tokens, elapsed time, peak VRAM/RAM, estimated energy, build/runtime results, module authoring and maintenance effort, and actual human effort. Report unavailable measurements; compare equivalent outputs. |
 | External pilot | Collect independent developer feedback where available on usability and development outcomes. Record evidence and limitations, sample sizes and uncertainty; obtain owner approval before public MVP. |
 
-M8.1 representative asset replacement acceptance is complete and ready for owner approval, including the user-supplied Mixamo rigged characters. See [M8.1 findings](M8_ASSET_REPLACEMENT.md). M8.2 reference-image input and local scene interpretation have passed representative acceptance. The next implementation increment is image-guided modeling and individual asset verification.
+M8.1 representative asset replacement acceptance is complete and ready for owner approval, including the user-supplied Mixamo rigged characters. See [M8.1 findings](M8_ASSET_REPLACEMENT.md). M8.2 reference-image input and local scene interpretation have passed representative acceptance. M8.3 representative asset modeling acceptance passed and was approved on 2026-12-31. The next implementation increment is reference-driven scene assembly.
 
 ### M8 development sequence
 
@@ -392,7 +392,7 @@ M8.1 representative asset replacement acceptance is complete and ready for owner
 | --- | --- |
 | M8.1 Asset replacement | Representative acceptance passed: static and external GLB models, sprites/Animator sprite sheets, five URP material map types, scene and shared prefab scope, rollback, and Humanoid retargeting with actual gameplay. |
 | M8.2 Reference-image interpretation | Passed: local paths and actual OpenCode image attachments, typed scene/object specifications and crops, uncalibrated-scale disclosure, independent 2D/3D landmark checks, fresh repeats and invalid-input rejection. |
-| M8.3 Image-guided asset modeling | Discover visually matching assets; route unfamiliar or mismatched geometry to 2D/3D modeling and material specialists. Verify reference-aligned individual assets and bounded geometry corrections. |
+| M8.3 Image-guided asset modeling | Representative acceptance approved 2026-12-31: matching prefab reuse, native 2D/3D primitive and compound modeling, Sculta handoff, URP Lit, asset-level Qwen-VL and independent geometry/landmark checks, bounded repairs and fresh repeats. |
 | M8.4 Reference-driven scene assembly | Assemble editable scenes using verified models, match camera, placement, materials and lighting, compare actual rendered output to the image, and reroute discrepancies automatically. Verify gameplay independently when required. |
 | M8.5 Broader modeling and visual validation | Expand unfamiliar parametric families, texture/shader and lighting capabilities, and calibrate Qwen-VL against independent geometry and human visual checks. |
 | M8.6 Controlled experimental validation | Compare the four research arms at equivalent acceptance, record comparable time, tokens, hardware, intervention, repeatability and cost, and collect independent developer feedback when available. |

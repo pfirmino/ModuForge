@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The reference image shows a yellow cylinder with a distinct top and bottom, viewed from an elevated angle. The second, third, and fourth images all depict a yellow cylinder with the same radial symmetry and approximate proportions. The dominant yellow color is consistent across all views. While the lighting and depth perception vary slightly due to different camera angles, the core shape and color are preserved. The object is correctly identified as a simple cylinder, matching the model plan's description of a primitive geometry with a depth ratio of 0.45."
+}

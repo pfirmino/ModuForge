@@ -92,3 +92,23 @@ evidence. Keep uncalibrated metric dimensions and camera parameters
 unresolved; image-plane proxies provide relative layout. Report the
 verified specification and evidence path. Modeling and scene
 reconstruction require the subsequent M8.3–M8.4 capabilities.
+
+For asset-level modeling, use the local reference-modeling route with a
+validated scene-spec.json and a fresh Assets destination. Ask the orchestrator
+to model the individual reference assets and check the saved prefabs against
+the original crops. Preserve the reference identity and explicit scale
+assumptions. Search matching existing prefab filenames, inspect actual
+saved geometry and material bindings, and review the rendered candidate
+before accepting reuse. Use the background handoff for a nonphysical
+full-frame backdrop. A failed visual verdict requires bounded corrective
+modeling and a new render; never mark an unsupported compound object as
+complete.
+
+For compound assets, preserve interpreted semantic part IDs. Resolve
+2D part placement and size from observed crop coordinates. For 3D
+supports, preserve semantic contact, axis relationships and measured
+surface proportions when available. For procedural 3D refinement,
+route to Sculta and review both the strict specialist output and the
+actual imported prefab against the reference crop. A front-facing
+triangular roof requires the reference-facing gable orientation.
+Single-view world depth remains estimated.

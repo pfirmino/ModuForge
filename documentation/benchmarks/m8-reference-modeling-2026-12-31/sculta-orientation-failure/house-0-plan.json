@@ -1,0 +1,5 @@
+{
+  "shape": "sculta",
+  "depth_ratio": 0.45,
+  "reason": "The house requires procedural mesh refinement to preserve the recognizable silhouette, colors, and semantic features (roof, body, windows, door). Sculta enables editable procedural geometry that can maintain the specified proportions and materials while allowing for future edits. The silhouette is complex with multiple parts (roof, body, windows, door), making Sculta the most suitable workflow for editable, procedural mesh refinement. The original crop confirms the front view with no depth cues, so Sculta's procedural approach aligns with the observed geometry and color consistency. URP Lit surfaces will be applied to the materials to match the original interpretation."
+}

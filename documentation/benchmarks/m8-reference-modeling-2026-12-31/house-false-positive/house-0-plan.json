@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.45,
+  "reason": "The house is composed of multiple connected parts (roof, body, door, windows) with a clear silhouette and bilateral symmetry. A compound shape allows for individual editing of each part while preserving the overall structure and proportions. The roof is a triangle, the body is a rectangle, and the door and windows are rectangular or square, all connected in a coherent layout. This matches the semantic parts and silhouette described in the object interpretation, and the compound shape supports the reconstruction of the house as a single editable prefab with preserved relative proportions and color palette."
+}

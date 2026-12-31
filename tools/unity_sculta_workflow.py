@@ -23,7 +23,7 @@ ACTION = re.compile(r"\b(?:create|generate|model|build|author)\b", re.I)
 def bounded_vector(low, high):
     return {"type": "array", "minItems": 3, "maxItems": 3,
             "items": {"type": "number", "minimum": low, "maximum": high}}
-SHAPES = ("box", "cylinder", "sphere", "gable", "cylinder_x")
+SHAPES = ("box", "cylinder", "sphere", "gable", "gable_front", "cylinder_x")
 CUTTER = object_schema({"shape": {"type": "string", "enum": list(SHAPES)}, "size": bounded_vector(0.01, 1.4), "center": bounded_vector(-0.8, 0.8)})
 PART = object_schema({
     "name": {"type": "string"}, "shape": {"type": "string", "enum": list(SHAPES)},
@@ -143,6 +143,11 @@ def source_for(plan):
         physical = [value * extent for value, extent in zip(item["size"], size)]
         if item["shape"] == "box":
             expression = f'box({tuple_text(physical)})'
+        elif item["shape"] == "gable_front":
+            width, depth, height = physical
+            expression = (f'extrude2d([({number(-width/2)},{number(-height/2)}),'
+                          f'({number(width/2)},{number(-height/2)}),(0,{number(height/2)})],'
+                          f'{number(-depth/2)},{number(depth/2)},plane="xz")')
         elif item["shape"] == "gable":
             width, depth, height = physical
             expression = (f'extrude2d([({number(-depth/2)},{number(-height/2)}),'
@@ -265,7 +270,7 @@ def visual_review(directory, brief, image_names=("preview.png", "iso.png"), cont
             "content": "First describe what the images actually depict and whether the object has a usable real-world silhouette. Do not infer features from the brief or part labels. Review the actual graybox-to-refined environment prop from multiple fixed views. "
                        "and the isometric close-up. Judge recognizability, explicitly requested visible details, coherent "
                        "geometry, and requested palette. Accept clean stylized prototype geometry. Reject missing or "
-                       "ambiguous requested features and visible duplicate or detached shapes. Examine the gaps in the front and side views first; a shadow or apparent overlap in an isometric view is not evidence of physical contact. Check relative proportions, clear functional negative space, and each characteristic feature. Reject oversized details, blocked functional spaces, inaccurate silhouettes, uncertain features, and malformed or visibly detached parts. List every defect. Do not pass a prop merely because it is vaguely similar. Brief: " + brief + "\nIndependent design criteria: " + json.dumps(contract or {})}],
+                       "ambiguous requested features and visible duplicate or detached shapes. Examine the gaps in the front and side views first; a shadow or apparent overlap in an isometric view is not evidence of physical contact. Check relative proportions, clear functional negative space, and each characteristic feature. A 3D feature can have different correct silhouettes in different views; a gabled roof has a triangular end view and rectangular top projection. Match reference-facing orientation and check other views for coherent geometry. Reject oversized details, blocked functional spaces, inaccurate silhouettes, uncertain features, and malformed or visibly detached parts. List every defect. Do not pass a prop merely because it is vaguely similar. Brief: " + brief + "\nIndependent design criteria: " + json.dumps(contract or {})}],
     })
     record_usage("sculta visual review", envelope)
     review = json.loads(envelope["message"]["content"])

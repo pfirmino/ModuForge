@@ -1,0 +1,176 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn",
+  "brief": "Create a connected Sculta prototype prop model for House in Assets/M8ReferenceModels/ScultaHouseC/house-1/house.prefab. Use URP Lit surfaces. Estimated prototype dimensions 3.600 x 1.620 x 3.300 m; hidden dimensions are estimates. Reference silhouette: A simple house silhouette with a triangular roof and a rectangular body. The roof is a solid red triangle, and the body is a solid orange rectangle. Two square windows and one rectangular door are visible on the front of the house.. Parts: roof: The roof is a solid red triangle, forming the top of the house. It is symmetrical and sits directly above the house body. Use a front-facing gabled roof; the triangular profile is on the entrance elevation, and the viewed-from-above roof is rectangular. Observed color #A52A2A. house body: The house body is a solid orange rectangle. It forms the main structure of the house, below the roof. Observed color #CD853F. left window: A square window on the left side of the house body. It is teal-colored and positioned above the door. Observed color #4682B4. right window: A square window on the right side of the house body. It is teal-colored and positioned above the door. Observed color #4682B4. door: A rectangular door in the center of the house body. It is dark brown and positioned between the two windows. Observed color #654321.. Corrective feedback: ",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.5999999046325684,
+          1.6200000047683716,
+          3.299999952316284
+        ],
+        "triangles": 360,
+        "parts": [
+          "Door",
+          "FrontWindow3",
+          "FrontWindow4",
+          "Roof",
+          "SideWindow5",
+          "SideWindow6",
+          "SideWindow7",
+          "SideWindow8",
+          "Walls"
+        ],
+        "materials": {
+          "Door_material": [
+            0.11928018182516098,
+            0.0300741046667099,
+            0.0071944077499210835
+          ],
+          "FrontWindow3_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "FrontWindow4_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Roof_material": [
+            0.5225216150283813,
+            0.011645428836345673,
+            0.0071944077499210835
+          ],
+          "SideWindow5_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow6_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow7_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow8_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Walls_material": [
+            0.47699984908103943,
+            0.10653924196958542,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Door",
+            "FrontWindow3",
+            "FrontWindow4",
+            "Roof",
+            "SideWindow5",
+            "SideWindow6",
+            "SideWindow7",
+            "SideWindow8",
+            "Walls"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The house silhouette is correctly represented in all views: front (F), right (R), top (T), and isometric (ISO).",
+          "The roof is a solid red triangle in the front view and a rectangular top projection in the top view, matching the gabled roof specification.",
+          "The house body is a solid orange rectangle in all views, consistent with the reference.",
+          "The two square windows are correctly positioned on the front and side views, and their teal color matches the specification.",
+          "The door is correctly positioned in the center of the front view and is visible in the isometric view, matching the specification.",
+          "All parts are connected and do not appear detached or malformed in any view."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "ScultaHouseC",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "small_building",
+  "elapsed_seconds": 49.059,
+  "observed_tokens": 9862,
+  "observed_tool_calls": 25,
+  "unity": {
+    "prefab": "Assets/M8ReferenceModels/ScultaHouseC/house-1/house.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        3.6,
+        3.29999971,
+        1.62000012
+      ],
+      "triangles": 360,
+      "partCount": 9,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 0,
+      "texturedParts": {}
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The house silhouette is correctly rendered as a simple house with a triangular roof and rectangular body across all views.",
+        "The roof is a solid red triangle, correctly positioned above the body, and matches the front-facing gabled roof specification.",
+        "The house body is a solid orange rectangle, correctly positioned below the roof, and matches the specified color.",
+        "The two square windows are correctly placed on the front of the house, one on each side of the door, and are teal-colored.",
+        "The rectangular door is correctly positioned in the center of the front face, between the two windows, and is dark brown.",
+        "The side views correctly show the house as a 3D object with depth, and the windows are appropriately placed on the visible side faces."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "ScultaHouseC",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/preview.png",
+  "residents": []
+}

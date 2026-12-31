@@ -15,7 +15,7 @@ SCALE = {"type":"string","enum":["small","medium","large"]}
 FAMILY = object_schema({"family":{"type":"string","enum":["seating","cylindrical_vessel","small_building","four_wheel_vehicle","freeform"]}})
 PARAMETERS = {
     "small_building": object_schema({
-        "roof_style":{"type":"string","enum":["gable","flat"]},
+        "roof_style":{"type":"string","enum":["gable","gable_front","flat"]},
         "roof_height":SCALE,"door_size":SCALE,"window_size":SCALE,
         "wall_color":COLOR,"roof_color":COLOR,"door_color":COLOR,"window_color":COLOR,
         "side_windows":{"type":"boolean"},
@@ -74,10 +74,10 @@ def compile_family(family, config, dimensions):
             "center":[v-.5 for v in center],"color":color,
             "bevel":bevel if shape=="box" else 0,"edges":"all","cutters":[]})
     if family == "small_building":
-        roof=config["roof_height"] if config["roof_style"]=="gable" else .09
+        roof=config["roof_height"] if config["roof_style"]!="flat" else .09
         wall_height=1-roof+.015
         part("Walls","box",[.9,.9,wall_height],[.5,.5,wall_height/2],config["wall_color"],.025)
-        part("Roof","gable" if config["roof_style"]=="gable" else "box",
+        part("Roof",config["roof_style"] if config["roof_style"]!="flat" else "box",
              [1,1,roof],[.5,.5,1-roof/2],config["roof_color"])
         door=config["door_size"]
         door_height=wall_height*.65
@@ -155,7 +155,10 @@ def palette_schema(family, brief):
     """Constrain explicitly named role colors from the user's own brief."""
     schema = deepcopy(PARAMETERS[family])
     if family == "small_building":
-        if re.search(r"\bgabl(?:e|ed)\b",brief,re.I):
+        schema["properties"]["roof_style"] = {"type":"string","enum":["gable","flat"]}
+        if re.search(r"\bfront-facing gabl(?:e|ed)\b",brief,re.I):
+            schema["properties"]["roof_style"] = {"type":"string","enum":["gable_front"]}
+        elif re.search(r"\bgabl(?:e|ed)\b",brief,re.I):
             schema["properties"]["roof_style"] = {"type":"string","enum":["gable"]}
         elif re.search(r"\bflat roof\b",brief,re.I):
             schema["properties"]["roof_style"] = {"type":"string","enum":["flat"]}

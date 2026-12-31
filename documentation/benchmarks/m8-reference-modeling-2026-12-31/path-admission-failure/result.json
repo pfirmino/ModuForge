@@ -1,0 +1,11 @@
+{
+  "route": "reference_modeling",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-7fyjlrnh",
+  "assets": [],
+  "reason": "Supply a quoted scene-spec.json path and a fresh quoted Assets/output folder.",
+  "elapsed_seconds": 0.02,
+  "observed_tokens": 0,
+  "observed_tool_calls": 2
+}

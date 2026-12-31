@@ -1,0 +1,11 @@
+{
+  "roof_style": "gable_front",
+  "roof_height": "medium",
+  "door_size": "medium",
+  "window_size": "medium",
+  "wall_color": "warm_wood",
+  "roof_color": "red",
+  "door_color": "dark_wood",
+  "window_color": "teal",
+  "side_windows": true
+}

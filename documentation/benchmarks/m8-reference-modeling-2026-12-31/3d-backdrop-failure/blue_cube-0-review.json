@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The blue cube in the reference image is a simple 3D rectangular prism with a consistent blue color and visible front, top, and side faces. The three provided prototype images all depict a blue cube with the same recognizable silhouette, approximate relative proportions, and dominant blue palette. The lighting and depth are consistent across all views, and the cube is the simplest primitive geometry that accurately represents the object without requiring complex materials or missing features."
+}

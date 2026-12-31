@@ -1,0 +1,53 @@
+{
+  "dimension": "2d",
+  "projection": "perspective",
+  "viewpoint": "isometric",
+  "camera_evidence": "visible depth cues, consistent shading, shadow under table",
+  "lighting": {
+    "description": "single directional light source from top-left, casting shadow to bottom-right",
+    "direction": "top",
+    "confidence": 0.95
+  },
+  "materials": [
+    {
+      "id": "table_top",
+      "label": "Table Top",
+      "color": "#D28B59",
+      "surface": "flat rectangular plane"
+    },
+    {
+      "id": "table_legs",
+      "label": "Table Legs",
+      "color": "#6B4A34",
+      "surface": "four vertical rectangular prisms"
+    }
+  ],
+  "objects": [
+    {
+      "id": "table",
+      "label": "Table",
+      "family": "furniture",
+      "bounds": [
+        210,
+        280,
+        790,
+        620
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "table_top",
+        "table_legs"
+      ],
+      "visibility": "visible",
+      "confidence": 0.98,
+      "observed": "table top and four legs, shadow under table",
+      "uncertainty": "no visible back or underside, no real-world scale"
+    }
+  ],
+  "uncertainties": [
+    "no visible back or underside of table",
+    "no real-world scale or depth cues beyond perspective",
+    "no evidence of other surfaces or objects"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "recognizable": true,
+  "features_visible": true,
+  "coherent_geometry": true,
+  "appropriate_palette": true,
+  "observations": [
+    "The house silhouette is correctly represented in all views: front view shows a triangular roof over a rectangular body, top view shows a rectangular roof, and isometric view shows the gabled roof structure."
+  ],
+  "proportions_correct": true,
+  "defects": [
+    "The front view shows two teal windows, but the isometric view reveals two additional teal windows on the right side of the house body. This is a mismatch with the brief, which specifies only two square windows on the front. The brief does not specify windows on the side, but the presence of two additional windows in the isometric view is inconsistent with the front-facing reference silhouette and the brief's explicit description of front-facing windows."
+  ],
+  "identified_object": "House",
+  "passed": false
+}

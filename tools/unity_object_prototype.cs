@@ -83,6 +83,10 @@ try
     if (loaded.transform.childCount != parts.Count)
         throw new System.InvalidOperationException("Saved part count differs from the design.");
     var colors = new System.Collections.Generic.Dictionary<string, string>();
+    var shaders = new System.Collections.Generic.Dictionary<string, string>();
+    int validatedMeshes = 0;
+    var partBounds = new System.Collections.Generic.Dictionary<string, object>();
+    float? groundShift = null;
     UnityEngine.Bounds? bounds = null;
     foreach (var part in parts)
     {
@@ -93,6 +97,34 @@ try
         if (material == null || !UnityEditor.AssetDatabase.GetAssetPath(material).StartsWith(folder + "/", System.StringComparison.Ordinal) ||
             !UnityEngine.ColorUtility.ToHtmlStringRGB(material.color).Equals(((string)part["color"]).Substring(1), System.StringComparison.OrdinalIgnoreCase))
             throw new System.InvalidOperationException("Missing or incorrect saved material on " + name);
+        var expectedScale = Vector(part["scale"]);
+        var expectedRotation = UnityEngine.Quaternion.Euler(Vector(part["rotation"]));
+        var expectedPosition = Vector(part["position"]);
+        var shift = child.localPosition.y - expectedPosition.y;
+        if (groundShift == null) groundShift = shift;
+        if ((child.localScale - expectedScale).sqrMagnitude > 0.000001f ||
+            UnityEngine.Quaternion.Angle(child.localRotation, expectedRotation) > 0.01f ||
+            UnityEngine.Mathf.Abs(child.localPosition.x - expectedPosition.x) > 0.001f ||
+            UnityEngine.Mathf.Abs(child.localPosition.z - expectedPosition.z) > 0.001f ||
+            UnityEngine.Mathf.Abs(shift - groundShift.Value) > 0.001f)
+            throw new System.InvalidOperationException("Saved geometry transform differs from the plan on " + name);
+        var expectedShader = UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline == null ? "Standard" : "Universal Render Pipeline/Lit";
+        if (material.shader.name != expectedShader || !material.shader.isSupported)
+            throw new System.InvalidOperationException("Incorrect surface shader on " + name);
+        var mesh = child.GetComponent<UnityEngine.MeshFilter>()?.sharedMesh;
+        if (mesh == null || mesh.vertexCount < 3 || mesh.subMeshCount < 1)
+            throw new System.InvalidOperationException("Invalid mesh on " + name);
+        foreach (var vertex in mesh.vertices)
+            if (float.IsNaN(vertex.x) || float.IsInfinity(vertex.x) || float.IsNaN(vertex.y) || float.IsInfinity(vertex.y) || float.IsNaN(vertex.z) || float.IsInfinity(vertex.z))
+                throw new System.InvalidOperationException("Nonfinite mesh vertex on " + name);
+        foreach (var index in mesh.triangles)
+            if (index < 0 || index >= mesh.vertexCount)
+                throw new System.InvalidOperationException("Invalid triangle index on " + name);
+        validatedMeshes++;
+        var actual = renderer.bounds;
+        partBounds.Add(name, new { min = new[] { actual.min.x, actual.min.y, actual.min.z },
+            max = new[] { actual.max.x, actual.max.y, actual.max.z } });
+        shaders.Add(name, material.shader.name);
         var total = bounds ?? renderer.bounds;
         total.Encapsulate(renderer.bounds);
         bounds = total;
@@ -103,7 +135,7 @@ try
         loaded.transform.position.sqrMagnitude > 0.000001f ||
         dimensions.x <= 0f || dimensions.y <= 0f || dimensions.z <= 0f)
         throw new System.InvalidOperationException("Saved prefab bounds or ground pivot are invalid.");
-    return new { partCount = parts.Count, colors, dimensions = new[] { dimensions.x, dimensions.y, dimensions.z } };
+    return new { partCount = parts.Count, colors, shaders, validatedMeshes, partBounds, dimensions = new[] { dimensions.x, dimensions.y, dimensions.z } };
 }
 finally
 {

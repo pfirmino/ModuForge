@@ -1,0 +1,5 @@
+{
+  "shape": "Sphere",
+  "depth_ratio": 0.5,
+  "reason": "The Red Sphere is clearly identified as a spherical object with radial symmetry and a pixelated texture. The silhouette is circular with a slightly irregular top edge, which is consistent with a low-resolution sphere. The color is a deep red (#C24242), and the material is a lit surface with a gradient from top to bottom, indicating a light source above. The geometry is simple and does not require compound parts. The model bounds and pixel evidence align with the crop, making it editable and reusable as a prefab with URP Lit surfaces."
+}

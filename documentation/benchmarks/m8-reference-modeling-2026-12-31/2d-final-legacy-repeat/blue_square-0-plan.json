@@ -1,0 +1,5 @@
+{
+  "shape": "rectangle",
+  "depth_ratio": 0.35,
+  "reason": "The object is a solid blue square with no texture or shading variation, and no depth or occlusion cues. The simplest editable geometry matching this is a rectangle. The depth ratio is estimated based on the relative image size and position, with the square appearing smaller in the frame, suggesting a moderate depth relative to its width. The rectangle is centered within a light gray background, which is used as the backdrop. The square is fully visible and has no complex geometry or parts, so no compound or sculta is needed. The background is uniform and fills the entire frame, as specified."
+}

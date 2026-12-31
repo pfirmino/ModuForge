@@ -1,0 +1,12 @@
+{
+  "brief": "\"Model the individual reference assets from /tmp/moduforge-m83-missing/scene-spec.json in Assets/M8ReferenceModels/InvalidInput. Verify the assets against the original crops. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": false,
+  "stage": "input",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-emz3hvuv",
+  "assets": [],
+  "reason": "[Errno 2] No such file or directory: '/tmp/moduforge-m83-missing/scene-spec.json'",
+  "elapsed_seconds": 0.013,
+  "observed_tokens": 0,
+  "observed_tool_calls": 2
+}

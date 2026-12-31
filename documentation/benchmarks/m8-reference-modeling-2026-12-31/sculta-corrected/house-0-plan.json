@@ -1,0 +1,5 @@
+{
+  "shape": "sculta",
+  "depth_ratio": 0.45,
+  "reason": "The house silhouette requires procedural mesh refinement to preserve the recognizable triangular roof and rectangular body. Sculta enables editable procedural geometry that can maintain the silhouette, colors, and semantic features (windows, door) while allowing for mesh refinement and beveling. The URP Lit surface shader will be applied to the materials (red roof, orange body, teal windows, dark brown door) to match the original interpretation. The depth ratio of 0.45 is estimated based on the relative proportions of the roof and body in the front view. No scene is created as requested, and the model will be verified against the original crop using Qwen-VL."
+}

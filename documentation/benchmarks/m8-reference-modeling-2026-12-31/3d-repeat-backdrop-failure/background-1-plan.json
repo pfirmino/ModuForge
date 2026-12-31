@@ -1,0 +1,5 @@
+{
+  "shape": "rectangle",
+  "depth_ratio": 0.5,
+  "reason": "The background is a flat, uniform light blue rectangle that fills the entire frame, as described in the silhouette and observed properties. It has sharp, straight edges aligned with the image borders, and no depth or texture is present. A rectangle is the simplest and most editable geometry that matches this description for a 2D backdrop. The color #D0D0E0 is preserved for consistency with the original interpretation."
+}

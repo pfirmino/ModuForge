@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The blue square in the reference image and the prototype image share the same recognizable silhouette \u2014 a solid, uniformly colored rectangle. The relative proportions are consistent, as both are square-shaped. The dominant color is a blue hue, with the prototype showing a slightly different shade (a more muted teal-blue) but within the same color family. The model plan's depth ratio of 0.3 is appropriate for a 2D object, and the primitive geometry (rectangle) is correctly identified. No major features are missing, and the material mismatch is rejected as the color difference is within the expected range for a simple prototype."
+}

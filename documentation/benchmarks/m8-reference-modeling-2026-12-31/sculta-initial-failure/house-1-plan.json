@@ -1,0 +1,5 @@
+{
+  "shape": "sculta",
+  "depth_ratio": 0.45,
+  "reason": "The house requires procedural mesh refinement to accurately represent the roof as a solid red triangle, the body as a solid orange rectangle, and the windows/door as specified. The roof's rectangular shape in the previous attempt contradicted the reference interpretation, so Sculta is necessary to ensure editable, coherent geometry that matches the original description. The silhouette, colors, and semantic features are preserved with URP Lit surfaces for rendering consistency with the original crop."
+}

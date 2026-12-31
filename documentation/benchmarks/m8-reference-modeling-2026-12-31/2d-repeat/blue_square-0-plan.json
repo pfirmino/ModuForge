@@ -1,0 +1,5 @@
+{
+  "shape": "rectangle",
+  "depth_ratio": 0.5,
+  "reason": "The object is a solid blue square with sharp edges, perfectly aligned within a light gray background. A rectangle is the simplest editable geometry that matches the described 2D object. The square's proportions and color are preserved, and the background is a uniform light gray, which is considered a nonphysical backdrop. The rectangle is centered within the crop, with equal margins on all sides, confirming its alignment and symmetry."
+}

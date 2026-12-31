@@ -1,0 +1,49 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-io8q3fcy/scene-spec.json in Assets/M8ReferenceModels/CompoundTableD as a 3D prototype. Reconstruct the table as one editable prefab from its semantic parts, preserving silhouette, connected forms, relative proportions, and palette. Use URP Lit materials and verify against the crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-rj2xj2us",
+  "assets": [
+    {
+      "id": "table",
+      "prefab": "Assets/M8ReferenceModels/CompoundTableD/table-1/table.prefab",
+      "source": "new",
+      "geometry": {
+        "partCount": 5,
+        "colors": {
+          "table_top": "#D29B5C",
+          "leg_1": "#7A5233",
+          "leg_2": "#7A5233",
+          "leg_3": "#7A5233",
+          "leg_4": "#7A5233"
+        },
+        "shaders": {
+          "table_top": "Universal Render Pipeline/Lit",
+          "leg_1": "Universal Render Pipeline/Lit",
+          "leg_2": "Universal Render Pipeline/Lit",
+          "leg_3": "Universal Render Pipeline/Lit",
+          "leg_4": "Universal Render Pipeline/Lit"
+        },
+        "validatedMeshes": 5,
+        "dimensions": [
+          2.24266672,
+          1.7,
+          1.66694808
+        ]
+      },
+      "review": {
+        "silhouette": true,
+        "proportions": true,
+        "palette": true,
+        "reason": "The reference image shows a table with a parallelogram top and four legs, viewed from an isometric perspective. The second image shows a top-down view of a table with two legs, which is a simplified representation but still recognizable as the same object. The third and fourth images show a three-quarter view of a table with four legs, which is consistent with the reference. The relative proportions of the table top to the legs are maintained across all views. The dominant color palette is consistent, with a light brown top and darker brown legs. The compound shape model plan is appropriate as it allows for individual editing of the top and legs while preserving the overall structure."
+      },
+      "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+    }
+  ],
+  "source_dimension": "2d",
+  "target_dimension": "3d",
+  "elapsed_seconds": 35.492,
+  "observed_tokens": 8253,
+  "observed_tool_calls": 14
+}

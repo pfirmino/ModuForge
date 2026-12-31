@@ -1,0 +1,5 @@
+{
+  "shape": "floor",
+  "depth_ratio": 0.34,
+  "reason": "The floor is modeled as a flat, gray plane with a slight perspective, matching the observed flat surface and receding edges. The color #A9B0B7 is preserved, and the proportions are estimated based on the relative image size and crop alignment. The background is a uniform gray to match the floor's color and provide a nonphysical backdrop. No compound parts are needed, as the floor is a single plane."
+}

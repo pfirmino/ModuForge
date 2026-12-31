@@ -1,0 +1,462 @@
+{
+  "boolean_approximate": false,
+  "diff": "+9 parts",
+  "elapsed_ms": 1.12976,
+  "lint": {
+    "clean": false,
+    "contacts": [
+      {
+        "a": "Door",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "FrontWindow3",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "FrontWindow4",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Roof",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "SideWindow5",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "SideWindow6",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "SideWindow7",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "SideWindow8",
+        "b": "Walls",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      }
+    ],
+    "findings": [
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Roof<->Walls",
+        "severity": "warn"
+      }
+    ]
+  },
+  "ok": true,
+  "parts": {
+    "Door": {
+      "bbox_max": [
+        0.396,
+        -0.69741,
+        0.055275000000000074
+      ],
+      "bbox_min": [
+        -0.396,
+        -0.7703099999999999,
+        -1.65
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.09841354517561728,
+      "size": [
+        0.792,
+        0.07289999999999996,
+        1.7052749999999999
+      ],
+      "surface_area": 3.047671664814173,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.09841354517561728,
+      "watertight": true
+    },
+    "FrontWindow3": {
+      "bbox_max": [
+        -0.738,
+        -0.70389,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        -1.206,
+        -0.76059,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020183531717707297,
+      "size": [
+        0.46799999999999997,
+        0.05669999999999997,
+        0.760815
+      ],
+      "surface_area": 0.8471946858955438,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020183531717707297,
+      "watertight": true
+    },
+    "FrontWindow4": {
+      "bbox_max": [
+        1.206,
+        -0.70389,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        0.738,
+        -0.76059,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020183531717707297,
+      "size": [
+        0.46799999999999997,
+        0.05669999999999997,
+        0.760815
+      ],
+      "surface_area": 0.8471946858955438,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020183531717707297,
+      "watertight": true
+    },
+    "Roof": {
+      "bbox_max": [
+        1.8,
+        0.81,
+        1.65
+      ],
+      "bbox_min": [
+        -1.8,
+        -0.81,
+        0.9239999999999999
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 9,
+      "euler": 2,
+      "faces": 5,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 2.117016,
+      "size": [
+        3.6,
+        1.62,
+        0.726
+      ],
+      "surface_area": 14.734101969276942,
+      "tags": {
+        "back": 1,
+        "front": 1,
+        "side": 3
+      },
+      "tris": 8,
+      "verts": 6,
+      "volume": 2.117016,
+      "watertight": true
+    },
+    "SideWindow5": {
+      "bbox_max": [
+        -1.5642,
+        -0.2673,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        -1.6902,
+        -0.4779,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020167071011324988,
+      "size": [
+        0.1259999999999999,
+        0.2106,
+        0.760815
+      ],
+      "surface_area": 0.5571220419033591,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020167071011324988,
+      "watertight": true
+    },
+    "SideWindow6": {
+      "bbox_max": [
+        -1.5642,
+        0.4779,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        -1.6902,
+        0.2673,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020167071011324988,
+      "size": [
+        0.1259999999999999,
+        0.2106,
+        0.760815
+      ],
+      "surface_area": 0.5571220419033591,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020167071011324988,
+      "watertight": true
+    },
+    "SideWindow7": {
+      "bbox_max": [
+        1.6902,
+        -0.2673,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        1.5642,
+        -0.4779,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020167071011324988,
+      "size": [
+        0.1259999999999999,
+        0.2106,
+        0.760815
+      ],
+      "surface_area": 0.5571220419033591,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020167071011324988,
+      "watertight": true
+    },
+    "SideWindow8": {
+      "bbox_max": [
+        1.6902,
+        0.4779,
+        0.30450750000000004
+      ],
+      "bbox_min": [
+        1.5642,
+        0.2673,
+        -0.4563075
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.020167071011324988,
+      "size": [
+        0.1259999999999999,
+        0.2106,
+        0.760815
+      ],
+      "surface_area": 0.5571220419033591,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.020167071011324988,
+      "watertight": true
+    },
+    "Walls": {
+      "bbox_max": [
+        1.62,
+        0.729,
+        0.9735
+      ],
+      "bbox_min": [
+        -1.62,
+        -0.729,
+        -1.65
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 12.374007673918493,
+      "size": [
+        3.24,
+        1.458,
+        2.6235
+      ],
+      "surface_area": 33.4689308221743,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 12.374007673918493,
+      "watertight": true
+    }
+  },
+  "text": "OK [1.13ms] parts=9\n- Door: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.098 bbox=[-0.40,-0.77,-1.65]..[0.40,-0.70,0.06] size=[0.79,0.07,1.71]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- FrontWindow3: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-1.21,-0.76,-0.46]..[-0.74,-0.70,0.30] size=[0.47,0.06,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- FrontWindow4: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[0.74,-0.76,-0.46]..[1.21,-0.70,0.30] size=[0.47,0.06,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Roof: V=6 F=5 WT=ok NM=0 B=0 g=0 vol=2.117 bbox=[-1.80,-0.81,0.92]..[1.80,0.81,1.65] size=[3.60,1.62,0.73]\n  tags: back(1) front(1) side(3)\n- SideWindow5: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-1.69,-0.48,-0.46]..[-1.56,-0.27,0.30] size=[0.13,0.21,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- SideWindow6: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[-1.69,0.27,-0.46]..[-1.56,0.48,0.30] size=[0.13,0.21,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- SideWindow7: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[1.56,-0.48,-0.46]..[1.69,-0.27,0.30] size=[0.13,0.21,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- SideWindow8: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.020 bbox=[1.56,0.27,-0.46]..[1.69,0.48,0.30] size=[0.13,0.21,0.76]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Walls: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=12.374 bbox=[-1.62,-0.73,-1.65]..[1.62,0.73,0.97] size=[3.24,1.46,2.62]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +9 parts",
+  "warnings": []
+}

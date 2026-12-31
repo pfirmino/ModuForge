@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.45,
+  "reason": "The house is composed of multiple distinct semantic parts (roof, body, windows, door) with clear relative proportions and connected forms. A compound shape allows for individual editing of each part while preserving the overall silhouette and palette. The roof is a triangle, the body is a rectangle, and the windows/door are squares/rectangles, all connected in a bilaterally symmetric layout. This structure is fully editable and aligns with the provided interpretation and crop verification."
+}

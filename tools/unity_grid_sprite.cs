@@ -15,6 +15,8 @@ var spriteMaterial = pipeline == null ? null : UnityEditor.AssetDatabase.LoadAss
 if (pipeline != null && (spriteMaterial == null || !spriteMaterial.shader.isSupported))
     throw new System.InvalidOperationException("Provide a sprite material compatible with the active pipeline.");
 
+var trianglePath = folder + "/Triangle.asset";
+UnityEngine.Sprite triangle = null;
 if (build)
 {
     if (System.IO.Directory.Exists(folder) || System.IO.File.Exists(folder + ".meta"))
@@ -36,6 +38,22 @@ if (build)
         var guid = UnityEditor.AssetDatabase.AssetPathToGUID(folder);
         created = UnityEditor.AssetDatabase.GUIDToAssetPath(guid) == folder;
         if (!created) throw new System.InvalidOperationException("Could not create the sprite prefab folder.");
+        if (System.Linq.Enumerable.Any(parts, part => (string)part["shape"] == "Triangle"))
+        {
+            const int resolution = 128;
+            var texture = new UnityEngine.Texture2D(resolution, resolution, UnityEngine.TextureFormat.RGBA32, false);
+            for (int y = 0; y < resolution; y++)
+                for (int x = 0; x < resolution; x++)
+                    texture.SetPixel(x, y, UnityEngine.Mathf.Abs(x - (resolution - 1) * 0.5f) <= (resolution - y) * 0.5f
+                        ? UnityEngine.Color.white : UnityEngine.Color.clear);
+            texture.Apply();
+            UnityEditor.AssetDatabase.CreateAsset(texture, trianglePath);
+            triangle = UnityEngine.Sprite.Create(texture, new UnityEngine.Rect(0, 0, resolution, resolution),
+                new UnityEngine.Vector2(0.5f, 0.5f), resolution, 0, UnityEngine.SpriteMeshType.FullRect);
+            triangle.name = "Triangle";
+            UnityEditor.AssetDatabase.AddObjectToAsset(triangle, texture);
+            UnityEditor.AssetDatabase.SaveAssets();
+        }
         foreach (var part in parts)
         {
             var child = new UnityEngine.GameObject((string)part["name"]);
@@ -44,7 +62,7 @@ if (build)
             child.transform.localPosition = new UnityEngine.Vector3((float)part["x"], (float)part["y"], 0f);
             var renderer = child.AddComponent<UnityEngine.SpriteRenderer>();
             var shape = (string)part["shape"];
-            renderer.sprite = shape == "Cube" || shape == "Cylinder" ? square : circle;
+            renderer.sprite = shape == "Triangle" ? triangle : shape == "Cube" || shape == "Cylinder" ? square : circle;
             if (spriteMaterial != null) renderer.sharedMaterial = spriteMaterial;
             var bounds = renderer.sprite.bounds.size;
             child.transform.localScale = new UnityEngine.Vector3((float)part["width"] / bounds.x, (float)part["height"] / bounds.y, 1f);
@@ -68,6 +86,7 @@ if (build)
     }
 }
 
+triangle = System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OfType<UnityEngine.Sprite>(UnityEditor.AssetDatabase.LoadAllAssetsAtPath(trianglePath)));
 var prefab = UnityEditor.PrefabUtility.LoadPrefabContents(prefabPath);
 try
 {
@@ -78,7 +97,7 @@ try
         var child = prefab.transform.Find((string)part["name"]);
         var renderer = child == null ? null : child.GetComponent<UnityEngine.SpriteRenderer>();
         var shape = (string)part["shape"];
-        var expectedSprite = shape == "Cube" || shape == "Cylinder" ? square : circle;
+        var expectedSprite = shape == "Triangle" ? triangle : shape == "Cube" || shape == "Cylinder" ? square : circle;
         if (renderer == null || renderer.sprite != expectedSprite || (spriteMaterial != null && renderer.sharedMaterial != spriteMaterial) || renderer.sortingOrder != (int)part["sort"] ||
             !UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.color).Equals(((string)part["color"]).Substring(1), System.StringComparison.OrdinalIgnoreCase) ||
             UnityEngine.Mathf.Abs(child.localPosition.x - (float)part["x"]) > 0.001f ||

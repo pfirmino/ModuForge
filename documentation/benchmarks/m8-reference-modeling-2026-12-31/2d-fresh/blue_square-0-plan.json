@@ -1,0 +1,5 @@
+{
+  "shape": "rectangle",
+  "depth_ratio": 0.3,
+  "reason": "The blue square is a 2D object with sharp edges and uniform color, matching the rectangle geometry. The depth ratio is estimated based on the relative image size and position, with no depth cues provided. The rectangle preserves proportions and color, and is compatible with the crop and modeling constraints."
+}

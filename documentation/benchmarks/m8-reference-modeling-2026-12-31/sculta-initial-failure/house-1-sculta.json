@@ -1,0 +1,350 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "geometry_plan",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-18wz6u6a",
+  "brief": "Create a connected Sculta prototype prop model for House in Assets/M8ReferenceModels/ScultaHouse/house-2/house.prefab. Use URP Lit surfaces. Estimated prototype dimensions 3.600 x 1.620 x 3.300 m; hidden dimensions are estimates. Preserve this reference interpretation: {\"silhouette\": \"A simple house silhouette with a triangular roof and a rectangular body. The roof is a solid red triangle, and the body is a solid orange rectangle. Two square windows and one rectangular door are visible on the front of the house.\", \"symmetry\": \"bilateral\", \"parts\": [{\"id\": \"roof\", \"label\": \"roof\", \"family\": \"building\", \"bounds\": [66, 45, 936, 446], \"parent\": \"\", \"color\": \"#A52A2A\", \"confidence\": 0.99, \"visible_detail\": \"The roof is a solid red triangle, forming the top of the house. It is symmetrical and sits directly above the house body.\", \"model_bounds\": [0, 0, 1000, 444], \"pixel_evidence\": {\"bounds\": [66, 45, 936, 446], \"sampled_color\": \"#A63D40\", \"overlap_with_model\": 0.7788, \"pixels\": 24101}}, {\"id\": \"house_body\", \"label\": \"house body\", \"family\": \"building\", \"bounds\": [168, 446, 834, 957], \"parent\": \"\", \"color\": \"#CD853F\", \"confidence\": 0.99, \"visible_detail\": \"The house body is a solid orange rectangle. It forms the main structure of the house, below the roof.\", \"model_bounds\": [0, 444, 1000, 950], \"pixel_evidence\": {\"bounds\": [168, 446, 834, 957], \"sampled_color\": \"#D79552\", \"overlap_with_model\": 0.6573, \"pixels\": 35007}}, {\"id\": \"left_window\", \"label\": \"left window\", \"family\": \"building\", \"bounds\": [224, 528, 355, 673], \"parent\": \"house_body\", \"color\": \"#4682B4\", \"confidence\": 0.99, \"visible_detail\": \"A square window on the left side of the house body. It is teal-colored and positioned above the door.\", \"model_bounds\": [0, 520, 350, 670], \"pixel_evidence\": {\"bounds\": [224, 528, 355, 673], \"sampled_color\": \"#4E95A6\", \"overlap_with_model\": 0.3338, \"pixels\": 2601}}, {\"id\": \"right_window\", \"label\": \"right window\", \"family\": \"building\", \"bounds\": [648, 528, 778, 673], \"parent\": \"house_body\", \"color\": \"#4682B4\", \"confidence\": 0.99, \"visible_detail\": \"A square window on the right side of the house body. It is teal-colored and positioned above the door.\", \"model_bounds\": [650, 520, 1000, 670], \"pixel_evidence\": {\"bounds\": [648, 528, 778, 673], \"sampled_color\": \"#4E95A6\", \"overlap_with_model\": 0.3418, \"pixels\": 2601}}, {\"id\": \"door\", \"label\": \"door\", \"family\": \"building\", \"bounds\": [423, 642, 579, 957], \"parent\": \"house_body\", \"color\": \"#654321\", \"confidence\": 0.99, \"visible_detail\": \"A rectangular door in the center of the house body. It is dark brown and positioned between the two windows.\", \"model_bounds\": [400, 630, 580, 950], \"pixel_evidence\": {\"bounds\": [423, 642, 579, 957], \"sampled_color\": \"#644835\", \"overlap_with_model\": 0.8186, \"pixels\": 6771}}], \"negative_space\": \"The negative space is the light gray background surrounding the house. There is no other visible negative space within the house silhouette itself.\", \"unknown_geometry\": \"None\", \"crop_contains_object\": true}. Corrective feedback: Sculta specialist failed: Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The object is a stylized house prototype with a clear, usable silhouette.\", \"The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.\", \"The house body is a solid orange rectangle, matching the reference.\", \"The front view shows two square teal windows and one rectangular brown door, matching the reference.\", \"The side view shows two vertical teal windows, matching the reference.\", \"The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description.\"], \"proportions_correct\": true, \"defects\": [\"The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation.\"], \"identified_object\": \"House\", \"passed\": false}",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.5999999046325684,
+          1.6200000047683716,
+          3.299999952316284
+        ],
+        "triangles": 188,
+        "parts": [
+          "Door",
+          "FrontWindow3",
+          "FrontWindow4",
+          "Roof",
+          "Walls"
+        ],
+        "materials": {
+          "Door_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "FrontWindow3_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "FrontWindow4_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Roof_material": [
+            0.5225216150283813,
+            0.011645428836345673,
+            0.0071944077499210835
+          ],
+          "Walls_material": [
+            0.47699984908103943,
+            0.10653924196958542,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Door",
+            "FrontWindow3",
+            "FrontWindow4",
+            "Roof",
+            "Walls"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized house prototype with a clear, usable silhouette.",
+          "The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.",
+          "The house body is a solid orange rectangle, matching the reference.",
+          "The front view shows two square teal windows and one rectangular brown door, matching the reference.",
+          "The side view shows two vertical teal windows, matching the reference.",
+          "The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation."
+        ],
+        "identified_object": "House",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The object is a stylized house prototype with a clear, usable silhouette.\", \"The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.\", \"The house body is a solid orange rectangle, matching the reference.\", \"The front view shows two square teal windows and one rectangular brown door, matching the reference.\", \"The side view shows two vertical teal windows, matching the reference.\", \"The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description.\"], \"proportions_correct\": true, \"defects\": [\"The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation.\"], \"identified_object\": \"House\", \"passed\": false}"
+    },
+    {
+      "attempt": 2,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.5999999046325684,
+          1.6200000047683716,
+          3.299999952316284
+        ],
+        "triangles": 364,
+        "parts": [
+          "Door",
+          "FrontWindow3",
+          "FrontWindow4",
+          "Roof",
+          "SideWindow5",
+          "SideWindow6",
+          "SideWindow7",
+          "SideWindow8",
+          "Walls"
+        ],
+        "materials": {
+          "Door_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "FrontWindow3_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "FrontWindow4_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Roof_material": [
+            0.5225216150283813,
+            0.011645428836345673,
+            0.0071944077499210835
+          ],
+          "SideWindow5_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow6_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow7_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow8_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Walls_material": [
+            0.47699984908103943,
+            0.10653924196958542,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Door",
+            "FrontWindow3",
+            "FrontWindow4",
+            "Roof",
+            "SideWindow5",
+            "SideWindow6",
+            "SideWindow7",
+            "SideWindow8",
+            "Walls"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized house prototype with a clear, usable silhouette.",
+          "The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.",
+          "The house body is a solid orange rectangle, matching the reference.",
+          "The front view shows two square teal windows and one rectangular brown door, matching the reference.",
+          "The side view shows two vertical teal windows, matching the reference.",
+          "The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation."
+        ],
+        "identified_object": "House",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The object is a stylized house prototype with a clear, usable silhouette.\", \"The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.\", \"The house body is a solid orange rectangle, matching the reference.\", \"The front view shows two square teal windows and one rectangular brown door, matching the reference.\", \"The side view shows two vertical teal windows, matching the reference.\", \"The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description.\"], \"proportions_correct\": true, \"defects\": [\"The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation.\"], \"identified_object\": \"House\", \"passed\": false}"
+    },
+    {
+      "attempt": 3,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.5999999046325684,
+          1.6200000047683716,
+          3.299999952316284
+        ],
+        "triangles": 364,
+        "parts": [
+          "Door",
+          "FrontWindow3",
+          "FrontWindow4",
+          "Roof",
+          "SideWindow5",
+          "SideWindow6",
+          "SideWindow7",
+          "SideWindow8",
+          "Walls"
+        ],
+        "materials": {
+          "Door_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "FrontWindow3_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "FrontWindow4_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Roof_material": [
+            0.5225216150283813,
+            0.011645428836345673,
+            0.0071944077499210835
+          ],
+          "SideWindow5_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow6_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow7_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "SideWindow8_material": [
+            0.00489630876109004,
+            0.2846466898918152,
+            0.2330220341682434
+          ],
+          "Walls_material": [
+            0.47699984908103943,
+            0.10653924196958542,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Door",
+            "FrontWindow3",
+            "FrontWindow4",
+            "Roof",
+            "SideWindow5",
+            "SideWindow6",
+            "SideWindow7",
+            "SideWindow8",
+            "Walls"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a stylized house prototype with a clear, usable silhouette.",
+          "The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.",
+          "The house body is a solid orange rectangle, matching the reference.",
+          "The front view shows two square teal windows and one rectangular brown door, matching the reference.",
+          "The side view shows two vertical teal windows, matching the reference.",
+          "The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation."
+        ],
+        "identified_object": "House",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The object is a stylized house prototype with a clear, usable silhouette.\", \"The roof is a solid red rectangle, not a triangle, which contradicts the reference interpretation.\", \"The house body is a solid orange rectangle, matching the reference.\", \"The front view shows two square teal windows and one rectangular brown door, matching the reference.\", \"The side view shows two vertical teal windows, matching the reference.\", \"The isometric view confirms the front and side views are correct and shows the roof's rectangular shape, which is inconsistent with the reference's triangular roof description.\"], \"proportions_correct\": true, \"defects\": [\"The roof is a rectangular shape, not a triangular shape as specified in the reference interpretation.\"], \"identified_object\": \"House\", \"passed\": false}"
+    },
+    {
+      "attempt": 4,
+      "status": "failed",
+      "reason": "Workflow measured token budget exhausted."
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "small_building",
+  "elapsed_seconds": 92.315,
+  "observed_tokens": 20191,
+  "observed_tool_calls": 36,
+  "reason": "Workflow measured token budget exhausted."
+}

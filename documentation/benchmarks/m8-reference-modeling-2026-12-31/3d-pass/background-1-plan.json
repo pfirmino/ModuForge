@@ -1,0 +1,5 @@
+{
+  "shape": "background",
+  "depth_ratio": 0.5,
+  "reason": "The background is a full-frame nonphysical backdrop, matching the 'background' label in the interpretation. It is a flat, light blue surface with no texture or pattern, and it fills the entire frame. As a background, it does not require compound parts or physical depth modeling. The shape is chosen as 'background' to align with the reference dimension and feedback constraints."
+}

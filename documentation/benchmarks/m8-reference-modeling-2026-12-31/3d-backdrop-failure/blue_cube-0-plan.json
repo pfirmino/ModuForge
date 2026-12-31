@@ -1,0 +1,5 @@
+{
+  "shape": "Cube",
+  "depth_ratio": 0.6,
+  "reason": "The object is a blue cube with visible front, top, and side faces, matching the silhouette of a 3D rectangular prism. The proportions and colors are consistent with the provided pixel evidence and crop. The cube is the simplest editable geometry that captures the object's form and color accurately. The depth ratio is estimated based on the relative image size and position, and the cube is set on a floor, which is the simplest nonphysical backdrop. The front, top, and side faces are all flat and visible, making a cube the most appropriate choice."
+}

@@ -1,0 +1,5 @@
+{
+  "shape": "Cube",
+  "depth_ratio": 0.35,
+  "reason": "The blue cube is a standard 3D object with a cuboid shape, and the observed description matches a cube with three visible faces. The proportions and colors are consistent with the provided pixel evidence and crop. The geometry is simple and editable, making it suitable for reuse in prefabs with URP Lit surfaces. The depth ratio is estimated based on the relative image size and position, and the cube's proportions are preserved as per the observed silhouette and pixel evidence."
+}

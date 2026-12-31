@@ -1,0 +1,17 @@
+{
+  "silhouette": "A simple house with a triangular roof and rectangular body. The roof is a solid red triangle, symmetrical and centered above the body. The body is a solid orange rectangle, forming the main structure.",
+  "features": [
+    "Roof: A gabled roof with a triangular profile on the front elevation, forming a solid red triangle. The roof extends horizontally to form a rectangular silhouette when viewed from above.",
+    "House Body: A solid orange rectangle, forming the main structure. It is centered under the roof and extends below it.",
+    "Left Window: A square window on the left side of the body, positioned above the door. Teal in color, centered vertically on the left side.",
+    "Right Window: A square window on the right side of the body, positioned above the door. Teal in color, centered vertically on the right side.",
+    "Door: A rectangular door centered on the front face of the body, between the two windows. Dark brown in color, with a vertical alignment matching the windows."
+  ],
+  "proportions": [
+    "Roof height is approximately 1/3 of the total vertical height of the house.",
+    "Windows are square and placed symmetrically, with their centers aligned vertically above the door.",
+    "Door is centered horizontally between the two windows, with equal spacing on both sides.",
+    "Roof extends horizontally beyond the body on both sides, forming a rectangular silhouette when viewed from above.",
+    "The body is wider than it is tall, with a rectangular profile that tapers slightly at the top to meet the roof."
+  ]
+}

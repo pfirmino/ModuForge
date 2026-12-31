@@ -1,0 +1,28 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.local/state/opencode/moduforge/workflows/m6-2ruekwtd/scene-spec.json in Assets/M8ReferenceModels/CompoundHouse. Reconstruct the house as one editable prefab from its semantic parts, preserving silhouette, connected forms, relative proportions, and palette. Verify against the crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-a226e0l5",
+  "assets": [
+    {
+      "id": "house",
+      "prefab": "Assets/M8ReferenceModels/CompoundHouse/house-1/house.prefab",
+      "source": "new",
+      "geometry": {
+        "partCount": 5,
+        "verified": true
+      },
+      "review": {
+        "silhouette": true,
+        "proportions": true,
+        "palette": true,
+        "reason": "The second image correctly represents the house as a compound object with the same bilateral symmetry and overall silhouette as the reference. The relative proportions of the roof, body, door, and windows are preserved. The dominant color palette (red roof, tan body, brown door, teal windows) is also maintained, with only a slight variation in the window color (a more saturated blue in the second image). The depth ratio is consistent with the reference, as the house is presented as a flat, 2D representation. The model plan's description of a compound shape is appropriate, as the house is composed of distinct, connected parts that can be edited individually while maintaining the overall structure."
+      },
+      "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+    }
+  ],
+  "elapsed_seconds": 34.666,
+  "observed_tokens": 6172,
+  "observed_tool_calls": 14
+}

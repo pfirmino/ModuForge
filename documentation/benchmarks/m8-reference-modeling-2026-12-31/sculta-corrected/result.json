@@ -1,0 +1,68 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/house-interpretation/scene-spec.json in Assets/M8ReferenceModels/ScultaHouseC as a 3D prototype using Sculta. Preserve the recognizable house silhouette, colors and semantic features with editable procedural mesh geometry and URP Lit surfaces. Verify against the original crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-ejbfseyb",
+  "assets": [
+    {
+      "id": "house",
+      "prefab": "Assets/M8ReferenceModels/ScultaHouseC/house-1/house.prefab",
+      "source": "sculta",
+      "geometry": {
+        "prefab": "Assets/M8ReferenceModels/ScultaHouseC/house-1/house.prefab",
+        "verification": {
+          "verified": true,
+          "dimensions": [
+            3.6,
+            3.29999971,
+            1.62000012
+          ],
+          "triangles": 360,
+          "partCount": 9,
+          "groundPivot": 0.0,
+          "pipeline": "EnvironmentURP",
+          "uvParts": 0,
+          "texturedParts": {}
+        },
+        "renders": [
+          "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-0.png",
+          "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-1.png",
+          "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-2.png",
+          "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn/attempt-1/unity-3.png"
+        ],
+        "review": {
+          "recognizable": true,
+          "features_visible": true,
+          "coherent_geometry": true,
+          "appropriate_palette": true,
+          "observations": [
+            "The house silhouette is correctly rendered as a simple house with a triangular roof and rectangular body across all views.",
+            "The roof is a solid red triangle, correctly positioned above the body, and matches the front-facing gabled roof specification.",
+            "The house body is a solid orange rectangle, correctly positioned below the roof, and matches the specified color.",
+            "The two square windows are correctly placed on the front of the house, one on each side of the door, and are teal-colored.",
+            "The rectangular door is correctly positioned in the center of the front face, between the two windows, and is dark brown.",
+            "The side views correctly show the house as a 3D object with depth, and the windows are appropriately placed on the visible side faces."
+          ],
+          "proportions_correct": true,
+          "defects": [],
+          "identified_object": "ScultaHouseC",
+          "passed": true
+        }
+      },
+      "review": {
+        "silhouette": true,
+        "proportions": true,
+        "palette": true,
+        "reason": "The house model successfully preserves the recognizable silhouette with its triangular roof and rectangular body. The relative proportions are consistent across views, with the roof's depth ratio estimated at 0.45, matching the front view. The dominant color palette (red roof, orange body, teal windows, dark brown door) is accurately maintained. The model correctly represents the front-facing view with two windows and a door, and the side views show the correct geometry and window placement, confirming the semantic features are preserved."
+      },
+      "specialist_evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nkxceaqn",
+      "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+    }
+  ],
+  "source_dimension": "2d",
+  "target_dimension": "3d",
+  "elapsed_seconds": 81.87,
+  "observed_tokens": 16109,
+  "observed_tool_calls": 36
+}

@@ -1,0 +1,30 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/house-interpretation/scene-spec.json in Assets/M8ReferenceModels/CompoundHouseRepeat. Reconstruct the house as one editable prefab from its semantic parts, preserving silhouette, connected forms, relative proportions, and palette. Verify against the crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-nsqk82yv",
+  "assets": [
+    {
+      "id": "house",
+      "prefab": "Assets/M8ReferenceModels/CompoundHouseRepeat/house-1/house.prefab",
+      "source": "new",
+      "geometry": {
+        "partCount": 5,
+        "verified": true
+      },
+      "review": {
+        "silhouette": true,
+        "proportions": true,
+        "palette": true,
+        "reason": "The house in both images maintains an identical silhouette, with a triangular roof and rectangular body. The relative proportions of the roof to the body, and the placement of the windows and door, are consistent. The dominant color palette is also identical: a red roof, an orange body, blue windows, and a brown door. There are no material mismatches or missing major features. The only difference is the background color, which is irrelevant to the object's geometry and appearance."
+      },
+      "scale_assumption": "Five prototype units per image height; depth estimated from one view."
+    }
+  ],
+  "source_dimension": "2d",
+  "target_dimension": "2d",
+  "elapsed_seconds": 30.774,
+  "observed_tokens": 6196,
+  "observed_tool_calls": 14
+}

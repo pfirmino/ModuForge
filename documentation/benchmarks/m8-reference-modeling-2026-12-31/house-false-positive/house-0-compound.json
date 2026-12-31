@@ -1,0 +1,84 @@
+{
+  "parts": [
+    {
+      "name": "house_body",
+      "shape": "Rectangle",
+      "center": [
+        0.5,
+        0.7525641025641026,
+        0.5
+      ],
+      "size": [
+        0.6666666666666666,
+        0.5114285714285715,
+        0.5
+      ],
+      "color": "#CD853F",
+      "layer": 0
+    },
+    {
+      "name": "roof",
+      "shape": "Triangle",
+      "center": [
+        0.5,
+        0.25,
+        0.5
+      ],
+      "size": [
+        0.6666666666666666,
+        0.4444444444444444,
+        0.5
+      ],
+      "color": "#A52A2A",
+      "layer": 1
+    },
+    {
+      "name": "left_window",
+      "shape": "Rectangle",
+      "center": [
+        0.25,
+        0.65,
+        0.5
+      ],
+      "size": [
+        0.125,
+        0.125,
+        0.5
+      ],
+      "color": "#4682B4",
+      "layer": 2
+    },
+    {
+      "name": "right_window",
+      "shape": "Rectangle",
+      "center": [
+        0.75,
+        0.65,
+        0.5
+      ],
+      "size": [
+        0.125,
+        0.125,
+        0.5
+      ],
+      "color": "#4682B4",
+      "layer": 2
+    },
+    {
+      "name": "door",
+      "shape": "Rectangle",
+      "center": [
+        0.5,
+        0.75,
+        0.5
+      ],
+      "size": [
+        0.15,
+        0.25,
+        0.5
+      ],
+      "color": "#654321",
+      "layer": 2
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The Red Sphere in the reference image is a low-resolution, pixelated sphere with a distinct top edge. The subsequent images show a smooth, high-resolution sphere with a glossy material and a single light source. While the texture and material are different, the core object is a sphere with radial symmetry. The silhouette is circular in all views. The proportions are consistent, with the sphere occupying a similar relative size in the frame. The dominant color is red in all images, though the lighting creates gradients. The model plan's description of a 'lit surface with a gradient from top to bottom' is accurate for the high-res versions, but the pixelated version has a different material. However, since the object is a sphere and the key features (shape, silhouette, color) are present and consistent, the model is acceptable for reuse as a prefab with URP Lit surfaces."
+}

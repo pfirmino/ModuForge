@@ -1,0 +1,143 @@
+{
+  "model": {
+    "parts": [
+      {
+        "name": "roof",
+        "shape": "Triangle",
+        "center": [
+          0.5,
+          0.125,
+          0.5
+        ],
+        "size": [
+          1.0,
+          0.25,
+          0.5
+        ],
+        "color": "#A52A2A",
+        "layer": 1,
+        "supports": ""
+      },
+      {
+        "name": "house_body",
+        "shape": "Rectangle",
+        "center": [
+          0.5,
+          0.5,
+          0.5
+        ],
+        "size": [
+          1.0,
+          0.5,
+          0.5
+        ],
+        "color": "#CD853F",
+        "layer": 0,
+        "supports": "roof"
+      },
+      {
+        "name": "left_window",
+        "shape": "Rectangle",
+        "center": [
+          0.25,
+          0.625,
+          0.5
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "color": "#4682B4",
+        "layer": 2,
+        "supports": "house_body"
+      },
+      {
+        "name": "right_window",
+        "shape": "Rectangle",
+        "center": [
+          0.75,
+          0.625,
+          0.5
+        ],
+        "size": [
+          0.25,
+          0.25,
+          0.5
+        ],
+        "color": "#4682B4",
+        "layer": 2,
+        "supports": "house_body"
+      },
+      {
+        "name": "door",
+        "shape": "Rectangle",
+        "center": [
+          0.5,
+          0.75,
+          0.5
+        ],
+        "size": [
+          0.5,
+          0.25,
+          0.5
+        ],
+        "color": "#654321",
+        "layer": 2,
+        "supports": "house_body"
+      }
+    ]
+  },
+  "resolved_parts": [
+    {
+      "name": "roof",
+      "shape": "Triangle",
+      "x": 0.00408333333333329,
+      "y": 0.9331666666666666,
+      "width": 3.5525,
+      "height": 1.4703333333333335,
+      "sort": 1,
+      "color": "#A52A2A"
+    },
+    {
+      "name": "house_body",
+      "shape": "Cube",
+      "x": 0.00408333333333329,
+      "y": -0.7388333333333332,
+      "width": 2.7195,
+      "height": 1.873666666666667,
+      "sort": 0,
+      "color": "#CD853F"
+    },
+    {
+      "name": "left_window",
+      "shape": "Cube",
+      "x": -0.8595416666666669,
+      "y": -0.3684999999999997,
+      "width": 0.5349166666666667,
+      "height": 0.5316666666666666,
+      "sort": 2,
+      "color": "#4682B4"
+    },
+    {
+      "name": "right_window",
+      "shape": "Cube",
+      "x": 0.8697499999999998,
+      "y": -0.3684999999999997,
+      "width": 0.5308333333333333,
+      "height": 0.5316666666666666,
+      "sort": 2,
+      "color": "#4682B4"
+    },
+    {
+      "name": "door",
+      "shape": "Cube",
+      "x": 0.00408333333333329,
+      "y": -1.0981666666666663,
+      "width": 0.637,
+      "height": 1.1549999999999998,
+      "sort": 2,
+      "color": "#654321"
+    }
+  ]
+}

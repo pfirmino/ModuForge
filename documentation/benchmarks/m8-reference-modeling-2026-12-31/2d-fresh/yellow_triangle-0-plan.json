@@ -1,0 +1,5 @@
+{
+  "shape": "triangle",
+  "depth_ratio": 0.3,
+  "reason": "The object is a solid yellow triangle with no texture or shading variation, and no depth or occlusion cues. The simplest editable geometry matching this is a triangle. The triangle is upright with its apex pointing upwards and its base horizontal, which matches the description. The color is solid yellow, which matches the sampled color #E8BA36. The proportions are preserved as per the relative image size and position. The crop contains the object, and the geometry is verified against the crop using local Qwen-VL."
+}

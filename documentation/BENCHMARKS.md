@@ -2184,3 +2184,14 @@ benchmark verifier were not passed to the model as expected
 answers. The benchmark covers interpretation only; actual asset
 modeling and scene reconstruction are later increments.
 [Historical evidence](benchmarks/m8-reference-interpretation-2026-12-29/).
+
+### M8.3 reference asset modeling (2026-12-31)
+
+[Historical reference modeling benchmark](benchmarks/m8-reference-modeling-2026-12-31/)
+records fresh and repeated 2D and 3D primitives, compound house and table
+assets, the image-guided Sculta handoff, asset reuse, invalid input,
+and unsuccessful attempts. Model-led authoring ran unattended through
+OpenCode and local Qwen3/Qwen-VL. Independent landmark and mesh/support
+checks exposed false positive visual verdicts and verified the harness
+corrections. Acceptance was approved on 2026-12-31. M8.4 scene
+reconstruction remains pending.

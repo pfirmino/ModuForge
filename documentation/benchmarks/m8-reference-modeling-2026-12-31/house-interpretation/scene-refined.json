@@ -1,0 +1,74 @@
+{
+  "dimension": "2d",
+  "projection": "orthographic",
+  "viewpoint": "front",
+  "camera_evidence": "no perspective cues, flat 2d illustration",
+  "lighting": {
+    "description": "even, flat lighting with no shadows or highlights",
+    "direction": "top",
+    "confidence": 1
+  },
+  "materials": [
+    {
+      "id": "house_body",
+      "label": "House Body",
+      "color": "#D28B5A",
+      "surface": "flat rectangle"
+    },
+    {
+      "id": "roof",
+      "label": "Roof",
+      "color": "#A52A2A",
+      "surface": "flat triangle"
+    },
+    {
+      "id": "door",
+      "label": "Door",
+      "color": "#654321",
+      "surface": "flat rectangle"
+    },
+    {
+      "id": "window",
+      "label": "Window",
+      "color": "#4682B4",
+      "surface": "flat rectangle"
+    }
+  ],
+  "objects": [
+    {
+      "id": "house",
+      "label": "House",
+      "family": "building",
+      "bounds": [
+        230,
+        170,
+        770,
+        830
+      ],
+      "parent": "",
+      "layer": "foreground",
+      "material_ids": [
+        "house_body",
+        "roof",
+        "door",
+        "window"
+      ],
+      "visibility": "visible",
+      "confidence": 1,
+      "observed": "front view, no depth cues",
+      "uncertainty": "no back or sides visible, no scale or perspective cues",
+      "model_bounds": [
+        230,
+        170,
+        770,
+        830
+      ]
+    }
+  ],
+  "uncertainties": [
+    "no depth cues",
+    "no scale cues",
+    "no real-world dimensions",
+    "no camera parameters"
+  ]
+}

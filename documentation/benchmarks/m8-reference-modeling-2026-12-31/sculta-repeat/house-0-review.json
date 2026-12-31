@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The house model in the prototype maintains the recognizable silhouette of the reference image, including the triangular roof and rectangular body. The relative proportions are consistent, with the roof's height and the body's width matching the original. The dominant color palette is preserved: the roof is red, the body is orange, and the windows are teal. The prototype correctly omits the door and windows as requested, showing only the main body and roof, which is a valid simplification for a procedural model. The lighting and depth are appropriately rendered for a 3D object, with the roof showing a subtle highlight to indicate its surface. The model successfully represents the core structure of the house without introducing material mismatches or missing major features."
+}

@@ -1,0 +1,5 @@
+{
+  "shape": "floor",
+  "depth_ratio": 0.34,
+  "reason": "The floor is a flat, gray plane with a slight perspective, appearing wider at the bottom and tapering toward the top. This matches the 'floor' geometry, which is a simple editable plane. The color #A9B0B7 matches the sampled color from the pixel evidence, and the proportions align with the relative image size and depth ratio. The 'floor' geometry is the simplest editable representation that matches the observed flat, gray surface with visible perspective edges. The background is not a physical object but a backdrop, so it is not modeled as a separate geometry. The 'floor' geometry is compatible with URP Lit surfaces and can be reused for other similar assets."
+}

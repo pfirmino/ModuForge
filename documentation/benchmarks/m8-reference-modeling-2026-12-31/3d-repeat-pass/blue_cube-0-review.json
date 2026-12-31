@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The reference image shows a blue cube with three visible faces, consistent with the provided model plan. The other three images show the same object from different angles, all maintaining the recognizable cube silhouette. The relative proportions are consistent across all views, and the dominant blue color is preserved. The lighting and depth cues are appropriately rendered for a simple 3D cube, matching the expected output of a Unity prototype."
+}

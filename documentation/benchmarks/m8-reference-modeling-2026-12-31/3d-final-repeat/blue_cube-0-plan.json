@@ -1,0 +1,5 @@
+{
+  "shape": "Cube",
+  "depth_ratio": 0.35,
+  "reason": "The object is a blue cube with three visible faces, matching the cuboid shape of a cube. The front, top, and side faces are all flat and rectangular, which aligns with the geometry of a cube. The proportions and colors are consistent with the provided pixel evidence and crop. The cube is the simplest editable geometry that can represent the object accurately without requiring compound or unsupported shapes."
+}

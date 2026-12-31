@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The blue cube in the reference image matches the editable Unity prototype in all provided views. The silhouette is consistently a cube with three visible faces. The relative proportions are preserved across all views, with the depth ratio estimated as 0.35. The dominant blue palette is consistent. The lighting and depth cues are appropriately rendered for a simple 3D object, and no major features are missing."
+}

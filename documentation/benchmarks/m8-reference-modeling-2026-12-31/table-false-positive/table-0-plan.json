@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.35,
+  "reason": "The table is composed of multiple distinct parts (table top and legs) with clear geometric relationships and relative proportions. The silhouette and connected forms are preserved in the isometric view, and the material palette is consistent across parts. A compound shape allows for individual editing of parts while maintaining the overall structure and appearance of the table as described in the object interpretation."
+}

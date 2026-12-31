@@ -255,6 +255,15 @@ export default {
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "reference_modeling") {
+        const result = routed.result;
+        const message = result.verified
+          ? `Reference assets verified: ${result.assets.length} object records. Evidence: ${result.evidence}`
+          : `Reference modeling stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified reference-modeling result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "reference_image") {
         const result = routed.result;
         const message = result.verified

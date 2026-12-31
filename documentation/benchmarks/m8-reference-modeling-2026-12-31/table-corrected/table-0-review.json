@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The reference image shows a table with a parallelogram top and four legs, viewed from an isometric perspective. The second image shows a top-down view of a table with two legs, which is a simplified representation but still recognizable as the same object. The third and fourth images show a three-quarter view of a table with four legs, which is consistent with the reference. The relative proportions of the table top to the legs are maintained across all views. The dominant color palette is consistent, with a light brown top and darker brown legs. The compound shape model plan is appropriate as it allows for individual editing of the top and legs while preserving the overall structure."
+}

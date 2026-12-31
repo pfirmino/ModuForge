@@ -1,0 +1,5 @@
+{
+  "shape": "Cylinder",
+  "depth_ratio": 0.6,
+  "reason": "The object is a yellow cylinder with flat top and bottom, visible side faces, and radial symmetry. The simplest editable geometry matching this interpretation is a Cylinder. The depth ratio is estimated based on the relative image size and perspective, with the cylinder viewed from a slightly elevated angle. The color is preserved as #D4A017, and the material is URP Lit to ensure compatibility with the lighting and rendering pipeline. The Cylinder geometry is reusable and editable, making it the most suitable choice for modeling the reference asset."
+}

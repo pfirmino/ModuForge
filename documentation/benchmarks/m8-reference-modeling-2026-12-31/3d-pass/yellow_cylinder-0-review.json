@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The yellow cylinder in the reference image is accurately represented in the prototype. The silhouette is consistent, showing a cylinder with a flat top and bottom. The relative proportions are preserved, with the height being greater than the diameter, and the depth ratio is correctly estimated. The dominant yellow color (#D4A017) is maintained across all views. The material is appropriately set to URP Lit to match the lighting and rendering style. The prototype uses a simple, editable Cylinder primitive, which is the most suitable choice for this object."
+}

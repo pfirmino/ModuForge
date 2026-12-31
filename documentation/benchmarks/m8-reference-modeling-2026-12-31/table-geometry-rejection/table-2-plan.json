@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.35,
+  "reason": "The table is composed of multiple distinct parts (table top and four legs) with clear geometric relationships and relative proportions. The silhouette and connected forms are preserved in the isometric view, and the material palette is consistent across parts. A compound shape is the simplest editable geometry that captures the table\u2019s structure while maintaining the ability to edit individual parts (e.g., table top or legs) without affecting the whole. This approach preserves the silhouette, connected forms, and relative proportions as described in the object interpretation. The compound shape also allows for URP Lit material assignment to each part while maintaining the visual fidelity of the original object. The background is uniform and fills the entire frame, as specified, and is not considered a physical object or floor."
+}

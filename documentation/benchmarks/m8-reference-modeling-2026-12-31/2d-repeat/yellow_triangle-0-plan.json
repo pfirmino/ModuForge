@@ -1,0 +1,5 @@
+{
+  "shape": "triangle",
+  "depth_ratio": 0.5,
+  "reason": "The object is a solid yellow triangle with no depth or occlusion cues, indicating a 2D shape. The triangle is upright with its apex pointing upwards and base horizontal, matching the 'triangle' geometry. The color and pixel evidence confirm the use of a yellow triangle. The crop and pixel evidence align with the model bounds, and the symmetry and silhouette match the expected shape. No compound parts are required, and the background is uniform, making it suitable for a simple editable geometry."
+}

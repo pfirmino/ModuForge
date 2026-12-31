@@ -1,0 +1,5 @@
+{
+  "shape": "Cube",
+  "depth_ratio": 0.35,
+  "reason": "The blue cube is a standard 3D rectangular prism with visible front, top, and side faces. The silhouette appears as a hexagon from the current viewing angle, which is consistent with a cube viewed in perspective. The proportions and colors match the description and pixel evidence, and the geometry is simple and editable. The cube does not require compound parts and is compatible with URP Lit surfaces."
+}

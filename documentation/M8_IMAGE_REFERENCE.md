@@ -3,7 +3,7 @@
 Status: M8.2 representative reference-image interpretation acceptance
 passed on 2026-12-29. Local paths, OpenCode attachments, validated scene
 and object specifications, repeatability and invalid-image rejection
-passed. Asset modeling and scene reconstruction remain M8.3–M8.4 work.
+passed. M8.3 representative asset modeling acceptance was approved on 2026-12-31. M8.4 scene reconstruction remains open.
 
 ## Objective
 
@@ -157,3 +157,75 @@ were created or changed during the interpretation tests.
 
 [Exact briefs, original references, model plans, crops, independent
 verification and historical failures](benchmarks/m8-reference-interpretation-2026-12-29/).
+
+
+## M8.3 implementation and representative acceptance — 2026-12-31
+
+The normal OpenCode orchestrator now admits reference modeling briefs
+with a validated M8.2 scene-specification path and an asset destination
+in the existing Unity project. Qwen3 selects the simplest editable
+geometry and the modeling workflow. The harness searches bounded
+matching prefab filenames, verifies reusable geometry and material
+bindings, and uses local Qwen-VL to compare the actual rendered prefab
+with the object crop. Missing assets can use procedural native Unity
+primitives, compound semantic assembly or the existing Sculta procedural
+mesh specialist. New ordinary 3D materials use URP Lit. All outputs remain
+individual prefabs for the M8.4 assembly handoff.
+
+Initial path parsing, flat zero-depth geometry, full-frame backdrop
+classification and semantic coordinate conventions caused failures.
+The harness accepts normalized OpenCode paths, distinguishes flat 2D
+depth from estimated 3D depth, and retains a full-frame nonphysical
+background observation for scene composition. The reference identity
+gate checks original image bytes, including legacy PNG handoffs.
+Compound 2D geometry uses interpreted crop part bounds and an explicit
+top-left-image to Unity-Y-up transform. For compatible 3D support
+structures, local-model semantic relations and observed part shape
+descriptions constrain geometry, supporting surface contact and
+front/back/left/right placement. Separated, approximately isometric
+rectangular color regions can estimate relative surface proportions.
+The saved prefab verifier checks per-part transforms, actual mesh
+vertices and indices, material shader and ground pivot.
+
+Qwen-VL initially incorrectly accepted a vertically inverted 2D house
+and a malformed 3D table. The independent fixture checks detected these
+false positives. The corrected house and its repeat achieved minimum
+landmark IoU 0.9879. The corrected table and its repeat had a recovered
+depth-to-width ratio of 0.7433 versus the fixture's 0.7391, four distinct
+grounded supports at the four corners, five validated meshes and URP Lit
+surface bindings. These tests used editable primitive compositions.
+
+The Sculta handoff carries the identified semantic silhouette, parts
+and observed palette into the existing local specialist's bounded
+modeling workflow, then performs an additional reference-crop review.
+An initial parameter selection used a flat roof. The legacy gable
+orientation then produced the triangular profile on the wrong elevation.
+The existing Sculta family now supports an explicit front-facing gable
+when the reference identifies a triangular roof above the entrance.
+The corrected procedural house and a fresh repeat passed strict
+geometry/import and local visual review. The procedural version is
+stylized, and its roof and door proportions are approximate.
+
+| Representative acceptance | Result |
+| --- | --- |
+| Fresh and repeat 2D primitive assets | Passed, four objects and reuse |
+| Fresh and repeat 3D primitive assets | Passed, four physical objects and backdrop handoff |
+| Compound 2D reference | Passed, five semantic parts and independent landmark check |
+| Compound 3D reference | Passed, five semantic parts, support-contact and proportion checks |
+| Local reference-to-Sculta handoff | Passed, fresh and repeat procedural Unity import |
+| Unsupported or invalid input | Missing specification stopped before inference or mutation; bounded invalid geometry attempts rejected |
+| Unity project scope | Existing ModuForgeM5Specialists project; individual prefabs, no scene authoring |
+
+All authoring and local review ran unattended after each brief.
+Between completed attempts, the operator improved general harness
+capabilities and independently inspected the outputs. The project owner approved
+M8.3 on 2026-12-31. The representative tests establish prototype
+asset modeling, not arbitrary photographic reconstruction, broad
+asset-library discovery, or exact hidden-depth recovery. Complex
+unfamiliar geometry may still exceed the available modeling families
+or the bounded local-model budget. M8.4 will assemble the verified
+prefabs and compare the resulting scene composition, camera and
+lighting against the full reference.
+
+[Exact briefs, previews, independent evaluators, historical failures,
+token and timing receipts](benchmarks/m8-reference-modeling-2026-12-31/).

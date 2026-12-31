@@ -1,0 +1,6 @@
+{
+  "silhouette": true,
+  "proportions": true,
+  "palette": true,
+  "reason": "The table's silhouette is consistently a rectangular top supported by four legs, matching the reference. The relative proportions of the top to the legs are preserved across all views. The dominant color palette (light wood top, dark brown legs) is consistent. The model uses simple primitive geometry (rectangular prisms) and maintains estimated hidden depth and lighting differences appropriate for an isometric view. No major features are missing, and the material mismatch is rejected as the colors are consistent with the reference."
+}

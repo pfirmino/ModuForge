@@ -1,0 +1,15 @@
+{
+  "silhouette": "A simple house with a triangular roof and rectangular body. The roof is a solid red triangle, symmetrical and centered above the body. The body is a solid orange rectangle, forming the main structure. The front elevation shows two square teal windows above a central dark brown door.",
+  "features": [
+    "Roof: A gabled roof forming a red triangle, centered above the body. The roof's base is aligned with the top edge of the body. The roof's peak is directly above the door.",
+    "Body: A rectangular body, with the roof sitting directly on top. The body is wider than it is tall, with a slight horizontal emphasis. The door is centered horizontally, between the two windows.",
+    "Windows: Two square windows, one on each side of the body, positioned above the door. They are evenly spaced and aligned vertically with the door.",
+    "Door: A rectangular door, centered between the two windows. It is slightly taller than it is wide, with a vertical emphasis. The door is positioned at the midpoint of the body's height."
+  ],
+  "proportions": [
+    "Roof height is approximately one-third of the body height.",
+    "Body width is twice the body height.",
+    "Windows are one-quarter the width of the body.",
+    "Door is one-half the width of the body, and one-third the height of the body."
+  ]
+}

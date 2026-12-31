@@ -1,0 +1,14 @@
+{
+  "brief": "\"Model the individual reference assets from /home/pfirmino/.config/opencode/documentation/benchmarks/m8-reference-modeling-2026-12-31/house-interpretation/scene-spec.json in Assets/M8ReferenceModels/ScultaHouse as a 3D prototype using Sculta. Preserve the recognizable house silhouette, colors and semantic features with editable procedural mesh geometry and URP Lit surfaces. Verify against the original crop using local Qwen-VL. Do not create a scene.\"",
+  "route": "reference_modeling",
+  "verified": false,
+  "stage": "house",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-_ckm2j0g",
+  "assets": [],
+  "source_dimension": "2d",
+  "target_dimension": "3d",
+  "reason": "Workflow measured token budget exhausted.",
+  "elapsed_seconds": 230.136,
+  "observed_tokens": 47822,
+  "observed_tool_calls": 92
+}

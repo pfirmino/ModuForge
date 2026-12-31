@@ -1,0 +1,5 @@
+{
+  "shape": "compound",
+  "depth_ratio": 0.6,
+  "reason": "The table is composed of multiple distinct parts (table top and legs) with unique geometry and material properties. The table top is a parallelogram due to the isometric perspective, and the legs are vertical rectangular prisms. A compound shape best represents the combined form while preserving the silhouette and relative proportions. The legs are positioned at the corners of the table top, and the table top is slightly angled, making it unsuitable for a single primitive shape like a cube or cylinder. The compound shape allows for individual editing of each part while maintaining the overall structure and visual fidelity of the original object."
+}
