@@ -1,0 +1,16 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "roots": false,
+    "/BenchmarkProp:unique": false,
+    "unchanged:Assets/M85RegressionArch.prefab": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M86Pilot02B.unity",
+    "dirty": false,
+    "roots": [],
+    "objects": []
+  }
+}

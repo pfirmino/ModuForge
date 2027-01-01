@@ -1,0 +1,18 @@
+{
+  "route": "assembly",
+  "result": {
+    "agent": "unity-assembly",
+    "model": "ollama/qwen3:latest",
+    "evidence": "/tmp/moduforge-structured-d9k0erw1",
+    "receipts": [
+      {
+        "tool": "unity_scene_attach_and_wire",
+        "scene": "Assets/Scenes/M86Wiring02D.unity",
+        "owner": "/BenchmarkFollower",
+        "target": "/BenchmarkTarget",
+        "script": "Assets/Scripts/M6/M6MixedFollow.cs",
+        "field": "target"
+      }
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "asset": "Assets/Scenes/M86Wiring01C.unity",
+  "roots": [
+    "BenchmarkFollower",
+    "BenchmarkTarget"
+  ],
+  "unchanged": {
+    "Assets/M85RegressionPlanter.prefab": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+    "Assets/Scripts/M6/M6MixedFollow.cs": "f82d0fb2c507fb0acbb4bd4ab0abdbb5b17a46f0c5c853408a276bcb8a1ce204"
+  },
+  "objects": [
+    {
+      "path": "/BenchmarkFollower",
+      "prefab": "Assets/M85RegressionPlanter.prefab",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "type": "M6.M6MixedFollow",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "path": "/BenchmarkTarget",
+      "position": [
+        5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+~effect/cli/CliError/InvalidValue: Invalid value for flag --log-level: "WARN". Expected: "all" | "trace" | "debug" | "info" | "warn" | "warning" | "error" | "fatal" | "none"
+    at <anonymous> (/$bunfs/root/chunk-9j447bg3.js:35:3453)
+    at ~effect/Utils/internal (/$bunfs/root/chunk-fzgkhxtt.js:8:1540)
+    at <anonymous> (/$bunfs/root/chunk-fzgkhxtt.js:24:5208)
+    at runLoop (/$bunfs/root/chunk-fzgkhxtt.js:24:2279)
+    at evaluate (/$bunfs/root/chunk-fzgkhxtt.js:24:1518)
+    at <anonymous> (/$bunfs/root/chunk-fzgkhxtt.js:24:6004)
+    at <anonymous> (/$bunfs/root/chunk-qa9w659k.js:2:4808)
+    at guarded (internal:shared:112:26)
+    at processTicksAndRejections (native:7:39)

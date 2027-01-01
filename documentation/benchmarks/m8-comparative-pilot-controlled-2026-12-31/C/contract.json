@@ -1,0 +1,25 @@
+{
+  "asset": "Assets/Scenes/M86Pilot03C.unity",
+  "roots": [
+    "BenchmarkProp"
+  ],
+  "objects": [
+    {
+      "path": "/BenchmarkProp",
+      "prefab": "Assets/M85RegressionArch.prefab",
+      "position": [
+        2,
+        0,
+        3
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "unchanged": {
+    "Assets/M85RegressionArch.prefab": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f"
+  }
+}

@@ -1,0 +1,2 @@
+{"tool": "unity_scene_attach_and_wire", "arguments": [{"scene": "Assets/Scenes/M86Wiring02D.unity", "owner": "/BenchmarkFollower", "reference": "/BenchmarkTarget", "script": "Assets/Scripts/M6/M6MixedFollow.cs", "field": "target", "reference_type": "GameObject"}], "usage": {"input_tokens": 605, "output_tokens": 67}}
+{"receipt": {"tool": "unity_scene_attach_and_wire", "scene": "Assets/Scenes/M86Wiring02D.unity", "owner": "/BenchmarkFollower", "target": "/BenchmarkTarget", "script": "Assets/Scripts/M6/M6MixedFollow.cs", "field": "target"}}

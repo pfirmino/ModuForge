@@ -1,0 +1,7 @@
+{
+  "raw_sha256": "c0c3f3c4d2948c654373cccbddc453523ea1e66adbf51fd9379355d5b80a4eb6",
+  "original_lines": 59,
+  "retained_lines": 0,
+  "removed": "INFO/DEBUG/TRACE diagnostics including repeated watcher notices",
+  "local_raw_archive": "/tmp/m8-comparative-wiring-repeat-2027-01-01-A-stderr-raw.log"
+}

@@ -1,0 +1,9 @@
+{
+  "scene": "Assets/Scenes/M86Wiring01C.unity",
+  "owner": "/BenchmarkFollower",
+  "target": "/BenchmarkTarget",
+  "script": "Assets/Scripts/M6/M6MixedFollow.cs",
+  "field": "target",
+  "changed": true,
+  "verified": true
+}

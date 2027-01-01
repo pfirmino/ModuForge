@@ -1,0 +1,160 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "scene": "Assets/Scenes/M86Pilot03A.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 18.447,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10936647680,
+      "peak_ram_bytes": 15005040640,
+      "estimated_gpu_energy_joules": 4297.53,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "6222c7358ad56b584262d81966d1a43115d1ec9f90a354f4a9dbb5118ba7cb95"
+    },
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Pilot03B.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 222.406,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.165,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": 39129,
+      "opencode_usage": {
+        "input": 17856,
+        "output": 16800,
+        "reasoning": 0,
+        "cache_read": 4473,
+        "cache_write": 0,
+        "turns": 3,
+        "tool_calls": 3,
+        "total": 39129,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10939793408,
+      "peak_ram_bytes": 17995563008,
+      "estimated_gpu_energy_joules": 55060.15,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "6222c7358ad56b584262d81966d1a43115d1ec9f90a354f4a9dbb5118ba7cb95"
+    },
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Pilot03C.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.147
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 0,
+      "opencode_usage": {
+        "total": 0,
+        "turns": 0,
+        "tool_calls": 0
+      },
+      "peak_vram_bytes": 10923016192,
+      "peak_ram_bytes": 17755480064,
+      "estimated_gpu_energy_joules": null,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "6222c7358ad56b584262d81966d1a43115d1ec9f90a354f4a9dbb5118ba7cb95"
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Pilot03D.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 50.002,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10927210496,
+      "peak_ram_bytes": 18372485120,
+      "estimated_gpu_energy_joules": 11474.9,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "6222c7358ad56b584262d81966d1a43115d1ec9f90a354f4a9dbb5118ba7cb95",
+      "specialist_observed_usage": {
+        "input": 4869,
+        "output": 1772,
+        "reasoning": 0,
+        "cache_read": 20317,
+        "cache_write": 0,
+        "turns": 4,
+        "tool_calls": 4,
+        "total": 26958,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "local_tokens_scope": "Complete total unavailable; specialist trace counted separately."
+    }
+  ],
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}

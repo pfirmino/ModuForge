@@ -1,0 +1,2 @@
+{"type":"step_start","timestamp":1798772512679,"sessionID":"ses_d30cdbe80ffejZ5j5SOGG9sgyR","part":{"id":"prt_2cf3257a7001PP9OOQzXq6VGPG","sessionID":"ses_d30cdbe80ffejZ5j5SOGG9sgyR","messageID":"msg_2cf3242b20016HVA2lgTAgXXvt","type":"step-start"}}
+{"type":"error","timestamp":1798772806738,"sessionID":"ses_d30cdbe80ffejZ5j5SOGG9sgyR","error":{"type":"unknown","message":"Transport: The socket connection was closed unexpectedly. For more information, pass `verbose: true` in the second argument to fetch()"}}

@@ -1,0 +1,1 @@
+Find the existing M85RegressionArch prefab in the project and instantiate it in the existing scene Assets/Scenes/M86Pilot01B.unity. Name the root GameObject BenchmarkProp, set its world position to X=2, Y=0, Z=3 and rotations to zero. Preserve the prefab link, make no other changes, save the scene and verify the result.

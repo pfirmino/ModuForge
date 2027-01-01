@@ -1,0 +1,53 @@
+[
+  {
+    "type": "document",
+    "path": "/tmp/moduforge-comparison-b1ugdqrl/opencode/opencode.json",
+    "info": {
+      "$schema": "https://opencode.ai/config.json",
+      "providers": {
+        "ollama": {
+          "package": "@opencode/ai/providers/openai-compatible",
+          "settings": {
+            "baseURL": "http://127.0.0.1:11434/v1"
+          },
+          "models": {
+            "qwen3:latest": {
+              "body": {
+                "temperature": 0,
+                "seed": 42
+              }
+            },
+            "qwen3-coder:latest": {
+              "body": {
+                "temperature": 0,
+                "seed": 42
+              }
+            }
+          }
+        }
+      },
+      "experimental": {
+        "policies": [
+          {
+            "action": "provider.use",
+            "resource": "*",
+            "effect": "deny"
+          },
+          {
+            "action": "provider.use",
+            "resource": "ollama",
+            "effect": "allow"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "directory",
+    "path": "/tmp/moduforge-comparison-b1ugdqrl/opencode"
+  },
+  {
+    "type": "directory",
+    "path": "/home/pfirmino/.opencode"
+  }
+]

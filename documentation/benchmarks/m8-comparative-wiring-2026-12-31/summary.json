@@ -1,0 +1,99 @@
+{
+  "runs": [
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Wiring01C.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.118
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.114,
+        "timed_out": false
+      },
+      "runtime": {
+        "passed": true,
+        "linked": true,
+        "initial": 4.92,
+        "expectedInitial": 5.0,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "stationaryTarget": true,
+        "moved": true,
+        "stopped": true,
+        "maxStationaryDrift": 0.0123925209,
+        "measuredSpeed": 1.99999785,
+        "speedVerified": true,
+        "beforeProbe": 4.92,
+        "restartedForMeasurement": false,
+        "elapsed": 2.67893434,
+        "errors": [],
+        "verification_seconds": 8.646
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 0,
+      "opencode_usage": {
+        "total": 0,
+        "turns": 0,
+        "tool_calls": 0
+      },
+      "peak_vram_bytes": 609222656,
+      "peak_ram_bytes": 8687243264,
+      "estimated_gpu_energy_joules": null,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "9255d008d973f124e743d6049d3da626ad7a4d370b565a5c807a7f404b81c85b"
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Wiring01D.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": null,
+        "seconds": 300.005,
+        "timed_out": true
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.214,
+        "timed_out": false
+      },
+      "runtime": null,
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": 7277,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10955522048,
+      "peak_ram_bytes": 11087171584,
+      "estimated_gpu_energy_joules": 74186.46,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "9255d008d973f124e743d6049d3da626ad7a4d370b565a5c807a7f404b81c85b",
+      "direct_model_tokens": 7277,
+      "local_tokens_scope": "Direct usage ledger, including logged OpenCode and routing exchanges; step-event counts may overlap and are not added.",
+      "specialist_observed_usage": null
+    }
+  ],
+  "scenario": "wiring",
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}

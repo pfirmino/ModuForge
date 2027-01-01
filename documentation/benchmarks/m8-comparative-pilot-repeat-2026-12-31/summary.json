@@ -1,0 +1,140 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "scene": "Assets/Scenes/M86Pilot02A.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 22.854,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": 2033,
+      "opencode_usage": {
+        "input": 959,
+        "output": 1071,
+        "reasoning": 0,
+        "cache_read": 3,
+        "cache_write": 0,
+        "turns": 1,
+        "tool_calls": 1,
+        "total": 2033,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "ec42641f3f695f9abe99a6c494774a298c9fbd1cbacb445faf7d0eb7e2c6f31b"
+    },
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Pilot02B.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 30.319,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": 8002,
+      "opencode_usage": {
+        "input": 5486,
+        "output": 1273,
+        "reasoning": 0,
+        "cache_read": 1243,
+        "cache_write": 0,
+        "turns": 2,
+        "tool_calls": 2,
+        "total": 8002,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "ec42641f3f695f9abe99a6c494774a298c9fbd1cbacb445faf7d0eb7e2c6f31b"
+    },
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Pilot02C.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.122
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 0,
+      "opencode_usage": {
+        "total": 0,
+        "turns": 0,
+        "tool_calls": 0
+      },
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "ec42641f3f695f9abe99a6c494774a298c9fbd1cbacb445faf7d0eb7e2c6f31b"
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Pilot02D.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 45.594,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.165,
+        "timed_out": false
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "ec42641f3f695f9abe99a6c494774a298c9fbd1cbacb445faf7d0eb7e2c6f31b"
+    }
+  ],
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}

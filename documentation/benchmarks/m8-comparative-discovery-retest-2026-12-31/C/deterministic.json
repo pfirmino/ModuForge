@@ -1,0 +1,17 @@
+{
+  "scene": "Assets/Scenes/M86Pilot05C.unity",
+  "prefab": "Assets/M85RegressionArch.prefab",
+  "hierarchyPath": "/BenchmarkProp",
+  "position": [
+    2.0,
+    0.0,
+    3.0
+  ],
+  "rotation": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "changed": true,
+  "verified": true
+}

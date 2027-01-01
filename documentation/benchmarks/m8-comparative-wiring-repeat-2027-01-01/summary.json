@@ -1,0 +1,164 @@
+{
+  "runs": [
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Wiring02D.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 20.602,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.165,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "runtime": {
+        "passed": true,
+        "linked": true,
+        "initial": 4.92,
+        "expectedInitial": 5.0,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "stationaryTarget": true,
+        "moved": true,
+        "stopped": true,
+        "maxStationaryDrift": 0.00786972,
+        "measuredSpeed": 2.0,
+        "speedVerified": true,
+        "beforeProbe": 4.92,
+        "restartedForMeasurement": false,
+        "elapsed": 2.681287,
+        "errors": [],
+        "verification_seconds": 7.684
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 6975,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10926161920,
+      "peak_ram_bytes": 15213969408,
+      "estimated_gpu_energy_joules": 4283.01,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "2281144d4dc7b6ad6811fd2d92091c4fc61f43a25ab29306fbdee70e8e850830",
+      "direct_model_tokens": 6975,
+      "local_tokens_scope": "Direct usage ledger, including logged OpenCode and routing exchanges; step-event counts may overlap and are not added.",
+      "specialist_observed_usage": null
+    },
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Wiring02C.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.113
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.164,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "runtime": {
+        "passed": true,
+        "linked": true,
+        "initial": 4.92,
+        "expectedInitial": 5.0,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "stationaryTarget": true,
+        "moved": true,
+        "stopped": true,
+        "maxStationaryDrift": 0.0114593506,
+        "measuredSpeed": 2.00000024,
+        "speedVerified": true,
+        "beforeProbe": 4.92,
+        "restartedForMeasurement": false,
+        "elapsed": 2.679789,
+        "errors": [],
+        "verification_seconds": 7.587
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 0,
+      "opencode_usage": {
+        "total": 0,
+        "turns": 0,
+        "tool_calls": 0
+      },
+      "peak_vram_bytes": 10942939136,
+      "peak_ram_bytes": 14432100352,
+      "estimated_gpu_energy_joules": null,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "2281144d4dc7b6ad6811fd2d92091c4fc61f43a25ab29306fbdee70e8e850830"
+    },
+    {
+      "arm": "A",
+      "scene": "Assets/Scenes/M86Wiring02A.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": null,
+        "seconds": 300.126,
+        "timed_out": true,
+        "cancelled_descendants": [
+          60640
+        ]
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.164,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "runtime": null,
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10943987712,
+      "peak_ram_bytes": 15402516480,
+      "estimated_gpu_energy_joules": 74523.09,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "2281144d4dc7b6ad6811fd2d92091c4fc61f43a25ab29306fbdee70e8e850830",
+      "direct_model_tokens": null
+    }
+  ],
+  "scenario": "wiring",
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}

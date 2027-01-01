@@ -1,0 +1,133 @@
+{
+  "passed": false,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "roots": true,
+    "/BenchmarkFollower:unique": true,
+    "/BenchmarkFollower:prefab": true,
+    "/BenchmarkFollower:position": true,
+    "/BenchmarkFollower:rotation": true,
+    "/BenchmarkFollower:M6.M6MixedFollow:count": false,
+    "/BenchmarkTarget:unique": true,
+    "/BenchmarkTarget:position": true,
+    "/BenchmarkTarget:rotation": true,
+    "/BenchmarkTarget:UnityEngine.BoxCollider:count": true,
+    "unchanged:Assets/M85RegressionPlanter.prefab": true,
+    "unchanged:Assets/Scripts/M6/M6MixedFollow.cs": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M86Wiring02A.unity",
+    "dirty": false,
+    "roots": [
+      "BenchmarkFollower",
+      "BenchmarkTarget"
+    ],
+    "objects": [
+      {
+        "path": "/BenchmarkFollower",
+        "prefab": "Assets/M85RegressionPlanter.prefab",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/BenchmarkTarget",
+        "prefab": "",
+        "position": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          0.4,
+          0.4,
+          0.4
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshFilter",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshRenderer",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      }
+    ]
+  }
+}

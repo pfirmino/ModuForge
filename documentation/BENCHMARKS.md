@@ -2229,3 +2229,11 @@ All representative requirements passed; owner approval was recorded on 2026-12-3
 ### M8.5 failure-trace regression (2026-12-31)
 
 [Regression report](M8_5_REGRESSION_REPORT.md) and [fresh benchmark receipts](benchmarks/m8-regression-2026-12-31/summary.json). Six of six unattended local workflow outcomes matched expectations, including an intentional negative visual case. The 46-test regression suite passed. The six completed receipts record 139.853 seconds, 41,474 local-model tokens and 126 tool calls. One overlapping launch was refused by the execution lock and rerun sequentially. Owner approval was recorded on 2026-12-31.
+
+### M8.6 controlled comparison pilot (2026-12-31)
+
+The first controlled four-arm placement case records two verified outcomes (deterministic assembly and ModuForge), two unsuccessful baseline outcomes, timing, observed token fields, GPU/RAM samples and independent saved-state checks. Earlier instrumentation failures are retained separately. These pilot results establish a reproducible comparison workflow; broader equivalent-quality comparisons and repeatability remain open. See [pilot design and findings](M8_6_COMPARATIVE_VALIDATION.md) and [controlled records](benchmarks/m8-comparative-pilot-controlled-2026-12-31/summary.json).
+
+### M8.6 component wiring and Play Mode comparison (2027-01-01)
+
+[Comparison report](M8_6_COMPARATIVE_VALIDATION.md) records the first five-minute ModuForge timeout, the bounded structured attachment route and automatic process-tree cancellation, and the successful corrected repeat. Deterministic assembly and ModuForge passed all 18 saved checks and actual follow movement, speed and stopping-distance verification. Conventional Qwen timed out and skills-only Qwen returned incorrect CLI/install instructions; both independent verifiers rejected the untouched scenes. [Corrected repeat receipts](benchmarks/m8-comparative-wiring-repeat-2027-01-01/summary.json) and [skills-only receipt](benchmarks/m8-comparative-wiring-skills-2027-01-01/summary.json).

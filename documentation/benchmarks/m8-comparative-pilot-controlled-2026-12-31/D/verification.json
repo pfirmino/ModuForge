@@ -1,0 +1,65 @@
+{
+  "passed": true,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "roots": true,
+    "/BenchmarkProp:unique": true,
+    "/BenchmarkProp:prefab": true,
+    "/BenchmarkProp:position": true,
+    "/BenchmarkProp:rotation": true,
+    "unchanged:Assets/M85RegressionArch.prefab": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M86Pilot03D.unity",
+    "dirty": false,
+    "roots": [
+      "BenchmarkProp"
+    ],
+    "objects": [
+      {
+        "path": "/BenchmarkProp",
+        "prefab": "Assets/M85RegressionArch.prefab",
+        "position": [
+          2.0,
+          0.0,
+          3.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          2.0,
+          0.0,
+          3.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      }
+    ]
+  }
+}

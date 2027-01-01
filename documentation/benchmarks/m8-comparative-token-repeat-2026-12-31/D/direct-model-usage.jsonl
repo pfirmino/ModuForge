@@ -1,0 +1,7 @@
+{"source":"opencode","kind":"title","agent":"title","input":624,"output":356}
+{"source": "routing", "input": 299, "output": 9}
+{"source":"opencode","kind":"title","agent":"title","input":728,"output":468}
+{"source":"opencode","kind":"primary","agent":"unity-assembly","input":3632,"output":615}
+{"source":"opencode","kind":"primary","agent":"unity-assembly","input":5958,"output":750}
+{"source":"opencode","kind":"primary","agent":"unity-assembly","input":6943,"output":418}
+{"source":"opencode","kind":"primary","agent":"unity-orchestrator","input":3993,"output":803}

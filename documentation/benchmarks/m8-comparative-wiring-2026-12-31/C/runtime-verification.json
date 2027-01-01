@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "linked": true,
+  "initial": 4.92,
+  "expectedInitial": 5.0,
+  "minimum": 0.75,
+  "finalDistance": 0.75,
+  "stopDistance": 0.75,
+  "stationaryTarget": true,
+  "moved": true,
+  "stopped": true,
+  "maxStationaryDrift": 0.0123925209,
+  "measuredSpeed": 1.99999785,
+  "speedVerified": true,
+  "beforeProbe": 4.92,
+  "restartedForMeasurement": false,
+  "elapsed": 2.67893434,
+  "errors": [],
+  "verification_seconds": 8.646
+}

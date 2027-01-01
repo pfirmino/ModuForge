@@ -1,0 +1,48 @@
+{
+  "runs": [
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Wiring03B.unity",
+      "fixture_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 48.448,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.164,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "runtime": null,
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": 40844,
+      "opencode_usage": {
+        "input": 9722,
+        "output": 2828,
+        "reasoning": 0,
+        "cache_read": 28294,
+        "cache_write": 0,
+        "turns": 5,
+        "tool_calls": 5,
+        "total": 40844,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "peak_vram_bytes": 10940841984,
+      "peak_ram_bytes": 15082319872,
+      "estimated_gpu_energy_joules": 11363.32,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s",
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e",
+      "runner_sha256": "2281144d4dc7b6ad6811fd2d92091c4fc61f43a25ab29306fbdee70e8e850830",
+      "direct_model_tokens": null
+    }
+  ],
+  "scenario": "wiring",
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}

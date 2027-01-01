@@ -697,19 +697,44 @@ def explicit_wiring_field(brief):
     return None
 
 
-def structured_existing_wiring(project, brief, scene, field=None):
+def named_attachment_script(project, brief):
+    """Resolve one named existing C# asset for a focused attach-and-wire request."""
+    # Ignore explicit preservation prohibitions when deciding which mutations are requested.
+    requested = re.sub(r"\b(?:do not|don't|never)\s+[^.!?;]*", "", brief, flags=re.I)
+    if not (re.search(r"\battach\b", requested, re.I) and re.search(r"\b(?:wire|assign)\b", requested, re.I)):
+        return None
+    if re.search(r"\b(?:instantiate|create|generate|write|rename|recolor|rotate|add|place)\b", requested, re.I):
+        return None
+    paths = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.cs\b", brief))
+    names = set(re.findall(r"\b[A-Za-z_][A-Za-z0-9_]*\.cs\b", brief))
+    if len(names) != 1 or len(paths) > 1:
+        return None
+    if paths:
+        return asset_path(project, next(iter(paths)), ".cs")
+    name = next(iter(names))
+    matches = sorted((project / "Assets").rglob(name))
+    if len(matches) != 1:
+        raise ValueError(f"Expected one existing script named {name}; found {len(matches)}.")
+    return asset_path(project, matches[0].relative_to(project).as_posix(), ".cs")
+
+
+def structured_existing_wiring(project, brief, scene, field=None, script=None):
     scene = asset_path(project, scene, ".unity")
     nodes = scene_hierarchy(project, scene)
     names = sorted({node["path"] for node in nodes})
     tool = "unity_scene_attach_and_wire"
     schema = next(entry["inputSchema"] for entry in SCENE_TOOLS if entry["name"] == "attach_and_wire")
-    properties = {key: value for key, value in schema["properties"].items() if key != "script"}
+    source_key = "script" if script else "component"
+    excluded_key = "component" if script else "script"
+    properties = {key: value for key, value in schema["properties"].items() if key != excluded_key}
+    if script:
+        properties["script"] = {"type": "string", "enum": [script]}
     properties.update({
         "scene": {"type": "string", "enum": [scene]},
         "owner": {"type": "string", "enum": names},
         "reference": {"type": "string", "enum": names},
     })
-    required = [*schema["required"], "component"]
+    required = [*schema["required"], source_key]
     if field:
         properties["field"] = {"type": "string", "enum": [field]}
         required.append("field")
@@ -718,9 +743,9 @@ def structured_existing_wiring(project, brief, scene, field=None):
 
     def execute(name, arguments, receipts):
         if (arguments.get("scene") != scene or arguments.get("owner") not in names
-                or arguments.get("reference") not in names or not arguments.get("component")
-                or "script" in arguments):
-            raise ValueError("Wiring needs an existing component and paths from the named scene.")
+                or arguments.get("reference") not in names or not arguments.get(source_key)
+                or excluded_key in arguments or (script and arguments.get("script") != script)):
+            raise ValueError("Wiring requires the existing script or component and paths from the named scene.")
         field_schema = properties["field"]
         if "enum" in field_schema and arguments.get("field") not in field_schema["enum"]:
             raise ValueError("Wiring must use the serialized field named in the brief.")
@@ -730,7 +755,8 @@ def structured_existing_wiring(project, brief, scene, field=None):
         return run_structured_phase(
             brief + "\nReturn exactly one call. Pass the exact requested target even when its hierarchy "
             "path occurs more than once; the Editor checks uniqueness before mutation.",
-            [tool], {tool: schema}, {"scene": scene, "scene_objects": nodes}, execute, evidence,
+            [tool], {tool: schema}, {"scene": scene, "scene_objects": nodes,
+                                     **({"existing_script": script} if script else {})}, execute, evidence,
         )
     except (ValueError, KeyError, OSError, subprocess.SubprocessError) as error:
         raise ValueError(f"Scene wiring stopped: {error}. Evidence: {evidence}") from error
@@ -1310,6 +1336,12 @@ def route_request(arguments):
         if len(script_paths) == 1 and re.search(r"\battach\s+the\s+existing\b", current, re.I):
             asset_path(project, next(iter(script_paths)), ".cs")
         scenes = set(re.findall(r"Assets/[A-Za-z0-9_./-]+\.unity\b", current))
+        if len(scenes) == 1:
+            attachment = named_attachment_script(project, current)
+            if attachment:
+                result = structured_existing_wiring(project, brief, next(iter(scenes)),
+                                                    explicit_wiring_field(current), script=attachment)
+                return {"route": route, "result": {"agent": "unity-assembly", "model": SPECIALIST_MODELS["unity-assembly"], **result}}
         if (len(scenes) == 1 and re.search(r"\b(?:assign|wire)\b", current, re.I)
                 and re.search(r"\bempty\s+(?:serialized|inspector)\b", current, re.I)
                 and re.search(r"\bexisting\b", current, re.I)

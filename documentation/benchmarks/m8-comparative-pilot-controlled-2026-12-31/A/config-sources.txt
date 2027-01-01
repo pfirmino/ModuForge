@@ -1,0 +1,10 @@
+[
+  {
+    "type": "directory",
+    "path": "/tmp/moduforge-comparison-b1ugdqrl/opencode"
+  },
+  {
+    "type": "directory",
+    "path": "/home/pfirmino/.opencode"
+  }
+]

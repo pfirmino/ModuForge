@@ -1,0 +1,4 @@
+NAME                           ID              SIZE      MODIFIED     
+qwen3-vl:8b-instruct-q4_K_M    0533d74300e4    6.1 GB    2 months ago    
+qwen3-coder:latest             3330baba421b    17 GB     2 months ago    
+qwen3:latest                   500a1f067a9f    5.2 GB    3 months ago    

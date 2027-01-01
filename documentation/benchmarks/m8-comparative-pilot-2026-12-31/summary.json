@@ -1,0 +1,98 @@
+{
+  "runs": [
+    {
+      "arm": "A",
+      "scene": "Assets/Scenes/M86Pilot01A.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 34.677,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.265,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e"
+    },
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Pilot01B.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 27.611,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.165,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e"
+    },
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Pilot01C.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false,
+        "seconds": 0.136
+      },
+      "verification": {
+        "exit_code": 0,
+        "seconds": 0.164,
+        "timed_out": false
+      },
+      "passed": true,
+      "operator_interventions": 0,
+      "local_tokens": 0,
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e"
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Pilot01D.unity",
+      "fixture_sha256": "44077aac936c3bb72548744399643c19a84aeab60ab3121d5ac9f6e929bf239f",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 6.525,
+        "timed_out": false
+      },
+      "verification": {
+        "exit_code": 1,
+        "seconds": 0.114,
+        "timed_out": false
+      },
+      "passed": false,
+      "operator_interventions": 0,
+      "local_tokens": null,
+      "peak_vram_bytes": null,
+      "peak_ram_bytes": null,
+      "energy_joules": null,
+      "paid_inference_cost": 0,
+      "framework_revision": "7ca9af05dcc8c878712edcdbeac80d1c1f70495e"
+    }
+  ],
+  "model": "ollama/qwen3:latest",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists"
+}
