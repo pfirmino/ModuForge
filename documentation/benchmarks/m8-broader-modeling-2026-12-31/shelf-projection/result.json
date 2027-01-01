@@ -1,0 +1,36 @@
+{
+  "route": "projected_sprite",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-n6n4rhhb",
+  "brief": "\"Create a 2D front-view projection prefab from Assets/M85ShelvingNormalRepeat.prefab in Assets/M85ShelfProjection2D/Shelf.prefab. Preserve the three wooden shelves, two clear compartments, charcoal uprights, proportional scale and editable sprite parts using proper URP 2D material. Validate saved projection and rendered view using local Qwen-VL.\"",
+  "geometry": {
+    "partCount": 5,
+    "verified": true,
+    "projectedMasks": 5
+  },
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "Silhouette matches a 2-shelf unit with uprights and horizontal supports.",
+      "Three horizontal wooden shelves are clearly depicted and proportionally spaced.",
+      "Two clear compartments are visible between shelves and below the bottom shelf.",
+      "Charcoal uprights are correctly rendered as vertical supports.",
+      "Proportional scale is consistent with a 2D front-view projection.",
+      "No duplicate or detached shapes; all parts are properly connected."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "Shelf with three horizontal shelves and two uprights",
+    "passed": true
+  },
+  "prefab": "Assets/M85ShelfProjection2D/Shelf.prefab",
+  "source": "Assets/M85ShelvingNormalRepeat.prefab",
+  "axis": "front",
+  "elapsed_seconds": 13.289,
+  "observed_tokens": 1732,
+  "observed_tool_calls": 13
+}

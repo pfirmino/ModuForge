@@ -1,0 +1,68 @@
+{
+  "runs": [
+    {
+      "case": "arch",
+      "id": "m6-4cuoyl62",
+      "verified": true,
+      "accepted": null,
+      "seconds": 31.328,
+      "tokens": 9155,
+      "tools": 28,
+      "brief": "\"Create a connected Sculta prototype prop model of a freestanding gray masonry arched gateway, 3 x 1 x 3 m, with a curved unobstructed through-opening from ground level, sturdy side supports and a connected curved crown. Use visible masonry texture, normal map for relief, appropriate matte surface, complete UVs and tangents, and URP Lit material. Save as Assets/M85RegressionArch.prefab. Verify actual mesh opening, strict exported geometry, saved material bindings, Unity import and rendered views using local Qwen-VL.\""
+    },
+    {
+      "case": "shelf",
+      "id": "m6-ga_bgigg",
+      "verified": true,
+      "accepted": null,
+      "seconds": 34.197,
+      "tokens": 10884,
+      "tools": 33,
+      "brief": "\"Create a connected Sculta prototype prop model of a freestanding open industrial storage rack, 2 x 0.7 x 2.2 m, with three horizontal shelves, two unobstructed compartments, charcoal brushed-metal uprights and brown wooden shelves. Use visible wood grain and brushed metal textures with normal maps, packed metallic-smoothness maps for material finish and procedural occlusion maps for surface relief. Use complete UVs and tangents and URP Lit. Save as Assets/M85RegressionShelf.prefab. Verify functional openings, strict geometry, actual saved texture and shader map bindings and rendered Unity views with local Qwen-VL.\""
+    },
+    {
+      "case": "planter",
+      "id": "m6-o6am39v8",
+      "verified": true,
+      "accepted": null,
+      "seconds": 30.273,
+      "tokens": 8864,
+      "tools": 28,
+      "brief": "\"Create a connected Sculta prototype prop model of a tapered round brown terracotta planter, 1 x 1 x 1.2 m, with a wider rim, narrower base, open top, genuine hollow interior, continuous curved sides and a solid bottom. Apply matte clay-like concrete texture and subtle normal map, complete UVs and tangents, and URP Lit. Save as Assets/M85RegressionPlanter.prefab. Verify actual open top, solid bottom, strict mesh topology, saved Unity materials and rendered views with local Qwen-VL.\""
+    },
+    {
+      "case": "showcase",
+      "id": "m6-6d2vjnvc",
+      "verified": true,
+      "accepted": null,
+      "seconds": 20.099,
+      "tokens": 3315,
+      "tools": 16,
+      "brief": "\"Assemble a URP environment showcase scene at Assets/Scenes/M85RegressionShowcase.unity using existing M85RegressionArch, M85RegressionShelf and M85RegressionPlanter prefabs. Arrange all three on a ground platform with a warm stone floor, warm daylight, camera-facing neutral fill lighting, three-quarter camera, subtle warm grading and vignette, bake lighting and save lightmaps. Preserve source prefab links and all material maps. Save and reopen, verify actual bake, fill lighting, material references, rendering and local Qwen-VL visual acceptance.\""
+    },
+    {
+      "case": "blind-positive",
+      "id": "m6-mc22djvw",
+      "verified": true,
+      "accepted": true,
+      "seconds": 11.115,
+      "tokens": 4611,
+      "tools": 10,
+      "brief": "\"Review visual calibration prefab Assets/M85RegressionArch.prefab against target A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.\""
+    },
+    {
+      "case": "blind-negative",
+      "id": "m6-lcwi9q1t",
+      "verified": true,
+      "accepted": false,
+      "seconds": 12.841,
+      "tokens": 4645,
+      "tools": 11,
+      "brief": "\"Review visual calibration prefab Assets/M85CalibrationSolidWall.prefab against target A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.\""
+    }
+  ],
+  "total_seconds": 139.853,
+  "total_tokens": 41474,
+  "total_tools": 126,
+  "unit_tests": 46
+}

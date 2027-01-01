@@ -19,7 +19,7 @@ if(lightingData==null || lighting==null || UnityEditor.AssetDatabase.GetAssetPat
     !profile.TryGet<UnityEngine.Rendering.Universal.Vignette>(out var vignette) ||
     !grading.postExposure.overrideState || !grading.saturation.overrideState || !vignette.intensity.overrideState)
     throw new System.InvalidOperationException("Saved lighting or Volume settings are missing.");
-int linked=0, lightmapped=0;
+int linked=0, lightmapped=0, preservedMaterialBindings=0, normalMappedRenderers=0, packedMappedRenderers=0, occlusionMappedRenderers=0;
 var propBounds=new System.Collections.Generic.List<UnityEngine.Bounds>();
 camera.aspect=1.5f;
 foreach(var item in plan["placements"])
@@ -31,7 +31,39 @@ foreach(var item in plan["placements"])
         throw new System.InvalidOperationException("Saved prefab or placement differs.");
     var renderers=root.GetComponentsInChildren<UnityEngine.MeshRenderer>();
     var box=renderers[0].bounds;
-    foreach(var renderer in renderers) box.Encapsulate(renderer.bounds);
+    foreach(var renderer in renderers)
+    {
+        box.Encapsulate(renderer.bounds);
+        var originalRenderer=UnityEditor.PrefabUtility.GetCorrespondingObjectFromSource(renderer);
+        if(originalRenderer==null || originalRenderer.sharedMaterials.Length!=renderer.sharedMaterials.Length)
+            throw new System.InvalidOperationException("Saved material binding differs from source prefab.");
+        for(int slot=0;slot<renderer.sharedMaterials.Length;slot++)
+        {
+            var material=renderer.sharedMaterials[slot];
+            if(material!=originalRenderer.sharedMaterials[slot] || material==null || !material.shader.isSupported)
+                throw new System.InvalidOperationException("Saved renderer changed a source material.");
+            preservedMaterialBindings++;
+            if(material.IsKeywordEnabled("_NORMALMAP"))
+            {
+                if(material.GetTexture("_BumpMap")==null ||
+                    renderer.GetComponent<UnityEngine.MeshFilter>().sharedMesh.tangents.Length!=renderer.GetComponent<UnityEngine.MeshFilter>().sharedMesh.vertexCount)
+                    throw new System.InvalidOperationException("Saved normal-mapped renderer lacks map or tangent channel.");
+                normalMappedRenderers++;
+            }
+            if(material.IsKeywordEnabled("_METALLICSPECGLOSSMAP"))
+            {
+                if(material.GetTexture("_MetallicGlossMap")==null)
+                    throw new System.InvalidOperationException("Saved packed-map renderer lacks its material map.");
+                packedMappedRenderers++;
+            }
+            if(material.IsKeywordEnabled("_OCCLUSIONMAP"))
+            {
+                if(material.GetTexture("_OcclusionMap")==null)
+                    throw new System.InvalidOperationException("Saved occlusion-mapped renderer lacks its material map.");
+                occlusionMappedRenderers++;
+            }
+        }
+    }
     if (UnityEngine.Mathf.Abs(box.min.y)>.001f)
         throw new System.InvalidOperationException("Prefab is not grounded: "+root.name);
     foreach(var previous in propBounds)
@@ -66,7 +98,12 @@ var original=UnityEngine.RenderTexture.active;
 var originalTarget=camera.targetTexture;
 var originalPost=cameraData.renderPostProcessing;
 var image=new UnityEngine.Texture2D(768,512);
-UnityEngine.Color32[] baseline=null, processed=null;
+UnityEngine.Color32[] baseline=null, processed=null, noFill=null;
+var fillRoot=System.Array.Find(scene.GetRootGameObjects(),obj=>obj.name=="Presentation Fill");
+var fill=fillRoot==null?null:fillRoot.GetComponent<UnityEngine.Light>();
+bool originalFill=fill!=null && fill.enabled;
+if ((float?)plan["fill_intensity"]>0 && (fill==null || !originalFill || UnityEngine.Mathf.Abs(fill.intensity-(float)plan["fill_intensity"])>.001f))
+    throw new System.InvalidOperationException("Saved presentation fill is missing.");
 try
 {
     camera.targetTexture=buffer;
@@ -83,9 +120,21 @@ try
         System.IO.File.WriteAllBytes(i==0?beforePath:afterPath,UnityEngine.ImageConversion.EncodeToPNG(image));
         if(i==0) baseline=image.GetPixels32(); else processed=image.GetPixels32();
     }
+    if(fill!=null)
+    {
+        fill.enabled=false;
+        var comparisonRequest=new UnityEngine.Rendering.RenderPipeline.StandardRequest { destination=buffer };
+        UnityEngine.Rendering.RenderPipeline.SubmitRenderRequest(camera,comparisonRequest);
+        UnityEngine.RenderTexture.active=buffer;
+        image.ReadPixels(new UnityEngine.Rect(0,0,768,512),0,0);
+        image.Apply();
+        noFill=image.GetPixels32();
+        System.IO.File.WriteAllBytes(System.IO.Path.Combine(System.IO.Path.GetDirectoryName(afterPath),"fill-off.png"),UnityEngine.ImageConversion.EncodeToPNG(image));
+    }
 }
 finally
 {
+    if(fill!=null) fill.enabled=originalFill;
     camera.targetTexture=originalTarget;
     cameraData.renderPostProcessing=originalPost;
     UnityEngine.RenderTexture.active=original;
@@ -96,6 +145,18 @@ int changed=0;
 for(int i=0;i<baseline.Length;i++)
     if(System.Math.Abs(baseline[i].r-processed[i].r)+System.Math.Abs(baseline[i].g-processed[i].g)+System.Math.Abs(baseline[i].b-processed[i].b)>5)
         changed++;
-return new { verified=linked>0 && lightmapped>0 && changed>100, linkedPrefabs=linked, lightmappedRenderers=lightmapped,
+int brighter=0;
+double fillGain=0;
+if(noFill!=null)
+{
+    for(int i=0;i<processed.Length;i++)
+    {
+        int gain=processed[i].r+processed[i].g+processed[i].b-noFill[i].r-noFill[i].g-noFill[i].b;
+        if(gain>12){brighter++;fillGain+=gain/3.0;}
+    }
+    if(brighter<500) throw new System.InvalidOperationException("Presentation fill did not visibly improve the rendered lighting.");
+}
+return new { verified=linked>0 && lightmapped>0 && changed>100, fillBrighterPixels=brighter, fillAverageGain=brighter==0?0:fillGain/brighter, linkedPrefabs=linked, lightmappedRenderers=lightmapped,
+    preservedMaterialBindings, normalMappedRenderers, packedMappedRenderers, occlusionMappedRenderers,
     lightmaps=UnityEngine.LightmapSettings.lightmaps.Length, lightingData=UnityEditor.AssetDatabase.GetAssetPath(lightingData),
     volumeProfile=UnityEditor.AssetDatabase.GetAssetPath(profile), postProcessChangedPixels=changed, groundedNonOverlapping=true, cameraCoverage=new[]{maxX-minX,maxY-minY}, shader="Universal Render Pipeline/Lit" };

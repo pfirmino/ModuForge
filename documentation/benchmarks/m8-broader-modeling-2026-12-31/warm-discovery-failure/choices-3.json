@@ -1,0 +1,22 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/M85ArchNormalRepeatD.prefab",
+      "name": "Main Arch",
+      "slot": "center",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/M85ShelvingNormalRepeat.prefab",
+      "name": "Shelving Unit",
+      "slot": "right",
+      "orientation": "right"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "warm_stone",
+  "daylight": "warm",
+  "camera": "front_right",
+  "grading": "muted",
+  "vignette": "subtle"
+}

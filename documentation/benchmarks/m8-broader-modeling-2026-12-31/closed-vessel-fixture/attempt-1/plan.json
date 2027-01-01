@@ -1,0 +1,75 @@
+{
+  "dimensions_m": [
+    1.0,
+    1.0,
+    1.2
+  ],
+  "parts": [
+    {
+      "name": "Base",
+      "shape": "cylinder",
+      "size": [
+        1,
+        1,
+        0.05
+      ],
+      "center": [
+        0.0,
+        0.0,
+        -0.475
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "VesselBody",
+      "shape": "cylinder",
+      "size": [
+        0.8,
+        0.8,
+        0.9299999999999999
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0050000000000000044
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    },
+    {
+      "name": "InspectionCap",
+      "shape": "cylinder",
+      "size": [
+        0.22,
+        0.22,
+        0.04
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.48
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": []
+    }
+  ]
+}

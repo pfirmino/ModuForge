@@ -36,6 +36,8 @@ from unity_rig_replace import run_rig_replacement
 from unity_reference_image import run_reference_image
 from unity_reference_modeling import run_reference_modeling
 from unity_reference_assembly import run_reference_assembly, run_reference_reconstruction
+from unity_visual_calibration import run_visual_calibration_review
+from unity_projected_sprite import run_projected_sprite
 from unity_sculta_composite import run_sculta_composite
 from unity_m7_workflow import run_m7_workflow
 from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
@@ -1107,6 +1109,12 @@ def route_request(arguments):
     context = arguments["context"]
     if not isinstance(brief, str) or not brief.strip() or not isinstance(context, str):
         raise ValueError("Provide the current interactive brief and its preceding context.")
+    projection = run_projected_sprite(Path.cwd().resolve(), brief)
+    if projection is not None:
+        return projection
+    calibration = run_visual_calibration_review(Path.cwd().resolve(), brief)
+    if calibration is not None:
+        return calibration
     reconstruction = run_reference_reconstruction(Path.cwd().resolve(), brief, arguments.get("attachments"))
     if reconstruction is not None:
         return reconstruction

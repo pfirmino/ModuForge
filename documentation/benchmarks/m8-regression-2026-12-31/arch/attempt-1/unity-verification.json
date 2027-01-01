@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "dimensions": [
+    3.0,
+    3.0,
+    1.0
+  ],
+  "triangles": 88,
+  "partCount": 1,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 1,
+  "texturedParts": {
+    "Arch": "Assets/M85ArchB-Geometry/brick-Texture.asset"
+  },
+  "normalMappedParts": {
+    "Arch": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+  },
+  "packedMappedParts": {},
+  "occlusionMappedParts": {}
+}

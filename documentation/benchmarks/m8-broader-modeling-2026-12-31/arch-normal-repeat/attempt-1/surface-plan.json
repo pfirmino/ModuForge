@@ -1,0 +1,11 @@
+{
+  "Arch": {
+    "pattern": "brick",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset",
+    "normal_asset": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+  }
+}

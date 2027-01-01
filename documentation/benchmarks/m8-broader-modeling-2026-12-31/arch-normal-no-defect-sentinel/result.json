@@ -1,0 +1,496 @@
+{
+  "route": "sculta_workbench",
+  "verified": false,
+  "stage": "visual_review",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-mar_z_tm",
+  "brief": "\"Create a connected Sculta prototype prop model of a freestanding gray masonry arched gateway, 3 x 1 x 3 m, with a curved unobstructed through-opening from ground level, sturdy side supports and connected curved crown. Use a visible masonry texture, normal map for stone relief, appropriate matte surface, complete UVs and tangents, and URP Lit material. Save as Assets/M85ArchNormalRepeatC.prefab. Verify the actual mesh opening, strict exported geometry, saved material bindings, Unity import and rendered views using local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Arch": {
+          "pattern": "brick",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset",
+          "normal_asset": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "triangles": 88,
+        "parts": [
+          "Arch"
+        ],
+        "materials": {
+          "Arch_material": [
+            0.1473189890384674,
+            0.16264721751213074,
+            0.17886750400066376
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Arch"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.31999999999999995,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.09499999999999997,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0.276,
+            "y": 0.09499999999999997,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": -0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.47,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The front view correctly shows the arched opening with clear negative space.",
+          "The right-side view accurately depicts the solid rectangular profile of the structure.",
+          "The top view correctly shows the rectangular top surface with no visible gaps or misalignments.",
+          "The isometric view correctly shows the 3D form with consistent proportions and no detached parts.",
+          "The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "No material defects observed in the geometry or rendering."
+        ],
+        "identified_object": "freestanding gray masonry arched gateway",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The front view correctly shows the arched opening with clear negative space.\", \"The right-side view accurately depicts the solid rectangular profile of the structure.\", \"The top view correctly shows the rectangular top surface with no visible gaps or misalignments.\", \"The isometric view correctly shows the 3D form with consistent proportions and no detached parts.\", \"The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening.\"], \"proportions_correct\": true, \"defects\": [\"No material defects observed in the geometry or rendering.\"], \"identified_object\": \"freestanding gray masonry arched gateway\", \"passed\": false}"
+    },
+    {
+      "attempt": 2,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Arch": {
+          "pattern": "brick",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset",
+          "normal_asset": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "triangles": 88,
+        "parts": [
+          "Arch"
+        ],
+        "materials": {
+          "Arch_material": [
+            0.1473189890384674,
+            0.16264721751213074,
+            0.17886750400066376
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Arch"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.31999999999999995,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.09499999999999997,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0.276,
+            "y": 0.09499999999999997,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": -0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.47,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The front view correctly shows the arched opening with clear negative space.",
+          "The right-side view accurately depicts the solid rectangular profile of the structure.",
+          "The top view correctly shows the rectangular top surface with no visible gaps or misalignments.",
+          "The isometric view correctly shows the 3D form with consistent proportions and no detached parts.",
+          "The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "No material defects observed in the geometry or rendering."
+        ],
+        "identified_object": "freestanding gray masonry arched gateway",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The front view correctly shows the arched opening with clear negative space.\", \"The right-side view accurately depicts the solid rectangular profile of the structure.\", \"The top view correctly shows the rectangular top surface with no visible gaps or misalignments.\", \"The isometric view correctly shows the 3D form with consistent proportions and no detached parts.\", \"The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening.\"], \"proportions_correct\": true, \"defects\": [\"No material defects observed in the geometry or rendering.\"], \"identified_object\": \"freestanding gray masonry arched gateway\", \"passed\": false}"
+    },
+    {
+      "attempt": 3,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Arch": {
+          "pattern": "brick",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset",
+          "normal_asset": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "triangles": 88,
+        "parts": [
+          "Arch"
+        ],
+        "materials": {
+          "Arch_material": [
+            0.1473189890384674,
+            0.16264721751213074,
+            0.17886750400066376
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Arch"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.31999999999999995,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.09499999999999997,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0.276,
+            "y": 0.09499999999999997,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": -0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.47,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The front view correctly shows the arched opening with clear negative space.",
+          "The right-side view accurately depicts the solid rectangular profile of the structure.",
+          "The top view correctly shows the rectangular top surface with no visible gaps or misalignments.",
+          "The isometric view correctly shows the 3D form with consistent proportions and no detached parts.",
+          "The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "No material defects observed in the geometry or rendering."
+        ],
+        "identified_object": "freestanding gray masonry arched gateway",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The front view correctly shows the arched opening with clear negative space.\", \"The right-side view accurately depicts the solid rectangular profile of the structure.\", \"The top view correctly shows the rectangular top surface with no visible gaps or misalignments.\", \"The isometric view correctly shows the 3D form with consistent proportions and no detached parts.\", \"The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening.\"], \"proportions_correct\": true, \"defects\": [\"No material defects observed in the geometry or rendering.\"], \"identified_object\": \"freestanding gray masonry arched gateway\", \"passed\": false}"
+    },
+    {
+      "attempt": 4,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Arch": {
+          "pattern": "brick",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset",
+          "normal_asset": "Assets/M85ArchNormalRepeat-Geometry/brick-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          3.0,
+          1.0,
+          3.0
+        ],
+        "triangles": 88,
+        "parts": [
+          "Arch"
+        ],
+        "materials": {
+          "Arch_material": [
+            0.1473189890384674,
+            0.16264721751213074,
+            0.17886750400066376
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Arch"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.31999999999999995,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.09499999999999997,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0.276,
+            "y": 0.09499999999999997,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": -0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.45,
+            "y": -0.31999999999999995,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.47,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The front view correctly shows the arched opening with clear negative space.",
+          "The right-side view accurately depicts the solid rectangular profile of the structure.",
+          "The top view correctly shows the rectangular top surface with no visible gaps or misalignments.",
+          "The isometric view correctly shows the 3D form with consistent proportions and no detached parts.",
+          "The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening."
+        ],
+        "proportions_correct": true,
+        "defects": [
+          "No material defects observed in the geometry or rendering."
+        ],
+        "identified_object": "freestanding gray masonry arched gateway",
+        "passed": false
+      },
+      "status": "failed",
+      "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The front view correctly shows the arched opening with clear negative space.\", \"The right-side view accurately depicts the solid rectangular profile of the structure.\", \"The top view correctly shows the rectangular top surface with no visible gaps or misalignments.\", \"The isometric view correctly shows the 3D form with consistent proportions and no detached parts.\", \"The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening.\"], \"proportions_correct\": true, \"defects\": [\"No material defects observed in the geometry or rendering.\"], \"identified_object\": \"freestanding gray masonry arched gateway\", \"passed\": false}"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "arched_opening",
+  "elapsed_seconds": 54.479,
+  "observed_tokens": 16475,
+  "observed_tool_calls": 58,
+  "reason": "Visual review did not accept the prop: {\"recognizable\": true, \"features_visible\": true, \"coherent_geometry\": true, \"appropriate_palette\": true, \"observations\": [\"The front view correctly shows the arched opening with clear negative space.\", \"The right-side view accurately depicts the solid rectangular profile of the structure.\", \"The top view correctly shows the rectangular top surface with no visible gaps or misalignments.\", \"The isometric view correctly shows the 3D form with consistent proportions and no detached parts.\", \"The arch opening is unobstructed and shows the same background color inside as outside, indicating a true through-opening.\"], \"proportions_correct\": true, \"defects\": [\"No material defects observed in the geometry or rendering.\"], \"identified_object\": \"freestanding gray masonry arched gateway\", \"passed\": false}"
+}

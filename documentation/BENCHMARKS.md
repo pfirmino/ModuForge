@@ -2215,3 +2215,17 @@ and four successful single-brief image-to-scene runs. The last 3D
 path repeat passed in 99.262 seconds with 34,368 recorded local-model
 tokens and 79 tool calls. M8.4 was approved on 2026-12-31; M8.5 and
 M8.6 remain open.
+
+
+### M8.5 broader modeling and visual validation (2026-12-31)
+
+[Historical benchmark](benchmarks/m8-broader-modeling-2026-12-31/)
+records fresh and repeated arch, shelving and hollow-planter
+authoring, native 2D projection, verified normal and packed/occlusion
+maps, URP scene baking and six blinded held-out judgments.
+All representative requirements passed; owner approval was recorded on 2026-12-31.
+[Implementation and acceptance findings](M8_5_MODELING_VALIDATION.md).
+
+### M8.5 failure-trace regression (2026-12-31)
+
+[Regression report](M8_5_REGRESSION_REPORT.md) and [fresh benchmark receipts](benchmarks/m8-regression-2026-12-31/summary.json). Six of six unattended local workflow outcomes matched expectations, including an intentional negative visual case. The 46-test regression suite passed. The six completed receipts record 139.853 seconds, 41,474 local-model tokens and 126 tool calls. One overlapping launch was refused by the execution lock and rerun sequentially. Owner approval was recorded on 2026-12-31.

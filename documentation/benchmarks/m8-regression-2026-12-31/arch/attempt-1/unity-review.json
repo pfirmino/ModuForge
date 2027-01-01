@@ -1,0 +1,13 @@
+{
+  "recognizable": true,
+  "features_visible": true,
+  "coherent_geometry": true,
+  "appropriate_palette": true,
+  "observations": [
+    "The arch has a consistent curved opening in all views, with no visible obstruction inside the aperture."
+  ],
+  "proportions_correct": true,
+  "defects": [],
+  "identified_object": "freestanding gray masonry arched gateway",
+  "passed": true
+}

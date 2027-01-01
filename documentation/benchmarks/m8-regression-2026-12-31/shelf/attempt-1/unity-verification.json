@@ -1,0 +1,41 @@
+{
+  "verified": true,
+  "dimensions": [
+    2.0,
+    2.2,
+    0.7
+  ],
+  "triangles": 220,
+  "partCount": 5,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 5,
+  "texturedParts": {
+    "Shelf2": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "Shelf3": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "Shelf4": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "Upright0": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "Upright1": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "normalMappedParts": {
+    "Shelf2": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+    "Shelf3": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+    "Shelf4": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+    "Upright0": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset",
+    "Upright1": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+  },
+  "packedMappedParts": {
+    "Shelf2": "Assets/M85RegressionShelf-Geometry/wood_grain-MetallicSmoothness-0.asset",
+    "Shelf3": "Assets/M85RegressionShelf-Geometry/wood_grain-MetallicSmoothness-0.asset",
+    "Shelf4": "Assets/M85RegressionShelf-Geometry/wood_grain-MetallicSmoothness-0.asset",
+    "Upright0": "Assets/M85RegressionShelf-Geometry/brushed_metal-MetallicSmoothness-80.asset",
+    "Upright1": "Assets/M85RegressionShelf-Geometry/brushed_metal-MetallicSmoothness-80.asset"
+  },
+  "occlusionMappedParts": {
+    "Shelf2": "Assets/M85RegressionShelf-Geometry/wood_grain-Occlusion.asset",
+    "Shelf3": "Assets/M85RegressionShelf-Geometry/wood_grain-Occlusion.asset",
+    "Shelf4": "Assets/M85RegressionShelf-Geometry/wood_grain-Occlusion.asset",
+    "Upright0": "Assets/M85RegressionShelf-Geometry/brushed_metal-Occlusion.asset",
+    "Upright1": "Assets/M85RegressionShelf-Geometry/brushed_metal-Occlusion.asset"
+  }
+}

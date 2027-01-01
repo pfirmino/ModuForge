@@ -1,0 +1,11 @@
+{
+  "Vessel": {
+    "pattern": "concrete",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "asset": "Assets/M85HollowPlanterA-Geometry/concrete-Texture.asset",
+    "normal_asset": "Assets/M85HollowPlanterA-Geometry/concrete-Normal.asset"
+  }
+}

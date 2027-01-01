@@ -1,0 +1,26 @@
+{
+  "route": "visual_calibration",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-zuksd70i",
+  "brief": "\"Review visual calibration prefab Assets/M85HollowPlanterA.prefab against target A round tapered terracotta planter with a wide open rim, narrower base, hollow interior, continuous curved sides and solid bottom. Evaluate the actual rendered views for prototype visual acceptance.\"",
+  "prefab": "Assets/M85HollowPlanterA.prefab",
+  "criterion": "A round tapered terracotta planter with a wide open rim, narrower base, hollow interior, continuous curved sides and solid bottom. Evaluate the actual rendered views for prototype visual acceptance.",
+  "accepted": true,
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The object is a round tapered planter with a wide open rim and narrower base, as described."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "Round tapered terracotta planter",
+    "passed": true
+  },
+  "elapsed_seconds": 12.529,
+  "observed_tokens": 4548,
+  "observed_tool_calls": 12
+}

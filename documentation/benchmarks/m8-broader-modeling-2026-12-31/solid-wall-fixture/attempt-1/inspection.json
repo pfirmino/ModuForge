@@ -1,0 +1,267 @@
+{
+  "elapsed_ms": 0.420703,
+  "features": {
+    "bbox_max": [
+      1.5,
+      0.5,
+      1.5
+    ],
+    "bbox_min": [
+      -1.5,
+      -0.5,
+      -1.5
+    ],
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "cylinders": [],
+    "planes": [
+      {
+        "area": 9.0,
+        "bbox_max": [
+          1.5,
+          0.5,
+          1.5
+        ],
+        "bbox_min": [
+          -1.5,
+          0.5,
+          -1.5
+        ],
+        "centroid": [
+          0.0,
+          0.5,
+          0.0
+        ],
+        "face_count": 1,
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ],
+        "offset": 0.5,
+        "orientation": "+y",
+        "span": [
+          3.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 9.0,
+        "bbox_max": [
+          1.5,
+          -0.5,
+          1.5
+        ],
+        "bbox_min": [
+          -1.5,
+          -0.5,
+          -1.5
+        ],
+        "centroid": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "face_count": 1,
+        "normal": [
+          0.0,
+          -1.0,
+          0.0
+        ],
+        "offset": 0.5,
+        "orientation": "-y",
+        "span": [
+          3.0,
+          0.0,
+          3.0
+        ]
+      },
+      {
+        "area": 3.0,
+        "bbox_max": [
+          1.5,
+          0.5,
+          1.5
+        ],
+        "bbox_min": [
+          1.5,
+          -0.5,
+          -1.5
+        ],
+        "centroid": [
+          1.5,
+          0.0,
+          0.0
+        ],
+        "face_count": 1,
+        "normal": [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        "offset": 1.5,
+        "orientation": "+x",
+        "span": [
+          0.0,
+          1.0,
+          3.0
+        ]
+      },
+      {
+        "area": 3.0,
+        "bbox_max": [
+          1.5,
+          0.5,
+          1.5
+        ],
+        "bbox_min": [
+          -1.5,
+          -0.5,
+          1.5
+        ],
+        "centroid": [
+          0.0,
+          0.0,
+          1.5
+        ],
+        "face_count": 1,
+        "normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "offset": 1.5,
+        "orientation": "+z",
+        "span": [
+          3.0,
+          1.0,
+          0.0
+        ]
+      },
+      {
+        "area": 3.0,
+        "bbox_max": [
+          -1.5,
+          0.5,
+          1.5
+        ],
+        "bbox_min": [
+          -1.5,
+          -0.5,
+          -1.5
+        ],
+        "centroid": [
+          -1.5,
+          0.0,
+          0.0
+        ],
+        "face_count": 1,
+        "normal": [
+          -1.0,
+          -0.0,
+          0.0
+        ],
+        "offset": 1.5,
+        "orientation": "-x",
+        "span": [
+          0.0,
+          1.0,
+          3.0
+        ]
+      },
+      {
+        "area": 3.0,
+        "bbox_max": [
+          1.5,
+          0.5,
+          -1.5
+        ],
+        "bbox_min": [
+          -1.5,
+          -0.5,
+          -1.5
+        ],
+        "centroid": [
+          0.0,
+          0.0,
+          -1.5
+        ],
+        "face_count": 1,
+        "normal": [
+          0.0,
+          -0.0,
+          -1.0
+        ],
+        "offset": 1.5,
+        "orientation": "-z",
+        "span": [
+          3.0,
+          1.0,
+          0.0
+        ]
+      }
+    ],
+    "size": [
+      3.0,
+      1.0,
+      3.0
+    ],
+    "surface_area": 30.0,
+    "symmetry": [
+      true,
+      true,
+      true
+    ],
+    "wall_thickness": {
+      "median": 2.999999999999999,
+      "min": 1.0,
+      "p01": 1.0,
+      "samples": 6
+    }
+  },
+  "invariants": {
+    "bbox_max": [
+      1.5,
+      0.5,
+      1.5
+    ],
+    "bbox_min": [
+      -1.5,
+      -0.5,
+      -1.5
+    ],
+    "boundary_edges": 0,
+    "components": 1,
+    "consistent_winding": true,
+    "degenerate_faces": 0,
+    "edges": 12,
+    "euler": 2,
+    "faces": 6,
+    "genus": 0,
+    "nan_verts": 0,
+    "non_manifold_edges": 0,
+    "non_manifold_verts": 0,
+    "signed_volume": 9.0,
+    "size": [
+      3.0,
+      1.0,
+      3.0
+    ],
+    "surface_area": 30.0,
+    "tags": {
+      "imported": 6
+    },
+    "tris": 12,
+    "verts": 8,
+    "volume": 9.0,
+    "watertight": true
+  },
+  "ok": true,
+  "part": "model",
+  "text": "OK [0.42ms]\n- model: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=9.000 bbox=[-1.50,-0.50,-1.50]..[1.50,0.50,1.50] size=[3.00,1.00,3.00]\n  tags: imported(6)\nfeatures(model): size=[3.000,1.000,3.000] center=[0.000,0.000,0.000] sym=XYZ wall_min=1.000 wall_p01=1.000 wall_med=3.000\n  planes(6):\n    +y @ y=0.500 area=9.000 center=[0.000,0.500,0.000] span=[3.000,0.000,3.000]\n    -y @ y=-0.500 area=9.000 center=[0.000,-0.500,0.000] span=[3.000,0.000,3.000]\n    +x @ x=1.500 area=3.000 center=[1.500,0.000,0.000] span=[0.000,1.000,3.000]\n    +z @ z=1.500 area=3.000 center=[0.000,0.000,1.500] span=[3.000,1.000,0.000]\n    -x @ x=-1.500 area=3.000 center=[-1.500,0.000,0.000] span=[0.000,1.000,3.000]\n    -z @ z=-1.500 area=3.000 center=[0.000,0.000,-1.500] span=[3.000,1.000,0.000]",
+  "unit": "m"
+}

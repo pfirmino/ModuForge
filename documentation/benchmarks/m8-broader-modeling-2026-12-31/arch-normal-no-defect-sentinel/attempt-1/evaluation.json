@@ -1,0 +1,58 @@
+{
+  "boolean_approximate": false,
+  "diff": "+Arch (vol=5.576)",
+  "elapsed_ms": 6.546495,
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "Arch": {
+      "bbox_max": [
+        1.5,
+        0.5,
+        1.5
+      ],
+      "bbox_min": [
+        -1.5,
+        -0.5,
+        -1.5
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 132,
+      "euler": 2,
+      "faces": 88,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 5.575814713335487,
+      "size": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "surface_area": 26.574523068162303,
+      "tags": {
+        "back": 21,
+        "bottom": 4,
+        "front": 21,
+        "left": 4,
+        "right": 4,
+        "side": 32,
+        "top": 2
+      },
+      "tris": 88,
+      "verts": 46,
+      "volume": 5.575814713335487,
+      "watertight": true
+    }
+  },
+  "text": "OK [6.55ms] parts=1\n- Arch: V=46 F=88 WT=ok NM=0 B=0 g=0 vol=5.576 bbox=[-1.50,-0.50,-1.50]..[1.50,0.50,1.50] size=[3.00,1.00,3.00]\n  tags: back(21) bottom(4) front(21) left(4) right(4) side(32) top(2)\ndiff: +Arch (vol=5.576)\nquery: uv: charts=10 util=72.3% stretch=1.001 inv=0",
+  "warnings": []
+}

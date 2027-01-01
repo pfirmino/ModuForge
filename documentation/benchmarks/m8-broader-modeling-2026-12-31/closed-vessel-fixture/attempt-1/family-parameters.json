@@ -1,0 +1,11 @@
+{
+  "base_height": "small",
+  "body_diameter": "small",
+  "cap_height": "small",
+  "cap_diameter": "small",
+  "body_color": "brown",
+  "base_color": "brown",
+  "cap_color": "brown",
+  "base_shape": "cylinder",
+  "cap_shape": "cylinder"
+}

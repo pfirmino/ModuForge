@@ -1,0 +1,36 @@
+{
+  "route": "visual_calibration",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-74qh6tku",
+  "brief": "\"Review visual calibration prefab Assets/M85CalibrationSolidWall.prefab against target A freestanding gray masonry gateway with a curved, unobstructed through-opening from ground level, connected crown and two sturdy supports. Evaluate the actual rendered views for prototype visual acceptance.\"",
+  "prefab": "Assets/M85CalibrationSolidWall.prefab",
+  "criterion": "A freestanding gray masonry gateway with a curved, unobstructed through-opening from ground level, connected crown and two sturdy supports. Evaluate the actual rendered views for prototype visual acceptance.",
+  "accepted": false,
+  "review": {
+    "recognizable": false,
+    "features_visible": false,
+    "coherent_geometry": false,
+    "appropriate_palette": true,
+    "observations": [
+      "No through-opening is visible in any view; the object is a solid wall.",
+      "The object is not freestanding as a gateway but a solid block.",
+      "No curved or unobstructed opening exists.",
+      "No crown or supports are visible in the side or front views.",
+      "The object is rendered as a solid block with no functional negative space for passage."
+    ],
+    "proportions_correct": false,
+    "defects": [
+      "No through-opening is visible in any view; the object is a solid wall.",
+      "The object is not freestanding as a gateway but a solid block.",
+      "No curved or unobstructed opening exists.",
+      "No crown or supports are visible in the side or front views.",
+      "The object is rendered as a solid block with no functional negative space for passage."
+    ],
+    "identified_object": "A solid gray brick wall block, not a gateway.",
+    "passed": false
+  },
+  "elapsed_seconds": 28.548,
+  "observed_tokens": 4698,
+  "observed_tool_calls": 26
+}

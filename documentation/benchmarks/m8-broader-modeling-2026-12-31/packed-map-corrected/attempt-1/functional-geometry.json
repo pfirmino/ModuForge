@@ -1,0 +1,54 @@
+{
+  "verified": true,
+  "checks": [
+    {
+      "x": 0,
+      "y": -0.4775,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "x": 0,
+      "y": 0.0,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "x": 0,
+      "y": 0.4774999999999999,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "x": 0,
+      "y": -0.23875000000000002,
+      "occupied": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "x": 0,
+      "y": 0.23875000000000002,
+      "occupied": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "x": -0.4775,
+      "y": 0,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "x": 0.4775,
+      "y": 0,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}

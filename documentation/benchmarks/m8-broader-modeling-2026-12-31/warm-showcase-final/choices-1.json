@@ -1,0 +1,28 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/M85ArchNormalRepeatD.prefab",
+      "name": "MainArch",
+      "slot": "center",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/M85ShelvingNormalRepeat.prefab",
+      "name": "ShelvingUnit",
+      "slot": "left",
+      "orientation": "left"
+    },
+    {
+      "prefab": "Assets/M85HollowPlanterRepeat.prefab",
+      "name": "PlanterRim",
+      "slot": "right",
+      "orientation": "right"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "warm_stone",
+  "daylight": "warm",
+  "camera": "front_right",
+  "grading": "muted",
+  "vignette": "subtle"
+}

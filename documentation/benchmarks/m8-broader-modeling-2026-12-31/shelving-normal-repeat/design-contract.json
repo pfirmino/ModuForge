@@ -1,0 +1,19 @@
+{
+  "silhouette": "Vertical freestanding unit with two tall charcoal uprights and three horizontal shelves",
+  "features": [
+    "Three distinct horizontal shelves with visible wood grain and normal map",
+    "Two unobstructed storage compartments with clear openings",
+    "Full-height charcoal side uprights with brushed metal texture",
+    "Shelves are evenly spaced with proportional depth matching uprights",
+    "No internal supports or obstructions visible",
+    "Minimalist frame with subtle normal map for metal texture",
+    "All shelves are connected to the frame at their full width",
+    "UVs are complete with no stretching or tiling artifacts"
+  ],
+  "proportions": [
+    "Shelves are 0.7 m wide, matching the unit's width",
+    "Shelves are spaced 0.6 m apart vertically",
+    "Uprights are 2.2 m tall, matching the unit's height",
+    "Storage compartments are 0.5 m deep, aligned with shelf depth"
+  ]
+}

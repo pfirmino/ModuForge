@@ -1,0 +1,32 @@
+{
+  "verified": true,
+  "checks": [
+    {
+      "mode": "above",
+      "x": 0,
+      "z": 0,
+      "y": 0.1,
+      "occupied": false,
+      "actual": false,
+      "passed": true
+    },
+    {
+      "mode": "below",
+      "x": 0,
+      "z": 0,
+      "y": 0.1,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "mode": "above",
+      "x": 0.4825,
+      "z": 0,
+      "y": 0.1,
+      "occupied": true,
+      "actual": true,
+      "passed": true
+    }
+  ]
+}

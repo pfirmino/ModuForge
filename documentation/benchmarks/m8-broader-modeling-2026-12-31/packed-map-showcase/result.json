@@ -1,0 +1,68 @@
+{
+  "route": "environment_scene",
+  "verified": true,
+  "stage": "complete",
+  "scene": "Assets/Scenes/M85PackedMapShowcase.unity",
+  "brief": "\"Assemble a URP environment showcase scene at Assets/Scenes/M85PackedMapShowcase.unity using the existing M85ArchNormalRepeatD, M85ShelvingPackedMapsRepeat and M85HollowPlanterRepeat prefabs. Arrange all three as distinct grounded props with their functional openings visible, cool daylight, cool stone floor, a three-quarter camera, subtle vignette and muted grading, baked lighting and saved lightmaps. Preserve source prefab links, albedo, normal, metallic-smoothness and occlusion map bindings. Save and reopen the editable scene, verify actual bake, material references, rendering and local Qwen-VL visual acceptance.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-108phwwf",
+  "elapsed_seconds": 20.685,
+  "observed_tokens": 3353,
+  "observed_tool_calls": 16,
+  "sourceDependencyCount": 29,
+  "urp_setup": {
+    "repaired": false,
+    "pipeline": "EnvironmentURP",
+    "renderer": "Assets/Scenes/M7EnvironmentDisplayFinal-Visuals/EnvironmentRenderer.asset",
+    "resource": "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset"
+  },
+  "assembly": {
+    "scene": "Assets/Scenes/M85PackedMapShowcase.unity",
+    "instances": 4,
+    "generatedLightmapMeshes": 7,
+    "bakeStarted": true,
+    "pipeline": "EnvironmentURP"
+  },
+  "bake": {
+    "running": false,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M85PackedMapShowcase/LightingData.asset"
+  },
+  "verification": {
+    "verified": true,
+    "linkedPrefabs": 3,
+    "lightmappedRenderers": 8,
+    "preservedMaterialBindings": 7,
+    "normalMappedRenderers": 7,
+    "packedMappedRenderers": 5,
+    "occlusionMappedRenderers": 5,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M85PackedMapShowcase/LightingData.asset",
+    "volumeProfile": "Assets/Scenes/M85PackedMapShowcase-Visuals/Volume.asset",
+    "postProcessChangedPixels": 353882,
+    "groundedNonOverlapping": true,
+    "cameraCoverage": [
+      0.562947,
+      0.5378792
+    ],
+    "shader": "Universal Render Pipeline/Lit"
+  },
+  "sourcePrefabsPreserved": true,
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The stone arch has a consistent brick texture and correct arch shape from all angles.",
+      "The shelving unit has two clear, functional shelves with correct proportions and grounding.",
+      "The hollow planter has a cylindrical shape with a visible opening and correct grounding.",
+      "All three props are clearly separated and grounded on the blue platform.",
+      "The lighting and shadows are consistent with a single light source and baked lighting."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "URP environment showcase scene with three distinct grounded props",
+    "passed": true
+  },
+  "residents": []
+}

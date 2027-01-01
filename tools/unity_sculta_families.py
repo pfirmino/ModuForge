@@ -12,8 +12,20 @@ PALETTE = {
 }
 COLOR = {"type":"string","enum":list(PALETTE)}
 SCALE = {"type":"string","enum":["small","medium","large"]}
-FAMILY = object_schema({"family":{"type":"string","enum":["seating","cylindrical_vessel","small_building","four_wheel_vehicle","freeform"]}})
+FAMILY = object_schema({"family":{"type":"string","enum":["seating","cylindrical_vessel","small_building","four_wheel_vehicle","arched_opening","open_shelving","hollow_planter","freeform"]}})
 PARAMETERS = {
+    "hollow_planter": object_schema({
+        "base_width":SCALE,"wall_thickness":SCALE,"base_thickness":SCALE,"body_color":COLOR,
+    }),
+    "arched_opening": object_schema({
+        "opening_width":SCALE,"spring_height":SCALE,"edge_bevel":SCALE,
+        "body_color":COLOR,
+    }),
+    "open_shelving": object_schema({
+        "shelf_count":{"type":"integer","enum":[2,3,4]},
+        "panel_thickness":SCALE,"edge_bevel":SCALE,
+        "frame_color":COLOR,"shelf_color":COLOR,
+    }),
     "small_building": object_schema({
         "roof_style":{"type":"string","enum":["gable","gable_front","flat"]},
         "roof_height":SCALE,"door_size":SCALE,"window_size":SCALE,
@@ -39,6 +51,9 @@ PARAMETERS = {
     }),
 }
 RANGES = {
+    "hollow_planter":{"base_width":(.48,.65,.8),"wall_thickness":(.035,.055,.075),"base_thickness":(.08,.12,.16)},
+    "arched_opening":{"opening_width":(.48,.60,.70),"spring_height":(.32,.40,.48),"edge_bevel":(0,.025,.05)},
+    "open_shelving":{"panel_thickness":(.045,.06,.08),"edge_bevel":(.025,.045,.065)},
     "small_building":{"roof_height":(.22,.30,.38),"door_size":(.16,.22,.27),"window_size":(.13,.19,.23)},
     "four_wheel_vehicle":{"wheel_diameter":(.30,.36,.42),"wheel_width":(.12,.16,.20),
         "cabin_length":(.38,.48,.58),"body_height":(.30,.36,.42),"bevel":(.09,.13,.18)},
@@ -73,7 +88,51 @@ def compile_family(family, config, dimensions):
         parts.append({"name":name,"shape":shape,"size":size,
             "center":[v-.5 for v in center],"color":color,
             "bevel":bevel if shape=="box" else 0,"edges":"all","cutters":[]})
-    if family == "small_building":
+    checks=[]
+    if family == "hollow_planter":
+        taper=config["base_width"]; wall=config["wall_thickness"]; base=config["base_thickness"]
+        part("Vessel","cone",[1,1,1],[.5,.5,.5],config["body_color"])
+        parts[-1]["taper"]=taper
+        parts[-1]["smooth"]=True
+        inner_top=1-2*wall
+        inner_base=taper+(1-taper)*base-2*wall
+        parts[-1]["cutters"]=[{"shape":"cone","size":[inner_top,inner_top,1.04-base],
+            "center":[0,0,(1.04+base)/2-.5],"taper":inner_base/inner_top}]
+        checks=[{"mode":"above","x":0,"z":0,"y":.1,"occupied":False},
+                {"mode":"below","x":0,"z":0,"y":.1,"occupied":True},
+                {"mode":"above","x":.5-wall*.5,"z":0,"y":.1,"occupied":True}]
+    elif family == "arched_opening":
+        opening=config["opening_width"]
+        radius=opening*dimensions[0]/(2*dimensions[2])
+        spring=min(config["spring_height"],.85-radius)
+        if spring<.18 or radius<.08:
+            raise ValueError("The requested opening cannot fit the arch envelope.")
+        # One continuous block, open from both faces and the ground.
+        part("Arch","box",[1,1,1],[.5,.5,.5],config["body_color"],config["edge_bevel"])
+        # Lower rectangle meets a circular cutter with positive overlap.
+        parts[-1]["cutters"]=[
+            {"shape":"box","size":[opening,1.2,spring+.08],"center":[0,0,(spring-.08)/2-.5]},
+            {"shape":"cylinder_y","size":[opening,1.2,radius*2],"center":[0,0,spring-.5]}]
+        checks=[{"x":0,"y":spring*.45-.5,"occupied":False},
+                {"x":0,"y":spring+radius*.65-.5,"occupied":False},
+                {"x":opening*.46,"y":spring+radius*.65-.5,"occupied":True},
+                {"x":-.45,"y":spring*.45-.5,"occupied":True},
+                {"x":.45,"y":spring*.45-.5,"occupied":True},
+                {"x":0,"y":.47,"occupied":True}]
+    elif family == "open_shelving":
+        thickness=config["panel_thickness"]
+        count=config["shelf_count"]
+        bevel=config["edge_bevel"]
+        for x in (thickness/2,1-thickness/2):
+            part("Upright"+str(len(parts)),"box",[thickness,1,1],[x,.5,.5],config["frame_color"],bevel)
+        levels=[thickness/2+(1-thickness)*index/(count-1) for index in range(count)]
+        for level in levels:
+            part("Shelf"+str(len(parts)),"box",[1-thickness*1.8,1,thickness],[.5,.5,level],config["shelf_color"],bevel)
+            checks.append({"x":0,"y":level-.5,"occupied":True})
+        for low,high in zip(levels,levels[1:]):
+            checks.append({"x":0,"y":(low+high)/2-.5,"occupied":False})
+        checks.extend([{"x":-.5+thickness/2,"y":0,"occupied":True},{"x":.5-thickness/2,"y":0,"occupied":True}])
+    elif family == "small_building":
         roof=config["roof_height"] if config["roof_style"]!="flat" else .09
         wall_height=1-roof+.015
         part("Walls","box",[.9,.9,wall_height],[.5,.5,wall_height/2],config["wall_color"],.025)
@@ -139,10 +198,13 @@ def compile_family(family, config, dimensions):
         part("InspectionCap",config["cap_shape"],cap_xy+[cap],[.5,.5,1-cap/2],config["cap_color"],.08)
     else:
         raise ValueError("Unsupported parametric family.")
-    return {"dimensions_m":dimensions,"parts":parts}
+    return {"dimensions_m":dimensions,"parts":parts,**({"functional_checks":checks} if checks else {})}
 
 
 ROLE_TERMS = {
+    "hollow_planter":{"body_color":"body|planter|pot|vessel|bowl"},
+    "arched_opening":{"body_color":"arch|body|stone|masonry|portal"},
+    "open_shelving":{"frame_color":"frame|uprights?|sides?","shelf_color":"shelves|shelf|panels?"},
     "small_building":{"wall_color":"walls?|facade","roof_color":"roof","door_color":"doors?","window_color":"windows?"},
     "four_wheel_vehicle":{"body_color":"body","cabin_color":"cabin|windows?","wheel_color":"wheels?|tires?","headlight_color":"headlights?","taillight_color":"taillights?"},
 
@@ -162,6 +224,10 @@ def palette_schema(family, brief):
             schema["properties"]["roof_style"] = {"type":"string","enum":["gable"]}
         elif re.search(r"\bflat roof\b",brief,re.I):
             schema["properties"]["roof_style"] = {"type":"string","enum":["flat"]}
+    if family=="open_shelving":
+        count=re.search(r"\b(two|three|four|2|3|4)\s+(?:horizontal )?shelves\b",brief,re.I)
+        if count:
+            schema["properties"]["shelf_count"]={"type":"integer","enum":[{"two":2,"three":3,"four":4,"2":2,"3":3,"4":4}[count[1].lower()]]}
     aliases = {"orange-brown": "warm_wood", "orange brown": "warm_wood",
                **{name: name for name in PALETTE if "_" not in name}}
     pattern = "|".join(re.escape(name) for name in sorted(aliases, key=len, reverse=True))

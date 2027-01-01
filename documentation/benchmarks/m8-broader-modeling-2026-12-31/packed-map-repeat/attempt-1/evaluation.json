@@ -1,0 +1,309 @@
+{
+  "boolean_approximate": false,
+  "diff": "+Shelf2 (vol=0.127); +Shelf3 (vol=0.127); +Shelf4 (vol=0.127); +Upright0 (vol=0.139); +Upright1 (vol=0.139)",
+  "elapsed_ms": 4.942974,
+  "lint": {
+    "clean": false,
+    "contacts": [
+      {
+        "a": "Shelf2",
+        "b": "Upright0",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Shelf2",
+        "b": "Upright1",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Shelf3",
+        "b": "Upright0",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Shelf3",
+        "b": "Upright1",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Shelf4",
+        "b": "Upright0",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      },
+      {
+        "a": "Shelf4",
+        "b": "Upright1",
+        "kind": "Intersecting",
+        "min_distance": 0.0
+      }
+    ],
+    "findings": [
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf2<->Upright0",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf2<->Upright1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf3<->Upright0",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf3<->Upright1",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf4<->Upright0",
+        "severity": "warn"
+      },
+      {
+        "code": "PART_INTERSECTION",
+        "message": "parts volumetrically interpenetrate (add clearance or boolean-union)",
+        "part": "Shelf4<->Upright1",
+        "severity": "warn"
+      }
+    ]
+  },
+  "ok": true,
+  "parts": {
+    "Shelf2": {
+      "bbox_max": [
+        0.919,
+        0.35,
+        -1.001
+      ],
+      "bbox_min": [
+        -0.919,
+        -0.35,
+        -1.1
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.12726919835546427,
+      "size": [
+        1.838,
+        0.7,
+        0.0990000000000002
+      ],
+      "surface_area": 3.0481373127985374,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.12726919835546427,
+      "watertight": true
+    },
+    "Shelf3": {
+      "bbox_max": [
+        0.919,
+        0.35,
+        0.0495
+      ],
+      "bbox_min": [
+        -0.919,
+        -0.35,
+        -0.0495
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.12726919835546405,
+      "size": [
+        1.838,
+        0.7,
+        0.099
+      ],
+      "surface_area": 3.0481373127985374,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.12726919835546405,
+      "watertight": true
+    },
+    "Shelf4": {
+      "bbox_max": [
+        0.919,
+        0.35,
+        1.1
+      ],
+      "bbox_min": [
+        -0.919,
+        -0.35,
+        1.001
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.12726919835546427,
+      "size": [
+        1.838,
+        0.7,
+        0.0990000000000002
+      ],
+      "surface_area": 3.0481373127985374,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.12726919835546427,
+      "watertight": true
+    },
+    "Upright0": {
+      "bbox_max": [
+        -0.9099999999999999,
+        0.35,
+        1.1
+      ],
+      "bbox_min": [
+        -1.0,
+        -0.35,
+        -1.1
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.13850226734400015,
+      "size": [
+        0.09000000000000008,
+        0.7,
+        2.2
+      ],
+      "surface_area": 3.5735762570767498,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.13850226734400015,
+      "watertight": true
+    },
+    "Upright1": {
+      "bbox_max": [
+        1.0,
+        0.35,
+        1.1
+      ],
+      "bbox_min": [
+        0.9099999999999999,
+        -0.35,
+        -1.1
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 48,
+      "euler": 2,
+      "faces": 26,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.13850226734400015,
+      "size": [
+        0.09000000000000008,
+        0.7,
+        2.2
+      ],
+      "surface_area": 3.5735762570767498,
+      "tags": {
+        "back": 1,
+        "bevel": 12,
+        "bevel_corner": 8,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 44,
+      "verts": 24,
+      "volume": 0.13850226734400015,
+      "watertight": true
+    }
+  },
+  "text": "OK [4.94ms] parts=5\n- Shelf2: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.127 bbox=[-0.92,-0.35,-1.10]..[0.92,0.35,-1.00] size=[1.84,0.70,0.10]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Shelf3: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.127 bbox=[-0.92,-0.35,-0.05]..[0.92,0.35,0.05] size=[1.84,0.70,0.10]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Shelf4: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.127 bbox=[-0.92,-0.35,1.00]..[0.92,0.35,1.10] size=[1.84,0.70,0.10]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Upright0: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.139 bbox=[-1.00,-0.35,-1.10]..[-0.91,0.35,1.10] size=[0.09,0.70,2.20]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\n- Upright1: V=24 F=26 WT=ok NM=0 B=0 g=0 vol=0.139 bbox=[0.91,-0.35,-1.10]..[1.00,0.35,1.10] size=[0.09,0.70,2.20]\n  tags: back(1) bevel(12) bevel_corner(8) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +Shelf2 (vol=0.127); +Shelf3 (vol=0.127); +Shelf4 (vol=0.127); +Upright0 (vol=0.139); +Upright1 (vol=0.139)\nquery: uv: charts=14 util=73.6% stretch=1.000 inv=0\nquery: uv: charts=14 util=73.6% stretch=1.000 inv=0\nquery: uv: charts=18 util=88.7% stretch=1.000 inv=0\nquery: uv: charts=18 util=88.7% stretch=1.000 inv=0\nquery: uv: charts=18 util=88.7% stretch=1.000 inv=0",
+  "warnings": []
+}

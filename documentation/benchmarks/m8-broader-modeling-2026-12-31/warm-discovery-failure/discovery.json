@@ -1,0 +1,14 @@
+{
+  "candidates": [
+    "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/ground-1/ground.prefab",
+    "Assets/M8ReferenceModels/PerspectiveA/floor-1/floor.prefab",
+    "Assets/M85ShelvingNormalRepeat.prefab",
+    "Assets/M85ArchNormalRepeatD.prefab"
+  ],
+  "explicit_matches": [
+    "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/ground-1/ground.prefab",
+    "Assets/M8ReferenceModels/PerspectiveA/floor-1/floor.prefab",
+    "Assets/M85ShelvingNormalRepeat.prefab",
+    "Assets/M85ArchNormalRepeatD.prefab"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "silhouette": "Tapered round form, wider rim, narrower base, open top, solid bottom",
+  "features": [
+    "Continuous curved sides with no sharp edges or corners",
+    "Open top with visible rim edge, no lid or cover",
+    "Solid bottom with no gaps or holes",
+    "Hollow interior with visible negative space",
+    "No internal supports or structural reinforcements",
+    "Matte clay-like concrete texture applied uniformly",
+    "Subtle normal map for surface variation",
+    "UVs and tangents properly mapped for material application"
+  ],
+  "proportions": [
+    "Height: 1.2m, diameter at top: 1m, diameter at base: 0.8m",
+    "Rim is 10cm wider than the base",
+    "Sides curve smoothly from top to base",
+    "Bottom is flat and solid, no taper at the base"
+  ]
+}

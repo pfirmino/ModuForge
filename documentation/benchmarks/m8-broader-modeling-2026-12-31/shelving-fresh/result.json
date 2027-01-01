@@ -1,0 +1,240 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4",
+  "brief": "\"Create a connected Sculta prototype prop model of a freestanding open storage rack, 2 x 0.7 x 2.2 m, with three horizontal shelves, two unobstructed storage compartments, full-height charcoal side uprights and warm brown wooden shelves. Use visible wood grain texture on the shelves and a brushed metal texture on the frame, with suitable UVs, material finish and URP Lit. Save as Assets/M85ShelvingA.prefab. Validate exact shelf count, clear openings, connected structure, strict mesh export, saved Unity prefab and local Qwen-VL rendered views.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Upright0": {
+          "pattern": "brushed_metal",
+          "finish": "matte",
+          "tiling": "medium",
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+        },
+        "Upright1": {
+          "pattern": "brushed_metal",
+          "finish": "matte",
+          "tiling": "medium",
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+        },
+        "Shelf2": {
+          "pattern": "wood_grain",
+          "finish": "satin",
+          "tiling": "medium",
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+        },
+        "Shelf3": {
+          "pattern": "wood_grain",
+          "finish": "satin",
+          "tiling": "medium",
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+        },
+        "Shelf4": {
+          "pattern": "wood_grain",
+          "finish": "satin",
+          "tiling": "medium",
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          2.0,
+          0.699999988079071,
+          2.200000047683716
+        ],
+        "triangles": 220,
+        "parts": [
+          "Shelf2",
+          "Shelf3",
+          "Shelf4",
+          "Upright0",
+          "Upright1"
+        ],
+        "materials": {
+          "Shelf2_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Shelf3_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Shelf4_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Upright0_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ],
+          "Upright1_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Shelf2",
+            "Shelf3",
+            "Shelf4",
+            "Upright0",
+            "Upright1"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.4775,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.4774999999999999,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": -0.23875000000000002,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.23875000000000002,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": -0.4775,
+            "y": 0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.4775,
+            "y": 0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a freestanding open storage rack with three horizontal shelves, as required.",
+          "The front view (F) correctly shows three horizontal shelves with clear, unobstructed storage compartments between them.",
+          "The top view (T) correctly shows the top surface of the rack, including the full width of the top shelf and the side uprights.",
+          "The right-side view (R) correctly shows the full-height charcoal side uprights, with no visible gaps or misalignments.",
+          "The isometric view (ISO) correctly shows the three shelves and the uprights, with consistent proportions and clear openings.",
+          "The relative proportions of the rack are consistent across all views: the height is approximately 2.2m, the width is approximately 0.7m, and the depth is approximately 0.7m (implied by the top view and isometric view)."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "freestanding open storage rack",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "open_shelving",
+  "elapsed_seconds": 25.187,
+  "observed_tokens": 9135,
+  "observed_tool_calls": 27,
+  "unity": {
+    "prefab": "Assets/M85ShelvingA.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        2.0,
+        2.2,
+        0.7
+      ],
+      "triangles": 220,
+      "partCount": 5,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 5,
+      "texturedParts": {
+        "Shelf2": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Shelf3": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Shelf4": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Upright0": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+        "Upright1": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      }
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a freestanding open storage rack with three horizontal shelves, as required.",
+        "The rack has two unobstructed storage compartments, which is correctly represented in all views.",
+        "The uprights are full-height and charcoal in color, matching the brief.",
+        "The shelves are warm brown with visible wood grain texture, as specified.",
+        "The frame (uprights) has a brushed metal texture, consistent with the brief.",
+        "The relative proportions are correct: the rack is 2m wide (front view), 0.7m deep (side view), and 2.2m tall (isometric view)."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "freestanding open storage rack",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-me1ju4_4/attempt-1/preview.png",
+  "residents": []
+}

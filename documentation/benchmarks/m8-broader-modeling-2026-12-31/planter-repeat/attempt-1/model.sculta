@@ -1,0 +1,2 @@
+units("m")
+Vessel = cone(0.325,0.5,1,segs=48) | scale(1,1,1.2) | cut(cone(0.334408602,0.5,1,segs=48) | scale(0.93,0.93,1.104) | move(0,0,0.096)) | smooth(angle=45) | unwrap(angle=45,margin=0.01) | mat("Vessel_material", color=(0.48,0.26,0.12), metallic=0, roughness=0.85)

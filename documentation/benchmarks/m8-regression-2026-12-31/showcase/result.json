@@ -1,0 +1,71 @@
+{
+  "route": "environment_scene",
+  "verified": true,
+  "stage": "complete",
+  "scene": "Assets/Scenes/M85RegressionShowcase.unity",
+  "brief": "\"Assemble a URP environment showcase scene at Assets/Scenes/M85RegressionShowcase.unity using existing M85RegressionArch, M85RegressionShelf and M85RegressionPlanter prefabs. Arrange all three on a ground platform with a warm stone floor, warm daylight, camera-facing neutral fill lighting, three-quarter camera, subtle warm grading and vignette, bake lighting and save lightmaps. Preserve source prefab links and all material maps. Save and reopen, verify actual bake, fill lighting, material references, rendering and local Qwen-VL visual acceptance.\"",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-6d2vjnvc",
+  "elapsed_seconds": 20.099,
+  "observed_tokens": 3315,
+  "observed_tool_calls": 16,
+  "sourceDependencyCount": 29,
+  "urp_setup": {
+    "repaired": false,
+    "pipeline": "EnvironmentURP",
+    "renderer": "Assets/Scenes/M7EnvironmentDisplayFinal-Visuals/EnvironmentRenderer.asset",
+    "resource": "Packages/com.unity.render-pipelines.universal/Runtime/Data/PostProcessData.asset"
+  },
+  "assembly": {
+    "scene": "Assets/Scenes/M85RegressionShowcase.unity",
+    "instances": 4,
+    "generatedLightmapMeshes": 7,
+    "bakeStarted": true,
+    "pipeline": "EnvironmentURP"
+  },
+  "bake": {
+    "running": false,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M85RegressionShowcase/LightingData.asset"
+  },
+  "verification": {
+    "verified": true,
+    "fillBrighterPixels": 95602,
+    "fillAverageGain": 27.352356645262375,
+    "linkedPrefabs": 3,
+    "lightmappedRenderers": 8,
+    "preservedMaterialBindings": 7,
+    "normalMappedRenderers": 7,
+    "packedMappedRenderers": 5,
+    "occlusionMappedRenderers": 5,
+    "lightmaps": 1,
+    "lightingData": "Assets/Scenes/M85RegressionShowcase/LightingData.asset",
+    "volumeProfile": "Assets/Scenes/M85RegressionShowcase-Visuals/Volume.asset",
+    "postProcessChangedPixels": 379344,
+    "groundedNonOverlapping": true,
+    "cameraCoverage": [
+      0.562947,
+      0.5378792
+    ],
+    "shader": "Universal Render Pipeline/Lit"
+  },
+  "sourcePrefabsPreserved": true,
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The stone arch has a consistent brick texture and correct arch shape from all angles.",
+      "The shelf has three distinct levels with correct proportions and alignment.",
+      "The planter has a cylindrical form with a textured surface matching the brief's palette.",
+      "All objects are correctly grounded on the warm stone floor platform.",
+      "The objects are properly spaced and do not overlap or occlude each other unnaturally.",
+      "The lighting is consistent with warm daylight and neutral fill, with shadows matching the light source direction."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "URP environment showcase scene with three prefabs: M85RegressionArch, M85RegressionShelf, and M85RegressionPlanter.",
+    "passed": true
+  },
+  "residents": []
+}

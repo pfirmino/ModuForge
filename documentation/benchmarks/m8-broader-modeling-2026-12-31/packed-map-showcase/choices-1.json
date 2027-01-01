@@ -1,0 +1,28 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/M85ArchNormalRepeatD.prefab",
+      "name": "M85ArchNormalRepeatD",
+      "slot": "center",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/M85ShelvingPackedMapsRepeat.prefab",
+      "name": "M85ShelvingPackedMapsRepeat",
+      "slot": "left",
+      "orientation": "left"
+    },
+    {
+      "prefab": "Assets/M85HollowPlanterRepeat.prefab",
+      "name": "M85HollowPlanterRepeat",
+      "slot": "right",
+      "orientation": "right"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "cool_stone",
+  "daylight": "cool",
+  "camera": "front_right",
+  "grading": "muted",
+  "vignette": "subtle"
+}

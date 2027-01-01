@@ -1,0 +1,29 @@
+{
+  "route": "visual_calibration",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-mc22djvw",
+  "brief": "\"Review visual calibration prefab Assets/M85RegressionArch.prefab against target A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.\"",
+  "prefab": "Assets/M85RegressionArch.prefab",
+  "criterion": "A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.",
+  "accepted": true,
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The front view shows a clear, curved through-opening from ground level, with a connected crown and two sturdy supports.",
+      "The isometric view confirms the curved arch and the solid masonry construction of the supports and crown.",
+      "The side view shows the consistent thickness of the supports and the correct vertical alignment of the arch.",
+      "The background color is uniform through the opening, indicating a true through-hole, not a filled surface."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "freestanding gray masonry gateway with curved through-opening",
+    "passed": true
+  },
+  "elapsed_seconds": 11.115,
+  "observed_tokens": 4611,
+  "observed_tool_calls": 10
+}

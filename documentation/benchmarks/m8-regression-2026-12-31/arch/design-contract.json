@@ -1,0 +1,20 @@
+{
+  "silhouette": "A freestanding gray masonry archway with a tall, narrow, and deep rectangular footprint, 3m wide, 1m high, 3m deep",
+  "features": [
+    "A single continuous curved arch spanning the full 3m width, with a smooth, unobstructed through-opening from ground to top",
+    "Two sturdy side supports, each 0.5m wide, placed symmetrically at the base of the arch, extending upward to meet the crown",
+    "A connected curved crown at the top of the arch, forming a continuous curve with the sides",
+    "Visible masonry texture with subtle mortar joints, no extra embellishments",
+    "Normal map for surface relief, matte surface finish",
+    "Complete UVs and tangents for accurate lighting and shading",
+    "URP Lit material with appropriate surface properties for masonry",
+    "Exported geometry must strictly match the intended mesh opening and structural form"
+  ],
+  "proportions": [
+    "The arch spans the full 3m width, with a slight curve that tapers inward slightly toward the top",
+    "The side supports are 0.5m wide, rising from the base to meet the crown at a height of 1m",
+    "The crown is a continuation of the arch, forming a smooth, unbroken curve from base to top",
+    "The depth of the arch is 3m, with the through-opening extending fully from ground to top",
+    "The masonry texture is applied across the entire surface, with no additional details or embellishments"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "scope": "Retrospective labeled controlled M8.3/M8.4 Unity prototypes",
+  "cases": [
+    {
+      "id": "house-false-positive-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/house-false-positive/result.json",
+      "selector": "asset",
+      "expected_acceptable": false,
+      "basis": "Independent landmark evaluator detected inverted vertical placement."
+    },
+    {
+      "id": "house-corrected-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/house-corrected/result.json",
+      "selector": "asset",
+      "expected_acceptable": true,
+      "basis": "Independent landmark IoU above 0.98 after corrected coordinate mapping."
+    },
+    {
+      "id": "house-repeat-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/house-repeat/result.json",
+      "selector": "asset",
+      "expected_acceptable": true,
+      "basis": "Independent landmark IoU above 0.98 on the fresh repeat."
+    },
+    {
+      "id": "table-false-positive-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/table-false-positive/result.json",
+      "selector": "asset",
+      "expected_acceptable": false,
+      "basis": "Independent inspection found the top and legs used incorrect axis orientation."
+    },
+    {
+      "id": "table-contact-only-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/table-contact-only/result.json",
+      "selector": "asset",
+      "expected_acceptable": false,
+      "basis": "Independent inspection found collapsed depth layout and all supports on one side."
+    },
+    {
+      "id": "table-repeat-asset",
+      "receipt": "../m8-reference-modeling-2026-12-31/table-repeat/result.json",
+      "selector": "asset",
+      "expected_acceptable": true,
+      "basis": "Saved Unity mesh bounds proved four grounded supports, distinct quadrants and estimated depth ratio within tolerance."
+    },
+    {
+      "id": "2d-render-contamination-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/2d-render-contamination/result.json",
+      "selector": "scene",
+      "expected_acceptable": false,
+      "basis": "Actual capture contained unrelated objects from another loaded scene."
+    },
+    {
+      "id": "2d-objective-repeat-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/2d-objective-repeat/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Saved scene and independent pixel/landmark thresholds passed."
+    },
+    {
+      "id": "compound-table-correction-pass-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/compound-table-correction-pass/result.json",
+      "selector": "scene",
+      "expected_acceptable": false,
+      "basis": "Original scene support-region coverage was 2.4436 times the reference."
+    },
+    {
+      "id": "compound-table-corrected-scene-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/compound-table-corrected-scene/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Revised scene passed independent region coverage and projected geometry."
+    },
+    {
+      "id": "camera-corrected-initial",
+      "receipt": "../m8-reference-assembly-2026-12-31/camera-corrected/result.json",
+      "selector": "initial",
+      "expected_acceptable": false,
+      "basis": "All initial projected object size ratios were 0.625."
+    },
+    {
+      "id": "camera-corrected-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/camera-corrected/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Corrected projected object size ratios were 1.0 with zero center error."
+    },
+    {
+      "id": "placement-corrected-initial",
+      "receipt": "../m8-reference-assembly-2026-12-31/placement-corrected/result.json",
+      "selector": "initial",
+      "expected_acceptable": false,
+      "basis": "Initial instance center displacement exceeded tolerance."
+    },
+    {
+      "id": "placement-corrected-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/placement-corrected/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Corrected projected centers and independent pixel thresholds passed."
+    },
+    {
+      "id": "light-corrected-initial",
+      "receipt": "../m8-reference-assembly-2026-12-31/light-corrected/result.json",
+      "selector": "initial",
+      "expected_acceptable": false,
+      "basis": "Initial scene-wide landmark luminance was below acceptance."
+    },
+    {
+      "id": "light-corrected-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/light-corrected/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Corrected illumination and projected geometry passed."
+    },
+    {
+      "id": "material-corrected-initial",
+      "receipt": "../m8-reference-assembly-2026-12-31/material-corrected/result.json",
+      "selector": "initial",
+      "expected_acceptable": false,
+      "basis": "A scene instance used an intentionally inaccurate surface color; independent color check failed."
+    },
+    {
+      "id": "material-corrected-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/material-corrected/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Reference color and geometry passed following source material restoration."
+    },
+    {
+      "id": "final-clean-2d-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/final-clean-2d/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Saved scene reopened and all geometry and pixel checks passed."
+    },
+    {
+      "id": "final-clean-3d-scene",
+      "receipt": "../m8-reference-assembly-2026-12-31/final-clean-3d/result.json",
+      "selector": "scene",
+      "expected_acceptable": true,
+      "basis": "Saved scene reopened and independent projected, color and supporting-edge checks passed."
+    }
+  ]
+}

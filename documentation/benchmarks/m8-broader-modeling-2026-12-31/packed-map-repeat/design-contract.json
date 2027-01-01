@@ -1,0 +1,19 @@
+{
+  "silhouette": "Vertical rectangular prism with a 2m height, 0.7m width, and 2.2m depth, emphasizing industrial openness",
+  "features": [
+    "Three horizontal shelves at 0.5m, 1.2m, and 1.9m heights, with 0.3m spacing between them",
+    "Two unobstructed compartments: one on the left side (0.35m depth) and one on the right side (0.35m depth), each with 0.7m width and 2.2m height",
+    "Charcoal brushed-metal uprights forming a 0.7m wide frame, with 0.3m spacing between them",
+    "Brown wooden shelves with visible wood grain, 0.05m thickness, 0.7m width, and 0.2m depth",
+    "Procedural occlusion maps for surface relief on both metal and wood",
+    "Normal maps for texture detail on both materials",
+    "Packed metallic-smoothness maps for material finish",
+    "Complete UVs and tangents for accurate lighting and shading in Unity"
+  ],
+  "proportions": [
+    "Uprights are 2m tall, with 0.3m spacing between them",
+    "Shelves are 0.7m wide, 0.2m deep, and 0.05m thick",
+    "Compartments are 0.7m wide, 2.2m tall, and 0.35m deep",
+    "Negative space between shelves is 0.3m, emphasizing vertical openness"
+  ]
+}

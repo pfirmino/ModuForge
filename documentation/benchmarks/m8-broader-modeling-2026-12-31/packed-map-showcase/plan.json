@@ -1,0 +1,67 @@
+{
+  "placements": [
+    {
+      "name": "M85ArchNormalRepeatD",
+      "prefab": "Assets/M85ArchNormalRepeatD.prefab",
+      "position": [
+        0.0,
+        0,
+        0.0
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "M85ShelvingPackedMapsRepeat",
+      "prefab": "Assets/M85ShelvingPackedMapsRepeat.prefab",
+      "position": [
+        -3.8,
+        0,
+        0.0
+      ],
+      "yaw": 90
+    },
+    {
+      "name": "M85HollowPlanterRepeat",
+      "prefab": "Assets/M85HollowPlanterRepeat.prefab",
+      "position": [
+        3.8,
+        0,
+        0.0
+      ],
+      "yaw": 270
+    }
+  ],
+  "floor_size": [
+    11.6,
+    4.0
+  ],
+  "floor_color": [
+    0.46,
+    0.53,
+    0.58
+  ],
+  "light_color": [
+    0.8,
+    0.9,
+    1
+  ],
+  "light_intensity": 2.0,
+  "light_euler": [
+    48,
+    -35,
+    0
+  ],
+  "camera_offset": [
+    7.307999999999999,
+    7.83,
+    -10.44
+  ],
+  "camera_target": [
+    0,
+    1.35,
+    0
+  ],
+  "exposure": 0.15,
+  "saturation": -12,
+  "vignette": 0.15
+}

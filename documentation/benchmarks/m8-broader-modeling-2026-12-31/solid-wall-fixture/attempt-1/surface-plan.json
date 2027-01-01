@@ -1,0 +1,8 @@
+{
+  "WallBlock": {
+    "pattern": "brick",
+    "finish": "matte",
+    "tiling": "medium",
+    "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "placements": [
+    {
+      "prefab": "Assets/M85RegressionArch.prefab",
+      "name": "Main Arch",
+      "slot": "center",
+      "orientation": "front"
+    },
+    {
+      "prefab": "Assets/M85RegressionShelf.prefab",
+      "name": "Left Shelf",
+      "slot": "left",
+      "orientation": "left"
+    },
+    {
+      "prefab": "Assets/M85RegressionPlanter.prefab",
+      "name": "Right Planter",
+      "slot": "right",
+      "orientation": "right"
+    }
+  ],
+  "spacing": "comfortable",
+  "floor": "warm_stone",
+  "daylight": "warm",
+  "camera": "front_right",
+  "grading": "warm",
+  "vignette": "subtle"
+}

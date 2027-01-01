@@ -1,0 +1,6 @@
+units("m")
+Upright0 = box(0.09,0.7,2.2) | bevel(all,0.00405) | move(-0.955,0,0) | unwrap(angle=45,margin=0.01) | mat("Upright0_material", color=(0.12,0.14,0.16), metallic=0.8, roughness=0.38)
+Upright1 = box(0.09,0.7,2.2) | bevel(all,0.00405) | move(0.955,0,0) | unwrap(angle=45,margin=0.01) | mat("Upright1_material", color=(0.12,0.14,0.16), metallic=0.8, roughness=0.38)
+Shelf2 = box(1.838,0.7,0.099) | bevel(all,0.004455) | move(0,0,-1.0505) | unwrap(angle=45,margin=0.01) | mat("Shelf2_material", color=(0.48,0.26,0.12), metallic=0, roughness=0.85)
+Shelf3 = box(1.838,0.7,0.099) | bevel(all,0.004455) | unwrap(angle=45,margin=0.01) | mat("Shelf3_material", color=(0.48,0.26,0.12), metallic=0, roughness=0.85)
+Shelf4 = box(1.838,0.7,0.099) | bevel(all,0.004455) | move(0,0,1.0505) | unwrap(angle=45,margin=0.01) | mat("Shelf4_material", color=(0.48,0.26,0.12), metallic=0, roughness=0.85)

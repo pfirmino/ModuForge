@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "dimensions": [
+    1.0,
+    1.2,
+    1.0
+  ],
+  "triangles": 380,
+  "partCount": 1,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 1,
+  "texturedParts": {
+    "Vessel": "Assets/M85HollowPlanterA-Geometry/concrete-Texture.asset"
+  },
+  "normalMappedParts": {
+    "Vessel": "Assets/M85HollowPlanterA-Geometry/concrete-Normal.asset"
+  },
+  "packedMappedParts": {},
+  "occlusionMappedParts": {}
+}

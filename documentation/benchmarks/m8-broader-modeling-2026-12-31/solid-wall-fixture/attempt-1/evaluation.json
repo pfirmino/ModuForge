@@ -1,0 +1,57 @@
+{
+  "boolean_approximate": false,
+  "diff": "+WallBlock (vol=9.000)",
+  "elapsed_ms": 0.466081,
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "WallBlock": {
+      "bbox_max": [
+        1.5,
+        0.5,
+        1.5
+      ],
+      "bbox_min": [
+        -1.5,
+        -0.5,
+        -1.5
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 12,
+      "euler": 2,
+      "faces": 6,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 9.0,
+      "size": [
+        3.0,
+        1.0,
+        3.0
+      ],
+      "surface_area": 30.0,
+      "tags": {
+        "back": 1,
+        "bottom": 1,
+        "front": 1,
+        "left": 1,
+        "right": 1,
+        "top": 1
+      },
+      "tris": 12,
+      "verts": 8,
+      "volume": 9.0,
+      "watertight": true
+    }
+  },
+  "text": "OK [0.47ms] parts=1\n- WallBlock: V=8 F=6 WT=ok NM=0 B=0 g=0 vol=9.000 bbox=[-1.50,-0.50,-1.50]..[1.50,0.50,1.50] size=[3.00,1.00,3.00]\n  tags: back(1) bottom(1) front(1) left(1) right(1) top(1)\ndiff: +WallBlock (vol=9.000)\nquery: uv: charts=6 util=81.7% stretch=1.000 inv=0",
+  "warnings": []
+}

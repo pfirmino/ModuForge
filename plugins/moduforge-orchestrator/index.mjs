@@ -255,6 +255,20 @@ export default {
         event.system.push({ type: "text", text: `Return this verified programming result exactly: ${message}` });
         return;
       }
+      if (routed.result.route === "projected_sprite") {
+        const result = routed.result;
+        const message = result.verified ? `Verified 2D projection: ${result.prefab}. Evidence: ${result.evidence}` : `2D projection stopped: ${result.reason ?? result.stage}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this verified projection result exactly: ${message}` });
+        return;
+      }
+      if (routed.result.route === "visual_calibration") {
+        const result = routed.result;
+        const message = result.verified ? `Blind visual calibration completed: ${result.accepted ? "accepted" : "rejected"}. Evidence: ${result.evidence}` : `Visual calibration stopped: ${result.reason}. Evidence: ${result.evidence}`;
+        verifiedBlockers.set(event.sessionID, message);
+        event.system.push({ type: "text", text: `Return this local visual calibration result exactly: ${message}` });
+        return;
+      }
       if (routed.result.route === "reference_reconstruction") {
         const result = routed.result;
         const message = result.verified ? `Reference reconstructed and verified in ${result.scene}. Evidence: ${result.evidence}` : `Reference reconstruction stopped at ${result.stage}: ${result.reason}. Evidence: ${result.evidence}`;

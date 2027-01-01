@@ -1,0 +1,57 @@
+{
+  "Upright0": {
+    "pattern": "brushed_metal",
+    "finish": "brushed_metal",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "packed_surface_map": true,
+    "occlusion_map": true,
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+  },
+  "Upright1": {
+    "pattern": "brushed_metal",
+    "finish": "brushed_metal",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "packed_surface_map": true,
+    "occlusion_map": true,
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+    "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+  },
+  "Shelf2": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "packed_surface_map": true,
+    "occlusion_map": true,
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+  },
+  "Shelf3": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "packed_surface_map": true,
+    "occlusion_map": true,
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+  },
+  "Shelf4": {
+    "pattern": "wood_grain",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium",
+    "packed_surface_map": true,
+    "occlusion_map": true,
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+    "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "dimensions": [
+    3.0,
+    3.0,
+    1.0
+  ],
+  "triangles": 12,
+  "partCount": 1,
+  "groundPivot": 0.0,
+  "pipeline": "EnvironmentURP",
+  "uvParts": 1,
+  "texturedParts": {
+    "WallBlock": "Assets/M85ArchB-Geometry/brick-Texture.asset"
+  },
+  "normalMappedParts": {}
+}

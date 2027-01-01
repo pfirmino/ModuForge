@@ -1,0 +1,133 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj",
+  "brief": "\"Create a connected Sculta prototype prop model of a small closed brown cylindrical storage vessel, 1 x 1 x 1.2 m, with a solid body, stable base and visibly closed top cap, no open mouth or cavity. Use matte brown URP Lit materials. Save as Assets/M85CalibrationClosedVessel.prefab. Validate connected strict mesh export, saved Unity import and rendered views using local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          1.0,
+          1.0,
+          1.2000000476837158
+        ],
+        "triangles": 372,
+        "parts": [
+          "Base",
+          "InspectionCap",
+          "VesselBody"
+        ],
+        "materials": {
+          "Base_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "InspectionCap_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "VesselBody_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Base",
+            "InspectionCap",
+            "VesselBody"
+          ]
+        ],
+        "warnings": []
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The top cap is correctly rendered as a solid, closed feature with no visible opening or cavity.",
+          "The base is solid and provides stable support, matching the cylindrical body's proportions.",
+          "All views show consistent geometry: front, right, top, and isometric.",
+          "The material is uniformly matte brown with no visible texture or lighting artifacts.",
+          "No detached or duplicate parts are visible in any view."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "Closed cylindrical storage vessel",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "cylindrical_vessel",
+  "elapsed_seconds": 23.503,
+  "observed_tokens": 8447,
+  "observed_tool_calls": 25,
+  "unity": {
+    "prefab": "Assets/M85CalibrationClosedVessel.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        1.0,
+        1.2,
+        1.0
+      ],
+      "triangles": 372,
+      "partCount": 3,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 0,
+      "texturedParts": {},
+      "normalMappedParts": {}
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The top cap is correctly rendered as a solid, closed feature with no visible opening or cavity.",
+        "The base is solid and provides stable support, matching the vessel's intended function.",
+        "The cylindrical body is uniformly rendered with consistent matte brown material across all views.",
+        "The silhouette is clean and matches the brief: a closed, solid vessel with no ambiguous features.",
+        "No detached or malformed parts are visible in any view."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "Closed cylindrical storage vessel",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-oudjy7hj/attempt-1/preview.png",
+  "residents": []
+}

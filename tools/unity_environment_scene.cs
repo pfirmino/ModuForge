@@ -101,6 +101,17 @@ for(int iteration=0;iteration<12;iteration++)
     else if(maxX-minX<.55f && maxY-minY<.55f) distance*=.86f;
     else break;
 }
+if ((float?)plan["fill_intensity"] > 0)
+{
+    var fillObject=new UnityEngine.GameObject("Presentation Fill");
+    var fill=fillObject.AddComponent<UnityEngine.Light>();
+    fill.type=UnityEngine.LightType.Directional;
+    fill.color=new UnityEngine.Color(.98f,.98f,1f);
+    fill.intensity=(float)plan["fill_intensity"];
+    fill.lightmapBakeType=UnityEngine.LightmapBakeType.Realtime;
+    fill.shadows=UnityEngine.LightShadows.None;
+    fillObject.transform.rotation=UnityEngine.Quaternion.LookRotation((bounds.center-camera.transform.position).normalized);
+}
 camera.allowHDR=true;
 var data=cameraObject.GetComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();
 if(data==null) data=cameraObject.AddComponent<UnityEngine.Rendering.Universal.UniversalAdditionalCameraData>();

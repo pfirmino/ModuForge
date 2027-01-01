@@ -1,0 +1,22 @@
+{
+  "Assets/M8ReferenceModels/M8ReferenceImageEndToEnd3DB/ground-1/ground.prefab": [
+    7.5,
+    0.1,
+    2.55
+  ],
+  "Assets/M8ReferenceModels/PerspectiveA/floor-1/floor.prefab": [
+    7.5,
+    0.1,
+    2.55
+  ],
+  "Assets/M85ShelvingNormalRepeat.prefab": [
+    2.0,
+    2.2,
+    0.7
+  ],
+  "Assets/M85ArchNormalRepeatD.prefab": [
+    3.0,
+    3.0,
+    1.0
+  ]
+}

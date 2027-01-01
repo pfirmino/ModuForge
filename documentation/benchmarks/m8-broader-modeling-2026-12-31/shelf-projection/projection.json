@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Part0-Shelf2",
+    "shape": "ProjectedMask",
+    "mask": "iVBORw0KGgoAAAANSUhEUgAAAUEAAAARCAYAAABD9x5yAAAAVUlEQVR4nO3UMQEAIAzAMIZ/z0MGRxMFvTq7uwcg6v4OAPjJBIE0EwTSTBBIM0EgzQSBNBME0kwQSDNBIM0EgTQTBNJMEEgzQSDNBIE0EwTSTBAomwcI9wQfP8VGcAAAAABJRU5ErkJggg==",
+    "opaquePixels": 5456,
+    "x": 0.0,
+    "y": -1.0505000100000002,
+    "width": 1.838,
+    "height": 0.09899998,
+    "sort": 0,
+    "color": "#7A421F"
+  },
+  {
+    "name": "Part1-Shelf3",
+    "shape": "ProjectedMask",
+    "mask": "iVBORw0KGgoAAAANSUhEUgAAAUEAAAARCAYAAABD9x5yAAAAVUlEQVR4nO3UMQEAIAzAMIZ/z0MGRxMFvTq7uwcg6v4OAPjJBIE0EwTSTBBIM0EgzQSBNBME0kwQSDNBIM0EgTQTBNJMEEgzQSDNBIE0EwTSTBAomwcI9wQfP8VGcAAAAABJRU5ErkJggg==",
+    "opaquePixels": 5456,
+    "x": 0.0,
+    "y": 0.0,
+    "width": 1.838,
+    "height": 0.09899999999999998,
+    "sort": 1,
+    "color": "#7A421F"
+  },
+  {
+    "name": "Part2-Shelf4",
+    "shape": "ProjectedMask",
+    "mask": "iVBORw0KGgoAAAANSUhEUgAAAUEAAAARCAYAAABD9x5yAAAAVUlEQVR4nO3UMQEAIAzAMIZ/z0MGRxMFvTq7uwcg6v4OAPjJBIE0EwTSTBBIM0EgzQSBNBME0kwQSDNBIM0EgTQTBNJMEEgzQSDNBIE0EwTSTBAomwcI9wQfP8VGcAAAAABJRU5ErkJggg==",
+    "opaquePixels": 5456,
+    "x": 0.0,
+    "y": 1.0505,
+    "width": 1.838,
+    "height": 0.0990000000000002,
+    "sort": 2,
+    "color": "#7A421F"
+  },
+  {
+    "name": "Part3-Upright0",
+    "shape": "ProjectedMask",
+    "mask": "iVBORw0KGgoAAAANSUhEUgAAABAAAAGACAYAAACk4uKWAAAAc0lEQVR4nO3MMQEAAAjDMMC/5yFib/o3myRTdM0MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQA/sw5Ab9iAga/gAAAABJRU5ErkJggg==",
+    "opaquePixels": 6143,
+    "x": -0.9550000000000001,
+    "y": 0.0,
+    "width": 0.08999999999999997,
+    "height": 2.2,
+    "sort": 3,
+    "color": "#1F2429"
+  },
+  {
+    "name": "Part4-Upright1",
+    "shape": "ProjectedMask",
+    "mask": "iVBORw0KGgoAAAANSUhEUgAAABAAAAGACAYAAACk4uKWAAAAc0lEQVR4nO3MMQEAAAjDMMC/5yFib/o3myRTdM0MAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABQA/sw5Ab9iAga/gAAAABJRU5ErkJggg==",
+    "opaquePixels": 6143,
+    "x": 0.9550000000000001,
+    "y": 0.0,
+    "width": 0.08999999999999997,
+    "height": 2.2,
+    "sort": 4,
+    "color": "#1F2429"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "recognizable": true,
+  "features_visible": true,
+  "coherent_geometry": true,
+  "appropriate_palette": true,
+  "observations": [
+    "The arched gateway has a consistent 3D geometry across all views, with no detached or malformed parts."
+  ],
+  "proportions_correct": true,
+  "defects": [],
+  "identified_object": "freestanding gray masonry arched gateway",
+  "passed": true
+}

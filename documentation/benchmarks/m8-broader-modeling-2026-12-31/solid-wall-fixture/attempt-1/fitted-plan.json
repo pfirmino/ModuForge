@@ -1,0 +1,39 @@
+{
+  "dimensions_m": [
+    3.0,
+    1.0,
+    3.0
+  ],
+  "parts": [
+    {
+      "name": "WallBlock",
+      "shape": "box",
+      "size": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "bevel": 0.0,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brick",
+        "finish": "matte",
+        "tiling": "medium",
+        "asset": "Assets/M85ArchB-Geometry/brick-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.85
+    }
+  ]
+}

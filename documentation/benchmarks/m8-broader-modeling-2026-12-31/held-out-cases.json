@@ -1,0 +1,208 @@
+{
+  "schema_version": 1,
+  "scope": "Prospective blinded M8.5 held-out functional prop reviews",
+  "cases": [
+    {
+      "id": "arch-positive",
+      "receipt": "blind-arch-positive/result.json",
+      "selector": "blind",
+      "geometry_receipt": "arch-normal-repeat/result.json",
+      "expected_acceptable": true,
+      "functional_checks": [
+        {
+          "x": 0,
+          "y": -0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0.05,
+          "occupied": false
+        },
+        {
+          "x": -0.43,
+          "y": -0.25,
+          "occupied": true
+        },
+        {
+          "x": 0.43,
+          "y": -0.25,
+          "occupied": true
+        },
+        {
+          "x": 0,
+          "y": 0.46,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    },
+    {
+      "id": "arch-negative",
+      "receipt": "blind-arch-negative/result.json",
+      "selector": "blind",
+      "geometry_receipt": "solid-wall-fixture/result.json",
+      "expected_acceptable": false,
+      "functional_checks": [
+        {
+          "x": 0,
+          "y": -0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0.05,
+          "occupied": false
+        },
+        {
+          "x": -0.43,
+          "y": -0.25,
+          "occupied": true
+        },
+        {
+          "x": 0.43,
+          "y": -0.25,
+          "occupied": true
+        },
+        {
+          "x": 0,
+          "y": 0.46,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    },
+    {
+      "id": "shelf-positive",
+      "receipt": "blind-shelf-positive/result.json",
+      "selector": "blind",
+      "geometry_receipt": "shelving-normal-repeat/result.json",
+      "expected_acceptable": true,
+      "functional_checks": [
+        {
+          "x": 0,
+          "y": -0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "occupied": true
+        },
+        {
+          "x": -0.48,
+          "y": 0.2,
+          "occupied": true
+        },
+        {
+          "x": 0.48,
+          "y": 0.2,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    },
+    {
+      "id": "shelf-negative",
+      "receipt": "blind-shelf-negative/result.json",
+      "selector": "blind",
+      "geometry_receipt": "solid-wall-fixture/result.json",
+      "expected_acceptable": false,
+      "functional_checks": [
+        {
+          "x": 0,
+          "y": -0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0.25,
+          "occupied": false
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "occupied": true
+        },
+        {
+          "x": -0.48,
+          "y": 0.2,
+          "occupied": true
+        },
+        {
+          "x": 0.48,
+          "y": 0.2,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    },
+    {
+      "id": "planter-positive",
+      "receipt": "blind-planter-positive/result.json",
+      "selector": "blind",
+      "geometry_receipt": "planter-fresh/result.json",
+      "expected_acceptable": true,
+      "functional_checks": [
+        {
+          "mode": "above",
+          "x": 0,
+          "y": 0.1,
+          "z": 0,
+          "occupied": false
+        },
+        {
+          "mode": "below",
+          "x": 0,
+          "y": 0.1,
+          "z": 0,
+          "occupied": true
+        },
+        {
+          "mode": "above",
+          "x": 0.48,
+          "y": 0.1,
+          "z": 0,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    },
+    {
+      "id": "planter-negative",
+      "receipt": "blind-planter-negative/result.json",
+      "selector": "blind",
+      "geometry_receipt": "closed-vessel-fixture/result.json",
+      "expected_acceptable": false,
+      "functional_checks": [
+        {
+          "mode": "above",
+          "x": 0,
+          "y": 0.1,
+          "z": 0,
+          "occupied": false
+        },
+        {
+          "mode": "below",
+          "x": 0,
+          "y": 0.1,
+          "z": 0,
+          "occupied": true
+        },
+        {
+          "mode": "above",
+          "x": 0.48,
+          "y": 0.1,
+          "z": 0,
+          "occupied": true
+        }
+      ],
+      "basis": "Independent fixed normalized probes derive from the visible opening, support or cavity requirement; visual model receives only the target and actual rendered views."
+    }
+  ]
+}

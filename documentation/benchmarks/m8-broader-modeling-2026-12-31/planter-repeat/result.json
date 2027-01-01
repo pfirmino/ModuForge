@@ -1,0 +1,158 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg",
+  "brief": "\"Create a connected Sculta prototype prop model of a tapered round brown terracotta planter, 1 x 1 x 1.2 m, with a wider rim, narrower base, open top, genuine hollow interior, continuous curved sides and a solid bottom. Apply a matte clay-like concrete texture and subtle normal map, complete UVs and tangents, and URP Lit material. Save as Assets/M85HollowPlanterRepeat.prefab. Verify actual open top, solid bottom, strict mesh topology, saved Unity materials and rendered views with local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Vessel": {
+          "pattern": "concrete",
+          "finish": "matte",
+          "tiling": "single",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "asset": "Assets/M85HollowPlanterA-Geometry/concrete-Texture.asset",
+          "normal_asset": "Assets/M85HollowPlanterA-Geometry/concrete-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          1.0,
+          1.0,
+          1.2000000476837158
+        ],
+        "triangles": 380,
+        "parts": [
+          "Vessel"
+        ],
+        "materials": {
+          "Vessel_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Vessel"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "mode": "above",
+            "x": 0,
+            "z": 0,
+            "y": 0.1,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "mode": "below",
+            "x": 0,
+            "z": 0,
+            "y": 0.1,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "mode": "above",
+            "x": 0.4825,
+            "z": 0,
+            "y": 0.1,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a tapered cylindrical planter with a wider rim and narrower base, matching the brief."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "tapered round brown terracotta planter",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "hollow_planter",
+  "elapsed_seconds": 25.104,
+  "observed_tokens": 8818,
+  "observed_tool_calls": 28,
+  "unity": {
+    "prefab": "Assets/M85HollowPlanterRepeat.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        1.0,
+        1.2,
+        1.0
+      ],
+      "triangles": 380,
+      "partCount": 1,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 1,
+      "texturedParts": {
+        "Vessel": "Assets/M85HollowPlanterA-Geometry/concrete-Texture.asset"
+      },
+      "normalMappedParts": {
+        "Vessel": "Assets/M85HollowPlanterA-Geometry/concrete-Normal.asset"
+      }
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The object is a tapered, round, brown planter with a wider rim and narrower base, matching the brief."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "tapered round brown terracotta planter",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q10ktspg/attempt-1/preview.png",
+  "residents": []
+}

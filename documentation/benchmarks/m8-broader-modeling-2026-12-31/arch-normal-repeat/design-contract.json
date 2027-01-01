@@ -1,0 +1,18 @@
+{
+  "silhouette": "A freestanding gray masonry arched gateway with a 3m height, 1m width, and 3m depth, forming a continuous, connected structure with a curved through-opening from ground level.",
+  "features": [
+    "A single continuous arch spanning the full 3m width, with a curved crown forming the top of the arch",
+    "Two sturdy side supports, each 1m deep and 1.5m tall, placed symmetrically at the base of the arch",
+    "A curved through-opening with no internal obstructions, allowing unobstructed passage from ground level to the top of the arch",
+    "Visible masonry texture applied to the entire structure, with a normal map for stone relief",
+    "Matte surface material with appropriate lighting and shading for a realistic stone appearance",
+    "Complete UVs and tangents for accurate texturing and lighting",
+    "URP Lit material assigned to all surfaces for correct rendering in Unity"
+  ],
+  "proportions": [
+    "The arch spans the full 3m width of the gateway, with a slight curve that tapers inward toward the top",
+    "The side supports are placed at the base of the arch, each extending 1m into the depth of the structure",
+    "The crown of the arch is curved and connected to the side supports, forming a continuous, seamless structure",
+    "The through-opening is centered and spans the full 3m width, with a slight curve matching the arch shape"
+  ]
+}

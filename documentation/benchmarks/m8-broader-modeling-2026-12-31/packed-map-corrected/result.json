@@ -1,0 +1,281 @@
+{
+  "route": "sculta_workbench",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z",
+  "brief": "\"Create a connected Sculta prototype prop model of a freestanding open industrial storage rack, 2 x 0.7 x 2.2 m, with three horizontal shelves, two unobstructed compartments, charcoal brushed-metal uprights and brown wooden shelves. Use visible wood grain and brushed metal textures with normal maps, packed metallic-smoothness maps for material finish and procedural occlusion maps for surface relief. Use complete UVs and tangents and URP Lit. Save as Assets/M85ShelvingPackedMapsB.prefab. Verify functional openings, strict geometry, actual saved texture and shader map bindings and rendered Unity views with local Qwen-VL.\"",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "attempts": [
+    {
+      "attempt": 1,
+      "envelope_fit": {
+        "original_normalized_span": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "axis_scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "surface_plan": {
+        "Upright0": {
+          "pattern": "brushed_metal",
+          "finish": "brushed_metal",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "packed_surface_map": true,
+          "occlusion_map": true,
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+          "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+        },
+        "Upright1": {
+          "pattern": "brushed_metal",
+          "finish": "brushed_metal",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "packed_surface_map": true,
+          "occlusion_map": true,
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+          "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+        },
+        "Shelf2": {
+          "pattern": "wood_grain",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "packed_surface_map": true,
+          "occlusion_map": true,
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+          "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+        },
+        "Shelf3": {
+          "pattern": "wood_grain",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "packed_surface_map": true,
+          "occlusion_map": true,
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+          "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+        },
+        "Shelf4": {
+          "pattern": "wood_grain",
+          "finish": "matte",
+          "tiling": "medium",
+          "normal_map": true,
+          "normal_strength": "medium",
+          "packed_surface_map": true,
+          "occlusion_map": true,
+          "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+          "normal_asset": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset"
+        }
+      },
+      "geometry": {
+        "verified": true,
+        "dimensions_m": [
+          2.0,
+          0.699999988079071,
+          2.200000047683716
+        ],
+        "triangles": 220,
+        "parts": [
+          "Shelf2",
+          "Shelf3",
+          "Shelf4",
+          "Upright0",
+          "Upright1"
+        ],
+        "materials": {
+          "Shelf2_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Shelf3_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Shelf4_material": [
+            0.19599415361881256,
+            0.05497172847390175,
+            0.013411746360361576
+          ],
+          "Upright0_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ],
+          "Upright1_material": [
+            0.013411746360361576,
+            0.017389100044965744,
+            0.021980946883559227
+          ]
+        },
+        "watertight": true,
+        "contact_groups": [
+          [
+            "Shelf2",
+            "Shelf3",
+            "Shelf4",
+            "Upright0",
+            "Upright1"
+          ]
+        ],
+        "warnings": []
+      },
+      "functional_geometry": {
+        "verified": true,
+        "checks": [
+          {
+            "x": 0,
+            "y": -0.4775,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.4774999999999999,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": -0.23875000000000002,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": 0,
+            "y": 0.23875000000000002,
+            "occupied": false,
+            "actual": false,
+            "passed": true
+          },
+          {
+            "x": -0.4775,
+            "y": 0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          },
+          {
+            "x": 0.4775,
+            "y": 0,
+            "occupied": true,
+            "actual": true,
+            "passed": true
+          }
+        ]
+      },
+      "review": {
+        "recognizable": true,
+        "features_visible": true,
+        "coherent_geometry": true,
+        "appropriate_palette": true,
+        "observations": [
+          "The object is a freestanding open industrial storage rack with three horizontal shelves.",
+          "The uprights are charcoal brushed-metal, and the shelves are brown wood, matching the brief.",
+          "The front view shows two unobstructed compartments, consistent with the isometric view.",
+          "The side view shows the uprights and shelves with correct proportions and no detached parts.",
+          "The top view shows the top shelf and uprights with correct proportions.",
+          "The isometric view confirms the three shelves and uprights with no visible gaps or overlaps."
+        ],
+        "proportions_correct": true,
+        "defects": [],
+        "identified_object": "freestanding open industrial storage rack",
+        "passed": true
+      },
+      "status": "passed"
+    }
+  ],
+  "version": "sculta 0.5.1",
+  "family": "open_shelving",
+  "elapsed_seconds": 33.607,
+  "observed_tokens": 10883,
+  "observed_tool_calls": 33,
+  "unity": {
+    "prefab": "Assets/M85ShelvingPackedMapsB.prefab",
+    "verification": {
+      "verified": true,
+      "dimensions": [
+        2.0,
+        2.2,
+        0.7
+      ],
+      "triangles": 220,
+      "partCount": 5,
+      "groundPivot": 0.0,
+      "pipeline": "EnvironmentURP",
+      "uvParts": 5,
+      "texturedParts": {
+        "Shelf2": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Shelf3": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Shelf4": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset",
+        "Upright0": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset",
+        "Upright1": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "normalMappedParts": {
+        "Shelf2": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+        "Shelf3": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+        "Shelf4": "Assets/M85ShelvingNormalRepeat-Geometry/wood_grain-Normal.asset",
+        "Upright0": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset",
+        "Upright1": "Assets/M85ShelvingNormalRepeat-Geometry/brushed_metal-Normal.asset"
+      },
+      "packedMappedParts": {
+        "Shelf2": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-MetallicSmoothness-0.asset",
+        "Shelf3": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-MetallicSmoothness-0.asset",
+        "Shelf4": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-MetallicSmoothness-0.asset",
+        "Upright0": "Assets/M85ShelvingPackedMapsB-Geometry/brushed_metal-MetallicSmoothness-80.asset",
+        "Upright1": "Assets/M85ShelvingPackedMapsB-Geometry/brushed_metal-MetallicSmoothness-80.asset"
+      },
+      "occlusionMappedParts": {
+        "Shelf2": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-Occlusion.asset",
+        "Shelf3": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-Occlusion.asset",
+        "Shelf4": "Assets/M85ShelvingPackedMapsB-Geometry/wood_grain-Occlusion.asset",
+        "Upright0": "Assets/M85ShelvingPackedMapsB-Geometry/brushed_metal-Occlusion.asset",
+        "Upright1": "Assets/M85ShelvingPackedMapsB-Geometry/brushed_metal-Occlusion.asset"
+      }
+    },
+    "renders": [
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/unity-0.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/unity-1.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/unity-2.png",
+      "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/unity-3.png"
+    ],
+    "review": {
+      "recognizable": true,
+      "features_visible": true,
+      "coherent_geometry": true,
+      "appropriate_palette": true,
+      "observations": [
+        "The front view shows a clean silhouette with three horizontal shelves and two unobstructed compartments, matching the brief."
+      ],
+      "proportions_correct": true,
+      "defects": [],
+      "identified_object": "freestanding open industrial storage rack",
+      "passed": true
+    }
+  },
+  "model": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/model.glb",
+  "source": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/model.sculta",
+  "preview": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-q6k0iv_z/attempt-1/preview.png",
+  "residents": []
+}

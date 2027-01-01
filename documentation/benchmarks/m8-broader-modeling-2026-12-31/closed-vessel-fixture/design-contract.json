@@ -1,0 +1,18 @@
+{
+  "silhouette": "Vertical cylinder with a flat, solid top and a rounded base",
+  "features": [
+    "Proportional height-to-diameter ratio of 1.2:1",
+    "Base is a flat, wide circular surface with slight inward slope for stability",
+    "Top cap is a solid, flat surface with no visible seam or opening",
+    "Body is a single continuous surface with no visible joints or seams",
+    "No visible handles, vents, or openings",
+    "Material is matte brown with no reflective or glossy highlights",
+    "No internal cavity or open mouth",
+    "Supports are integrated into the base for stability"
+  ],
+  "proportions": [
+    "Base diameter is 1.0 m",
+    "Height is 1.2 m",
+    "Top cap is flush with the body, no raised rim"
+  ]
+}

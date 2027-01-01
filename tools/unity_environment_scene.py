@@ -17,6 +17,27 @@ VEC = {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number"}}
 RGB = {"type":"array","minItems":3,"maxItems":3,"items":{"type":"number","minimum":0,"maximum":1}}
 
 
+
+def explicit_prefab_matches(paths,brief):
+    """Resolve explicitly named prefab assets without interpreting environment terms as assets."""
+    explicit_paths={path.casefold() for path in re.findall(r"Assets/[\w./-]+?\.prefab\b",brief,re.I)}
+    generic={"ground","floor","wall","platform","plane","terrain","cube","sphere","camera","light","room","door","window","roof","building","environment","scene","material"}
+    def named(path):
+        stem=Path(path).stem
+        if explicit_paths:
+            return path.casefold() in explicit_paths
+        name=re.escape(stem)
+        qualified=re.search(rf"(?<![\w-]){name}(?![\w-])\s+prefab\b|\b(?:named|called)\s+{name}(?![\w-])",brief,re.I)
+        distinctive=len(stem)>=6 and stem.casefold() not in generic and re.search(rf"(?<![\w-]){name}(?![\w-])",brief,re.I)
+        return bool(qualified or distinctive)
+    requested=sorted((path for path in paths if named(path)),key=len,reverse=True)
+    if explicit_paths:
+        if explicit_paths!={path.casefold() for path in requested}:
+            raise ValueError("An explicitly requested prefab path was not discovered.")
+        return requested
+    return [p for p in requested if not any(Path(p).stem.casefold() in Path(q).stem.casefold() and p!=q for q in requested)]
+
+
 def run_environment_scene(project, brief):
     if not REQUEST.search(brief) or not re.search(r"\bURP\b",brief,re.I):
         return None
@@ -43,8 +64,7 @@ def run_environment_scene(project, brief):
             raise ValueError("Choose a new scene and unoccupied companion folder under Assets.")
         # Bounded actual project-owned prefab search; explicit asset names receive priority.
         paths=sorted(p.relative_to(project).as_posix() for p in (project/"Assets").rglob("*.prefab") if p.is_file())
-        requested=sorted((p for p in paths if Path(p).stem.casefold() in brief.casefold()),key=len,reverse=True)
-        requested=[p for p in requested if not any(Path(p).stem.casefold() in Path(q).stem.casefold() and p!=q for q in requested)]
+        requested=explicit_prefab_matches(paths,brief)
         candidates=(requested or paths)[:40]
         if not candidates: raise ValueError("No existing prefab assets discovered.")
         atomic_json(evidence/"discovery.json",{"candidates":candidates,"explicit_matches":requested})
@@ -84,6 +104,9 @@ return new { bounds=data };
             "grading":{"type":"string","enum":["neutral","warm","muted"]},
             "vignette":{"type":"string","enum":["subtle","medium"]},
         })
+        for theme in ("warm","neutral","cool"):
+            if re.search(rf"\b{theme} daylight\b",brief,re.I):
+                schema["properties"]["daylight"]["enum"]=[theme]
         switch_model("qwen3:latest")
         feedback=""
         for attempt in range(1,4):
@@ -122,6 +145,7 @@ return new { bounds=data };
                       "floor_color":{"neutral_gray":[.5,.51,.52],"warm_stone":[.62,.56,.46],"cool_stone":[.46,.53,.58]}[choices["floor"]],
                       "light_color":{"warm":[1,.88,.71],"neutral":[1,.98,.95],"cool":[.8,.9,1]}[choices["daylight"]],
                       "light_intensity":2.0,"light_euler":[48,-35,0],
+                      "fill_intensity":.9 if re.search(r"\bfill light(?:ing)?\b",brief,re.I) else 0,
                       "camera_offset":[camera_direction[0]*distance,distance*.75,camera_direction[1]*distance],
                       "camera_target":[0,height*.45,0],
                       "exposure":.15,"saturation":{"neutral":0,"warm":8,"muted":-12}[choices["grading"]],
@@ -132,7 +156,16 @@ return new { bounds=data };
                 if attempt==3: raise
         atomic_json(evidence/"plan.json",plan)
         source_paths = [p["prefab"] for p in plan["placements"]]
-        fingerprints=asset_fingerprints(project, source_paths)
+        dependency_probe=run_editor_eval(project,
+            "var paths = new string[] { "+", ".join(json.dumps(path) for path in source_paths)+" };\n"+
+            """var dependencies = new System.Collections.Generic.HashSet<string>();
+foreach(var path in paths)
+    foreach(var dependency in UnityEditor.AssetDatabase.GetDependencies(path,true))
+        if(dependency.StartsWith("Assets/")) dependencies.Add(dependency);
+return new { paths=System.Linq.Enumerable.ToArray(dependencies) };
+""",30)
+        fingerprints=asset_fingerprints(project, sorted(set(source_paths+dependency_probe["paths"])))
+        result["sourceDependencyCount"]=len(dependency_probe["paths"])
         header="".join(f"var {key} = {json.dumps(value)};\n" for key,value in
                        (("scenePath",target),("folder",relative_folder),("planPath",str(evidence/"plan.json")),
                         ("beforePath",str(evidence/"before.png")),("afterPath",str(evidence/"after.png"))))

@@ -1,0 +1,32 @@
+{
+  "Upright0": {
+    "pattern": "brushed_metal",
+    "finish": "matte",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Upright1": {
+    "pattern": "brushed_metal",
+    "finish": "matte",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+  },
+  "Shelf2": {
+    "pattern": "wood_grain",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  },
+  "Shelf3": {
+    "pattern": "wood_grain",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  },
+  "Shelf4": {
+    "pattern": "wood_grain",
+    "finish": "satin",
+    "tiling": "medium",
+    "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/wood_grain-Texture.asset"
+  }
+}

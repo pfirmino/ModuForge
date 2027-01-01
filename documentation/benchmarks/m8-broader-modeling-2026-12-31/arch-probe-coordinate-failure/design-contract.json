@@ -1,0 +1,19 @@
+{
+  "silhouette": "A freestanding gray masonry archway with a 3m height, 1m width, and 3m depth, forming a curved, unobstructed through-opening at ground level.",
+  "features": [
+    "A single continuous arch spanning the full 3m width, with a curved crown at the top, forming a semi-circular profile.",
+    "Two sturdy side supports, each 1m deep and 1.5m tall, placed symmetrically at the base of the arch, forming a stable base.",
+    "A visible stone or concrete texture with a matte surface, avoiding glossy or reflective finishes.",
+    "UVs and URP Lit material applied to simulate realistic lighting and material interaction.",
+    "Negative space at the center for unobstructed passage, with no internal structural elements.",
+    "Small details such as mortar joints and weathering effects are subtle and consistent with the material.",
+    "The arch is connected to the side supports at the base and crown, forming a single continuous structure."
+  ],
+  "proportions": [
+    "The arch height is 3m, with the crown at the top center.",
+    "The side supports are 1.5m tall, extending from the base to the arch's mid-height.",
+    "The arch spans 3m in width, with a 1m depth from the base to the outer edges.",
+    "The opening is 3m wide and 1m deep, unobstructed from ground level.",
+    "The crown is curved and slightly higher than the side supports."
+  ]
+}

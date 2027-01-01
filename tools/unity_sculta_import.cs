@@ -40,6 +40,51 @@ UnityEngine.Texture2D Pattern(string style)
     texture.Apply(true, false);
     return texture;
 }
+float NormalStrength(Newtonsoft.Json.Linq.JToken surface) =>
+    (string)surface["normal_strength"]=="strong" ? 0.85f : (string)surface["normal_strength"]=="medium" ? 0.55f : 0.25f;
+UnityEngine.Texture2D NormalMap(UnityEngine.Texture2D source, string pattern)
+{
+    var temporary = source.isReadable ? null : Pattern(pattern);
+    var height = temporary == null ? source : temporary;
+    int w=height.width,h=height.height;
+    var pixels=height.GetPixels();
+    var normal=new UnityEngine.Texture2D(w,h,UnityEngine.TextureFormat.RGBA32,true,true)
+        {name=pattern+"-Normal",wrapMode=UnityEngine.TextureWrapMode.Repeat,filterMode=UnityEngine.FilterMode.Bilinear};
+    var values=new UnityEngine.Color32[w*h];
+    float Sample(int x,int y)=>pixels[((y+h)%h)*w+(x+w)%w].grayscale;
+    for(int y=0;y<h;y++)
+    for(int x=0;x<w;x++)
+    {
+        var vector=new UnityEngine.Vector3((Sample(x-1,y)-Sample(x+1,y))*2f,
+            (Sample(x,y-1)-Sample(x,y+1))*2f,1).normalized;
+        values[y*w+x]=new UnityEngine.Color(vector.x*.5f+.5f,vector.y*.5f+.5f,vector.z*.5f+.5f,1);
+    }
+    normal.SetPixels32(values);
+    normal.Apply(true,false);
+    if(temporary!=null) UnityEngine.Object.DestroyImmediate(temporary);
+    return normal;
+}
+UnityEngine.Texture2D SurfaceMap(UnityEngine.Texture2D source,string pattern,float metallic,bool occlusion)
+{
+    var temporary=source.isReadable?null:Pattern(pattern);
+    var height=temporary==null?source:temporary;
+    var pixels=height.GetPixels();
+    var result=new UnityEngine.Texture2D(height.width,height.height,UnityEngine.TextureFormat.RGBA32,true,true)
+        {name=pattern+(occlusion?"-Occlusion":"-MetallicSmoothness"),wrapMode=UnityEngine.TextureWrapMode.Repeat,filterMode=UnityEngine.FilterMode.Bilinear};
+    var output=new UnityEngine.Color32[pixels.Length];
+    for(int i=0;i<pixels.Length;i++)
+    {
+        float h=pixels[i].grayscale;
+        // URP consumes G for occlusion, R for metallic and A for smoothness.
+        // This is procedural surface relief, not a geometry-baked AO map.
+        output[i]=occlusion?new UnityEngine.Color(1,.70f+.30f*h,1,1):
+            new UnityEngine.Color(UnityEngine.Mathf.Clamp01(metallic*(.85f+.15f*h)),0,0,.60f+.40f*h);
+    }
+    result.SetPixels32(output);
+    result.Apply(true,false);
+    if(temporary!=null) UnityEngine.Object.DestroyImmediate(temporary);
+    return result;
+}
 UnityEngine.Color Color(Newtonsoft.Json.Linq.JToken v) =>
     new UnityEngine.Color((float)v[0], (float)v[1], (float)v[2], (float)v[3]);
 if (UnityEditor.EditorApplication.isPlayingOrWillChangePlaymode || UnityEditor.EditorApplication.isCompiling || UnityEditor.EditorApplication.isUpdating)
@@ -55,7 +100,7 @@ if (build)
     if (UnityEditor.AssetDatabase.LoadMainAssetAtPath(prefabPath) != null || UnityEditor.AssetDatabase.IsValidFolder(folder))
         throw new System.InvalidOperationException("Output already exists.");
     var shader = UnityEngine.Shader.Find(shaderName);
-    if (shader == null)
+    if (shader == null || !shader.isSupported)
         throw new System.InvalidOperationException("Required pipeline shader unavailable: " + shaderName);
     var root = new UnityEngine.GameObject(System.IO.Path.GetFileNameWithoutExtension(prefabPath));
     try
@@ -87,6 +132,11 @@ if (build)
                 {
                     texture=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(existingPath);
                     if(texture==null) throw new System.InvalidOperationException("Discovered texture no longer exists: "+existingPath);
+                    var importer=UnityEditor.AssetImporter.GetAtPath(existingPath) as UnityEditor.TextureImporter;
+                    var textureName=System.IO.Path.GetFileNameWithoutExtension(existingPath).ToLowerInvariant();
+                    if((importer!=null && importer.textureType==UnityEditor.TextureImporterType.NormalMap) ||
+                        textureName.Contains("normal") || textureName.Contains("metallic") || textureName.Contains("occlusion") || textureName.Contains("roughness") || textureName.Contains("smoothness"))
+                        throw new System.InvalidOperationException("A data map cannot be used as a base-color texture: "+existingPath);
                 }
                 else if (!textures.TryGetValue(pattern, out texture))
                 {
@@ -97,6 +147,44 @@ if (build)
                 var mapProperty = pipeline == null ? "_MainTex" : "_BaseMap";
                 material.SetTexture(mapProperty, texture);
                 material.SetTextureScale(mapProperty, UnityEngine.Vector2.one * Tile(surface));
+                if ((bool?)surface["normal_map"]==true)
+                {
+                    var normalPath=(string)surface["normal_asset"];
+                    UnityEngine.Texture2D normal;
+                    if (!string.IsNullOrEmpty(normalPath))
+                        normal=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(normalPath);
+                    else
+                    {
+                        normalPath=folder+"/"+pattern+"-Normal.asset";
+                        normal=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(normalPath);
+                        if (normal==null)
+                        {
+                            normal=NormalMap(texture,pattern);
+                            UnityEditor.AssetDatabase.CreateAsset(normal,normalPath);
+                        }
+                    }
+                    if (normal==null) throw new System.InvalidOperationException("Normal texture unavailable.");
+                    material.SetTexture("_BumpMap",normal);
+                    material.SetTextureScale("_BumpMap",UnityEngine.Vector2.one*Tile(surface));
+                    material.SetFloat("_BumpScale",NormalStrength(surface));
+                    material.EnableKeyword("_NORMALMAP");
+                }
+                foreach(var map in new[]{new{field="packed_surface_map",slot="_MetallicGlossMap",suffix="-MetallicSmoothness",occlusion=false},
+                                      new{field="occlusion_map",slot="_OcclusionMap",suffix="-Occlusion",occlusion=true}})
+                {
+                    if((bool?)surface[map.field]!=true) continue;
+                    var mapPath=folder+"/"+pattern+map.suffix+(map.occlusion?"":("-"+UnityEngine.Mathf.RoundToInt((float)part["metallic"]*100)))+".asset";
+                    var mapTexture=UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEngine.Texture2D>(mapPath);
+                    if(mapTexture==null)
+                    {
+                        mapTexture=SurfaceMap(texture,pattern,(float)part["metallic"],map.occlusion);
+                        UnityEditor.AssetDatabase.CreateAsset(mapTexture,mapPath);
+                    }
+                    material.SetTexture(map.slot,mapTexture);
+                    material.SetTextureScale(map.slot,UnityEngine.Vector2.one*Tile(surface));
+                    material.EnableKeyword(map.occlusion?"_OCCLUSIONMAP":"_METALLICSPECGLOSSMAP");
+                    if(map.occlusion) material.SetFloat("_OcclusionStrength",0.65f);
+                }
             }
             UnityEditor.AssetDatabase.CreateAsset(material, folder + "/" + name + ".mat");
             var child = new UnityEngine.GameObject(name);
@@ -127,6 +215,9 @@ try
     int triangles = 0;
     int uvParts = 0;
     var texturedParts = new System.Collections.Generic.Dictionary<string,string>();
+    var normalMappedParts = new System.Collections.Generic.Dictionary<string,string>();
+    var packedMappedParts = new System.Collections.Generic.Dictionary<string,string>();
+    var occlusionMappedParts = new System.Collections.Generic.Dictionary<string,string>();
     foreach (var part in parts)
     {
         string name = (string)part["name"];
@@ -182,6 +273,42 @@ try
                 if(high-low<8) throw new System.InvalidOperationException("Texture pattern lacks contrast.");
             }
             texturedParts.Add(name, UnityEditor.AssetDatabase.GetAssetPath(texture));
+            if ((bool?)surface["normal_map"]==true)
+            {
+                var normal=material.GetTexture("_BumpMap") as UnityEngine.Texture2D;
+                var expectedNormal=(string)surface["normal_asset"];
+                if(string.IsNullOrEmpty(expectedNormal)) expectedNormal=folder+"/"+(string)surface["pattern"]+"-Normal.asset";
+                if(normal==null || UnityEditor.AssetDatabase.GetAssetPath(normal)!=expectedNormal ||
+                    !material.IsKeywordEnabled("_NORMALMAP") ||
+                    (material.GetTextureScale("_BumpMap")-UnityEngine.Vector2.one*Tile(surface)).sqrMagnitude>1e-6f ||
+                    UnityEngine.Mathf.Abs(material.GetFloat("_BumpScale")-NormalStrength(surface))>1e-5f ||
+                    mesh.tangents.Length!=vertices.Length)
+                    throw new System.InvalidOperationException("Saved normal map or tangent binding differs for "+name);
+                if(normal.isReadable)
+                {
+                    var normalPixels=normal.GetPixels32();
+                    if(!System.Linq.Enumerable.Any(normalPixels,p=>UnityEngine.Mathf.Abs(p.r-128)>3||UnityEngine.Mathf.Abs(p.g-128)>3))
+                        throw new System.InvalidOperationException("Normal map is flat for "+name);
+                }
+                normalMappedParts.Add(name,expectedNormal);
+            }
+            foreach(var map in new[]{new{field="packed_surface_map",slot="_MetallicGlossMap",suffix="-MetallicSmoothness",occlusion=false},
+                                      new{field="occlusion_map",slot="_OcclusionMap",suffix="-Occlusion",occlusion=true}})
+            {
+                if((bool?)surface[map.field]!=true) continue;
+                var expectedPath=folder+"/"+(string)surface["pattern"]+map.suffix+(map.occlusion?"":("-"+UnityEngine.Mathf.RoundToInt((float)part["metallic"]*100)))+".asset";
+                var mapped=material.GetTexture(map.slot) as UnityEngine.Texture2D;
+                if(mapped==null || UnityEditor.AssetDatabase.GetAssetPath(mapped)!=expectedPath ||
+                    !material.IsKeywordEnabled(map.occlusion?"_OCCLUSIONMAP":"_METALLICSPECGLOSSMAP") ||
+                    (material.GetTextureScale(map.slot)-UnityEngine.Vector2.one*Tile(surface)).sqrMagnitude>1e-6f)
+                    throw new System.InvalidOperationException("Saved packed surface map binding differs for "+name);
+                var mappedPixels=mapped.GetPixels32();
+                int min=255,max=0;
+                foreach(var px in mappedPixels){int value=map.occlusion?px.g:px.a;min=System.Math.Min(min,value);max=System.Math.Max(max,value);}
+                if(max-min<3) throw new System.InvalidOperationException("Surface map lacks channel variation.");
+                if(map.occlusion) occlusionMappedParts.Add(name,expectedPath);
+                else packedMappedParts.Add(name,expectedPath);
+            }
         }
         triangles += indices.Length / 3;
         var total = bounds ?? renderer.bounds;
@@ -193,6 +320,6 @@ try
     var size = bounds.Value.size;
     return new { verified = true, dimensions = new[] { size.x, size.y, size.z }, triangles, partCount = parts.Count,
         groundPivot = bounds.Value.min.y, pipeline = pipeline == null ? "Built-in" : pipeline.name,
-        uvParts, texturedParts };
+        uvParts, texturedParts, normalMappedParts, packedMappedParts, occlusionMappedParts };
 }
 finally { UnityEditor.PrefabUtility.UnloadPrefabContents(loaded); }

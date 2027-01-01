@@ -1,0 +1,54 @@
+{
+  "boolean_approximate": false,
+  "diff": "+Vessel (vol=0.154)",
+  "elapsed_ms": 6.972482,
+  "lint": {
+    "clean": true,
+    "contacts": [],
+    "findings": []
+  },
+  "ok": true,
+  "parts": {
+    "Vessel": {
+      "bbox_max": [
+        0.5,
+        0.5,
+        0.6
+      ],
+      "bbox_min": [
+        -0.5,
+        -0.5,
+        -0.6
+      ],
+      "boundary_edges": 0,
+      "components": 1,
+      "consistent_winding": true,
+      "degenerate_faces": 0,
+      "edges": 570,
+      "euler": 2,
+      "faces": 380,
+      "genus": 0,
+      "nan_verts": 0,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "signed_volume": 0.15380461679773283,
+      "size": [
+        1.0,
+        1.0,
+        1.2
+      ],
+      "surface_area": 6.474687998607854,
+      "tags": {
+        "bottom": 92,
+        "side": 192,
+        "top": 96
+      },
+      "tris": 380,
+      "verts": 192,
+      "volume": 0.15380461679773283,
+      "watertight": true
+    }
+  },
+  "text": "OK [6.97ms] parts=1\n- Vessel: V=192 F=380 WT=ok NM=0 B=0 g=0 vol=0.154 bbox=[-0.50,-0.50,-0.60]..[0.50,0.50,0.60] size=[1.00,1.00,1.20]\n  tags: bottom(92) side(192) top(96)\ndiff: +Vessel (vol=0.154)\nquery: uv: charts=5 util=45.1% stretch=1.000 inv=0",
+  "warnings": []
+}

@@ -23,7 +23,7 @@ ACTION = re.compile(r"\b(?:create|generate|model|build|author)\b", re.I)
 def bounded_vector(low, high):
     return {"type": "array", "minItems": 3, "maxItems": 3,
             "items": {"type": "number", "minimum": low, "maximum": high}}
-SHAPES = ("box", "cylinder", "sphere", "gable", "gable_front", "cylinder_x")
+SHAPES = ("box", "cylinder", "sphere", "gable", "gable_front", "cylinder_x", "cylinder_y", "cone")
 CUTTER = object_schema({"shape": {"type": "string", "enum": list(SHAPES)}, "size": bounded_vector(0.01, 1.4), "center": bounded_vector(-0.8, 0.8)})
 PART = object_schema({
     "name": {"type": "string"}, "shape": {"type": "string", "enum": list(SHAPES)},
@@ -153,8 +153,10 @@ def source_for(plan):
             expression = (f'extrude2d([({number(-depth/2)},{number(-height/2)}),'
                           f'({number(depth/2)},{number(-height/2)}),(0,{number(height/2)})],'
                           f'{number(-width/2)},{number(width/2)},plane="yz")')
+        elif item["shape"]=="cone":
+            expression=f'cone({number(.5*item.get("taper",.65))},0.5,1,segs=48) | scale({tuple_text(physical)})'
         else:
-            primitive = {"cylinder":"cyl(0.5,1)","cylinder_x":"cyl(0.5,1,axis=x)","sphere":"sphere(0.5)"}[item["shape"]]
+            primitive = {"cylinder":"cyl(0.5,1)","cylinder_x":"cyl(0.5,1,axis=x)","cylinder_y":"cyl(0.5,1,axis=y)","sphere":"sphere(0.5)"}[item["shape"]]
             expression = f'{primitive} | scale({tuple_text(physical)})'
         if bevel:
             expression += f' | bevel({edges},{number(bevel * min(physical))})'
@@ -256,11 +258,11 @@ def validate_export(plan, evaluation, inspection, glb, *, connected=False):
             "materials": colors, "watertight": True, "contact_groups": contact_groups, "warnings": evaluation.get("warnings", [])}
 
 
-def visual_review(directory, brief, image_names=("preview.png", "iso.png"), contract=None):
+def _visual_review_once(directory, brief, image_names=("preview.png", "iso.png"), contract=None):
     switch_model(MODEL)
     envelope = ollama("chat", {
         "model": MODEL, "stream": False, "keep_alive": 0, "think": False,
-        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 700},
+        "options": {"temperature": 0, "seed": 42, "num_ctx": 12288, "num_predict": 1000},
         "format": object_schema({**{key: {"type": "boolean"} for key in REVIEW_KEYS},
                                  "observations": {"type": "array", "items": {"type": "string"}, "minItems": 1, "maxItems": 6},
                                  "proportions_correct": {"type":"boolean"}, "defects": {"type":"array","items":{"type":"string"},"maxItems":8},
@@ -270,12 +272,42 @@ def visual_review(directory, brief, image_names=("preview.png", "iso.png"), cont
             "content": "First describe what the images actually depict and whether the object has a usable real-world silhouette. Do not infer features from the brief or part labels. Review the actual graybox-to-refined environment prop from multiple fixed views. "
                        "and the isometric close-up. Judge recognizability, explicitly requested visible details, coherent "
                        "geometry, and requested palette. Accept clean stylized prototype geometry. Reject missing or "
-                       "ambiguous requested features and visible duplicate or detached shapes. Examine the gaps in the front and side views first; a shadow or apparent overlap in an isometric view is not evidence of physical contact. Check relative proportions, clear functional negative space, and each characteristic feature. A 3D feature can have different correct silhouettes in different views; a gabled roof has a triangular end view and rectangular top projection. Match reference-facing orientation and check other views for coherent geometry. Reject oversized details, blocked functional spaces, inaccurate silhouettes, uncertain features, and malformed or visibly detached parts. List every defect. Do not pass a prop merely because it is vaguely similar. Brief: " + brief + "\nIndependent design criteria: " + json.dumps(contract or {})}],
+                       "ambiguous requested features and visible duplicate or detached shapes. Examine the gaps in the front and side views first; a shadow or apparent overlap in an isometric view is not evidence of physical contact. A through-opening shows the same background color within the aperture as outside the object; the side view may be occluded by its own thick supports. Do not mistake uniform camera background visible through an aperture for a filled surface. Check relative proportions, clear functional negative space, and each characteristic feature. A 3D feature can have different correct silhouettes in different views; a gabled roof has a triangular end view and rectangular top projection. Match reference-facing orientation and check other views for coherent geometry. Reject oversized details, blocked functional spaces, inaccurate silhouettes, uncertain features, and malformed or visibly detached parts. List every material defect concisely, with each observation and defect at most one short sentence. If there are no defects, return an empty defects array [], not a no-defect sentence. Return complete JSON. Do not pass a prop merely because it is vaguely similar. Brief: " + brief + "\nIndependent design criteria: " + json.dumps(contract or {})}],
     })
     record_usage("sculta visual review", envelope)
-    review = json.loads(envelope["message"]["content"])
-    review["passed"] = all(review.get(key) is True for key in REVIEW_KEYS) and review.get("proportions_correct") is True and review.get("defects") == [] and bool(review.get("observations"))
+    return normalize_visual_review(json.loads(envelope["message"]["content"]))
+
+
+def normalize_visual_review(review):
+    """Admit only a complete typed visual verdict; keep real defects intact."""
+    if not isinstance(review,dict):
+        raise ValueError("Visual review must be a JSON object.")
+    for key in (*REVIEW_KEYS,"proportions_correct"):
+        if type(review.get(key)) is not bool:
+            raise ValueError("Missing or invalid visual review boolean: "+key)
+    for key,minimum,maximum in (("observations",1,6),("defects",0,8)):
+        values=review.get(key)
+        if not isinstance(values,list) or not minimum<=len(values)<=maximum or any(not isinstance(value,str) or not value.strip() for value in values):
+            raise ValueError("Missing or invalid visual review list: "+key)
+    if not isinstance(review.get("identified_object"),str) or not review["identified_object"].strip():
+        raise ValueError("Missing identified object in visual review.")
+    # Normalize unequivocal no-defect prose only. Preserve the raw verdict,
+    # and never discard a description of an actual defect.
+    defects=review["defects"]
+    if defects and all(re.fullmatch(
+        r"\s*no (?:material |visible |major |significant )?defects?(?: (?:were )?(?:observed|found|identified|detected))?(?: in (?:the )?(?:geometry|rendering|geometry or rendering|images|views))?\.?\s*",text,re.I) for text in defects):
+        review["raw_defects"]=defects[:]
+        review["defects"]=[]
+    review["passed"]=all(review[key] for key in (*REVIEW_KEYS,"proportions_correct")) and not review["defects"]
     return review
+
+
+def visual_review(directory, brief, image_names=("preview.png", "iso.png"), contract=None):
+    try:
+        return _visual_review_once(directory,brief,image_names,contract)
+    except (ValueError,KeyError,TypeError) as error:
+        atomic_json(directory/("review-invalid-"+image_names[0].replace(".png","")+".json"),{"reason":str(error)})
+        return _visual_review_once(directory,brief+" Return compact complete JSON without long explanations.",image_names,contract)
 
 
 def run_sculta_workflow(brief):
@@ -324,7 +356,7 @@ def run_sculta_workflow(brief):
         if connected and dimensions:
             switch_model("qwen3:latest")
             family = structured_reply(
-                "Choose the generic geometry family. Seating covers chairs, benches and similar supported seating with backrests; cylindrical_vessel covers upright cylindrical storage containers with a base and cap. Small_building covers a single-story building with gable or flat roof, entry and windows. Four_wheel_vehicle covers a stylized car or similar four-wheel vehicle with body, cabin, wheels and lights. Choose freeform for other objects.",
+                "Choose the generic geometry family. Seating covers chairs, benches and similar supported seating with backrests; cylindrical_vessel covers upright cylindrical storage containers with a base and cap. Small_building covers a single-story building with gable or flat roof, entry and windows. Four_wheel_vehicle covers a stylized car or similar four-wheel vehicle with body, cabin, wheels and lights. Arched_opening covers a freestanding masonry arch, gate or doorway with a curved through-opening. Open_shelving covers open storage shelving or racks with distinct horizontal shelves and upright sides. Hollow_planter covers a tapered round pot or planter with an open top, solid base and continuous side wall. Choose freeform for other objects.",
                 brief, "", FAMILY, 150, timeout=120)["family"]
             result["family"] = family
             contract = structured_reply(
@@ -412,6 +444,10 @@ def run_sculta_workflow(brief):
                 geometry = validate_export(plan, evaluation, inspection, directory / "model.glb",
                                            connected=connected)
                 row["geometry"] = geometry
+                if plan.get("functional_checks"):
+                    from unity_sculta_functional import verify_openings
+                    row["functional_geometry"]=verify_openings(directory/"model.glb",geometry,plan)
+                    atomic_json(directory/"functional-geometry.json",row["functional_geometry"])
                 sculta(["render", "--strict", "--no-fs", "--scene", "--view", "iso", "--size", "768",
                         "--out", "iso.png", "model.sculta"], directory)
                 result["stage"] = "visual_review"
@@ -424,11 +460,22 @@ def run_sculta_workflow(brief):
                 if prefab:
                     result["stage"] = "unity_import"
                     save()
-                    result["unity"] = import_prefab(Path.cwd().resolve(), prefab, directory, geometry, require_urp=bool(re.search(r"\bURP\b", brief,re.I)), surfaces=row.get("surface_plan"))
+                    result["unity"] = import_prefab(Path.cwd().resolve(), prefab, directory, geometry, require_urp=bool(re.search(r"\bURP\b", brief,re.I)), surfaces=row.get("surface_plan"), functional_openings=bool(plan.get("functional_checks")))
                     result["stage"] = "unity_visual_review"
                     save()
                     unity_review = visual_review(directory, brief, ("unity-0.png", "unity-1.png", "unity-2.png", "unity-3.png"), contract=contract if family == "freeform" else None)
                     atomic_json(directory / "unity-review.json", unity_review)
+                    if not unity_review["passed"] and row.get("functional_geometry",{}).get("verified") and any(
+                        re.search(r"\b(?:opening|aperture|cavity|compartment|negative space|cutout)\b",defect,re.I)
+                        for defect in unity_review.get("defects",[])):
+                        # The mesh probes and visual response disagree. Re-render
+                        # actual saved geometry against a different contrasting
+                        # background and ask for a new independent verdict.
+                        from unity_sculta_import import render_prefab_views
+                        alternate=render_prefab_views(Path.cwd().resolve(),prefab,directory,prefix="opening-review",background=(.63,.84,.91))
+                        row["first_unity_review"]=unity_review
+                        unity_review=visual_review(directory,brief+" Inspect the actual through-opening and visible background carefully.",tuple(Path(path).name for path in alternate),contract=contract if family=="freeform" else None)
+                        atomic_json(directory/"unity-opening-review.json",unity_review)
                     result["unity"]["review"] = unity_review
                     if not unity_review["passed"]:
                         raise ValueError("Unity rendered prefab did not pass local visual review.")

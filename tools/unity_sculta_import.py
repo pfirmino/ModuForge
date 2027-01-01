@@ -95,7 +95,7 @@ def mesh_payload(glb, geometry, surfaces=None):
     return parts
 
 
-def import_prefab(project, prefab, directory, geometry, *, require_urp=False, surfaces=None):
+def import_prefab(project, prefab, directory, geometry, *, require_urp=False, surfaces=None, functional_openings=False):
     if not all((project / folder).is_dir() for folder in ("Assets", "Packages", "ProjectSettings")):
         raise ValueError("Start OpenCode in the designated Unity project.")
     path = Path(prefab)
@@ -125,9 +125,19 @@ def import_prefab(project, prefab, directory, geometry, *, require_urp=False, su
     expected = [geometry["dimensions_m"][i] for i in (0,2,1)]
     if verified.get("verified") is not True or any(abs(a-b) > 0.001 for a,b in zip(verified["dimensions"], expected)):
         raise ValueError("Unity saved prefab bounds or mesh verification failed.")
-    renders = [directory / f"unity-{i}.png" for i in range(4)]
-    render_header = f"var prefabPath = {json.dumps(prefab)};\nvar renderPaths = new string[] {{ " + ", ".join(json.dumps(str(p)) for p in renders) + " };\n"
-    run_editor_eval(project, render_header + Path(__file__).with_name("unity_prototype_render.cs").read_text(), 90)
-    if not all(p.is_file() and p.stat().st_size > 0 for p in renders):
+    renders=render_prefab_views(project,prefab,directory,background=(.93,.91,.82) if functional_openings else None)
+    return {"prefab":prefab,"verification":verified,"renders":renders}
+
+
+def render_prefab_views(project,prefab,directory,*,prefix="unity",background=None):
+    """Capture the saved prefab in an isolated scene with controlled contrast."""
+    renders=[directory/f"{prefix}-{i}.png" for i in range(4)]
+    render_header=f"var prefabPath = {json.dumps(prefab)};\nvar renderPaths = new string[] {{ "+", ".join(json.dumps(str(p)) for p in renders)+" };\n"
+    render_code=Path(__file__).with_name("unity_prototype_render.cs").read_text()
+    if background is not None:
+        color=", ".join(f"{float(channel):.6f}f" for channel in background)
+        render_code=render_code.replace("new UnityEngine.Color(0.22f,0.29f,0.36f)",f"new UnityEngine.Color({color})")
+    run_editor_eval(project,render_header+render_code,90)
+    if not all(p.is_file() and p.stat().st_size>0 for p in renders):
         raise ValueError("Unity preview renders missing.")
-    return {"prefab": prefab, "verification": verified, "renders": [str(p) for p in renders]}
+    return [str(p) for p in renders]

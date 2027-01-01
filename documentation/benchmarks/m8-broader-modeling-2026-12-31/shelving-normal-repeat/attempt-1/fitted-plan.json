@@ -1,0 +1,202 @@
+{
+  "dimensions_m": [
+    2.0,
+    0.7,
+    2.2
+  ],
+  "parts": [
+    {
+      "name": "Upright0",
+      "shape": "box",
+      "size": [
+        0.045,
+        1.0,
+        1.0
+      ],
+      "center": [
+        -0.4775,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0.045,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "matte",
+        "tiling": "medium",
+        "normal_map": true,
+        "normal_strength": "medium",
+        "asset": "Assets/ModuForge/M7TexturedParkBench-Geometry/brushed_metal-Texture.asset"
+      },
+      "metallic": 0.0,
+      "roughness": 0.85
+    },
+    {
+      "name": "Upright1",
+      "shape": "box",
+      "size": [
+        0.045,
+        1.0,
+        1.0
+      ],
+      "center": [
+        0.47750000000000004,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.12,
+        0.14,
+        0.16
+      ],
+      "bevel": 0.045,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "brushed_metal",
+        "finish": "matte",
+        "tiling": "medium",
+        "normal_map": true,
+        "normal_strength": "medium"
+      },
+      "metallic": 0.0,
+      "roughness": 0.85
+    },
+    {
+      "name": "Shelf2",
+      "shape": "box",
+      "size": [
+        0.919,
+        1.0,
+        0.045
+      ],
+      "center": [
+        0.0,
+        0.0,
+        -0.4775
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0.045,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "wood_grain",
+        "finish": "satin",
+        "tiling": "medium",
+        "normal_map": true,
+        "normal_strength": "strong"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Shelf3",
+      "shape": "box",
+      "size": [
+        0.919,
+        1.0,
+        0.045
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0.045,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "wood_grain",
+        "finish": "satin",
+        "tiling": "medium",
+        "normal_map": true,
+        "normal_strength": "strong"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    },
+    {
+      "name": "Shelf4",
+      "shape": "box",
+      "size": [
+        0.919,
+        1.0,
+        0.045
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.4774999999999999
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0.045,
+      "edges": "all",
+      "cutters": [],
+      "surface": {
+        "pattern": "wood_grain",
+        "finish": "satin",
+        "tiling": "medium",
+        "normal_map": true,
+        "normal_strength": "strong"
+      },
+      "metallic": 0.0,
+      "roughness": 0.5
+    }
+  ],
+  "functional_checks": [
+    {
+      "x": 0,
+      "y": -0.4775,
+      "occupied": true
+    },
+    {
+      "x": 0,
+      "y": 0.0,
+      "occupied": true
+    },
+    {
+      "x": 0,
+      "y": 0.4774999999999999,
+      "occupied": true
+    },
+    {
+      "x": 0,
+      "y": -0.23875000000000002,
+      "occupied": false
+    },
+    {
+      "x": 0,
+      "y": 0.23875000000000002,
+      "occupied": false
+    },
+    {
+      "x": -0.4775,
+      "y": 0,
+      "occupied": true
+    },
+    {
+      "x": 0.4775,
+      "y": 0,
+      "occupied": true
+    }
+  ]
+}

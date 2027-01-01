@@ -1,0 +1,34 @@
+{
+  "route": "projected_sprite",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-hev2ue5r",
+  "brief": "\"Create a 2D side-view projection prefab from Assets/M85HollowPlanterRepeat.prefab in Assets/M85PlanterProjection2D/Planter.prefab. Preserve the tapered brown terracotta side silhouette, visible rim profile, narrower base and proportional scale, with an editable sprite renderer using proper URP 2D material. No need to show hidden interior in the side view. Validate saved projection and actual rendered view using local Qwen-VL.\"",
+  "geometry": {
+    "partCount": 1,
+    "verified": true,
+    "projectedMasks": 1
+  },
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "Silhouette matches a tapered planter with a visible rim and narrower base.",
+      "Proportions are consistent with a 2D side-view projection of a planter.",
+      "No visible interior or hidden spaces; open areas are correctly represented as negative space.",
+      "No detached or malformed parts; geometry is clean and stylized as requested."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "Planter",
+    "passed": true
+  },
+  "prefab": "Assets/M85PlanterProjection2D/Planter.prefab",
+  "source": "Assets/M85HollowPlanterRepeat.prefab",
+  "axis": "side",
+  "elapsed_seconds": 11.741,
+  "observed_tokens": 1743,
+  "observed_tool_calls": 13
+}

@@ -1,0 +1,33 @@
+{
+  "route": "projected_sprite",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-hnjb1p9o",
+  "brief": "\"Create a 2D front-view projection prefab from Assets/M85ArchNormalRepeatD.prefab in Assets/M85ArchProjection2D/Arch.prefab. Preserve the gray masonry silhouette and unobstructed ground-level arched opening, with an editable sprite renderer, proportional scale and proper URP 2D material. Validate the saved projection and actual rendered view using local Qwen-VL.\"",
+  "geometry": {
+    "partCount": 1,
+    "verified": true
+  },
+  "review": {
+    "recognizable": true,
+    "features_visible": true,
+    "coherent_geometry": true,
+    "appropriate_palette": true,
+    "observations": [
+      "The arch shape is correctly rendered as a semi-circular opening with clear negative space.",
+      "The vertical supports on either side are proportionally correct and do not overlap or detach.",
+      "The silhouette matches the expected 2D front-view projection of an arched structure.",
+      "The background color within the arch opening matches the surrounding environment, indicating a true through-opening."
+    ],
+    "proportions_correct": true,
+    "defects": [],
+    "identified_object": "arched doorway or portal with masonry silhouette",
+    "passed": true
+  },
+  "prefab": "Assets/M85ArchProjection2D/Arch.prefab",
+  "source": "Assets/M85ArchNormalRepeatD.prefab",
+  "axis": "front",
+  "elapsed_seconds": 14.568,
+  "observed_tokens": 1727,
+  "observed_tool_calls": 13
+}

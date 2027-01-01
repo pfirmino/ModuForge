@@ -62,7 +62,22 @@ if (build)
             child.transform.localPosition = new UnityEngine.Vector3((float)part["x"], (float)part["y"], 0f);
             var renderer = child.AddComponent<UnityEngine.SpriteRenderer>();
             var shape = (string)part["shape"];
-            renderer.sprite = shape == "Triangle" ? triangle : shape == "Cube" || shape == "Cylinder" ? square : circle;
+            if(shape=="ProjectedMask")
+            {
+                var texture = new UnityEngine.Texture2D(2,2,UnityEngine.TextureFormat.RGBA32,false);
+                if(!UnityEngine.ImageConversion.LoadImage(texture,System.Convert.FromBase64String((string)part["mask"])))
+                    throw new System.InvalidOperationException("Invalid projected silhouette texture.");
+                texture.filterMode=UnityEngine.FilterMode.Point;
+                texture.wrapMode=UnityEngine.TextureWrapMode.Clamp;
+                var path=folder+"/"+(string)part["name"]+"-Mask.asset";
+                UnityEditor.AssetDatabase.CreateAsset(texture,path);
+                var sprite=UnityEngine.Sprite.Create(texture,new UnityEngine.Rect(0,0,texture.width,texture.height),
+                    new UnityEngine.Vector2(.5f,.5f),100,0,UnityEngine.SpriteMeshType.FullRect);
+                sprite.name=(string)part["name"];
+                UnityEditor.AssetDatabase.AddObjectToAsset(sprite,texture);
+                renderer.sprite=sprite;
+            }
+            else renderer.sprite = shape == "Triangle" ? triangle : shape == "Cube" || shape == "Cylinder" ? square : circle;
             if (spriteMaterial != null) renderer.sharedMaterial = spriteMaterial;
             var bounds = renderer.sprite.bounds.size;
             child.transform.localScale = new UnityEngine.Vector3((float)part["width"] / bounds.x, (float)part["height"] / bounds.y, 1f);
@@ -98,6 +113,30 @@ try
         var renderer = child == null ? null : child.GetComponent<UnityEngine.SpriteRenderer>();
         var shape = (string)part["shape"];
         var expectedSprite = shape == "Triangle" ? triangle : shape == "Cube" || shape == "Cylinder" ? square : circle;
+        if(shape=="ProjectedMask")
+        {
+            var path=folder+"/"+(string)part["name"]+"-Mask.asset";
+            expectedSprite=System.Linq.Enumerable.FirstOrDefault(System.Linq.Enumerable.OfType<UnityEngine.Sprite>(UnityEditor.AssetDatabase.LoadAllAssetsAtPath(path)));
+            if(expectedSprite==null || !expectedSprite.texture.isReadable)
+                throw new System.InvalidOperationException("Saved projected sprite is missing.");
+            var pixels=expectedSprite.texture.GetPixels32();
+            int opaque=System.Linq.Enumerable.Count(pixels,p=>p.a>127);
+            if(opaque!=(int)part["opaquePixels"])
+                throw new System.InvalidOperationException("Saved projected silhouette coverage differs.");
+            var expectedTexture=new UnityEngine.Texture2D(2,2,UnityEngine.TextureFormat.RGBA32,false);
+            try
+            {
+                if(!UnityEngine.ImageConversion.LoadImage(expectedTexture,System.Convert.FromBase64String((string)part["mask"])))
+                    throw new System.InvalidOperationException("Invalid expected projected mask.");
+                var expectedPixels=expectedTexture.GetPixels32();
+                if(expectedPixels.Length!=pixels.Length)
+                    throw new System.InvalidOperationException("Saved projected mask dimensions differ.");
+                for(int i=0;i<pixels.Length;i++)
+                    if(expectedPixels[i].a!=pixels[i].a)
+                        throw new System.InvalidOperationException("Saved projected silhouette pixels differ.");
+            }
+            finally { UnityEngine.Object.DestroyImmediate(expectedTexture); }
+        }
         if (renderer == null || renderer.sprite != expectedSprite || (spriteMaterial != null && renderer.sharedMaterial != spriteMaterial) || renderer.sortingOrder != (int)part["sort"] ||
             !UnityEngine.ColorUtility.ToHtmlStringRGB(renderer.color).Equals(((string)part["color"]).Substring(1), System.StringComparison.OrdinalIgnoreCase) ||
             UnityEngine.Mathf.Abs(child.localPosition.x - (float)part["x"]) > 0.001f ||
@@ -106,6 +145,6 @@ try
             UnityEngine.Mathf.Abs(renderer.bounds.size.y - (float)part["height"]) > 0.001f)
             throw new System.InvalidOperationException("Saved sprite projection mismatch on " + (string)part["name"]);
     }
-    return new { partCount = parts.Count, verified = true };
+    return new { partCount = parts.Count, verified = true, projectedMasks = System.Linq.Enumerable.Count(parts,part=>(string)part["shape"]=="ProjectedMask") };
 }
 finally { UnityEditor.PrefabUtility.UnloadPrefabContents(prefab); }

@@ -1,0 +1,125 @@
+{
+  "runs": [
+    {
+      "id": "arch-fresh",
+      "verified": true,
+      "elapsed_seconds": 25.563,
+      "observed_tokens": 8932,
+      "observed_tool_calls": 27
+    },
+    {
+      "id": "arch-normal-repeat",
+      "verified": true,
+      "elapsed_seconds": 26.561,
+      "observed_tokens": 9128,
+      "observed_tool_calls": 28
+    },
+    {
+      "id": "shelving-fresh",
+      "verified": true,
+      "elapsed_seconds": 25.187,
+      "observed_tokens": 9135,
+      "observed_tool_calls": 27
+    },
+    {
+      "id": "shelving-normal-repeat",
+      "verified": true,
+      "elapsed_seconds": 28.558,
+      "observed_tokens": 9270,
+      "observed_tool_calls": 28
+    },
+    {
+      "id": "planter-fresh",
+      "verified": true,
+      "elapsed_seconds": 24.249,
+      "observed_tokens": 8870,
+      "observed_tool_calls": 28
+    },
+    {
+      "id": "planter-repeat",
+      "verified": true,
+      "elapsed_seconds": 25.104,
+      "observed_tokens": 8818,
+      "observed_tool_calls": 28
+    },
+    {
+      "id": "packed-map-corrected",
+      "verified": true,
+      "elapsed_seconds": 33.607,
+      "observed_tokens": 10883,
+      "observed_tool_calls": 33
+    },
+    {
+      "id": "packed-map-repeat",
+      "verified": true,
+      "elapsed_seconds": 29.618,
+      "observed_tokens": 10755,
+      "observed_tool_calls": 33
+    },
+    {
+      "id": "arch-projection",
+      "verified": true,
+      "elapsed_seconds": 14.568,
+      "observed_tokens": 1727,
+      "observed_tool_calls": 13
+    },
+    {
+      "id": "arch-projection-repeat",
+      "verified": true,
+      "elapsed_seconds": 11.273,
+      "observed_tokens": 1729,
+      "observed_tool_calls": 13
+    },
+    {
+      "id": "shelf-projection",
+      "verified": true,
+      "elapsed_seconds": 13.289,
+      "observed_tokens": 1732,
+      "observed_tool_calls": 13
+    },
+    {
+      "id": "shelf-projection-repeat",
+      "verified": true,
+      "elapsed_seconds": 13.819,
+      "observed_tokens": 1701,
+      "observed_tool_calls": 13
+    },
+    {
+      "id": "planter-projection",
+      "verified": true,
+      "elapsed_seconds": 11.741,
+      "observed_tokens": 1743,
+      "observed_tool_calls": 13
+    },
+    {
+      "id": "cool-showcase",
+      "verified": true,
+      "elapsed_seconds": 18.639,
+      "observed_tokens": 3216,
+      "observed_tool_calls": 16
+    },
+    {
+      "id": "warm-showcase-final",
+      "verified": true,
+      "elapsed_seconds": 18.382,
+      "observed_tokens": 3245,
+      "observed_tool_calls": 16
+    },
+    {
+      "id": "packed-map-showcase",
+      "verified": true,
+      "elapsed_seconds": 20.685,
+      "observed_tokens": 3353,
+      "observed_tool_calls": 16
+    },
+    {
+      "id": "readable-warm-showcase",
+      "verified": true,
+      "elapsed_seconds": 24.686,
+      "observed_tokens": 3372,
+      "observed_tool_calls": 16
+    }
+  ],
+  "total_seconds": 365.529,
+  "total_observed_tokens": 97609
+}

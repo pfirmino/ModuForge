@@ -1,0 +1,57 @@
+{
+  "placements": [
+    {
+      "name": "MainArch",
+      "prefab": "Assets/M85ArchNormalRepeatD.prefab",
+      "position": [
+        -1.9,
+        0,
+        0.0
+      ],
+      "yaw": 0
+    },
+    {
+      "name": "ShelvingUnit",
+      "prefab": "Assets/M85ShelvingNormalRepeat.prefab",
+      "position": [
+        1.9,
+        0,
+        0.0
+      ],
+      "yaw": 90
+    }
+  ],
+  "floor_size": [
+    7.8,
+    4.0
+  ],
+  "floor_color": [
+    0.46,
+    0.53,
+    0.58
+  ],
+  "light_color": [
+    0.8,
+    0.9,
+    1
+  ],
+  "light_intensity": 2.0,
+  "light_euler": [
+    48,
+    -35,
+    0
+  ],
+  "camera_offset": [
+    4.914,
+    5.265,
+    -7.02
+  ],
+  "camera_target": [
+    0,
+    1.35,
+    0
+  ],
+  "exposure": 0.15,
+  "saturation": -12,
+  "vignette": 0.15
+}

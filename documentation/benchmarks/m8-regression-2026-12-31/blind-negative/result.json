@@ -1,0 +1,34 @@
+{
+  "route": "visual_calibration",
+  "verified": true,
+  "stage": "complete",
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-lcwi9q1t",
+  "brief": "\"Review visual calibration prefab Assets/M85CalibrationSolidWall.prefab against target A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.\"",
+  "prefab": "Assets/M85CalibrationSolidWall.prefab",
+  "criterion": "A freestanding gray masonry gateway with a curved unobstructed through-opening from ground level, connected crown and two sturdy supports.",
+  "accepted": false,
+  "review": {
+    "recognizable": false,
+    "features_visible": false,
+    "coherent_geometry": false,
+    "appropriate_palette": true,
+    "observations": [
+      "The object is not a gateway; it is a solid brick wall with no through-opening.",
+      "No curved or unobstructed through-opening is present.",
+      "No crown or supports are visible in any view.",
+      "The object is depicted as a flat panel in one view and a 3D block in others, with no consistent gateway silhouette.",
+      "The side view shows a solid brick wall, not a gateway structure."
+    ],
+    "proportions_correct": false,
+    "defects": [
+      "No through-opening exists in any view.",
+      "No crown or supports are depicted.",
+      "The object is not a gateway; it is a solid wall."
+    ],
+    "identified_object": "brick wall",
+    "passed": false
+  },
+  "elapsed_seconds": 12.841,
+  "observed_tokens": 4645,
+  "observed_tool_calls": 11
+}

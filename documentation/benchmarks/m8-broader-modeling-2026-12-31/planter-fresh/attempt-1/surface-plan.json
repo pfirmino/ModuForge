@@ -1,0 +1,9 @@
+{
+  "Vessel": {
+    "pattern": "concrete",
+    "finish": "matte",
+    "tiling": "medium",
+    "normal_map": true,
+    "normal_strength": "medium"
+  }
+}

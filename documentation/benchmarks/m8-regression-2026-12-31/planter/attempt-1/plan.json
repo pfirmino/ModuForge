@@ -1,0 +1,71 @@
+{
+  "dimensions_m": [
+    1.0,
+    1.0,
+    1.2
+  ],
+  "parts": [
+    {
+      "name": "Vessel",
+      "shape": "cone",
+      "size": [
+        1,
+        1,
+        1
+      ],
+      "center": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "color": [
+        0.48,
+        0.26,
+        0.12
+      ],
+      "bevel": 0,
+      "edges": "all",
+      "cutters": [
+        {
+          "shape": "cone",
+          "size": [
+            0.9299999999999999,
+            0.9299999999999999,
+            0.92
+          ],
+          "center": [
+            0,
+            0,
+            0.08000000000000007
+          ],
+          "taper": 0.6688172043010754
+        }
+      ],
+      "taper": 0.65,
+      "smooth": true
+    }
+  ],
+  "functional_checks": [
+    {
+      "mode": "above",
+      "x": 0,
+      "z": 0,
+      "y": 0.1,
+      "occupied": false
+    },
+    {
+      "mode": "below",
+      "x": 0,
+      "z": 0,
+      "y": 0.1,
+      "occupied": true
+    },
+    {
+      "mode": "above",
+      "x": 0.4825,
+      "z": 0,
+      "y": 0.1,
+      "occupied": true
+    }
+  ]
+}
