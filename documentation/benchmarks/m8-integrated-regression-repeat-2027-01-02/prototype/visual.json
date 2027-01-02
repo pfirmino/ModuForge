@@ -1,0 +1,20 @@
+{
+  "model": "qwen3-vl:8b-instruct-q4_K_M",
+  "passed": true,
+  "recognizable": true,
+  "landmarks_visible": true,
+  "coherent_parts": true,
+  "appropriate_palette": true,
+  "missing_or_unclear_landmarks": [],
+  "observations": [
+    "The front view clearly shows the head with distinct dark eyes and white ears.",
+    "The three-quarter view confirms the head's position and the tail's attachment at the rear.",
+    "The rear view shows the tail extending from the hip area, confirming its placement."
+  ],
+  "landmark_views": {
+    "eyes": "front",
+    "ears": "front",
+    "tail": "three-quarter",
+    "limbs": "front"
+  }
+}

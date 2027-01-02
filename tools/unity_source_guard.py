@@ -9,6 +9,27 @@ import time
 from unity_workflow_state import record_tool, WorkflowBudgetExceeded, remaining_time
 
 
+def source_only_config(root, directory):
+    """An isolated OpenCode profile for the existing programmer specialist, without scene tools."""
+    configuration = directory / "opencode"
+    (configuration / "agents").mkdir(parents=True)
+    installed = json.loads((root / "opencode.json").read_text())
+    provider_config = {key: installed[key] for key in ("$schema", "providers", "policies", "enabled_providers")}
+    (configuration / "opencode.json").write_text(json.dumps(provider_config, indent=2) + "\n")
+    shutil.copy2(root / "agents/unity-programmer.md", configuration / "agents/unity-programmer.md")
+    return directory
+
+
+def serialized_gameobject_fields(source):
+    """Locate actual serialized GameObject declarations in ordinary standalone source candidates."""
+    source = re.sub(r"/\*.*?\*/|//[^\n]*", "", source, flags=re.S)
+    declaration = re.compile(r"(?P<attributes>(?:\[[^\]]*\]\s*)*)"
+                             r"(?P<access>public|private|protected|internal)?\s*"
+                             r"(?:UnityEngine\.)?GameObject\s+(?P<name>[A-Za-z_]\w*)\s*(?:=[^;]*?)?;", re.M)
+    return sorted({match["name"] for match in declaration.finditer(source)
+                   if match["access"] == "public" or re.search(r"\bSerializeField\b", match["attributes"])})
+
+
 def source_snapshot(project):
     assets = project / "Assets"
     return {

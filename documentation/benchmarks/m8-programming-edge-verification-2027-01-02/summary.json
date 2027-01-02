@@ -1,0 +1,67 @@
+{
+  "runs": [
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Program01C.unity",
+      "script": "Assets/Scripts/M6/M6MixedFollow.cs",
+      "receipt": {
+        "passed": true,
+        "missingTargetSafe": true,
+        "insideRadiusSafe": true,
+        "largeTimestepObserved": true,
+        "noOvershoot": true,
+        "stationaryTarget": true,
+        "missingDrift": 0.0,
+        "insideDrift": 0.0,
+        "maximumDelta": 0.25,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "errors": [],
+        "verification_seconds": 6.024
+      }
+    },
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Program01B.unity",
+      "script": "Assets/Scripts/M86/M86Program01B.cs",
+      "receipt": {
+        "passed": true,
+        "missingTargetSafe": true,
+        "insideRadiusSafe": true,
+        "largeTimestepObserved": true,
+        "noOvershoot": true,
+        "stationaryTarget": true,
+        "missingDrift": 0.0,
+        "insideDrift": 0.0,
+        "maximumDelta": 0.25,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "errors": [],
+        "verification_seconds": 5.402
+      }
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Program03D.unity",
+      "script": "Assets/Scripts/M86/M86Program03D.cs",
+      "receipt": {
+        "passed": true,
+        "missingTargetSafe": true,
+        "insideRadiusSafe": true,
+        "largeTimestepObserved": true,
+        "noOvershoot": true,
+        "stationaryTarget": true,
+        "missingDrift": 0.0,
+        "insideDrift": 0.0,
+        "maximumDelta": 0.25,
+        "minimum": 0.75,
+        "finalDistance": 0.75,
+        "stopDistance": 0.75,
+        "errors": [],
+        "verification_seconds": 5.604
+      }
+    }
+  ]
+}

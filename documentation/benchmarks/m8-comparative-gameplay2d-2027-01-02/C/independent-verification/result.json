@@ -1,0 +1,16 @@
+{
+  "route": "m4_prototype",
+  "stage": "complete",
+  "target": "Assets/Scenes/M86Gameplay2D01C.unity",
+  "executed": false,
+  "verified": true,
+  "replay": true,
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-7lc9ljd6",
+  "savedChecks": 44,
+  "outputPresent": [
+    "Assets/Scenes/M86Gameplay2D01C.unity",
+    "Assets/Scenes/M86Gameplay2D01C-Panel.asset",
+    "Assets/Scenes/M86Gameplay2D01C.unity.meta",
+    "Assets/Scenes/M86Gameplay2D01C-Panel.asset.meta"
+  ]
+}

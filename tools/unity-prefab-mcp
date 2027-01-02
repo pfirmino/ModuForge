@@ -5,7 +5,6 @@ import os
 from pathlib import Path
 import re
 import shutil
-import signal
 import subprocess
 import sys
 import tempfile
@@ -26,7 +25,7 @@ from unity_object_prototype import run_object_prototype
 from unity_grid_prototype import run_grid_prototype, run_grid_visual_review
 from unity_m5_scene_specialist import run_m5_scene_specialist
 from unity_audio_scene import run_audio_scene
-from unity_m6_workflow import run_m6_workflow
+from unity_m6_workflow import run_m6_workflow, warm_model
 from unity_sculta_workflow import run_sculta_workflow
 from unity_environment_scene import run_environment_scene
 from unity_sculta_refine import run_sculta_refinement, verify_refinement_physics
@@ -40,13 +39,14 @@ from unity_visual_calibration import run_visual_calibration_review
 from unity_projected_sprite import run_projected_sprite
 from unity_sculta_composite import run_sculta_composite
 from unity_m7_workflow import run_m7_workflow
-from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope
+from unity_workflow_state import check_token_budget, remaining_time, record_tool, workflow_lock, restore_scope, new_evidence, atomic_json, audit_source_step_usage
 from unity_prefab_inspection import find_prefabs, inspect_prefab
 from unity_host_preflight import ABILITY, PACKAGE, check_host, register_ability, scene_host_request
 from unity_command_error import UnityCommandTimeout, run_editor_eval, unity_command_error
 from unity_scene_tools import SCENE_TOOLS, new_scene_arguments, scene_code
+from unity_process_tree import stop_timed_out_process
 from unity_structured_assembly import run_structured_phase
-from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor,
+from unity_source_guard import (await_live_import, enable_background_compilation, installed_editor, source_only_config, serialized_gameobject_fields,
                                 live_import_snapshot, publish_candidate, stage_project)
 
 HOST_PREFLIGHT = {
@@ -1082,9 +1082,13 @@ def program_m6_script(project, plan, evidence, timeout, failure=None, source_bri
                 "Check normal, large and zero timesteps. "
                 "Use only relative paths within this candidate workspace. Do not edit other files or perform editor actions. Read back the corrected source once, then finish with a short text report and no further tool calls."
             )
+        config_home = source_only_config(Path(__file__).resolve().parents[1], staging / ".source-config")
+        shutil.copy2(config_home / "opencode/agents/unity-programmer.md", programming_evidence / "agent-profile.md")
+        atomic_json(programming_evidence / "model-residency.json", warm_model("qwen3-coder:latest"))
+        authoring_started = time.monotonic()
         try:
             report = run_specialist("unity-programmer", SPECIALIST_MODELS["unity-programmer"], brief,
-                                    programming_evidence, staging, prefix, timeout=timeout)
+                                    programming_evidence, staging, prefix, timeout=timeout, config_home=config_home)
         except ValueError:
             # Preserve only the local model's candidate as diagnostic evidence, never publish it on failure.
             candidate = staging / relative
@@ -1095,6 +1099,33 @@ def program_m6_script(project, plan, evidence, timeout, failure=None, source_bri
         if files != [relative]:
             raise ValueError("Programmer did not produce exactly the planned new script.")
         source = (staging / relative).read_text()
+        declared_fields = {plan["reference_field"]} if plan.get("reference_field") else set()
+        if source_brief:
+            declared_fields.update(re.findall(r"\bserialized\s+(?:UnityEngine\.)?GameObject\s+(?:field\s+(?:named\s+)?)?([A-Za-z_]\w*)\b", source_brief, re.I))
+        if declared_fields:
+            actual_fields = serialized_gameobject_fields(source)
+            if declared_fields - set(actual_fields):
+                atomic_json(programming_evidence / "source-contract-rejection.json", {"required": sorted(declared_fields), "actual": actual_fields})
+                (programming_evidence / "candidate.cs").write_text(source)
+                repair_dir = evidence / (programming_evidence.name + "-contract-repair")
+                repair_dir.mkdir()
+                remaining = min(120, timeout - (time.monotonic() - authoring_started))
+                if remaining <= 0:
+                    raise ValueError("Serialized reference contract failed and the authoring budget is exhausted.")
+                correction = (f"Correct only the existing candidate {relative.as_posix()}. The source contract rejected its serialized GameObject fields. "
+                              f"Required exact field names: {sorted(declared_fields)}. Actual serialized GameObject fields: {actual_fields}. "
+                              "Use the exact requested field identifiers and update their references consistently. Preserve the existing class, runtime behavior, tunable parameters, and other requirements. Read the corrected file once and finish.\n\nOriginal source request: " + brief)
+                report = run_specialist("unity-programmer", SPECIALIST_MODELS["unity-programmer"], correction,
+                                        repair_dir, staging, prefix, timeout=remaining, config_home=config_home)
+                files = sorted(path.relative_to(staging) for path in (staging / "Assets").rglob("*.cs"))
+                if files != [relative]:
+                    raise ValueError("Contract correction changed the source scope.")
+                source = (staging / relative).read_text()
+                actual_fields = serialized_gameobject_fields(source)
+            verified_contract = not (declared_fields - set(actual_fields))
+            atomic_json(programming_evidence / "source-contract.json", {"verified": verified_contract, "required": sorted(declared_fields), "actual": actual_fields})
+            if not verified_contract:
+                raise ValueError("The corrected source still does not declare the required serialized GameObject field.")
         if re.search(r"\b(?:UnityEditor|System\.IO|System\.Net|System\.Diagnostics|DllImport)\b|\.velocity\b", source):
             raise ValueError("The source candidate uses an unsupported API for this runtime component.")
         before = live_import_snapshot(evaluate, project, [relative.as_posix()])
@@ -1376,9 +1407,17 @@ def route_request(arguments):
             script = scripts.pop()
             target = project / script
             if (not target.exists() and target.resolve().is_relative_to(project / "Assets") and ".." not in Path(script).parts):
-                evidence = Path(tempfile.mkdtemp(prefix="moduforge-live-source-"))
-                report = program_m6_script(project, {"script":script}, evidence, 240, source_brief=current)
-                return {"route":"live_programming", "result":report}
+                evidence = new_evidence()
+                result = {"route": "live_programming", "brief": current, "script": script, "verified": False, "evidence": str(evidence)}
+                try:
+                    report = program_m6_script(project, {"script":script}, evidence, 240, source_brief=current)
+                    result.update(report, evidence=str(evidence))
+                    return {"route":"live_programming", "result":result}
+                except (ValueError, OSError, subprocess.SubprocessError) as error:
+                    result["reason"] = str(error)
+                    return {"route":"live_programming", "result":result}
+                finally:
+                    atomic_json(evidence / "result.json", result)
     agent = {"discovery": "unity-discovery", "assembly": "unity-assembly", "programming": "unity-programmer"}[route]
     if route == "discovery" and host_request:
         brief = ("Discover and inspect the requested prefab through Unity. The router owns the read-only "
@@ -1426,10 +1465,12 @@ def route_request(arguments):
     return {"route": route, "result": result}
 
 
-def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False, timeout=600):
+def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_tools=(), cube_required=False, timeout=600, config_home=None):
     env = {**os.environ, "PWD": str(directory), "XDG_DATA_HOME": str(evidence / "data")}
     env.pop("MODUFORGE_PHASE_TOOLS", None)
     env.pop("MODUFORGE_REQUIRE_CUBE", None)
+    if config_home is not None:
+        env["XDG_CONFIG_HOME"] = str(config_home)
     if phase_tools:
         env["MODUFORGE_PHASE_TOOLS"] = ",".join(phase_tools)
     if cube_required:
@@ -1437,7 +1478,10 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
     with (evidence / "trace.jsonl").open("w") as trace, (evidence / "stderr.log").open("w") as errors:
         try:
             command = [*prefix, os.environ.get("MODUFORGE_OPENCODE_BIN", "opencode"), "run", "--standalone",
-                       "--agent", agent, "--model", model, "--format", "json", "--", brief]
+                       "--agent", agent, "--model", model, "--format", "json"]
+            if config_home is not None:
+                command.extend(["--auto", "--title", "Unity source authoring"])
+            command.extend(["--", brief])
             if os.environ.get("MODUFORGE_WORKFLOW_TOKENS"):
                 deadline = time.monotonic() + remaining_time(timeout)
                 check_token_budget()
@@ -1446,6 +1490,8 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
                     seen_tools = 0
                     def audit_tools():
                         nonlocal seen_tools
+                        if config_home is not None:
+                            audit_source_step_usage(evidence / "trace.jsonl", os.environ.get("MODUFORGE_USAGE_JSONL"), agent)
                         events = []
                         for line in (evidence / "trace.jsonl").read_text().splitlines():
                             try:
@@ -1467,20 +1513,23 @@ def run_specialist(agent, model, brief, evidence, directory, prefix=(), phase_to
                         audit_tools()
                         check_token_budget()
                     except (ValueError, subprocess.TimeoutExpired):
-                        try:
-                            os.killpg(result.pid, signal.SIGTERM)
-                            result.wait(timeout=5)
-                        except subprocess.TimeoutExpired:
-                            os.killpg(result.pid, signal.SIGKILL)
-                            result.wait()
-                        except ProcessLookupError:
-                            pass
+                        stop_timed_out_process(result)
                         raise
             else:
-                result = subprocess.run(command, env=env, cwd=directory, stdin=subprocess.DEVNULL,
-                                        stdout=trace, stderr=errors, timeout=timeout)
+                with subprocess.Popen(command, env=env, cwd=directory, stdin=subprocess.DEVNULL,
+                                      stdout=trace, stderr=errors, start_new_session=True) as result:
+                    try:
+                        result.wait(timeout=remaining_time(timeout))
+                    except subprocess.TimeoutExpired:
+                        stop_timed_out_process(result)
+                        raise
         except subprocess.TimeoutExpired as error:
+            if config_home is not None:
+                audit_source_step_usage(evidence / "trace.jsonl", os.environ.get("MODUFORGE_USAGE_JSONL"), agent)
             raise ValueError(f"{agent} timed out using {model}. Evidence: {evidence}") from error
+    if config_home is not None:
+        audit_source_step_usage(evidence / "trace.jsonl", os.environ.get("MODUFORGE_USAGE_JSONL"), agent)
+        check_token_budget()
     events = [json.loads(line) for line in (evidence / "trace.jsonl").read_text().splitlines() if line.strip()]
     report = []
     tool_errors = {}

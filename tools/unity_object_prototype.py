@@ -250,6 +250,15 @@ return new {{ ready = true }};
             raise ValueError("The destination scene is unavailable.")
         prefab = candidates[0] if candidates else f"Assets/ModuForge/Prototypes/{name}/{name}.prefab"
         result.update(prefab=prefab, reused=bool(candidates))
+        if candidates:
+            result["stage"] = "material_compatibility"
+            compatibility = run_editor_eval(project, f"var sourcePrefabPath = {json.dumps(prefab)};\n" +
+                                           SCRIPT.with_name("unity_prototype_urp_variant.cs").read_text(), timeout=45)
+            if compatibility.get("verified") is not True:
+                raise ValueError("The existing prototype's surface compatibility could not be verified.")
+            result["materialCompatibility"] = compatibility
+            prefab = asset_path(project, compatibility["prefab"], ".prefab")
+            result["prefab"] = prefab
         if not candidates:
             result["stage"] = "design"
             instructions = (

@@ -1,0 +1,1 @@
+Build a 2d side-view prototype at Assets/Scenes/M86Gameplay2D02D.unity using the reusable ModuForge packages.

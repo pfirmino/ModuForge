@@ -1,0 +1,153 @@
+{
+  "passed": true,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "roots": true,
+    "/BenchmarkFollower:unique": true,
+    "/BenchmarkFollower:prefab": true,
+    "/BenchmarkFollower:position": true,
+    "/BenchmarkFollower:rotation": true,
+    "/BenchmarkFollower:M86Program04D:count": true,
+    "/BenchmarkFollower:M86Program04D:script": true,
+    "/BenchmarkFollower:M86Program04D:setting:speed": true,
+    "/BenchmarkFollower:M86Program04D:setting:stoppingDistance": true,
+    "/BenchmarkFollower:M86Program04D:target": true,
+    "/BenchmarkTarget:unique": true,
+    "/BenchmarkTarget:position": true,
+    "/BenchmarkTarget:rotation": true,
+    "/BenchmarkTarget:UnityEngine.BoxCollider:count": true,
+    "unchanged:Assets/M85RegressionPlanter.prefab": true,
+    "unchanged:Assets/Scripts/M86/M86Program04D.cs": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M86Program04D.unity",
+    "dirty": false,
+    "roots": [
+      "BenchmarkFollower",
+      "BenchmarkTarget"
+    ],
+    "objects": [
+      {
+        "path": "/BenchmarkFollower",
+        "prefab": "Assets/M85RegressionPlanter.prefab",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "M86Program04D",
+            "script": "Assets/Scripts/M86/M86Program04D.cs",
+            "fields": {
+              "target": {
+                "type": "UnityEngine.GameObject",
+                "path": "/BenchmarkTarget",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {
+              "speed": 2.0,
+              "stoppingDistance": 0.75
+            }
+          }
+        ]
+      },
+      {
+        "path": "/BenchmarkTarget",
+        "prefab": "",
+        "position": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          5.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          0.4,
+          0.4,
+          0.4
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshFilter",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshRenderer",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      }
+    ]
+  }
+}

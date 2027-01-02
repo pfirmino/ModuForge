@@ -17,6 +17,7 @@ The original 24-week schedule is provisional; the addition of M7 requires a new 
 | M6 Multiagent integration | 17–18 | Verify sequential handoffs across discovery, object prototyping, assembly, audio, VFX and materials, animation, programming and visual review, with memory limits and human acceptance |
 | M7 Sculta integration, geometry refinement and orchestration | TBD | Local prototype authoring and refinement, Unity import, scene composition, UV/texturing, URP Lit, lighting/baking/post-processing and visual review; integrate these capabilities with the general game-design and specialist orchestrator, verify dependency-aware routing, checkpoint recovery, cumulative resource limits and unattended mixed acceptance |
 | M8 Experimental validation | TBD | Controlled comparative benchmarks across full local workflows, larger unfamiliar briefs, broader geometry and visual quality, repeatability, failure and resource measurements, and external pilot feedback |
+| M8.7 Framework self-development bootstrap (P1) | Next after M8.6 approval | Local OpenCode/Qwen capability development, scoped checkpointed implementation, independent verification, persistent resumption and owner-approved promotion |
 | M9 Public MVP | TBD | Installable release, examples, tests, docs, results and license review |
 
 ## Milestone accepted
@@ -407,11 +408,50 @@ trials in saved scenes or approved fixtures. Use OpenCode, local Qwen3,
 Qwen3-Coder and Qwen3-VL and the existing authorized tools; no paid inference
 or external generative asset service is required.
 
+## M8.7 / P1 — controlled local framework self-development
+
+**Owner priority, 2027-01-02.** Finish and obtain approval for the current M8.6 comparison before starting this milestone. Self-development is the immediate next implementation item, ahead of M9 public MVP release and every other new capability. The detailed requirements and research references are in the [owner's future capability roadmap](Model_Forge_Post_MVP_Roadmap.md#16-controlled-framework-self-development-and-research-subsystem).
+
+The goal is to allow routine improvements to ModuForge itself using OpenCode, local Qwen3, Qwen3-Coder and Qwen-VL where relevant, even when Codex or GPT is unavailable. Reuse the existing local harness first. Keep framework development distinct from game production and the released stable runtime. Use the existing framework development directory with a known-good checkpoint and separate protected stable runtime; no mandatory per-agent Git branches, worktrees or cloned Unity projects. Owner approval governs scope and promotion. Candidate code cannot weaken the supervisor, change its own approval gates or declare its own tests passed.
+
+| Bootstrap increment | Acceptance evidence |
+| --- | --- |
+| Baseline and capability intake | Freeze the approved M8.6 baseline, inventory actual local tools and define a bounded capability contract, affected files, dependencies, limits and observable acceptance checks. |
+| Research and planning | Local Qwen discovers current code before planning; authorize bounded retrieval of primary sources, repository documentation and literature as needed, record citations, versions, licensing and alternatives. Treat retrieved content as untrusted. |
+| Scoped source implementation | Local Qwen-Coder edits only approved files in the existing development directory with a checkpoint; reusable changes and meaningful tests are inspectable. |
+| Independent tests and bounded repair | Stable supervisor independently executes checks, retains failed evidence, supplies measured diagnostics, and permits bounded correction before acceptance. |
+| Persistence, recovery and resource bounds | Resume an interrupted development task from recorded state without mandatory paid inference. Enforce one model resident, cumulative limits, ownership and scope. |
+| Review, promotion and rollback | Produce a diff, tests and benchmark report for owner review. Require explicit approval before stable promotion; demonstrate a recovery/rollback path and a smoke test. |
+
+Representative exit gate: an actual capability request completes through local research, implementation, independent verification and a reviewable promotion candidate with no required GPT/Codex involvement. Record at least one failed/recovered or rejected candidate and a resumed task. Keep broader production features and infrastructure deferred until the minimum bootstrap works. The current milestone remains M8.6; no P1 implementation is claimed yet.
+
+## Future development after the bootstrap and public MVP
+
+The [owner's post-MVP roadmap](Model_Forge_Post_MVP_Roadmap.md#18-post-mvp-implementation-roadmap) is the detailed specification. P1 is pulled forward to M8.7 by the owner's priority decision. Preserve M9 public MVP delivery as its own release gate, then plan the following capability work using the validated local self-development loop. Dependencies and acceptance must be audited before implementation; planned integrations are not present capabilities.
+
+| Phase | Scope | Representative exit evidence |
+| --- | --- | --- |
+| P2 | Centralized tool configuration and resource orchestration | User-editable validated tool registry, resource-aware sequential execution, durable handoffs and recovery. |
+| P3 | Production expertise, Unity tooling and game design | Discoverable expertise, player psychology, mechanics, level design and testable design contracts; reviewed playable graybox. |
+| P4 | Graphics quality | Original materials, mesh detail, UV and texture treatment, lighting, baking, reflection and postprocessing; comparative rendered checks. |
+| P5 | Unity-native animation core | Twelve animation principles, editable native clips, curves, rigs, controllers and components across 2D/3D and non-character domains; objective and artistic QA. External animation repositories are research references only. |
+| P6 | Physics, game feel and sound design | Contacts, movement, constraints, timestep stress, responsive feedback, local audio cues and mixing. |
+| P7 | Local ComfyUI production automation | Approved versioned workflows, provenance, Sculta compatibility, mesh and texture integration, measured resource limits. |
+| P8 | Explicit-request rigging and HY-Motion exceptions | Opt-in ComfyUI auto-rig/HY-Motion, retargeting and editable Unity motion; negative tests proving neither starts automatically. |
+| P9 | Multimodal refinement and human playtesting | Local Qwen-VL, telemetry, bounded corrections, human feedback and persistent decisions. |
+| P10 | LAN cooperation | Optional shared project directory, multiple local orchestrators with non-overlapping ownership, one Unity Editor host, recovery and measured two-node comparison when hardware is available. |
+| P11 | Vertical slice quality | Integrate gameplay, visuals, animation, physics, sound, UI and feedback into a reviewed playable slice. |
+| P12 | Authentic promotional media | Unity gameplay capture, optional Blender marketing editing and compositing, audio and export QA. |
+| P13 | Scientific evaluation and consolidation | Repeated comparative experiments, reproducibility, quality, cost and distributed/self-development evidence. |
+| P14 | Continuous controlled improvements | Use P1 throughout subsequent phases; independently validate, review and promote requested capabilities. |
+
+The future capability plan expands earlier MVP non-goals only after their relevant approved phase. Local inference remains mandatory for normal operation, paid inference is never a dependency, and external tool integration is subject to the owner's explicit scope and license review. Sculta remains the procedural geometry backend, Unity the gameplay engine and native animation authoring environment. Local ComfyUI asset production and optional Blender media post-production are future capabilities, with the specific external animation exceptions restricted to explicit user requests. The owner remains the final quality and release authority.
+
 ## MVP deliverables
 OpenCode harness/configuration, deterministic controller and tools, Unity packages, recipes, colored greybox generator, example briefs, three editable prototypes/builds, test evidence, benchmark report and installation guide. Include the verified procedural Sculta geometry workflow. Image-model-generated art and fine-tuning remain outside the MVP. The research source is public under MIT. Review dependency licenses before packaging an MVP. Donations remain optional.
 
 ## Tracking template
-For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 Sculta integration and the original orchestration acceptance have passing representative evidence, including independent fresh/repeat runs, checkpoint recovery and resource-control checks, and were approved by the project owner on 2026-12-29. M8 experimental validation is the next milestone; M9 public MVP remains planned. See [M7 evidence and scope](M7_SCULTA.md).
+For each milestone record owner, status, dependencies, acceptance criteria, evidence paths, actual effort, blockers and user approval. The initial Unity interaction proof is accepted. M0 has a draft research scope and experiment protocol. M1 passed the unattended acceptance suite and the project owner approved closure on 2026-12-13. The fixture results, verifier checks, controlled repeatability and resource measurements, and visual-model smoke test are recorded. M2 passed and was approved on 2026-12-14. M3 passed the agreed acceptance replay and was approved on 2026-12-14. M4 has unattended integration evidence ready for owner acceptance. M5 passed the representative specialist gates, single-package migration, URP runtime validation, and independent Music/SFX bus validation. The project owner approved closure on 2026-12-22. M6 passed two unattended mixed-specialist acceptance runs, representative automatic runtime correction, checkpoint recovery and resource-limit checks. The project owner approved closure on 2026-12-27. See [M6 integration](M6_INTEGRATION.md). M7 Sculta integration and the original orchestration acceptance have passing representative evidence, including independent fresh/repeat runs, checkpoint recovery and resource-control checks, and were approved by the project owner on 2026-12-29. M8.6 experimental validation is in progress; M8.7/P1 self-development starts immediately after its approval, followed by M9 public MVP release. See [M7 evidence and scope](M7_SCULTA.md).
 
 ## OpenCode installation evidence
 

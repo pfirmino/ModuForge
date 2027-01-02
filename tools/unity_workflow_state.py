@@ -82,6 +82,40 @@ def usage_total(path):
     return sum((row.get("input") or 0) + (row.get("output") or 0) for row in records), len(records)
 
 
+def audit_source_step_usage(trace, ledger, agent):
+    """Account isolated source-only OpenCode events in the parent ledger, once per completed step."""
+    if not ledger or not trace.is_file():
+        return
+    ledger = Path(ledger)
+    seen = set()
+    if ledger.is_file():
+        for line in ledger.read_text().splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if row.get("source") == "opencode_source_step":
+                seen.add(row.get("step_id"))
+    with ledger.open("a") as output:
+        for line in trace.read_text().splitlines():
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if event.get("type") != "step_finish":
+                continue
+            part = event.get("part", {})
+            tokens, step_id = part.get("tokens"), part.get("id")
+            if not step_id or step_id in seen or not isinstance(tokens, dict):
+                continue
+            cache = tokens.get("cache") or {}
+            count_input = (tokens.get("input") or 0) + (cache.get("read") or 0) + (cache.get("write") or 0)
+            count_output = (tokens.get("output") or 0) + (tokens.get("reasoning") or 0)
+            print(json.dumps({"source": "opencode_source_step", "agent": agent, "step_id": step_id,
+                              "input": count_input, "output": count_output, "scope": "OpenCode reported step tokens including cache and reasoning"}), file=output, flush=True)
+            seen.add(step_id)
+
+
 def asset_fingerprints(project, paths):
     result = {}
     for relative in sorted({path for path in paths if path}):

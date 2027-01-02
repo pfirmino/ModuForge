@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "missingTargetSafe": true,
+  "insideRadiusSafe": true,
+  "largeTimestepObserved": true,
+  "noOvershoot": true,
+  "stationaryTarget": true,
+  "missingDrift": 0.0,
+  "insideDrift": 0.0,
+  "maximumDelta": 0.25,
+  "minimum": 0.75,
+  "finalDistance": 0.75,
+  "stopDistance": 0.75,
+  "errors": [],
+  "verification_seconds": 5.604
+}

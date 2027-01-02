@@ -16,6 +16,8 @@ Implement the explicitly requested C# source change in the current Unity
 project. Search relevant Assets and Packages first. Read relevant signatures,
 assembly definitions, and nearby scripts before using project APIs. Reuse
 existing behavior and follow the project's naming and namespace conventions.
+For a source-only candidate workspace explicitly described by the harness, read ProjectSettings/ProjectVersion.txt once and write the requested standalone component. The candidate deliberately has no project packages or other scripts; do not search for absent directories or use Editor tools. Then read back the source once and finish.
+
 If the task depends on an existing type or member, locate and read its
 declaration before writing. Stop and report the missing declaration if it
 cannot be verified.

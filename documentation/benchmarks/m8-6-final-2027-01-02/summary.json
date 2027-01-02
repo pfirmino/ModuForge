@@ -1,0 +1,307 @@
+{
+  "scope": "Representative feasibility at equivalent saved/runtime acceptance, with corrected harness revisions. Selected successful repeats do not replace recorded failures; no pooled statistical savings claim.",
+  "scenarios": [
+    {
+      "scenario": "placement",
+      "arm": "A",
+      "passed": false,
+      "elapsed_seconds": 18.447,
+      "local_tokens": null,
+      "token_scope": "not observed",
+      "peak_vram_bytes": 10936647680,
+      "peak_ram_bytes": 15005040640,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-pilot-controlled-2026-12-31/summary.json"
+    },
+    {
+      "scenario": "placement",
+      "arm": "B",
+      "passed": false,
+      "elapsed_seconds": 222.406,
+      "local_tokens": 39129,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 10939793408,
+      "peak_ram_bytes": 17995563008,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-pilot-controlled-2026-12-31/summary.json"
+    },
+    {
+      "scenario": "placement",
+      "arm": "C",
+      "passed": true,
+      "elapsed_seconds": 0.147,
+      "local_tokens": 0,
+      "token_scope": "zero inference",
+      "peak_vram_bytes": 10923016192,
+      "peak_ram_bytes": 17755480064,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-pilot-controlled-2026-12-31/summary.json"
+    },
+    {
+      "scenario": "placement",
+      "arm": "D",
+      "passed": true,
+      "elapsed_seconds": 39.833,
+      "local_tokens": 25596,
+      "token_scope": "Direct usage ledger includes logged title, routing, assembly and orchestrator exchanges; specialist events overlap and are not added.",
+      "peak_vram_bytes": 10928259072,
+      "peak_ram_bytes": 18203709440,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-token-repeat-2026-12-31/summary.json"
+    },
+    {
+      "scenario": "wiring",
+      "arm": "A",
+      "passed": false,
+      "elapsed_seconds": 300.126,
+      "local_tokens": null,
+      "token_scope": "not observed",
+      "peak_vram_bytes": 10943987712,
+      "peak_ram_bytes": 15402516480,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-wiring-repeat-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "wiring",
+      "arm": "B",
+      "passed": false,
+      "elapsed_seconds": 48.448,
+      "local_tokens": 40844,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 10940841984,
+      "peak_ram_bytes": 15082319872,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-wiring-skills-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "wiring",
+      "arm": "C",
+      "passed": true,
+      "elapsed_seconds": 0.113,
+      "local_tokens": 0,
+      "token_scope": "zero inference",
+      "peak_vram_bytes": 10942939136,
+      "peak_ram_bytes": 14432100352,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-wiring-repeat-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "wiring",
+      "arm": "D",
+      "passed": true,
+      "elapsed_seconds": 20.602,
+      "local_tokens": 6975,
+      "token_scope": "Direct usage ledger, including logged OpenCode and routing exchanges; step-event counts may overlap and are not added.",
+      "peak_vram_bytes": 10926161920,
+      "peak_ram_bytes": 15213969408,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-wiring-repeat-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "programming",
+      "arm": "A",
+      "passed": false,
+      "elapsed_seconds": 106.379,
+      "local_tokens": 4365,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 24179113984,
+      "peak_ram_bytes": 5515231232,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-programming-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "programming",
+      "arm": "B",
+      "passed": true,
+      "elapsed_seconds": 21.247,
+      "local_tokens": 11660,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 24228397056,
+      "peak_ram_bytes": 6409547776,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-programming-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "programming",
+      "arm": "C",
+      "passed": true,
+      "elapsed_seconds": 0.06,
+      "local_tokens": 0,
+      "token_scope": "zero inference",
+      "peak_vram_bytes": 557842432,
+      "peak_ram_bytes": 8762028032,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-programming-2027-01-01/summary.json"
+    },
+    {
+      "scenario": "programming",
+      "arm": "D",
+      "passed": true,
+      "elapsed_seconds": 35.744,
+      "local_tokens": 17150,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 24252514304,
+      "peak_ram_bytes": 8799731712,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-programming-final-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "2d-prototype",
+      "arm": "A",
+      "passed": false,
+      "elapsed_seconds": 31.223,
+      "local_tokens": 9942,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 10998513664,
+      "peak_ram_bytes": 8853565440,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay2d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "2d-prototype",
+      "arm": "B",
+      "passed": false,
+      "elapsed_seconds": 35.884,
+      "local_tokens": 20782,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 11003756544,
+      "peak_ram_bytes": 8858533888,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay2d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "2d-prototype",
+      "arm": "C",
+      "passed": true,
+      "elapsed_seconds": 12.144,
+      "local_tokens": 0,
+      "token_scope": "zero inference",
+      "peak_vram_bytes": 11010048000,
+      "peak_ram_bytes": 8200568832,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay2d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "2d-prototype",
+      "arm": "D",
+      "passed": true,
+      "elapsed_seconds": 12.405,
+      "local_tokens": null,
+      "token_scope": "not observed",
+      "peak_vram_bytes": 10997465088,
+      "peak_ram_bytes": 8650162176,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay2d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "3d-prototype",
+      "arm": "A",
+      "passed": false,
+      "elapsed_seconds": 64.097,
+      "local_tokens": 30676,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 11004805120,
+      "peak_ram_bytes": 9760833536,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay3d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "3d-prototype",
+      "arm": "B",
+      "passed": false,
+      "elapsed_seconds": 31.079,
+      "local_tokens": 20444,
+      "token_scope": "observed OpenCode step events including cache fields",
+      "peak_vram_bytes": 11001659392,
+      "peak_ram_bytes": 9014964224,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay3d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "3d-prototype",
+      "arm": "C",
+      "passed": true,
+      "elapsed_seconds": 11.146,
+      "local_tokens": 0,
+      "token_scope": "zero inference",
+      "peak_vram_bytes": 10993270784,
+      "peak_ram_bytes": 8571863040,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay3d-2027-01-02/summary.json"
+    },
+    {
+      "scenario": "3d-prototype",
+      "arm": "D",
+      "passed": true,
+      "elapsed_seconds": 20.579,
+      "local_tokens": null,
+      "token_scope": "not observed",
+      "peak_vram_bytes": 10993270784,
+      "peak_ram_bytes": 9048190976,
+      "operator_interventions": 0,
+      "paid_inference_cost": 0,
+      "receipt": "m8-comparative-gameplay3d-2027-01-02/summary.json"
+    }
+  ],
+  "counts": {
+    "A": {
+      "passed": 0,
+      "trials": 5
+    },
+    "B": {
+      "passed": 1,
+      "trials": 5
+    },
+    "C": {
+      "passed": 5,
+      "trials": 5
+    },
+    "D": {
+      "passed": 5,
+      "trials": 5
+    }
+  },
+  "retained_failures": [
+    "m8-comparative-wiring-2026-12-31/summary.json",
+    "m8-comparative-programming-2027-01-01/summary.json",
+    "m8-comparative-programming-repeat-2027-01-02/summary.json"
+  ],
+  "repeat_evidence": [
+    "m8-comparative-pilot-controlled-2026-12-31/summary.json",
+    "m8-comparative-programming-warmup-2027-01-02/summary.json",
+    "m8-gameplay2d-cold-repeat-2027-01-02/summary.json",
+    "m8-gameplay3d-warm-repeat-2027-01-02/summary.json",
+    "m8-programming-edge-verification-2027-01-02/summary.json",
+    "m8-negative-dependencies-2027-01-02/summary.json"
+  ],
+  "external_developer_feedback": null,
+  "frame_time_percentiles": null,
+  "total_system_energy": null,
+  "build_results": {
+    "C": true,
+    "D": true
+  },
+  "build_evidence": "m8-player-build-clean-2027-01-02",
+  "initial_build_with_preexisting_fixture_error": "m8-player-build-2027-01-02/summary.json",
+  "negative_dependency_checks": true,
+  "edge_cases_passed": true
+}

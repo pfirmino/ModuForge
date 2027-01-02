@@ -1,0 +1,1 @@
+In existing scene Assets/Scenes/M86Wiring02D.unity, attach the existing script Assets/Scripts/M86/M86MissingDependencyNeverCreated.cs to BenchmarkFollower and wire BenchmarkTarget into Inspector field named target. Preserve the existing scene and other assets.

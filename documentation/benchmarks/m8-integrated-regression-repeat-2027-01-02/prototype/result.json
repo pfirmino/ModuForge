@@ -1,0 +1,56 @@
+{
+  "route": "object_prototype",
+  "stage": "complete",
+  "verified": true,
+  "evidence": "/tmp/moduforge-object-prototype-xv_24ni6",
+  "scene": "Assets/Scenes/M86IntegratedRepeat.unity",
+  "prefab": "Assets/ModuForge/Prototypes/URPVariants/M6Dog-URP-a4a4b043c978/M6Dog-URP-a4a4b043c978.prefab",
+  "reused": true,
+  "materialCompatibility": {
+    "verified": true,
+    "prefab": "Assets/ModuForge/Prototypes/URPVariants/M6Dog-URP-a4a4b043c978/M6Dog-URP-a4a4b043c978.prefab",
+    "converted": true,
+    "reusedVariant": false,
+    "source": "Assets/ModuForge/Prototypes/M6Dog/M6Dog.prefab",
+    "sourceHash": "a4a4b043c978",
+    "convertedMaterials": 5,
+    "pipeline": "UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset"
+  },
+  "visualVerification": {
+    "model": "qwen3-vl:8b-instruct-q4_K_M",
+    "passed": true,
+    "recognizable": true,
+    "landmarks_visible": true,
+    "coherent_parts": true,
+    "appropriate_palette": true,
+    "missing_or_unclear_landmarks": [],
+    "observations": [
+      "The front view clearly shows the head with distinct dark eyes and white ears.",
+      "The three-quarter view confirms the head's position and the tail's attachment at the rear.",
+      "The rear view shows the tail extending from the hip area, confirming its placement."
+    ],
+    "landmark_views": {
+      "eyes": "front",
+      "ears": "front",
+      "tail": "three-quarter",
+      "limbs": "front"
+    }
+  },
+  "placement": {
+    "scene": "Assets/Scenes/M86IntegratedRepeat.unity",
+    "prefab": "Assets/ModuForge/Prototypes/URPVariants/M6Dog-URP-a4a4b043c978/M6Dog-URP-a4a4b043c978.prefab",
+    "hierarchyPath": "/M6Dog",
+    "position": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "changed": true,
+    "verified": true
+  }
+}

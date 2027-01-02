@@ -1,0 +1,380 @@
+{
+  "scenario": "programming",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "runs": [
+    {
+      "arm": "C",
+      "scene": "Assets/Scenes/M86Program01C.unity",
+      "script": "Assets/Scripts/M6/M6MixedFollow.cs",
+      "model": null,
+      "new_source_required": false,
+      "execution": {
+        "exit_code": 0,
+        "timed_out": false
+      },
+      "authoring_and_compilation_seconds": 0.06,
+      "compilation": {
+        "success": true,
+        "scope": "Existing compiled component reuse; no new source generated"
+      },
+      "verification": {
+        "passed": true,
+        "saved": {
+          "exit_code": 0,
+          "seconds": 0.164,
+          "timed_out": false,
+          "cancelled_descendants": []
+        },
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 4.92,
+          "expectedInitial": 5.0,
+          "minimum": 0.75,
+          "finalDistance": 0.75,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "maxStationaryDrift": 0.008495808,
+          "measuredSpeed": 2.00000048,
+          "speedVerified": true,
+          "beforeProbe": 4.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.68170333,
+          "errors": [],
+          "verification_seconds": 8.223
+        }
+      },
+      "passed": true,
+      "local_tokens": 0,
+      "direct_model_tokens": 0,
+      "opencode_usage": null,
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "91a08101783a7bd0e296eea2aa6a07a11b5f50468e523fb502a4c9d2bdc866e4",
+      "source_prefab_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "peak_vram_bytes": 557842432,
+      "peak_ram_bytes": 8762028032,
+      "estimated_gpu_energy_joules": null,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    },
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Program01D.unity",
+      "script": "Assets/Scripts/M86/M86Program01D.cs",
+      "model": "ollama/qwen3-coder:latest",
+      "new_source_required": true,
+      "execution": {
+        "exit_code": 0,
+        "seconds": 251.54,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "authoring_and_compilation_seconds": 251.655,
+      "compilation": {
+        "success": false
+      },
+      "verification": {
+        "passed": false,
+        "reason": "Compilation or source acceptance did not pass."
+      },
+      "passed": false,
+      "local_tokens": 29972,
+      "direct_model_tokens": 29972,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "91a08101783a7bd0e296eea2aa6a07a11b5f50468e523fb502a4c9d2bdc866e4",
+      "source_prefab_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "peak_vram_bytes": 24175968256,
+      "peak_ram_bytes": 10431283200,
+      "estimated_gpu_energy_joules": 19234.77,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    },
+    {
+      "arm": "A",
+      "scene": "Assets/Scenes/M86Program01A.unity",
+      "script": "Assets/Scripts/M86/M86Program01A.cs",
+      "model": "ollama/qwen3-coder:latest",
+      "new_source_required": true,
+      "execution": {
+        "exit_code": 0,
+        "seconds": 63.48,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "authoring_and_compilation_seconds": 106.379,
+      "compilation": {
+        "success": true,
+        "command": "live_import",
+        "attempts": [
+          {
+            "elapsed_seconds": 7.98,
+            "pipeline": {
+              "status": "triggered",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 10.08,
+            "pipeline": {
+              "status": "triggered",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 12.12,
+            "pipeline": {
+              "status": "triggered",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 14.19,
+            "pipeline": {
+              "status": "compiling",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 16.21,
+            "pipeline": {
+              "status": "compiling",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 18.24,
+            "pipeline": {
+              "status": "compiling",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 20.26,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 22.31,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 24.33,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 26.36,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 28.38,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 30.39,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 32.41,
+            "pipeline": {
+              "status": "completed",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            },
+            "verified": true,
+            "busy": false,
+            "playing": false,
+            "failed": false,
+            "sources": {
+              "Assets/Scripts/M86/M86Program01A.cs": {
+                "imported": true,
+                "assembly": "Assembly-CSharp",
+                "type": "M86.M86Program01A",
+                "assembly_reloaded": true
+              }
+            }
+          }
+        ],
+        "recompile": {
+          "status": "compiling"
+        }
+      },
+      "verification": {
+        "passed": false,
+        "saved": {
+          "exit_code": 1,
+          "seconds": 0.314,
+          "timed_out": false,
+          "cancelled_descendants": []
+        }
+      },
+      "passed": false,
+      "local_tokens": 4365,
+      "direct_model_tokens": null,
+      "opencode_usage": {
+        "input": 2085,
+        "output": 455,
+        "reasoning": 0,
+        "cache_read": 1825,
+        "cache_write": 0,
+        "turns": 2,
+        "tool_calls": 2,
+        "total": 4365,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "91a08101783a7bd0e296eea2aa6a07a11b5f50468e523fb502a4c9d2bdc866e4",
+      "source_prefab_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "peak_vram_bytes": 24179113984,
+      "peak_ram_bytes": 5515231232,
+      "estimated_gpu_energy_joules": 8929.07,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    },
+    {
+      "arm": "B",
+      "scene": "Assets/Scenes/M86Program01B.unity",
+      "script": "Assets/Scripts/M86/M86Program01B.cs",
+      "model": "ollama/qwen3-coder:latest",
+      "new_source_required": true,
+      "execution": {
+        "exit_code": 0,
+        "seconds": 12.991,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "authoring_and_compilation_seconds": 21.247,
+      "compilation": {
+        "success": true,
+        "command": "live_import",
+        "attempts": [
+          {
+            "elapsed_seconds": 0.28,
+            "pipeline": {
+              "status": "triggered",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 2.3,
+            "pipeline": {
+              "status": "compiling",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            }
+          },
+          {
+            "elapsed_seconds": 4.32,
+            "probe_error": "Unity Pipeline command failed (exit 12): {\n  \"success\": false,\n  \"command\": \"command\",\n  \"data\": null,\n  \"errors\": [\n    {\n      \"code\": \"EDITOR_NOT_RUNNING\",\n      \"message\": \"No Pipeline instance found for project: /home/pfirmino/UnityProjects/ModuForgeM5Specialists. Make sure Unity Editor is running with the Pipeline package installed.\"\n    }\n  ],\n  \"warnings\": []\n}"
+          },
+          {
+            "elapsed_seconds": 6.33,
+            "pipeline": {
+              "status": "completed",
+              "failed": false,
+              "errors": [],
+              "compilationFailed": false
+            },
+            "verified": true,
+            "busy": false,
+            "playing": false,
+            "failed": false,
+            "sources": {
+              "Assets/Scripts/M86/M86Program01B.cs": {
+                "imported": true,
+                "assembly": "Assembly-CSharp",
+                "type": "M86Program01B",
+                "assembly_reloaded": true
+              }
+            }
+          }
+        ],
+        "recompile": {
+          "status": "compiling"
+        }
+      },
+      "verification": {
+        "passed": true,
+        "saved": {
+          "exit_code": 0,
+          "seconds": 0.164,
+          "timed_out": false,
+          "cancelled_descendants": []
+        },
+        "runtime": {
+          "passed": true,
+          "linked": true,
+          "initial": 4.92,
+          "expectedInitial": 5.0,
+          "minimum": 0.75,
+          "finalDistance": 0.75,
+          "stopDistance": 0.75,
+          "stationaryTarget": true,
+          "moved": true,
+          "stopped": true,
+          "maxStationaryDrift": 0.0124945641,
+          "measuredSpeed": 2.00000024,
+          "speedVerified": true,
+          "beforeProbe": 4.92,
+          "restartedForMeasurement": false,
+          "elapsed": 2.67895961,
+          "errors": [],
+          "verification_seconds": 8.512
+        }
+      },
+      "passed": true,
+      "local_tokens": 11660,
+      "direct_model_tokens": null,
+      "opencode_usage": {
+        "input": 2854,
+        "output": 896,
+        "reasoning": 0,
+        "cache_read": 7910,
+        "cache_write": 0,
+        "turns": 4,
+        "tool_calls": 4,
+        "total": 11660,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "91a08101783a7bd0e296eea2aa6a07a11b5f50468e523fb502a4c9d2bdc866e4",
+      "source_prefab_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "peak_vram_bytes": 24228397056,
+      "peak_ram_bytes": 6409547776,
+      "estimated_gpu_energy_joules": 3662.08,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    }
+  ]
+}

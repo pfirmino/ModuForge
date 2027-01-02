@@ -1,0 +1,80 @@
+[
+  {
+    "monotonic_seconds": 1291.252349954,
+    "host_ram_used_bytes": 8209293312,
+    "gpu_memory_used_bytes": 10976493568,
+    "gpu_power_watts": 144.63
+  },
+  {
+    "monotonic_seconds": 1292.273508733,
+    "host_ram_used_bytes": 8614592512,
+    "gpu_memory_used_bytes": 10966007808,
+    "gpu_power_watts": 138.14
+  },
+  {
+    "monotonic_seconds": 1293.294523012,
+    "host_ram_used_bytes": 8650162176,
+    "gpu_memory_used_bytes": 10948182016,
+    "gpu_power_watts": 55.84
+  },
+  {
+    "monotonic_seconds": 1294.319978692,
+    "host_ram_used_bytes": 8622026752,
+    "gpu_memory_used_bytes": 10949230592,
+    "gpu_power_watts": 45.71
+  },
+  {
+    "monotonic_seconds": 1295.348920115,
+    "host_ram_used_bytes": 8634818560,
+    "gpu_memory_used_bytes": 10952376320,
+    "gpu_power_watts": 42.87
+  },
+  {
+    "monotonic_seconds": 1296.399393536,
+    "host_ram_used_bytes": 8492802048,
+    "gpu_memory_used_bytes": 10970202112,
+    "gpu_power_watts": 40.72
+  },
+  {
+    "monotonic_seconds": 1297.437728706,
+    "host_ram_used_bytes": 8574996480,
+    "gpu_memory_used_bytes": 10961813504,
+    "gpu_power_watts": 39.55
+  },
+  {
+    "monotonic_seconds": 1298.475447156,
+    "host_ram_used_bytes": 8583376896,
+    "gpu_memory_used_bytes": 10997465088,
+    "gpu_power_watts": 85.89
+  },
+  {
+    "monotonic_seconds": 1299.495720198,
+    "host_ram_used_bytes": 8591269888,
+    "gpu_memory_used_bytes": 10996416512,
+    "gpu_power_watts": 150.56
+  },
+  {
+    "monotonic_seconds": 1300.516024011,
+    "host_ram_used_bytes": 8575131648,
+    "gpu_memory_used_bytes": 10961813504,
+    "gpu_power_watts": 150.12
+  },
+  {
+    "monotonic_seconds": 1301.536343978,
+    "host_ram_used_bytes": 8567209984,
+    "gpu_memory_used_bytes": 10961813504,
+    "gpu_power_watts": 150.4
+  },
+  {
+    "monotonic_seconds": 1302.558469942,
+    "host_ram_used_bytes": 8578732032,
+    "gpu_memory_used_bytes": 10961813504,
+    "gpu_power_watts": 151.32
+  },
+  {
+    "monotonic_seconds": 1303.578561295,
+    "host_ram_used_bytes": 8475082752,
+    "gpu_memory_used_bytes": 10971250688,
+    "gpu_power_watts": 166.43
+  }
+]

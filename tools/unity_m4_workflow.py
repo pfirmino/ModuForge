@@ -5,11 +5,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
-import tempfile
 
 from unity_command_error import run_editor_eval
 from unity_module_contract import verify_contract
 from unity_slice_workflow import TOOLS, play_probe
+from unity_workflow_state import new_evidence
 
 
 REQUEST = re.compile(
@@ -116,7 +116,7 @@ def run_m4(project, brief):
     scene = project / target
     panel = scene.with_name(scene.stem + "-Panel.asset")
     artifacts = (scene, panel, Path(str(scene) + ".meta"), Path(str(panel) + ".meta"))
-    evidence = Path(tempfile.mkdtemp(prefix="moduforge-m4-workflow-"))
+    evidence = new_evidence()
     result = {"route": "m4_prototype", "stage": "preflight", "target": target,
               "executed": False, "verified": False, "replay": replay is not None, "evidence": str(evidence)}
 

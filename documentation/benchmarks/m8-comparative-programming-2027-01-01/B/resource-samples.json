@@ -1,0 +1,128 @@
+[
+  {
+    "monotonic_seconds": 30650.54083112,
+    "host_ram_used_bytes": 5790195712,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 38.8
+  },
+  {
+    "monotonic_seconds": 30651.576735083,
+    "host_ram_used_bytes": 5984206848,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 38.22
+  },
+  {
+    "monotonic_seconds": 30652.611955278,
+    "host_ram_used_bytes": 6409547776,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 124.16
+  },
+  {
+    "monotonic_seconds": 30653.636116411,
+    "host_ram_used_bytes": 6385651712,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 228.88
+  },
+  {
+    "monotonic_seconds": 30654.661393765,
+    "host_ram_used_bytes": 6379765760,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 248.62
+  },
+  {
+    "monotonic_seconds": 30655.683689516,
+    "host_ram_used_bytes": 6388654080,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 239.47
+  },
+  {
+    "monotonic_seconds": 30656.710314948,
+    "host_ram_used_bytes": 6386425856,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 240.99
+  },
+  {
+    "monotonic_seconds": 30657.731543424,
+    "host_ram_used_bytes": 6373761024,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 240.03
+  },
+  {
+    "monotonic_seconds": 30658.752162384,
+    "host_ram_used_bytes": 6370881536,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 244.69
+  },
+  {
+    "monotonic_seconds": 30659.773195092,
+    "host_ram_used_bytes": 6374576128,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 248.92
+  },
+  {
+    "monotonic_seconds": 30660.791498031,
+    "host_ram_used_bytes": 6379982848,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 236.7
+  },
+  {
+    "monotonic_seconds": 30661.812750901,
+    "host_ram_used_bytes": 6361731072,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 242.54
+  },
+  {
+    "monotonic_seconds": 30662.833591966,
+    "host_ram_used_bytes": 6368272384,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 237.05
+  },
+  {
+    "monotonic_seconds": 30663.855082689,
+    "host_ram_used_bytes": 6109351936,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 213.65
+  },
+  {
+    "monotonic_seconds": 30664.879174991,
+    "host_ram_used_bytes": 6197346304,
+    "gpu_memory_used_bytes": 24175968256,
+    "gpu_power_watts": 137.01
+  },
+  {
+    "monotonic_seconds": 30665.897484169,
+    "host_ram_used_bytes": 6198898688,
+    "gpu_memory_used_bytes": 24175968256,
+    "gpu_power_watts": 125.13
+  },
+  {
+    "monotonic_seconds": 30666.916634421,
+    "host_ram_used_bytes": 6200958976,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 115.15
+  },
+  {
+    "monotonic_seconds": 30667.937860563,
+    "host_ram_used_bytes": 6218235904,
+    "gpu_memory_used_bytes": 24177016832,
+    "gpu_power_watts": 114.88
+  },
+  {
+    "monotonic_seconds": 30668.958132803,
+    "host_ram_used_bytes": 6281375744,
+    "gpu_memory_used_bytes": 24185405440,
+    "gpu_power_watts": 114.69
+  },
+  {
+    "monotonic_seconds": 30669.978960307,
+    "host_ram_used_bytes": 6287843328,
+    "gpu_memory_used_bytes": 24228397056,
+    "gpu_power_watts": 115.05
+  },
+  {
+    "monotonic_seconds": 30670.999302243,
+    "host_ram_used_bytes": 6340296704,
+    "gpu_memory_used_bytes": 24228397056,
+    "gpu_power_watts": 114.75
+  }
+]

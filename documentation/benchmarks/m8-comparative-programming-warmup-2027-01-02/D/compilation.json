@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "programmer_receipt": {
+    "route": "live_programming",
+    "brief": "\"Only create the new Unity C# script Assets/Scripts/M86/M86Program03D.cs with public MonoBehaviour class M86Program03D in the global namespace. It needs a serialized GameObject target, serialized float speed default 2, and serialized float stoppingDistance default 0.75. In Play Mode it follows the target toward its current position at speed units per second, stops at the specified separation without overshooting even on a large timestep, and does nothing if no target is assigned or already within the stopping distance. Expose both tunable floats in the Inspector. Use the current Unity API and write only this script. Confirm the resulting source. No scene edits or new dependencies.\"",
+    "script": "Assets/Scripts/M86/M86Program03D.cs",
+    "verified": true,
+    "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-tzknp1qt",
+    "published_script": "Assets/Scripts/M86/M86Program03D.cs",
+    "live_compilation_verified": true,
+    "model": "ollama/qwen3-coder:latest"
+  }
+}

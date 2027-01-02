@@ -1,0 +1,1239 @@
+{
+  "status": "completed",
+  "result": "Succeeded",
+  "elapsed_seconds": 10.121,
+  "target": "StandaloneLinux64",
+  "scenes": [
+    "Assets/Scenes/M86Gameplay2D02D.unity",
+    "Assets/Scenes/M86Gameplay3D02D.unity"
+  ],
+  "artifact": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype.x86_64",
+  "artifact_exists": true,
+  "artifact_bytes": 4824,
+  "settings_preserved": true,
+  "before_target": "StandaloneLinux64",
+  "after_target": "StandaloneLinux64",
+  "build_report": {
+    "status": "completed",
+    "buildId": "build_0bdd1be332c0",
+    "result": "Succeeded",
+    "platform": "StandaloneLinux64",
+    "outputPath": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype.x86_64",
+    "totalSizeBytes": 106390532,
+    "buildTimeMs": 2809,
+    "buildStartedAt": "2027-01-02T12:22:46.3186970Z",
+    "buildEndedAt": "2027-01-02T12:22:49.1277920Z",
+    "totalWarnings": 0,
+    "totalErrors": 0,
+    "files": [
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Resources/unity_builtin_extra",
+        "role": "unity_builtin_extra",
+        "sizeBytes": 739852
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/RuntimeInitializeOnLoads.json",
+        "role": "GlobalGameManagers",
+        "sizeBytes": 4096
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/ScriptingAssemblies.json",
+        "role": "json",
+        "sizeBytes": 5171
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/globalgamemanagers",
+        "role": "globalgamemanagers",
+        "sizeBytes": 94548
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/globalgamemanagers.assets",
+        "role": "assets",
+        "sizeBytes": 2024364
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/globalgamemanagers.assets.resS",
+        "role": "resS",
+        "sizeBytes": 5716192
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/level0",
+        "role": "level0",
+        "sizeBytes": 8608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/level1",
+        "role": "level1",
+        "sizeBytes": 16828
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/resources.assets",
+        "role": "assets",
+        "sizeBytes": 2392
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/sharedassets0.assets",
+        "role": "assets",
+        "sizeBytes": 540252
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/sharedassets0.assets.resS",
+        "role": "resS",
+        "sizeBytes": 685072
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/sharedassets1.assets",
+        "role": "assets",
+        "sizeBytes": 128756
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/boot.config",
+        "role": "BootConfig",
+        "sizeBytes": 185
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Assembly-CSharp.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 11776
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Effects.ParticleBurst.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4096
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Effects.SpriteFlash.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Character.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 13312
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Character3D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 8192
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Interactables3D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5120
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Platforms2D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Platforms3D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Portals.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Prototype.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 12288
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Vehicles2D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Gameplay.Vehicles3D.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.Prototyping.Audio.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/ModuForge.UI.HudValues.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 8704
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Mono.Security.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 241152
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Newtonsoft.Json.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 691712
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Buffers.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Collections.Immutable.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 252680
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.ComponentModel.Composition.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 257024
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Configuration.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 124928
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Core.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 1115136
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Data.DataSetExtensions.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 29696
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Data.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 2104320
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Drawing.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 489984
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.EnterpriseServices.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 44544
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.IO.Compression.FileSystem.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 18432
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.IO.Compression.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 114688
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Memory.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Net.Http.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 281600
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Numerics.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 119296
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Reflection.Metadata.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 487584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 19256
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Runtime.Serialization.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 934400
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Security.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 314880
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.ServiceModel.Internals.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 215040
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Transactions.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 35328
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Xml.Linq.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 136704
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.Xml.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 3160064
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/System.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 2656256
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Burst.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5120
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5120
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.Tests.CoreCLR.InternalJobNestedPrivate.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.Tests.CoreCLR.PrivateJobNested.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4096
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.Tests.CoreCLR.ProtectedJobNested.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4096
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.Tests.CoreCLR.PublicJobPrivateGeneric.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4608
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Collections.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 442368
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.InputSystem.ForUI.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.InputSystem.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 1038336
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.InternalAPIEngineBridge.ObjectDispatcher.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.InternalAPIEngineBridge.RenderPipelines.Core.Runtime.Shared.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Mathematics.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.PathTracing.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 152576
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Pipeline.Attributes.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 10240
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Profiling.Core.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 8192
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 7680
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 11264
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 1075200
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 272896
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 214528
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 4096
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 734208
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.Scripting.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 59904
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.SurfaceCache.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 35328
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 96768
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 76800
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AccessibilityModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 38912
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 111104
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 110592
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AnimationModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 207360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AssetBundleModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 32256
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.AudioModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 131584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.BurstModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 327168
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ClothModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 27136
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ClusterInputModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 18944
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 17920
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ContentLoadModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 45568
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.CoreModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 2018304
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.CrashReportingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 17920
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.DSPGraphModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 22528
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.DirectorModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 31744
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.GIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.GameCenterModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 35840
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.GridModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 22016
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.HierarchyCoreModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 100864
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.HierarchyModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 103424
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.HotReloadModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.IMGUIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 179712
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.IdentifiersModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 6144
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ImageConversionModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 23552
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.InputForUIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 46080
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.InputLegacyModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 32256
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.InputModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 21504
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 18432
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.LocalizationModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 18432
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ManagedKernelModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.MarshallingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 89600
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.MathematicsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 730112
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.MultiplayerModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 7680
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 158720
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 16384
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.Physics2DModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 211968
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.PhysicsCore2DModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 472064
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.PhysicsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 171008
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.PropertiesModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 114176
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.RenderAs2DModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 16896
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 17408
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ScriptingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 54784
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 19456
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 23552
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.StreamingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 16896
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.SubstanceModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 20480
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.SubsystemsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 32256
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TLSModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 23552
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TerrainModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 121856
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 16896
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TetgenModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 75776
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 303616
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TextRenderingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 28672
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TilemapModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 65024
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.TimelineFoundationModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 156672
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.U2DRuntimeModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 62976
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UIElementsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 2527744
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UIModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 46080
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UmbraModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 15360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 25600
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 51200
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityConnectModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 18944
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityConsentModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 5632
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityCurlModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 17408
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 19968
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 19968
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 70144
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 18432
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 24576
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.VFXModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 71680
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.VectorGraphicsModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 218624
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.VehiclesModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 22528
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.VideoModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 37888
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 33280
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.WindModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 17920
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.XRModule.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 85504
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/UnityEngine.dll",
+        "role": "ManagedEngineAPI",
+        "sizeBytes": 214016
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/glTFast.Documentation.Examples.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 29184
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/glTFast.Export.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 93696
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/glTFast.Newtonsoft.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 11776
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/glTFast.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 309760
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/glTFast.dots.dll",
+        "role": "ManagedLibrary",
+        "sizeBytes": 3584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/mscorlib.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 4623360
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Managed/netstandard.dll",
+        "role": "DependentManagedLibrary",
+        "sizeBytes": 90624
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Plugins/lib_burst_generated.so",
+        "role": "so",
+        "sizeBytes": 1557112
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_BackUpThisFolder_ButDontShipItWithYourGame/lib_burst_generated/lib_burst_generated.txt",
+        "role": "txt",
+        "sizeBytes": 383118
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/UnityPlayer.so",
+        "role": "so",
+        "sizeBytes": 47423896
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype.x86_64",
+        "role": "x86_64",
+        "sizeBytes": 4824
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/libdecor-0.so.0",
+        "role": "0",
+        "sizeBytes": 45536
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/libdecor-cairo.so",
+        "role": "so",
+        "sizeBytes": 69664
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Resources/unity default resources",
+        "role": "unity default resources",
+        "sizeBytes": 5919584
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+        "role": "browser",
+        "sizeBytes": 1605
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+        "role": "aspx",
+        "sizeBytes": 60575
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/2.0/machine.config",
+        "role": "config",
+        "sizeBytes": 29066
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/2.0/settings.map",
+        "role": "map",
+        "sizeBytes": 2622
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/2.0/web.config",
+        "role": "config",
+        "sizeBytes": 11635
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+        "role": "browser",
+        "sizeBytes": 1605
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+        "role": "aspx",
+        "sizeBytes": 60575
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.0/machine.config",
+        "role": "config",
+        "sizeBytes": 33598
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.0/settings.map",
+        "role": "map",
+        "sizeBytes": 2622
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.0/web.config",
+        "role": "config",
+        "sizeBytes": 18802
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+        "role": "browser",
+        "sizeBytes": 1605
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+        "role": "aspx",
+        "sizeBytes": 60575
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.5/machine.config",
+        "role": "config",
+        "sizeBytes": 34056
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.5/settings.map",
+        "role": "map",
+        "sizeBytes": 2622
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/4.5/web.config",
+        "role": "config",
+        "sizeBytes": 18811
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/browscap.ini",
+        "role": "ini",
+        "sizeBytes": 311984
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/config",
+        "role": "config",
+        "sizeBytes": 3764
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/etc/mono/mconfig/config.xml",
+        "role": "xml",
+        "sizeBytes": 25817
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/x86_64/libMonoPosixHelper.so",
+        "role": "so",
+        "sizeBytes": 264160
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/x86_64/libmono-native.so",
+        "role": "so",
+        "sizeBytes": 2286344
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/MonoBleedingEdge/x86_64/libmonobdwgc-2.0.so",
+        "role": "so",
+        "sizeBytes": 3860272
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/app.info",
+        "role": "info",
+        "sizeBytes": 38
+      },
+      {
+        "path": "/tmp/moduforge-m86-player-clean-D/ModuForgePrototype_Data/Resources/UnityPlayer.png",
+        "role": "png",
+        "sizeBytes": 58193
+      }
+    ],
+    "packedAssets": [],
+    "buildSteps": [
+      {
+        "name": "Build player",
+        "durationMs": 2806,
+        "depth": 0,
+        "messages": []
+      },
+      {
+        "name": "Call PrepareForBuild callbacks",
+        "durationMs": 0,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Call internal build started callbacks",
+        "durationMs": 0,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Preprocess Player",
+        "durationMs": 139,
+        "depth": 1,
+        "messages": [
+          {
+            "type": "Log",
+            "content": "1 URP assets included in build\n- EnvironmentURP - Assets/Scenes/M7EnvironmentDisplayFinal-Visuals/EnvironmentURP.asset\n\t - EnvironmentRenderer - Assets/Scenes/M7EnvironmentDisplayFinal-Visuals/EnvironmentRenderer.asset - UnityEngine.Rendering.Universal.UniversalRendererData\n"
+          },
+          {
+            "type": "Log",
+            "content": "[TestRunBuilder] Creating new file 'Assets/Resources/PerformanceTestRunInfo.json' (2136 bytes)"
+          },
+          {
+            "type": "Log",
+            "content": "[TestRunBuilder] Creating new file 'Assets/Resources/PerformanceTestRunSettings.json' (23 bytes)"
+          },
+          {
+            "type": "Log",
+            "content": "Pipeline: this build does not include the Pipeline (Project Settings > Pipeline > Runtime), so its assemblies and settings are excluded from it."
+          }
+        ]
+      },
+      {
+        "name": "Save scenes before build",
+        "durationMs": 1,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Back up scenes",
+        "durationMs": 14,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Prepare For Build",
+        "durationMs": 0,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "ProducePlayerScriptAssemblies",
+        "durationMs": 685,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Prebuild Cleanup and Recompile",
+        "durationMs": 382,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Compile scripts",
+        "durationMs": 295,
+        "depth": 3,
+        "messages": []
+      },
+      {
+        "name": "Generate and validate platform script types",
+        "durationMs": 17,
+        "depth": 3,
+        "messages": []
+      },
+      {
+        "name": "Verify Build setup",
+        "durationMs": 69,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "GetUnityAssemblies",
+        "durationMs": 4,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "GetPlayerAssemblies",
+        "durationMs": 4,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Check old data build",
+        "durationMs": 54,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Set up scripts only build",
+        "durationMs": 0,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Prepare assets for target platform",
+        "durationMs": 1,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Prepare splash screen",
+        "durationMs": 0,
+        "depth": 1,
+        "messages": [
+          {
+            "type": "Log",
+            "content": "Including Unity Splash Screen logo because 'Show Unity Logo' is enabled."
+          }
+        ]
+      },
+      {
+        "name": "Run script only build",
+        "durationMs": 116,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Compile Global Game Manager dependencies",
+        "durationMs": 114,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Load object[unnamed] (Sprite) from Library/SplashScreenCache/08/08eed5d1725539099d9be75e3d6dbdcf",
+        "durationMs": 1,
+        "depth": 3,
+        "messages": []
+      },
+      {
+        "name": "Load object[unnamed] (MonoManager) from Library/MonoManager.asset",
+        "durationMs": 1,
+        "depth": 3,
+        "messages": []
+      },
+      {
+        "name": "Load objectCommandReader (MonoScript) from Packages/com.unity.pipeline/Runtime/Attributes/CommandContext/CommandReader.cs",
+        "durationMs": 2,
+        "depth": 3,
+        "messages": []
+      },
+      {
+        "name": "Build scripts DLLs",
+        "durationMs": 13,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "GetSystemAssemblies",
+        "durationMs": 1,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Postprocess built player",
+        "durationMs": 1226,
+        "depth": 1,
+        "messages": []
+      },
+      {
+        "name": "Setup incremental player build",
+        "durationMs": 57,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Incremental player build",
+        "durationMs": 1158,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Report output files",
+        "durationMs": 6,
+        "depth": 2,
+        "messages": []
+      },
+      {
+        "name": "Call Post-Process callbacks",
+        "durationMs": 127,
+        "depth": 1,
+        "messages": []
+      }
+    ],
+    "errors": [],
+    "warnings": []
+  },
+  "passed": true
+}

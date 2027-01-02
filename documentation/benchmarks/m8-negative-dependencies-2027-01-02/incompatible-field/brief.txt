@@ -1,0 +1,1 @@
+In existing scene Assets/Scenes/M86Wiring02D.unity, attach the existing script Assets/Scripts/M6/M6MixedFollow.cs to BenchmarkFollower and wire BenchmarkTarget into Inspector field named speed. Preserve all other scene objects and source assets.

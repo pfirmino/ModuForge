@@ -1,0 +1,18 @@
+{
+  "model": "qwen3:latest",
+  "cold_load": false,
+  "seconds": 0.001,
+  "before": [
+    {
+      "name": "qwen3:latest",
+      "vram_bytes": 9969650892
+    }
+  ],
+  "after": [
+    {
+      "name": "qwen3:latest",
+      "vram_bytes": 9969650892
+    }
+  ],
+  "load_duration_ns": null
+}

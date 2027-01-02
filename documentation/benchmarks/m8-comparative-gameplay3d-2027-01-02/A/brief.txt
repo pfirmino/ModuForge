@@ -1,0 +1,1 @@
+Build a 3d third-person prototype at Assets/Scenes/M86Gameplay3D01A.unity using the reusable ModuForge packages.

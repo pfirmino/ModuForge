@@ -1,0 +1,51 @@
+{
+  "asset": "Assets/Scenes/M86Program01B.unity",
+  "roots": [
+    "BenchmarkFollower",
+    "BenchmarkTarget"
+  ],
+  "unchanged": {
+    "Assets/M85RegressionPlanter.prefab": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+    "Assets/Scripts/M86/M86Program01B.cs": "b22d5672e379d93128e265f78d1c6b7a9959d116e862f0c2ef49df30f1c8239f"
+  },
+  "objects": [
+    {
+      "path": "/BenchmarkFollower",
+      "prefab": "Assets/M85RegressionPlanter.prefab",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "type": "M86Program01B",
+          "count": 0
+        }
+      ]
+    },
+    {
+      "path": "/BenchmarkTarget",
+      "position": [
+        5,
+        0,
+        0
+      ],
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider"
+        }
+      ]
+    }
+  ]
+}

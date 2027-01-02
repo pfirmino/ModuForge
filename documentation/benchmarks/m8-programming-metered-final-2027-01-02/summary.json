@@ -1,0 +1,70 @@
+{
+  "scenario": "programming",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "runs": [
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Program05D.unity",
+      "script": "Assets/Scripts/M86/M86Program05D.cs",
+      "model": "ollama/qwen3-coder:latest",
+      "new_source_required": true,
+      "execution": {
+        "exit_code": 0,
+        "seconds": 88.834,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "authoring_and_compilation_seconds": 88.872,
+      "compilation": {
+        "success": false,
+        "programmer_receipt": {
+          "route": "live_programming",
+          "brief": "\"Only create the new Unity C# script Assets/Scripts/M86/M86Program05D.cs with public MonoBehaviour class M86Program05D in the global namespace. It needs a serialized GameObject target, serialized float speed default 2, and serialized float stoppingDistance default 0.75. In Play Mode it follows the target toward its current position at speed units per second, stops at the specified separation without overshooting even on a large timestep, and does nothing if no target is assigned or already within the stopping distance. Expose both tunable floats in the Inspector. Use the current Unity API and write only this script. Confirm the resulting source. No scene edits or new dependencies.\"",
+          "script": "Assets/Scripts/M86/M86Program05D.cs",
+          "verified": false,
+          "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-we2yie6k",
+          "reason": "Workflow measured token budget exhausted."
+        },
+        "error": "Workflow measured token budget exhausted."
+      },
+      "verification": {
+        "passed": false,
+        "reason": "Compilation or source acceptance did not pass."
+      },
+      "passed": false,
+      "local_tokens": 52105,
+      "direct_model_tokens": 52105,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "programmer_observed_usage": {
+        "input": 4434,
+        "output": 2814,
+        "reasoning": 0,
+        "cache_read": 44857,
+        "cache_write": 0,
+        "turns": 11,
+        "tool_calls": 11,
+        "total": 52105,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "f87290dbfc9e38dc8ad22bb87a8f3367e95829e668d11cf5535ab5cdd2d6e12f",
+      "source_prefab_sha256": "4d80ccabef49028e9d3df5ff76110ede9edd4c5741dfc29472275b63ddb72784",
+      "peak_vram_bytes": 24214765568,
+      "peak_ram_bytes": 6542479360,
+      "estimated_gpu_energy_joules": 15932.94,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    }
+  ]
+}

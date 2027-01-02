@@ -1,0 +1,26 @@
+{
+  "case": "incompatible-field",
+  "expected_rejection": true,
+  "passed": true,
+  "source_scene_preserved": true,
+  "reported_rejection": true,
+  "execution": {
+    "exit_code": 0,
+    "seconds": 2.769,
+    "timed_out": false,
+    "cancelled_descendants": []
+  },
+  "assistant_response": "Workflow stopped: Scene wiring stopped: error: RUNTIME_EXCEPTION: Runtime Error. InvalidOperationException: Specify one serialized GameObject field. Candidates: target\n  at Script+<<Initialize>>d__0.MoveNext () [0x00577] in eval.cs:92 \n  at Unity.Pipeline.Compilation.EvalCodeCompiler.Run (Unity.Pipeline.Compilation.CompilationResult compilation, System.Boolean dryRun, System.Diagnostics.Stopwatch stopwatch, Unity.Pipeline.Telemetry.EvalAnalyticsDetails details) [0x00117] in /home/pfirmino/UnityProjects/TubbyNinja/Library/PackageCache/com.unity.pipeline@c0af79690db1/Runtime/Compilation/EvalCodeCompiler.cs:129. Evidence: /tmp/moduforge-structured-3ckfzuun",
+  "direct_tokens": 846,
+  "open_code_usage": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "turns": 0,
+    "tool_calls": 0,
+    "total": null,
+    "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+  }
+}

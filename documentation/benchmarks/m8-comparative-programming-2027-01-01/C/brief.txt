@@ -1,0 +1,1 @@
+Reuse the existing verified follow behavior for equivalent gameplay acceptance.

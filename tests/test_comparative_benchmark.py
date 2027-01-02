@@ -82,3 +82,67 @@ class ComparativeBenchmarkTests(unittest.TestCase):
                 resolve(project, brief)
             self.assertEqual(resolve(project, brief.replace('Mover.cs', 'Assets/Scripts/Mover.cs')),
                              'Assets/Scripts/Mover.cs')
+
+    def test_source_only_programmer_isolated_profile(self):
+        from unity_source_guard import source_only_config
+        from unity_comparative_programming import source_brief
+        repository = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as directory:
+            config = source_only_config(repository, Path(directory)) / 'opencode'
+            data = json.loads((config / 'opencode.json').read_text())
+            self.assertEqual(data['enabled_providers'], ['ollama'])
+            self.assertNotIn('mcp', data)
+            self.assertNotIn('plugins', data)
+            self.assertEqual([path.name for path in (config / 'agents').iterdir()], ['unity-programmer.md'])
+            self.assertIn('source-only candidate workspace', (config / 'agents/unity-programmer.md').read_text())
+            brief = source_brief('Assets/Scripts/Example.cs')
+            self.assertIn('class Example', brief)
+            self.assertIn('global namespace', brief)
+            self.assertNotIn('Mathf.Min', brief)
+
+    def test_model_warmup_preserves_single_residency(self):
+        from unity_m6_workflow import warm_model
+        from unittest.mock import patch, MagicMock
+        resident = [{'name': 'qwen3-coder:latest', 'vram_bytes': 10}]
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'{"load_duration": 100}'
+        with patch('unity_m6_workflow.switch_model', return_value=[]), \
+             patch('unity_m6_workflow.residency', return_value=resident), \
+             patch('unity_m6_workflow.urlopen', return_value=response) as request:
+            result = warm_model('qwen3-coder:latest')
+        self.assertTrue(result['cold_load'])
+        self.assertEqual(result['after'], resident)
+        self.assertEqual(json.loads(request.call_args.args[0].data)['prompt'], '')
+        with patch('unity_m6_workflow.switch_model', return_value=resident), \
+             patch('unity_m6_workflow.residency', return_value=resident), \
+             patch('unity_m6_workflow.urlopen') as request:
+            self.assertFalse(warm_model('qwen3-coder:latest')['cold_load'])
+            request.assert_not_called()
+
+    def test_exact_serialized_gameobject_contract(self):
+        from unity_source_guard import serialized_gameobject_fields
+        source = '''// [SerializeField] GameObject fake;
+        [SerializeField] GameObject m_target = null;
+        [SerializeField, Tooltip("Test")] private UnityEngine.GameObject target;
+        public GameObject publicTarget;
+        private GameObject notSerialized;
+        [SerializeField] float distance;
+        '''
+        self.assertEqual(serialized_gameobject_fields(source), ['m_target', 'publicTarget', 'target'])
+        self.assertNotIn('target', serialized_gameobject_fields('[SerializeField] GameObject m_target;'))
+
+    def test_isolated_source_step_usage_is_idempotent_and_budgeted(self):
+        from unity_workflow_state import audit_source_step_usage, usage_total, check_token_budget, WorkflowBudgetExceeded
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            trace, ledger = root / 'trace.jsonl', root / 'usage.jsonl'
+            trace.write_text(json.dumps({'type': 'step_finish', 'part': {'id': 'step-a', 'tokens': {
+                'input': 10, 'output': 2, 'reasoning': 1, 'cache': {'read': 5, 'write': 3}}}}) + '\n')
+            ledger.write_text(json.dumps({'source': 'routing', 'input': 2, 'output': 1})+'\n')
+            audit_source_step_usage(trace, ledger, 'unity-programmer')
+            audit_source_step_usage(trace, ledger, 'unity-programmer')
+            self.assertEqual(usage_total(ledger), (24, 2))
+            with patch.dict('os.environ', {'MODUFORGE_USAGE_JSONL': str(ledger), 'MODUFORGE_WORKFLOW_TOKENS': '24'}):
+                with self.assertRaises(WorkflowBudgetExceeded):
+                    check_token_budget()

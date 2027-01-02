@@ -1,0 +1,11 @@
+{
+  "route": "m4_prototype",
+  "stage": "preflight",
+  "target": "Assets/Scenes/M86Gameplay2D01A.unity",
+  "executed": false,
+  "verified": false,
+  "replay": true,
+  "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-3149gjna",
+  "reason": "Replay requires a saved M4 scene and its companion panel asset.",
+  "outputPresent": []
+}

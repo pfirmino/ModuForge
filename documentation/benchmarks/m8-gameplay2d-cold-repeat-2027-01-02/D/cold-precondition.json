@@ -1,0 +1,9 @@
+{
+  "previous": [
+    {
+      "name": "qwen3:latest",
+      "vram_bytes": 9969650892
+    }
+  ],
+  "after_unload": []
+}

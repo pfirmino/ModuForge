@@ -1,0 +1,9 @@
+{
+  "status": "dry_run",
+  "valid": true,
+  "target": "StandaloneLinux64",
+  "scenes": [
+    "Assets/Scenes/M86Gameplay2D01C.unity",
+    "Assets/Scenes/M86Gameplay3D01C.unity"
+  ]
+}

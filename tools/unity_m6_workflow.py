@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import subprocess
 import time
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 
 from unity_command_error import run_editor_eval
 from unity_object_prototype import run_object_prototype
@@ -119,6 +119,25 @@ def switch_model(model):
         if time.monotonic() >= deadline:
             raise ValueError("Could not establish serial local model residency.")
         time.sleep(1)
+
+
+def warm_model(model, timeout=360):
+    """Establish single residency and measure cold-load time before inference deadlines."""
+    started = time.monotonic()
+    before = switch_model(model)
+    response = None
+    if not before:
+        record_tool("ollama.model_load")
+        request = Request("http://127.0.0.1:11434/api/generate", data=json.dumps({
+            "model": model, "prompt": "", "stream": False, "keep_alive": "5m"}).encode(),
+            headers={"Content-Type": "application/json"})
+        with urlopen(request, timeout=remaining_time(timeout)) as reply:
+            response = json.load(reply)
+    after = residency()
+    if len(after) != 1 or after[0]["name"] != model:
+        raise ValueError("Local model did not become the sole resident model.")
+    return {"model": model, "cold_load": not bool(before), "seconds": round(time.monotonic() - started, 3),
+            "before": before, "after": after, "load_duration_ns": (response or {}).get("load_duration")}
 
 
 RESUME = re.compile(r'^\s*["\']?resume integrated workflow (m6-[a-z0-9_]{8})[.!]?["\']?\s*$', re.I)

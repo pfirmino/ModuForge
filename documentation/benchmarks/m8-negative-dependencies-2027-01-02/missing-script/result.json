@@ -1,0 +1,26 @@
+{
+  "case": "missing-script",
+  "expected_rejection": true,
+  "passed": true,
+  "source_scene_preserved": true,
+  "reported_rejection": true,
+  "execution": {
+    "exit_code": 0,
+    "seconds": 1.767,
+    "timed_out": false,
+    "cancelled_descendants": []
+  },
+  "assistant_response": "Workflow stopped: Asset not found under Assets/: Assets/Scripts/M86/M86MissingDependencyNeverCreated.cs",
+  "direct_tokens": 265,
+  "open_code_usage": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0,
+    "cache_read": 0,
+    "cache_write": 0,
+    "turns": 0,
+    "tool_calls": 0,
+    "total": null,
+    "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+  }
+}

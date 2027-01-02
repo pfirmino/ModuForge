@@ -1,0 +1,721 @@
+{
+  "passed": true,
+  "checks": {
+    "asset": true,
+    "saved": true,
+    "roots": true,
+    "/Player:unique": true,
+    "/Player:UnityEngine.CharacterController:count": true,
+    "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:count": true,
+    "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:run": true,
+    "/Player:ModuForge.Gameplay.Character3D.ThirdPersonActor:spawnPoint": true,
+    "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:count": true,
+    "/Player:ModuForge.Gameplay.Prototype.PrototypeInput:actor": true,
+    "/Main Camera:unique": true,
+    "/Main Camera:UnityEngine.Camera:count": true,
+    "/Main Camera:ModuForge.Gameplay.Character3D.ThirdPersonCamera:count": true,
+    "/Main Camera:ModuForge.Gameplay.Character3D.ThirdPersonCamera:target": true,
+    "/Run:unique": true,
+    "/Run:ModuForge.Gameplay.Prototype.PrototypeRun:count": true,
+    "/Pickup/Pickup Effect:unique": true,
+    "/Pickup/Pickup Effect:ModuForge.Effects.ParticleBurst.ParticleBurst:count": true,
+    "/HUD:unique": true,
+    "/HUD:UnityEngine.UIElements.UIDocument:count": true,
+    "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:count": true,
+    "/HUD:ModuForge.UI.HudValues.PrototypeRunScreen:run": true,
+    "/Ground:unique": true,
+    "/Ground:UnityEngine.BoxCollider:count": true,
+    "/Obstacle:unique": true,
+    "/Obstacle:UnityEngine.BoxCollider:count": true,
+    "/Pickup:unique": true,
+    "/Pickup:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+    "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+    "/Pickup:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+    "/Exit:unique": true,
+    "/Exit:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+    "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+    "/Exit:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true,
+    "/Hazard:unique": true,
+    "/Hazard:ModuForge.Gameplay.Character3D.ObjectiveTrigger3D:count": true,
+    "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:count": true,
+    "/Hazard:ModuForge.Gameplay.Prototype.PrototypeObjective:run": true
+  },
+  "observed": {
+    "asset": "Assets/Scenes/M86Gameplay3D01D.unity",
+    "dirty": false,
+    "roots": [
+      "Spawn",
+      "Run",
+      "Player",
+      "Ground",
+      "Obstacle",
+      "Main Camera",
+      "Light",
+      "Pickup",
+      "Exit",
+      "Hazard",
+      "HUD"
+    ],
+    "objects": [
+      {
+        "path": "/Run",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/gameplay/sessions/com.moduforge.gameplay.prototype/Runtime/PrototypeRun.cs",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Player",
+        "prefab": "",
+        "position": [
+          0.0,
+          1.0,
+          -5.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          1.0,
+          -5.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.CharacterController",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Runtime/ThirdPersonActor.cs",
+            "fields": {
+              "run": {
+                "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+                "path": "/Run",
+                "sameScene": true,
+                "matches": 1
+              },
+              "spawnPoint": {
+                "type": "UnityEngine.Transform",
+                "path": "/Spawn",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Prototype.PrototypeInput",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/gameplay/sessions/com.moduforge.gameplay.prototype/Runtime/PrototypeInput.cs",
+            "fields": {
+              "actor": {
+                "type": "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+                "path": "/Player",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Ground",
+        "prefab": "",
+        "position": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          -0.5,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          8.0,
+          1.0,
+          16.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshFilter",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshRenderer",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Obstacle",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.3,
+          -1.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.3,
+          -1.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          2.0,
+          0.6,
+          0.65
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshFilter",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.MeshRenderer",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Main Camera",
+        "prefab": "",
+        "position": [
+          0.0,
+          2.0,
+          -13.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          2.0,
+          -13.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "MainCamera",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.Camera",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Character3D.ThirdPersonCamera",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Runtime/ThirdPersonCamera.cs",
+            "fields": {
+              "target": {
+                "type": "UnityEngine.Transform",
+                "path": "/Player",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Pickup",
+        "prefab": "",
+        "position": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/gameplay/sessions/com.moduforge.gameplay.prototype/Runtime/PrototypeObjective.cs",
+            "fields": {
+              "run": {
+                "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+                "path": "/Run",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Runtime/ObjectiveTrigger3D.cs",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Pickup/Pickup Effect",
+        "prefab": "",
+        "position": [
+          0.0,
+          1.0,
+          2.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.ParticleSystem",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.ParticleSystemRenderer",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Effects.ParticleBurst.ParticleBurst",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/effects/particles/com.moduforge.effects.particle-burst/Runtime/ParticleBurst.cs",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Exit",
+        "prefab": "",
+        "position": [
+          0.0,
+          1.0,
+          5.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          1.0,
+          5.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/gameplay/sessions/com.moduforge.gameplay.prototype/Runtime/PrototypeObjective.cs",
+            "fields": {
+              "run": {
+                "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+                "path": "/Run",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Runtime/ObjectiveTrigger3D.cs",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/Hazard",
+        "prefab": "",
+        "position": [
+          0.0,
+          -3.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          -3.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.BoxCollider",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.Rigidbody",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/gameplay/sessions/com.moduforge.gameplay.prototype/Runtime/PrototypeObjective.cs",
+            "fields": {
+              "run": {
+                "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+                "path": "/Run",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D",
+            "script": "Packages/com.moduforge.prototyping/Modules/3d/gameplay/characters/com.moduforge.gameplay.character3d/Runtime/ObjectiveTrigger3D.cs",
+            "fields": {},
+            "settings": {}
+          }
+        ]
+      },
+      {
+        "path": "/HUD",
+        "prefab": "",
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localPosition": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localRotation": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "localScale": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "tag": "Untagged",
+        "active": true,
+        "hasTriggerCollider2D": false,
+        "visibleBox2D": false,
+        "spriteAsset": null,
+        "spriteMaterial": null,
+        "components": [
+          {
+            "type": "UnityEngine.Transform",
+            "script": "",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "UnityEngine.UIElements.UIDocument",
+            "script": "Library/unity default resources",
+            "fields": {},
+            "settings": {}
+          },
+          {
+            "type": "ModuForge.UI.HudValues.PrototypeRunScreen",
+            "script": "Packages/com.moduforge.prototyping/Modules/2d/ui/hud/com.moduforge.ui.hud-values/Runtime/PrototypeRunScreen.cs",
+            "fields": {
+              "run": {
+                "type": "ModuForge.Gameplay.Prototype.PrototypeRun",
+                "path": "/Run",
+                "sameScene": true,
+                "matches": 1
+              }
+            },
+            "settings": {}
+          }
+        ]
+      }
+    ]
+  }
+}

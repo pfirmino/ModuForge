@@ -1,0 +1,165 @@
+{
+  "asset": "Assets/Scenes/M86Gameplay3D01D.unity",
+  "roots": [
+    "Spawn",
+    "Player",
+    "Main Camera",
+    "Run",
+    "HUD",
+    "Ground",
+    "Obstacle",
+    "Pickup",
+    "Exit",
+    "Hazard",
+    "Light"
+  ],
+  "objects": [
+    {
+      "path": "/Player",
+      "components": [
+        {
+          "type": "UnityEngine.CharacterController"
+        },
+        {
+          "type": "ModuForge.Gameplay.Character3D.ThirdPersonActor",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            },
+            "spawnPoint": {
+              "path": "/Spawn",
+              "type": "UnityEngine.Transform"
+            }
+          }
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeInput",
+          "fields": {
+            "actor": {
+              "path": "/Player",
+              "type": "ModuForge.Gameplay.Character3D.ThirdPersonActor"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Main Camera",
+      "components": [
+        {
+          "type": "UnityEngine.Camera"
+        },
+        {
+          "type": "ModuForge.Gameplay.Character3D.ThirdPersonCamera",
+          "fields": {
+            "target": {
+              "path": "/Player",
+              "type": "UnityEngine.Transform"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Run",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+        }
+      ]
+    },
+    {
+      "path": "/Pickup/Pickup Effect",
+      "components": [
+        {
+          "type": "ModuForge.Effects.ParticleBurst.ParticleBurst"
+        }
+      ]
+    },
+    {
+      "path": "/HUD",
+      "components": [
+        {
+          "type": "UnityEngine.UIElements.UIDocument"
+        },
+        {
+          "type": "ModuForge.UI.HudValues.PrototypeRunScreen",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Ground",
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider"
+        }
+      ]
+    },
+    {
+      "path": "/Obstacle",
+      "components": [
+        {
+          "type": "UnityEngine.BoxCollider"
+        }
+      ]
+    },
+    {
+      "path": "/Pickup",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Exit",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "path": "/Hazard",
+      "components": [
+        {
+          "type": "ModuForge.Gameplay.Character3D.ObjectiveTrigger3D"
+        },
+        {
+          "type": "ModuForge.Gameplay.Prototype.PrototypeObjective",
+          "fields": {
+            "run": {
+              "path": "/Run",
+              "type": "ModuForge.Gameplay.Prototype.PrototypeRun"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

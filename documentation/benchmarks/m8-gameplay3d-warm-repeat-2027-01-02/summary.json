@@ -1,0 +1,58 @@
+{
+  "scenario": "complete reusable prototype",
+  "dimension": "3d third-person",
+  "project": "/home/pfirmino/UnityProjects/ModuForgeM5Specialists",
+  "runs": [
+    {
+      "arm": "D",
+      "scene": "Assets/Scenes/M86Gameplay3D02D.unity",
+      "execution": {
+        "exit_code": 0,
+        "seconds": 12.688,
+        "timed_out": false,
+        "cancelled_descendants": []
+      },
+      "elapsed_seconds": 12.707,
+      "independent_verification_seconds": 10.833,
+      "verification": {
+        "route": "m4_prototype",
+        "stage": "complete",
+        "target": "Assets/Scenes/M86Gameplay3D02D.unity",
+        "executed": false,
+        "verified": true,
+        "replay": true,
+        "evidence": "/home/pfirmino/.local/state/opencode/moduforge/workflows/m6-g6lu3ogx",
+        "savedChecks": 38,
+        "outputPresent": [
+          "Assets/Scenes/M86Gameplay3D02D.unity",
+          "Assets/Scenes/M86Gameplay3D02D-Panel.asset",
+          "Assets/Scenes/M86Gameplay3D02D.unity.meta",
+          "Assets/Scenes/M86Gameplay3D02D-Panel.asset.meta"
+        ]
+      },
+      "source_preserved": true,
+      "passed": true,
+      "local_tokens": null,
+      "direct_model_tokens": null,
+      "opencode_usage": {
+        "input": 0,
+        "output": 0,
+        "reasoning": 0,
+        "cache_read": 0,
+        "cache_write": 0,
+        "turns": 0,
+        "tool_calls": 0,
+        "total": null,
+        "scope": "OpenCode emitted step events; nested workflow usage may be separate"
+      },
+      "operator_interventions": 0,
+      "framework_revision": "1bf31dcb51887d82b37e40c0c2a57efd36cd3f34",
+      "runner_sha256": "a1a84915b0b311447f2fab295dec253b73d3adc77157a08ca80e0a8cce36a7bc",
+      "peak_vram_bytes": 10988027904,
+      "peak_ram_bytes": 6798467072,
+      "estimated_gpu_energy_joules": 1598.85,
+      "energy_joules": null,
+      "resource_scope": "Whole-host RAM and whole-GPU usage; sampled at approximately 1 s"
+    }
+  ]
+}
